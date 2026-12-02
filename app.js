@@ -547,22 +547,28 @@ function renderToday() {
    Light, clean and wide to match the rest of the Today tab. */
 let heroOpen = false;
 
-/* v26: Sleep preview with SAMPLE data (Sean asked to see the design
-   before real Apple Health data flows). Compact Sleep Score by default;
-   tapping the score (in Health, or the Recovery card on Today) opens
-   the Health tab with the full breakdown expanded there. When the real
-   morning feed lands, replace DUMMY_SLEEP with the fetched values and
-   drop the sample flag. */
-const DUMMY_SLEEP = {
-  sample: true,
-  score: 86,
-  asleepMin: 444, inBedMin: 465,
-  bedTime: "12:18am", asleepTime: "12:38am", wakeTime: "8:03am",
-  efficiency: 95, awakenings: 3, awakeMin: 21,
-  deepMin: 72, remMin: 98, coreMin: 274,
-  restingHr: 54, avgHr: 61, hrvMs: 72,
-  respRate: 14.1, spo2: 98, wristTemp: "-0.2°",
-};
+/* v34: dummy data removed at Sean's request — real sleep only.
+   SLEEP_DATA starts empty and is filled from sleep.json, a small feed
+   Milo publishes each morning from Sean's Apple Health sleep session
+   (see the daily sleep-feed job). Until the first real night lands,
+   the Sleep rings show "—" and Health shows a no-data state.
+   Feed shape: { score, asleepMin, inBedMin, bedTime, asleepTime,
+   wakeTime, efficiency, awakenings, awakeMin, deepMin, remMin,
+   coreMin, restingHr, avgHr, hrvMs, respRate, spo2, wristTemp,
+   nightOf } — vitals may be null and are then hidden. */
+let SLEEP_DATA = null;
+async function loadSleepData() {
+  try {
+    const res = await fetch("sleep.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const d = await res.json();
+    if (d && typeof d.score === "number") {
+      SLEEP_DATA = d;
+      renderToday();
+      renderHealth();
+    }
+  } catch (e) { /* no feed yet — empty state stays */ }
+}
 let sleepOpen = false;
 function fmtDur(min) { return Math.floor(min / 60) + "h " + pad(min % 60) + "m"; }
 
@@ -704,11 +710,11 @@ function renderTodayHero(day, tlItems) {
   const rings = el("div", "hero-rings");
   const sleepRing = el("button", "hero-ring sleep-big-ring");
   sleepRing.type = "button";
-  sleepRing.setAttribute("aria-label", "Sleep Score " + DUMMY_SLEEP.score + (DUMMY_SLEEP.sample ? " (sample data)" : "") + " — tap to open the full sleep breakdown in Health");
-  sleepRing.style.setProperty("--p", DUMMY_SLEEP.score);
-  setSleepRingVars(sleepRing, DUMMY_SLEEP.score);
+  sleepRing.setAttribute("aria-label", SLEEP_DATA ? "Sleep Score " + SLEEP_DATA.score + " — tap to open the full sleep breakdown in Health" : "No sleep data yet — tap to open Health");
+  sleepRing.style.setProperty("--p", SLEEP_DATA ? SLEEP_DATA.score : 0);
+  setSleepRingVars(sleepRing, SLEEP_DATA ? SLEEP_DATA.score : 0);
   const si = el("div");
-  si.appendChild(el("b", "", String(DUMMY_SLEEP.score)));
+  si.appendChild(el("b", "", SLEEP_DATA ? String(SLEEP_DATA.score) : "—"));
   si.appendChild(el("small", "", "SLEEP SCORE"));
   sleepRing.appendChild(si);
   sleepRing.addEventListener("click", openSleep);
@@ -1013,8 +1019,28 @@ function renderCoaching() {
 function renderSleepPreview() {
   const host = document.getElementById("sleepPreview");
   if (!host) return;
-  const s = DUMMY_SLEEP;
+  const s = SLEEP_DATA;
   host.innerHTML = "";
+  if (!s) {
+    // v34: no real night recorded yet — clean empty state, no numbers.
+    const card = el("div", "sleep-score-card");
+    const left = el("span", "sleep-score-left");
+    const ring = el("span", "sleep-ring");
+    ring.style.setProperty("--p", 0);
+    setSleepRingVars(ring, 0);
+    const rin = el("span", "sleep-ring-in");
+    rin.appendChild(el("b", "", "—"));
+    ring.appendChild(rin);
+    left.appendChild(ring);
+    const txt = el("span", "sleep-score-txt");
+    txt.appendChild(el("span", "sleep-score-label", "SLEEP SCORE"));
+    txt.appendChild(el("span", "sleep-score-sub", "No data yet — wear your Watch tonight"));
+    left.appendChild(txt);
+    card.appendChild(left);
+    host.appendChild(card);
+    host.appendChild(el("p", "muted-note", "Your score updates each morning after you wake up — Milo pulls last night from Apple Health and it lands here."));
+    return;
+  }
 
   const card = el("button", "sleep-score-card");
   card.type = "button";
@@ -1030,7 +1056,6 @@ function renderSleepPreview() {
   const txt = el("span", "sleep-score-txt");
   txt.appendChild(el("span", "sleep-score-label", "SLEEP SCORE"));
   txt.appendChild(el("span", "sleep-score-sub", fmtDur(s.asleepMin) + " asleep · " + s.bedTime + " – " + s.wakeTime));
-  if (s.sample) txt.appendChild(el("span", "sleep-sample-pill", "SAMPLE DATA"));
   left.appendChild(txt);
   card.appendChild(left);
   card.appendChild(el("span", "hc-chev", sleepOpen ? "▾" : "▸"));
@@ -1042,9 +1067,10 @@ function renderSleepPreview() {
   if (sleepOpen) {
     // Stage bar, proportional to time in bed.
     const bar = el("div", "stage-bar");
+    const segTotal = s.inBedMin || ((s.deepMin || 0) + (s.remMin || 0) + (s.coreMin || 0) + (s.awakeMin || 0)) || 1;
     const seg = (min, cls, label) => {
       const d = el("span", "stage-seg " + cls);
-      d.style.width = (min / s.inBedMin * 100) + "%";
+      d.style.width = ((min || 0) / segTotal * 100) + "%";
       d.title = label + " " + fmtDur(min);
       return d;
     };
@@ -1063,21 +1089,22 @@ function renderSleepPreview() {
       });
     detail.appendChild(legend);
 
-    const rows = [
-      ["Time asleep", fmtDur(s.asleepMin)],
-      ["Time in bed", fmtDur(s.inBedMin)],
-      ["In bed", s.bedTime],
-      ["Fell asleep", s.asleepTime],
-      ["Woke up", s.wakeTime],
-      ["Sleep efficiency", s.efficiency + "%"],
-      ["Awakenings", String(s.awakenings)],
-      ["Resting heart rate", s.restingHr + " bpm"],
-      ["Avg heart rate", s.avgHr + " bpm"],
-      ["HRV", s.hrvMs + " ms"],
-      ["Respiratory rate", s.respRate + " /min"],
-      ["Blood oxygen", s.spo2 + "%"],
-      ["Wrist temp", s.wristTemp + " vs baseline"],
-    ];
+    // Real feeds may lack some vitals — show only what's present.
+    const rows = [];
+    const addRow = (k, v) => { if (v !== null && v !== undefined && v !== "") rows.push([k, v]); };
+    addRow("Time asleep", s.asleepMin != null ? fmtDur(s.asleepMin) : null);
+    addRow("Time in bed", s.inBedMin != null ? fmtDur(s.inBedMin) : null);
+    addRow("In bed", s.bedTime);
+    addRow("Fell asleep", s.asleepTime);
+    addRow("Woke up", s.wakeTime);
+    addRow("Sleep efficiency", s.efficiency != null ? s.efficiency + "%" : null);
+    addRow("Awakenings", s.awakenings != null ? String(s.awakenings) : null);
+    addRow("Resting heart rate", s.restingHr != null ? s.restingHr + " bpm" : null);
+    addRow("Avg heart rate", s.avgHr != null ? s.avgHr + " bpm" : null);
+    addRow("HRV", s.hrvMs != null ? s.hrvMs + " ms" : null);
+    addRow("Respiratory rate", s.respRate != null ? s.respRate + " /min" : null);
+    addRow("Blood oxygen", s.spo2 != null ? s.spo2 + "%" : null);
+    addRow("Wrist temp", s.wristTemp != null ? s.wristTemp + " vs baseline" : null);
     const list = el("div", "sleep-rows");
     rows.forEach(([k, v]) => {
       const r = el("div", "sleep-row");
@@ -1086,7 +1113,6 @@ function renderSleepPreview() {
       list.appendChild(r);
     });
     detail.appendChild(list);
-    if (s.sample) detail.appendChild(el("p", "muted-note", "Sample numbers so you can see the layout — your real night replaces these once your Watch tracks a full sleep."));
   }
   host.appendChild(detail);
 }
@@ -1291,4 +1317,5 @@ document.getElementById("remindersToggle").addEventListener("click", () => setRe
 
 renderAll();
 refreshLiveGames(true);
+loadSleepData();
 startTodayClock();
