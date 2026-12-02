@@ -1,1 +1,11 @@
-{"items":[]}
+{
+  "items": [
+    {
+      "id": "inbox-mx6c9dy27341ff",
+      "addedAt": "2026-12-02T16:26:57.626Z",
+      "ek": "HIX1yZqVJrd2P2fK4dFC/zkg2Dh5RRsHrvPQ44pXakZgyNkijD1wkGt7D8kWnjvAX6knWXhA/HIscjIfGAoROLdBMuuWDeCZPjx/1QTqBwcrYo4hzVTirLPth0RnIKH7U+weOCMv3CCWcsL6ailhO3ui7NgYlMRdECKV0VVqW0EujJrOtUkPAKxfoq95qAWJdiGntAF2vk4Ys1jklFKMmqqhDLFb1npsznjQ31jNStv8v/00UVZNP8OqOkE9JDogfmov28bQpXqzWNEE/z8bDUs03Z12i+yc81gwctwyGSvqjnk6+8kOOObcgpp6aoNlftPiUuxWMRnT+4iuUiOdeg==",
+      "iv": "stdXov5SNXedE4ij",
+      "ct": "D6k41oCisHXaAtsTNDQ6N2a2uvew7J4wiXj3yesA/pc7GGa5sSliauxi+wnLB4R0XVlvQdlyhFhNi1Nh07scqt/r0cwul8zlTx0k72pL2uoYAS/pBmyaNVZpOGjWvS1loVwbNPlKkUYMt7KgRQ=="
+    }
+  ]
+}
