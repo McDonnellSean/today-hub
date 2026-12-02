@@ -240,6 +240,38 @@ function loadState() {
 let state = loadState();
 function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
 
+// Migration (v4): day instances saved before the lock existed carry no
+// `locked` flag, so their foundational cards still showed a delete ✕.
+// Re-apply the lock to every saved timeline: flag existing foundational
+// items (meals, work, coaching, gym — matched against that date's
+// template), and for today/future days also restore any foundational
+// item that was deleted, so the foundations are always present.
+(function migrateFoundationalLocks() {
+  const FOUNDATION_TYPES = ["meal", "work", "coaching", "gym"];
+  let changed = false;
+  Object.keys(state.timelines || {}).forEach((key) => {
+    const [y, m, d] = key.split("-").map(Number);
+    if (!y || !m || !d) return;
+    const template = templateFor(new Date(y, m - 1, d));
+    const foundations = template.filter((t) => t.locked);
+    const items = state.timelines[key];
+    items.forEach((item) => {
+      if (item.locked) return;
+      const match = foundations.some((t) => t.type === item.type && t.time === item.time)
+        || (FOUNDATION_TYPES.includes(item.type) && foundations.some((t) => t.type === item.type && t.title === item.title));
+      if (match) { item.locked = true; changed = true; }
+    });
+    if (key >= todayKey()) {
+      foundations.forEach((t) => {
+        const present = items.some((i) => i.type === t.type && i.time === t.time)
+          || items.some((i) => i.type === t.type && i.title === t.title);
+        if (!present) { items.push(Object.assign({}, t, { id: uid() })); changed = true; }
+      });
+    }
+  });
+  if (changed) save();
+})();
+
 /* ---------- timeline templates per day type ---------- */
 function templateFor(date) {
   const dow = date.getDay(); // 0 Sun … 6 Sat
