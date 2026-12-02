@@ -676,43 +676,41 @@ function renderTodayHero(day, tlItems) {
 }
 
 function renderDayStrip(day) {
+  // v19: minimal Now strip — one slim, low-key line instead of a big card.
+  // Pulsing dot + current item inline, next/wind-down as quiet trailing
+  // text, done count as a small chip, and progress as a hairline along
+  // the bottom edge. Same information, a fraction of the height.
   const strip = document.getElementById("dayStrip");
   if (!strip) return;
   strip.innerHTML = "";
-  const nowLine = el("div", "ds-line ds-now");
-  const nextLine = el("div", "ds-line ds-next");
-  if (day.current) {
-    let txt = "Now · " + day.current.title;
-    if (day.current.end) txt += " — until " + fmtTime(day.current.end);
-    nowLine.appendChild(el("span", "ds-dot"));
-    nowLine.appendChild(el("span", "ds-text", txt));
-  } else if (day.complete) {
-    nowLine.appendChild(el("span", "ds-text", "Day complete — everything's wrapped up. Nice work, Sean."));
-  } else if (day.next) {
-    nowLine.appendChild(el("span", "ds-text", "Your day starts with " + day.next.title + " at " + fmtTime(day.next.time) + "."));
-  } else {
-    nowLine.appendChild(el("span", "ds-text", "Nothing on the timeline yet today."));
-  }
-  strip.appendChild(nowLine);
-  if (day.next) {
-    const s = timeToMinutes(day.next.time);
-    const cd = s === null ? "" : " (" + humanizeCountdown(s - day.nowMins) + ")";
-    nextLine.appendChild(el("span", "ds-text",
-      "Next · " + day.next.title + " at " + fmtTime(day.next.time) + cd));
-    strip.appendChild(nextLine);
-  } else if (day.current) {
-    nextLine.appendChild(el("span", "ds-text", "That's the last one today — wind-down time after this."));
-    strip.appendChild(nextLine);
-  }
   const pct = day.total ? Math.round((day.doneCount / day.total) * 100) : 0;
-  const prog = el("div", "ds-progress");
-  const bar = el("div", "ds-bar");
+  const row = el("div", "ds-row");
+  row.appendChild(el("span", "ds-dot"));
+  let main = "", sub = "";
+  if (day.current) {
+    main = "Now · " + day.current.title;
+    if (day.next) {
+      const s = timeToMinutes(day.next.time);
+      sub = "Next · " + day.next.title + " " + fmtTime(day.next.time) + (s === null ? "" : " · " + humanizeCountdown(s - day.nowMins));
+    } else sub = "Last one · wind-down after";
+  } else if (day.complete) {
+    main = "Day complete";
+    sub = "Nice work, Sean";
+  } else if (day.next) {
+    main = "Up first · " + day.next.title;
+    sub = "Starts " + fmtTime(day.next.time);
+  } else {
+    main = "Nothing scheduled yet";
+  }
+  row.appendChild(el("span", "ds-main", main));
+  if (sub) row.appendChild(el("span", "ds-sub", sub));
+  if (day.total) row.appendChild(el("span", "ds-chip", day.doneCount + "/" + day.total));
+  strip.appendChild(row);
+  const track = el("div", "ds-track");
   const fill = el("span", "ds-fill");
   fill.style.width = pct + "%";
-  bar.appendChild(fill);
-  prog.appendChild(bar);
-  prog.appendChild(el("span", "ds-count", day.doneCount + " of " + day.total + " done · " + pct + "%"));
-  strip.appendChild(prog);
+  track.appendChild(fill);
+  strip.appendChild(track);
 }
 
 function editTimelineItem(item) {
