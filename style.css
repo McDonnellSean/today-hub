@@ -263,6 +263,11 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
   font-size: 16.5px; font-weight: 800; font-variant-numeric: tabular-nums;
   width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%;
 }
+/* v39: range days get a soft blue wash; the endpoints keep the
+   selected white cell on top of it. Plus a one-line hint under the
+   strip so the range gesture is discoverable. */
+#page-week .ws-day.is-inrange { background: rgba(36, 86, 166, .09); }
+#page-week .week-hint { text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); margin: -4px 0 12px; }
 #page-week .ws-day.is-past .ws-dow, #page-week .ws-day.is-past .ws-num { opacity: .45; }
 #page-week .ws-day.is-today .ws-num { color: #2456a6; box-shadow: inset 0 0 0 1.5px #2456a6; opacity: 1; }
 #page-week .ws-day.is-selected {
