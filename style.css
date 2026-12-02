@@ -504,13 +504,17 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 .hero-expanded { display: flex; gap: 12px; align-items: center; margin-top: 9px; animation: heroExpand .35s cubic-bezier(.2,.7,.3,1) both; }
 .hero-expanded[hidden] { display: none; }
 @keyframes heroExpand { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-/* v31: rings a touch smaller and thinner so they sit in proportion
-   with the minimal rows (88px -> 76px, band slimmer via a larger
-   white-centre inset). */
+/* v31: rings a touch smaller (88px -> 76px).
+   v32 fix: the band IS the ::after inset — v31's inset:9px made the
+   band THICKER (9px) and shrank the white centre to 58px, so the
+   score/label crowded the coloured ring. Correct thinning is a
+   SMALLER inset: 5px band, 66px white centre, so the text sits
+   comfortably inside and the band is in proportion with the
+   hair-thin system bars. */
 #page-today .big-ring { width: 76px; height: 76px; flex: 0 0 auto; }
 #page-today .big-ring b { font-size: 22px; }
 #page-today .systems-hero .big-ring::after,
-#page-today .systems-hero .sleep-big-ring::after { inset: 9px; }
+#page-today .systems-hero .sleep-big-ring::after { inset: 5px; }
 #page-today .big-ring small { color: #2456a6; }
 /* v30: systems are no longer boxed cards — Sean wanted a cleaner,
    more futuristic minimal read-out. Each system is now a flat row
@@ -552,7 +556,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   gap: 3px; position: relative; z-index: 1; line-height: 1; text-align: center;
 }
 #page-today .sleep-big-ring b { font-size: 22px; line-height: 1; display: block; }
-#page-today .sleep-big-ring small { margin-top: 0; font-size: 7.5px; letter-spacing: .04em; white-space: nowrap; line-height: 1.1; display: block; }
+#page-today .sleep-big-ring small { margin-top: 0; font-size: 7px; letter-spacing: .02em; white-space: nowrap; line-height: 1.1; display: block; }
 
 /* ===== v12: Big ring centering fix (Today only) =====
    The expanded ring inherited margin-top:-14px on its label from the
@@ -563,7 +567,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   gap: 3px; position: relative; z-index: 1; line-height: 1; text-align: center;
 }
 #page-today .big-ring b { font-size: 22px; line-height: 1; display: block; }
-#page-today .big-ring small { margin-top: 0; font-size: 8px; letter-spacing: .08em; line-height: 1.1; display: block; }
+#page-today .big-ring small { margin-top: 0; font-size: 7.5px; letter-spacing: .06em; line-height: 1.1; display: block; }
 
 /* ===== v13: Day Score ring follows a red -> yellow -> green gradient (Today only) ===== */
 #page-today .systems-hero .hero-ring {
