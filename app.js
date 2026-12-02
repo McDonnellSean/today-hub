@@ -614,8 +614,8 @@ function renderTodayHero(day, tlItems) {
       val: !move ? "Rest day" : move.done ? "Complete" : moveState === "current" ? "In session" : move.title.replace("Gym — ", "").replace("Coaching — ", "Coaching · "), tab: "health" },
     { key: "focus", label: "FOCUS", pct: !work ? 60 : work.done ? 100 : workState === "current" ? 55 : workState === "past" ? 35 : 10,
       val: !work ? "No desk block" : work.done ? "Complete" : workState === "current" ? "In session · Work" : "Work 8–5", tab: null },
-    { key: "recovery", label: "RECOVERY", pct: DUMMY_SLEEP.score,
-      val: "Sleep Score " + DUMMY_SLEEP.score + (DUMMY_SLEEP.sample ? " · sample" : ""), tab: "health" },
+    { key: "recovery", label: "RECOVERY", pct: sleepLogged ? 100 : 65,
+      val: sleepLogged ? "Sleep logged" : "Usual 12:30–8:00", tab: "health" },
     { key: "connection", label: "CONNECTION", pct: tonightSet ? 100 : 20,
       val: tonightSet ? "Tonight is set" : "Tonight not set", tab: "life" },
   ];
@@ -706,9 +706,10 @@ function renderTodayHero(day, tlItems) {
     card.appendChild(barEl);
     card.appendChild(el("span", "sys-pct", s.pct + "%"));
     card.addEventListener("click", () => {
-      if (s.key === "recovery") {
-        openSleep();
-      } else if (s.tab) gotoTab(s.tab);
+      // v28: Recovery card is back to its pre-sleep-score behaviour
+      // (just jumps to Health). The Sleep Score lives in its ring now;
+      // only tapping the ring opens the sleep breakdown.
+      if (s.tab) gotoTab(s.tab);
       else scrollToId("timeline");
     });
     grid.appendChild(card);

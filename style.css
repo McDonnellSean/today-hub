@@ -533,15 +533,16 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    ring in a left column; tapping it opens Health with sleep expanded. */
 #page-today .hero-rings { display: flex; flex-direction: column; align-items: center; gap: 10px; flex: 0 0 auto; }
 #page-today .sleep-big-ring {
-  width: 72px; height: 72px; flex: 0 0 auto; cursor: pointer;
+  /* v28: same size as the Day Score ring so the pair match */
+  width: 88px; height: 88px; flex: 0 0 auto; cursor: pointer;
   border: none; padding: 0; font: inherit; color: inherit;
 }
 #page-today .sleep-big-ring > div {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; position: relative; z-index: 1; line-height: 1; text-align: center;
 }
-#page-today .sleep-big-ring b { font-size: 20px; line-height: 1; display: block; }
-#page-today .sleep-big-ring small { margin-top: 0; font-size: 7.5px; line-height: 1.1; display: block; color: #6d28d9; }
+#page-today .sleep-big-ring b { font-size: 25px; line-height: 1; display: block; }
+#page-today .sleep-big-ring small { margin-top: 0; font-size: 7.5px; letter-spacing: .04em; white-space: nowrap; line-height: 1.1; display: block; }
 
 /* ===== v12: Big ring centering fix (Today only) =====
    The expanded ring inherited margin-top:-14px on its label from the
