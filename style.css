@@ -71,6 +71,26 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
   background: none; border: none; color: var(--muted); font-size: 17px;
   cursor: pointer; padding: 8px 10px; margin: -4px -4px -4px 0; flex: 0 0 auto;
 }
+/* v21: swipe-to-delete reminder rows — red Delete hides under the row,
+   revealed by swiping left; the content layer covers it otherwise. */
+.check-list li.swipe-row {
+  position: relative; overflow: hidden; display: block;
+  padding: 0; border-bottom: 1px solid var(--divider);
+}
+.check-list li.swipe-row:last-child { border-bottom: none; }
+.swipe-row .swipe-del {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 84px;
+  border: none; background: #e5484d; color: #fff;
+  font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+}
+.swipe-row .swipe-content {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; font-size: 15px; touch-action: pan-y;
+  background: linear-gradient(135deg, #ffffff 0%, #f7faff 55%, #fffaf1 100%);
+  will-change: transform;
+}
+.swipe-row .swipe-content input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); flex: 0 0 auto; }
+.swipe-row .swipe-content .item-text { flex: 1; min-width: 0; cursor: pointer; }
 .plain-list { list-style: none; }
 .plain-list li { padding: 7px 0; border-bottom: 1px solid var(--divider); font-size: 14.5px; line-height: 1.4; }
 .plain-list li:last-child { border-bottom: none; }
