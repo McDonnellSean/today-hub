@@ -955,12 +955,24 @@ function renderWeek() {
   for (let i = 0; i < 7; i++) {
     const d = new Date(monday); d.setDate(monday.getDate() + i);
     const key = dateKey(d);
-    const card = el("div", "week-day" + (key === todayKey() ? " is-today" : ""));
+    // v36: day rows carry their evening type (coaching / gym / weekend)
+    // for the accent dot, past days dim, and today gets a TODAY chip —
+    // the same "colour only where it means something" rule as Today.
+    const dow = d.getDay();
+    const typeCls = (dow === 1 || dow === 3) ? " type-coaching"
+      : (dow === 2 || dow === 4 || dow === 5) ? " type-gym" : " type-weekend";
+    const isToday = key === todayKey();
+    const isPast = key < todayKey();
+    const card = el("div", "week-day" + typeCls + (isToday ? " is-today" : "") + (isPast ? " is-past" : ""));
     const head = el("div", "week-day-head");
-    head.appendChild(el("span", "", d.toLocaleDateString("en-US", { weekday: "long" })));
+    const nameWrap = el("span", "week-day-name");
+    nameWrap.appendChild(el("span", "week-dot", ""));
+    nameWrap.appendChild(el("span", "", d.toLocaleDateString("en-US", { weekday: "long" })));
+    if (isToday) nameWrap.appendChild(el("span", "today-chip", "TODAY"));
+    head.appendChild(nameWrap);
     head.appendChild(el("span", "date", d.toLocaleDateString("en-US", { month: "short", day: "numeric" })));
     card.appendChild(head);
-    card.appendChild(el("p", "", daySummary(d)));
+    card.appendChild(el("p", "week-sum", daySummary(d)));
     state.events.filter((e) => e.date === key).forEach((e) => {
       card.appendChild(el("p", "event-line", e.time + " · " + e.title + (e.place ? " — " + e.place : "")));
     });
