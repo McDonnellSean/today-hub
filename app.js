@@ -940,11 +940,24 @@ function swipeReminderRow(item) {
 }
 
 /* ---------- WEEK ---------- */
-function daySummary(date) {
+/* v37: the day's plan as a ledger of blocks, not a run-on sentence —
+   the day's main blocks (Work / Practice / Gym) from the same template
+   the Today timeline uses, each with its time range. Weekends have no
+   fixed blocks, so they get one "All day" line. No coloured dots. */
+function dayBlocks(date) {
   const dow = date.getDay();
-  if (dow === 1 || dow === 3) return "Work 8–5 · Practice 5:30–7pm";
-  if (dow === 2 || dow === 4 || dow === 5) return "Work 8–5 · Gym after work (" + (GYM_PLAN[dow] || "Full body") + ")";
-  return dow === 6 ? "Weekend — flexible, time with Hayley" : "Weekend — rest, reset for the week";
+  if (dow === 0 || dow === 6) {
+    return [{ time: "All day", title: dow === 6 ? "Flexible — time with Hayley" : "Rest · reset for the week" }];
+  }
+  const titleFor = (item) => {
+    if (item.type === "work") return "Work";
+    if (item.type === "coaching") return "Practice · Beach FC BU09";
+    // gym: "Gym — Push — Chest & Triceps" -> "Gym · Push — Chest & Triceps"
+    return item.title.replace("Gym (optional, light)", "Gym · optional, light").replace("Gym — ", "Gym · ");
+  };
+  return templateFor(date)
+    .filter((i) => i.type === "work" || i.type === "coaching" || i.type === "gym")
+    .map((i) => ({ time: fmtTime(i.time) + (i.end ? "–" + fmtTime(i.end) : ""), title: titleFor(i) }));
 }
 function renderWeek() {
   const now = new Date();
@@ -955,27 +968,31 @@ function renderWeek() {
   for (let i = 0; i < 7; i++) {
     const d = new Date(monday); d.setDate(monday.getDate() + i);
     const key = dateKey(d);
-    // v36: day rows carry their evening type (coaching / gym / weekend)
-    // for the accent dot, past days dim, and today gets a TODAY chip —
-    // the same "colour only where it means something" rule as Today.
-    const dow = d.getDay();
-    const typeCls = (dow === 1 || dow === 3) ? " type-coaching"
-      : (dow === 2 || dow === 4 || dow === 5) ? " type-gym" : " type-weekend";
+    // v37: no coloured dots (Sean's call). Past days dim, today gets a
+    // TODAY chip, and the plan shows as a ledger: muted time column,
+    // block name beside it. Events join the same ledger.
     const isToday = key === todayKey();
     const isPast = key < todayKey();
-    const card = el("div", "week-day" + typeCls + (isToday ? " is-today" : "") + (isPast ? " is-past" : ""));
+    const card = el("div", "week-day" + (isToday ? " is-today" : "") + (isPast ? " is-past" : ""));
     const head = el("div", "week-day-head");
     const nameWrap = el("span", "week-day-name");
-    nameWrap.appendChild(el("span", "week-dot", ""));
     nameWrap.appendChild(el("span", "", d.toLocaleDateString("en-US", { weekday: "long" })));
     if (isToday) nameWrap.appendChild(el("span", "today-chip", "TODAY"));
     head.appendChild(nameWrap);
     head.appendChild(el("span", "date", d.toLocaleDateString("en-US", { month: "short", day: "numeric" })));
     card.appendChild(head);
-    card.appendChild(el("p", "week-sum", daySummary(d)));
+    const blocks = dayBlocks(d);
     state.events.filter((e) => e.date === key).forEach((e) => {
-      card.appendChild(el("p", "event-line", e.time + " · " + e.title + (e.place ? " — " + e.place : "")));
+      blocks.push({ time: e.time, title: e.title + (e.place ? " · " + e.place : ""), event: true });
     });
+    const ledger = el("div", "week-blocks");
+    blocks.forEach((b) => {
+      const row = el("div", "week-block" + (b.event ? " is-event" : ""));
+      row.appendChild(el("span", "wb-time", b.time));
+      row.appendChild(el("span", "wb-title", b.title));
+      ledger.appendChild(row);
+    });
+    card.appendChild(ledger);
     wrap.appendChild(card);
   }
   const evList = document.getElementById("weekEvents");
