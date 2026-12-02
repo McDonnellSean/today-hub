@@ -713,7 +713,7 @@ function editTimelineItem(item) {
   save(); renderToday(); renderHealth();
 }
 
-/* v24: in-app text editor — a bright bottom sheet in the app's own
+/* v25: in-app text editor — a bright bottom sheet in the app's own
    style, replacing Safari's plain prompt() dialog for tap-to-edit. */
 let editSheetOnSave = null;
 function openTextEditor(title, value, onSave) {
@@ -724,15 +724,25 @@ function openTextEditor(title, value, onSave) {
   input.value = value || "";
   editSheetOnSave = onSave;
   sheet.hidden = false;
-  requestAnimationFrame(() => sheet.classList.add("is-open"));
-  setTimeout(() => { input.focus(); input.select(); }, 80);
+  // Double rAF so the browser paints the closed state first and the
+  // slide-up actually animates instead of jumping / stuttering.
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("is-open")));
+  // v25: wait until the sheet has settled before focusing, so the iOS
+  // keyboard doesn't open mid-animation (that was the lag/stutter).
+  // Place the cursor at the END of the text — do not select/highlight it.
+  setTimeout(() => {
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+    const end = input.value.length;
+    try { input.setSelectionRange(end, end); } catch (e) {}
+  }, 300);
 }
 function closeTextEditor() {
   const sheet = document.getElementById("editSheet");
   if (!sheet) return;
   sheet.classList.remove("is-open");
-  sheet.hidden = true;
   editSheetOnSave = null;
+  // Let the close animation finish before hiding, instead of snapping shut.
+  setTimeout(() => { sheet.hidden = true; }, 190);
 }
 (function wireEditSheet() {
   const sheet = document.getElementById("editSheet");

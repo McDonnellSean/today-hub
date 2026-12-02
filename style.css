@@ -650,9 +650,12 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 /* ===== v24: in-app edit sheet (replaces Safari prompt()) ===== */
 .edit-backdrop {
   position: fixed; inset: 0; z-index: 60;
-  background: rgba(20, 26, 43, .38); backdrop-filter: blur(3px);
+  /* v25: no backdrop-filter blur — blurring the full screen on iPhone
+     was the main cause of the opening lag/stutter. */
+  background: rgba(20, 26, 43, .38);
   display: flex; align-items: flex-end; justify-content: center;
-  opacity: 0; transition: opacity .2s ease;
+  opacity: 0; transition: opacity .18s ease;
+  will-change: opacity;
 }
 .edit-backdrop[hidden] { display: none; }
 .edit-backdrop.is-open { opacity: 1; }
@@ -662,7 +665,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: linear-gradient(150deg, #ffffff 0%, #f2f7ff 55%, #eefaf3 85%, #fff7ea 100%);
   border: 1px solid var(--card-border);
   box-shadow: 0 24px 48px -16px rgba(20, 26, 43, .35);
-  transform: translateY(16px); transition: transform .22s ease;
+  transform: translateY(24px); transition: transform .28s cubic-bezier(.32,.72,0,1);
+  will-change: transform;
 }
 .edit-backdrop.is-open .edit-sheet { transform: translateY(0); }
 .edit-sheet-title { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
