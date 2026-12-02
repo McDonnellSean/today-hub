@@ -367,6 +367,8 @@ function dayStateFor(items, nowDate) {
   let startedCurrent = null; // start <= now, not ended, no containing window
   let next = null;
   items.forEach((item) => {
+    // Checked-off items are finished: never current, never next, no NOW chip.
+    if (item.done) { states[item.id] = "past"; return; }
     const s = timeToMinutes(item.time);
     if (s === null) { states[item.id] = "upcoming"; return; }
     const e = item.end ? timeToMinutes(item.end) : null;
@@ -676,41 +678,25 @@ function renderTodayHero(day, tlItems) {
 }
 
 function renderDayStrip(day) {
-  // v19: minimal Now strip — one slim, low-key line instead of a big card.
-  // Pulsing dot + current item inline, next/wind-down as quiet trailing
-  // text, done count as a small chip, and progress as a hairline along
-  // the bottom edge. Same information, a fraction of the height.
+  // v20: Now strip is just that — "Now · <current item>" and nothing else.
+  // No done count (no 5/5 chip), no description ("Last one · wind-down
+  // after"), no progress hairline. Checked-off items are excluded from
+  // current/next by dayStateFor, so once the current item is checked off
+  // it stops being Now; when nothing undone is current or upcoming, the
+  // strip hides entirely instead of lingering.
   const strip = document.getElementById("dayStrip");
   if (!strip) return;
   strip.innerHTML = "";
-  const pct = day.total ? Math.round((day.doneCount / day.total) * 100) : 0;
+  if (day.complete || (!day.current && !day.next)) {
+    strip.style.display = "none";
+    return;
+  }
+  strip.style.display = "";
   const row = el("div", "ds-row");
   row.appendChild(el("span", "ds-dot"));
-  let main = "", sub = "";
-  if (day.current) {
-    main = "Now · " + day.current.title;
-    if (day.next) {
-      const s = timeToMinutes(day.next.time);
-      sub = "Next · " + day.next.title + " " + fmtTime(day.next.time) + (s === null ? "" : " · " + humanizeCountdown(s - day.nowMins));
-    } else sub = "Last one · wind-down after";
-  } else if (day.complete) {
-    main = "Day complete";
-    sub = "Nice work, Sean";
-  } else if (day.next) {
-    main = "Up first · " + day.next.title;
-    sub = "Starts " + fmtTime(day.next.time);
-  } else {
-    main = "Nothing scheduled yet";
-  }
+  const main = day.current ? "Now · " + day.current.title : "Up first · " + day.next.title;
   row.appendChild(el("span", "ds-main", main));
-  if (sub) row.appendChild(el("span", "ds-sub", sub));
-  if (day.total) row.appendChild(el("span", "ds-chip", day.doneCount + "/" + day.total));
   strip.appendChild(row);
-  const track = el("div", "ds-track");
-  const fill = el("span", "ds-fill");
-  fill.style.width = pct + "%";
-  track.appendChild(fill);
-  strip.appendChild(track);
 }
 
 function editTimelineItem(item) {
