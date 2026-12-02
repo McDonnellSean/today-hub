@@ -1389,7 +1389,38 @@ function setRemindersOpen(open) {
 }
 document.getElementById("remindersToggle").addEventListener("click", () => setRemindersOpen(!remindersOpen));
 
+/* v41: once-a-day welcome. The first open of each day shows a
+   full-screen script greeting ("Good morning, Sean", Apple-style),
+   then it fades on its own; a tap dismisses it sooner. The date is
+   kept in a plain localStorage key (separate from app state) so the
+   header ↻ reload — or any same-day reopen — doesn't bring it back. */
+const GREET_KEY = "todayHub.lastGreeting";
+function maybeShowGreeting() {
+  const overlay = document.getElementById("greetOverlay");
+  if (!overlay) return;
+  const today = todayKey();
+  try {
+    if (localStorage.getItem(GREET_KEY) === today) return;
+    localStorage.setItem(GREET_KEY, today);
+  } catch (e) { return; }
+  const h = new Date().getHours();
+  const word = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  document.getElementById("greetText").textContent = word + ", Sean";
+  document.getElementById("greetDate").textContent = prettyDate(new Date());
+  overlay.hidden = false;
+  requestAnimationFrame(() => overlay.classList.add("is-in"));
+  let gone = false;
+  const dismiss = () => {
+    if (gone) return; gone = true;
+    overlay.classList.add("is-out");
+    setTimeout(() => { overlay.hidden = true; }, 650);
+  };
+  overlay.addEventListener("click", dismiss);
+  setTimeout(dismiss, 3400);
+}
+
 renderAll();
+maybeShowGreeting();
 refreshLiveGames(true);
 loadSleepData();
 startTodayClock();

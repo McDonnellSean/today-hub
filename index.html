@@ -13,9 +13,18 @@
 <meta name="apple-mobile-web-app-title" content="Today Hub">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
+<div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
+  <div class="greet-inner">
+    <p class="greet-script" id="greetText">Good morning, Sean</p>
+    <p class="greet-date" id="greetDate"></p>
+  </div>
+</div>
 <header class="app-header">
   <div class="brand">
     <img src="icons/icon.svg" alt="" class="brand-icon">
@@ -239,7 +248,7 @@
   </div>
 </div>
 
-<script src="app.js?v=40"></script>
+<script src="app.js?v=41"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
