@@ -713,6 +713,40 @@ function editTimelineItem(item) {
   save(); renderToday(); renderHealth();
 }
 
+/* v24: in-app text editor — a bright bottom sheet in the app's own
+   style, replacing Safari's plain prompt() dialog for tap-to-edit. */
+let editSheetOnSave = null;
+function openTextEditor(title, value, onSave) {
+  const sheet = document.getElementById("editSheet");
+  if (!sheet) return;
+  document.getElementById("editSheetTitle").textContent = title;
+  const input = document.getElementById("editSheetInput");
+  input.value = value || "";
+  editSheetOnSave = onSave;
+  sheet.hidden = false;
+  requestAnimationFrame(() => sheet.classList.add("is-open"));
+  setTimeout(() => { input.focus(); input.select(); }, 80);
+}
+function closeTextEditor() {
+  const sheet = document.getElementById("editSheet");
+  if (!sheet) return;
+  sheet.classList.remove("is-open");
+  sheet.hidden = true;
+  editSheetOnSave = null;
+}
+(function wireEditSheet() {
+  const sheet = document.getElementById("editSheet");
+  if (!sheet) return;
+  document.getElementById("editSheetSave").addEventListener("click", () => {
+    const v = document.getElementById("editSheetInput").value.trim();
+    const cb = editSheetOnSave;
+    closeTextEditor();
+    if (v && cb) cb(v);
+  });
+  document.getElementById("editSheetCancel").addEventListener("click", closeTextEditor);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) closeTextEditor(); });
+})();
+
 // One reusable check-off row: checkbox + tappable text (edit) + delete.
 function checkRow(item, rerender, onDelete) {
   const li = el("li");
@@ -722,8 +756,7 @@ function checkRow(item, rerender, onDelete) {
   const span = el("span", "item-text" + (item.done ? " done" : ""), item.text);
   span.title = "Tap to edit";
   span.addEventListener("click", () => {
-    const next = prompt("Edit", item.text);
-    if (next !== null && next.trim()) { item.text = next.trim(); save(); rerender(); }
+    openTextEditor("Edit", item.text, (v) => { item.text = v; save(); rerender(); });
   });
   li.appendChild(cb); li.appendChild(span);
   if (onDelete) {
@@ -760,8 +793,7 @@ function swipeReminderRow(item) {
   span.title = "Tap to edit";
   span.addEventListener("click", () => {
     if (li.classList.contains("is-open")) { close(); return; } // tap while open just closes
-    const next = prompt("Edit", item.text);
-    if (next !== null && next.trim()) { item.text = next.trim(); save(); renderToday(); }
+    openTextEditor("Edit reminder", item.text, (v) => { item.text = v; save(); renderToday(); });
   });
   content.appendChild(cb); content.appendChild(span);
   li.appendChild(content);
