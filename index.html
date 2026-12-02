@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -54,10 +54,8 @@
           <input type="text" id="reminderInput" placeholder="Add a reminder…" autocomplete="off">
           <button type="submit">Add</button>
         </form>
-        <div class="inbox-box" id="inboxBox">
-          <p class="inbox-status" id="inboxStatus"></p>
+        <div class="inbox-box" id="inboxBox" hidden>
           <button type="button" class="small-btn" id="inboxSetupBtn" hidden>Set up reminder inbox</button>
-          <button type="button" class="small-btn" id="inboxShowKeyBtn" hidden>Show public key</button>
           <div id="inboxKeyWrap" hidden>
             <p class="muted-note">Send this public key to Milo in chat. It's safe to share — it can only lock reminders, never read them. Your private key never leaves this phone.</p>
             <textarea id="inboxPubKey" readonly rows="4" aria-label="Your inbox public key"></textarea>
@@ -258,7 +256,7 @@
   </div>
 </div>
 
-<script src="app.js?v=42"></script>
+<script src="app.js?v=43"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
