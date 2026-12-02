@@ -528,54 +528,96 @@ function renderToday() {
 // The sleek summary strip above the journey rail: Now / Next with a
 // humanized countdown, plus the day's check-off progress.
 
-/* v7 Today hero (Today tab only): command-center ring + stats.
-   Reuses the day state already computed for the Hour-by-Hour strip. */
+/* v10 Today command center — "Protocol" dashboard (Today tab only).
+   Billionaire/Bond systems panel: a Day Score ring plus live system
+   readouts computed from Sean's real check-offs (meals, movement,
+   work, sleep log, tonight plan). Tapping a system opens its tab. */
+function gotoTab(name) {
+  const b = document.querySelector('.tab-btn[data-tab="' + name + '"]');
+  if (b) b.click();
+}
 function renderTodayHero(day, tlItems) {
   const hero = document.getElementById("todayHero");
   if (!hero || !day) return;
   hero.innerHTML = "";
-  const pct = day.total ? Math.round((day.doneCount / day.total) * 100) : 0;
-  const ring = el("button", "hero-ring");
-  ring.type = "button";
-  ring.setAttribute("aria-label", "Jump to your hour by hour timeline");
-  ring.addEventListener("click", () => scrollToId("timeline"));
-  ring.style.setProperty("--p", pct);
-  const ringInner = el("div");
-  ringInner.appendChild(el("b", "", pct + "%"));
-  ringInner.appendChild(el("small", "", "OF TODAY"));
-  ring.appendChild(ringInner);
-  hero.appendChild(ring);
-  const main = el("div", "hero-main");
-  main.appendChild(el("div", "hero-kicker", day.complete ? "Day complete" : "Today · Command center"));
-  if (day.current) {
-    main.appendChild(el("div", "hero-now", "Now · " + day.current.title));
-    main.appendChild(el("div", "hero-next", day.next ? "Next · " + day.next.title + " at " + fmtTime(day.next.time) : "Last block of the day — wind-down after this."));
-  } else if (day.complete) {
-    main.appendChild(el("div", "hero-now", "Everything wrapped up"));
-    main.appendChild(el("div", "hero-next", "Nice work, Sean."));
-  } else if (day.next) {
-    main.appendChild(el("div", "hero-now", "Up first · " + day.next.title));
-    main.appendChild(el("div", "hero-next", "Starts at " + fmtTime(day.next.time)));
-  } else {
-    main.appendChild(el("div", "hero-now", "A clear day ahead"));
-  }
+  hero.classList.add("protocol");
+
   const meals = tlItems.filter((i) => i.type === "meal");
   const mealsDone = meals.filter((i) => i.done).length;
-  const chips = el("div", "hero-chips");
-  const chip = (cls, label, val, onTap) => {
-    const c = el("button", "hero-chip " + cls);
-    c.type = "button";
-    c.appendChild(el("b", "", val));
-    c.appendChild(document.createTextNode(" " + label));
-    c.addEventListener("click", onTap);
-    return c;
-  };
-  chips.appendChild(chip("chip-done", "done · timeline", day.doneCount + "/" + day.total, () => scrollToId("timeline")));
-  chips.appendChild(chip("chip-meal", "meals · tap to find", mealsDone + "/" + meals.length, () => { scrollToId("timeline"); flashTimelineType("meal"); }));
-  chips.appendChild(chip("chip-game", liveGames.games.length === 1 ? "game · tap to view" : "games · tap to view", String(liveGames.games.length), () => scrollToId("gamesCard")));
-  const openRem = state.reminders.filter((r) => !r.done).length;
-  chips.appendChild(chip("", openRem === 1 ? "reminder · tap to open" : "reminders · tap to open", String(openRem), () => { setRemindersOpen(true); scrollToId("remindersCard"); }));
-  main.appendChild(chips);
+  const move = tlItems.find((i) => i.type === "gym" || i.type === "coaching");
+  const work = tlItems.find((i) => i.type === "work");
+  const stateOf = (item) => !item ? null : (day.states[item.id] || "upcoming");
+  const moveState = stateOf(move);
+  const workState = stateOf(work);
+  const sleepLogged = (state.sleepLog || []).length > 0;
+  const tonightSet = !!(state.life && state.life.tonightPlan);
+
+  // System scores are today's protocol status from real check-offs —
+  // status readouts, not health measurements.
+  const systems = [
+    { key: "nutrition", label: "NUTRITION", pct: meals.length ? Math.round(mealsDone / meals.length * 100) : 0,
+      val: mealsDone + "/" + meals.length + " MEALS", tab: "health" },
+    { key: "movement", label: "MOVEMENT", pct: !move ? 60 : move.done ? 100 : moveState === "current" ? 55 : moveState === "past" ? 35 : 15,
+      val: !move ? "REST DAY" : move.done ? "COMPLETE" : moveState === "current" ? "IN SESSION" : move.title.replace("Gym — ", "").replace("Coaching — ", "COACHING · ").toUpperCase().slice(0, 22), tab: "health" },
+    { key: "focus", label: "FOCUS", pct: !work ? 60 : work.done ? 100 : workState === "current" ? 55 : workState === "past" ? 35 : 10,
+      val: !work ? "NO DESK BLOCK" : work.done ? "COMPLETE" : workState === "current" ? "IN SESSION · WORK" : "WORK 8–5", tab: null },
+    { key: "recovery", label: "RECOVERY", pct: sleepLogged ? 100 : 65,
+      val: sleepLogged ? "SLEEP LOGGED" : "USUAL 12:30–8:00", tab: "health" },
+    { key: "connection", label: "CONNECTION", pct: tonightSet ? 100 : 20,
+      val: tonightSet ? "TONIGHT SET" : "TONIGHT NOT SET", tab: "life" },
+  ];
+  const score = Math.round(systems.reduce((a, s) => a + s.pct, 0) / systems.length);
+
+  const ring = el("button", "hero-ring p-ring");
+  ring.type = "button";
+  ring.setAttribute("aria-label", "Day score — jump to your hour by hour timeline");
+  ring.style.setProperty("--p", score);
+  ring.addEventListener("click", () => scrollToId("timeline"));
+  const ri = el("div");
+  ri.appendChild(el("b", "", String(score)));
+  ri.appendChild(el("small", "", "DAY SCORE"));
+  ring.appendChild(ri);
+  hero.appendChild(ring);
+
+  const main = el("div", "hero-main");
+  const kick = el("div", "hero-kicker p-kicker", "PROTOCOL // TODAY");
+  const dot = el("span", "p-live");
+  kick.appendChild(dot);
+  kick.appendChild(document.createTextNode(" SYSTEMS LIVE"));
+  main.appendChild(kick);
+  if (day.current) {
+    main.appendChild(el("div", "hero-now p-now", "ACTIVE · " + day.current.title));
+    let nx = "Final operation of the day after this.";
+    if (day.next) {
+      const s = timeToMinutes(day.next.time);
+      nx = "NEXT OP · " + day.next.title + " — " + fmtTime(day.next.time) + (s === null ? "" : " (" + humanizeCountdown(s - day.nowMins).toUpperCase() + ")");
+    }
+    main.appendChild(el("div", "hero-next p-next", nx));
+  } else if (day.complete) {
+    main.appendChild(el("div", "hero-now p-now", "PROTOCOL COMPLETE"));
+    main.appendChild(el("div", "hero-next p-next", "All systems wrapped for today."));
+  } else if (day.next) {
+    main.appendChild(el("div", "hero-now p-now", "FIRST OP · " + day.next.title));
+    main.appendChild(el("div", "hero-next p-next", "Commences " + fmtTime(day.next.time)));
+  }
+  const grid = el("div", "p-systems");
+  systems.forEach((s) => {
+    const row = el("button", "p-system");
+    row.type = "button";
+    row.setAttribute("aria-label", s.label + " — " + s.val);
+    const top = el("div", "p-sys-top");
+    top.appendChild(el("span", "p-sys-label", s.label));
+    top.appendChild(el("span", "p-sys-val", s.val));
+    row.appendChild(top);
+    const bar = el("div", "p-bar");
+    const fill = el("span", "p-fill sys-" + s.key);
+    fill.style.width = s.pct + "%";
+    bar.appendChild(fill);
+    row.appendChild(bar);
+    row.addEventListener("click", () => { if (s.tab) gotoTab(s.tab); else scrollToId("timeline"); });
+    grid.appendChild(row);
+  });
+  main.appendChild(grid);
   hero.appendChild(main);
 }
 
