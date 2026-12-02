@@ -72,21 +72,29 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
   cursor: pointer; padding: 8px 10px; margin: -4px -4px -4px 0; flex: 0 0 auto;
 }
 /* v21: swipe-to-delete reminder rows — red Delete hides under the row,
-   revealed by swiping left; the content layer covers it otherwise. */
+   revealed by swiping left; the content layer covers it otherwise.
+   v22: no hard rectangles. The Delete is a floating rounded pill inset
+   from the row's edges (same radius family as the blue Add button), and
+   each reminder's content is its own soft rounded panel floating on the
+   card gradient — so there's no boxy cream block with a hard stop at
+   the text, the panel just sits on the gradient like the other cards. */
 .check-list li.swipe-row {
   position: relative; overflow: hidden; display: block;
-  padding: 0; border-bottom: 1px solid var(--divider);
+  padding: 0; border-bottom: none; background: transparent;
 }
-.check-list li.swipe-row:last-child { border-bottom: none; }
 .swipe-row .swipe-del {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 84px;
-  border: none; background: #e5484d; color: #fff;
+  position: absolute; top: 6px; right: 2px; bottom: 6px; width: 76px;
+  border: none; border-radius: 14px; color: #fff;
+  background: linear-gradient(135deg, #f2604d 0%, #e5484d 100%);
+  box-shadow: 0 6px 14px -6px rgba(229, 72, 77, .55);
   font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
 }
 .swipe-row .swipe-content {
   position: relative; display: flex; align-items: center; gap: 10px;
-  padding: 8px 0; font-size: 15px; touch-action: pan-y;
-  background: linear-gradient(135deg, #ffffff 0%, #f7faff 55%, #fffaf1 100%);
+  margin: 6px 0; padding: 10px 12px; font-size: 15px; touch-action: pan-y;
+  border: 1px solid var(--card-border); border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255,255,255,.94) 0%, rgba(247,250,255,.9) 55%, rgba(255,250,241,.9) 100%);
+  box-shadow: 0 2px 8px -4px rgba(30, 41, 82, .14);
   will-change: transform;
 }
 .swipe-row .swipe-content input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); flex: 0 0 auto; }
