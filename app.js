@@ -414,6 +414,11 @@ function renderToday() {
   // Reminders
   const rList = document.getElementById("remindersList");
   rList.innerHTML = "";
+  const rCount = document.getElementById("remindersCount");
+  if (rCount) {
+    const open = state.reminders.filter((r) => !r.done).length;
+    rCount.textContent = open === 0 ? "all clear" : open + (open === 1 ? " open" : " open");
+  }
   state.reminders.forEach((r) => rList.appendChild(checkRow(r, () => renderToday())));
 
   // Hour-by-hour timeline: Sean's persisted items merged (at render time
@@ -530,7 +535,10 @@ function renderTodayHero(day, tlItems) {
   if (!hero || !day) return;
   hero.innerHTML = "";
   const pct = day.total ? Math.round((day.doneCount / day.total) * 100) : 0;
-  const ring = el("div", "hero-ring");
+  const ring = el("button", "hero-ring");
+  ring.type = "button";
+  ring.setAttribute("aria-label", "Jump to your hour by hour timeline");
+  ring.addEventListener("click", () => scrollToId("timeline"));
   ring.style.setProperty("--p", pct);
   const ringInner = el("div");
   ringInner.appendChild(el("b", "", pct + "%"));
@@ -554,12 +562,19 @@ function renderTodayHero(day, tlItems) {
   const meals = tlItems.filter((i) => i.type === "meal");
   const mealsDone = meals.filter((i) => i.done).length;
   const chips = el("div", "hero-chips");
-  const chip = (cls, label, val) => { const c = el("span", "hero-chip " + cls); c.appendChild(el("b", "", val)); c.appendChild(document.createTextNode(" " + label)); return c; };
-  chips.appendChild(chip("chip-done", "done", day.doneCount + "/" + day.total));
-  chips.appendChild(chip("chip-meal", "meals", mealsDone + "/" + meals.length));
-  chips.appendChild(chip("chip-game", liveGames.games.length === 1 ? "game today" : "games today", String(liveGames.games.length)));
+  const chip = (cls, label, val, onTap) => {
+    const c = el("button", "hero-chip " + cls);
+    c.type = "button";
+    c.appendChild(el("b", "", val));
+    c.appendChild(document.createTextNode(" " + label));
+    c.addEventListener("click", onTap);
+    return c;
+  };
+  chips.appendChild(chip("chip-done", "done · timeline", day.doneCount + "/" + day.total, () => scrollToId("timeline")));
+  chips.appendChild(chip("chip-meal", "meals · tap to find", mealsDone + "/" + meals.length, () => { scrollToId("timeline"); flashTimelineType("meal"); }));
+  chips.appendChild(chip("chip-game", liveGames.games.length === 1 ? "game · tap to view" : "games · tap to view", String(liveGames.games.length), () => scrollToId("gamesCard")));
   const openRem = state.reminders.filter((r) => !r.done).length;
-  chips.appendChild(chip("", openRem === 1 ? "reminder open" : "reminders open", String(openRem)));
+  chips.appendChild(chip("", openRem === 1 ? "reminder · tap to open" : "reminders · tap to open", String(openRem), () => { setRemindersOpen(true); scrollToId("remindersCard"); }));
   main.appendChild(chips);
   hero.appendChild(main);
 }

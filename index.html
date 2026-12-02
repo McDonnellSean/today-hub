@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Today Hub">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="app-header">
@@ -33,13 +33,19 @@
     <h2 id="todayHeading">Today</h2>
     <div class="today-hero" id="todayHero"></div>
 
-    <div class="card today-card focus-card" id="remindersCard">
-      <h3>Top reminders</h3>
-      <ul class="check-list" id="remindersList"></ul>
-      <form class="add-row" id="reminderForm">
-        <input type="text" id="reminderInput" placeholder="Add a reminder…" autocomplete="off">
-        <button type="submit">Add</button>
-      </form>
+    <div class="card today-card focus-card is-collapsed" id="remindersCard">
+      <button type="button" class="reminders-toggle" id="remindersToggle" aria-expanded="false">
+        <span class="rt-title">Top reminders</span>
+        <span class="rt-count" id="remindersCount"></span>
+        <span class="rt-chev" aria-hidden="true">▸</span>
+      </button>
+      <div class="reminders-body" id="remindersBody" hidden>
+        <ul class="check-list" id="remindersList"></ul>
+        <form class="add-row" id="reminderForm">
+          <input type="text" id="reminderInput" placeholder="Add a reminder…" autocomplete="off">
+          <button type="submit">Add</button>
+        </form>
+      </div>
     </div>
 
     <div class="tl-head">
@@ -226,7 +232,7 @@
   <button data-tab="life" class="tab-btn">Life</button>
 </nav>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new

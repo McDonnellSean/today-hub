@@ -372,3 +372,34 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .add-card { background: linear-gradient(160deg, #ffffff 60%, #f2fbf6 100%); border-style: dashed; }
 #page-today .add-card .primary-btn { background: linear-gradient(135deg, #ffc926, #22b573); color: #10231a; box-shadow: 0 8px 16px -8px rgba(34,181,115,.7); }
 @media (prefers-reduced-motion: reduce) { .hero-ring { box-shadow: 0 0 0 1px #dbe4f5; } }
+
+/* ===== v8: Today space-savers + interactive hero (Today tab only) ===== */
+#page-today > h2 { margin: 10px 0 8px; }
+#page-today .today-hero { padding: 11px 13px; gap: 12px; margin-bottom: 10px; border-radius: 18px; }
+#page-today .hero-ring { width: 58px; height: 58px; border: none; cursor: pointer; padding: 0; font: inherit; }
+#page-today .hero-ring b { font-size: 14px; }
+#page-today .hero-ring small { font-size: 7.5px; margin-top: -11px; }
+#page-today .hero-now { font-size: 15px; }
+#page-today .hero-chips { margin-top: 7px; }
+#page-today .hero-chip { cursor: pointer; font: inherit; transition: transform .15s ease, box-shadow .15s ease; }
+#page-today .hero-chip:active { transform: scale(.95); box-shadow: 0 0 0 3px rgba(37,99,235,.18); }
+#page-today .tl-item.tl-flash { box-shadow: 0 0 0 3px rgba(245,166,35,.55), 0 10px 24px -10px rgba(245,166,35,.6); }
+/* Collapsed reminders: one slim bar until tapped open */
+#page-today .reminders-toggle {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  background: none; border: none; cursor: pointer; font: inherit; color: inherit;
+  padding: 2px 0; text-align: left;
+}
+#page-today .reminders-toggle .rt-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+#page-today .reminders-toggle .rt-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px rgba(245,166,35,.7); }
+#page-today .reminders-toggle .rt-count {
+  font-size: 11.5px; font-weight: 800; color: #2456a6; background: #e3ecff;
+  border-radius: 999px; padding: 3px 9px;
+}
+#page-today .reminders-toggle .rt-chev { margin-left: auto; color: var(--muted); font-size: 15px; transition: transform .2s ease; }
+#page-today #remindersCard:not(.is-collapsed) .rt-chev { transform: rotate(90deg); }
+#page-today #remindersCard.is-collapsed { padding-top: 11px; padding-bottom: 11px; margin-bottom: 10px; }
+#page-today #remindersCard.is-collapsed::before { opacity: .5; }
+#page-today .reminders-body { margin-top: 6px; }
+#page-today .day-strip { padding: 9px 13px 8px; margin-bottom: 12px; }
+#page-today .tl-head { margin: 10px 0 6px; }
