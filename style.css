@@ -863,3 +863,40 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 .sleep-row-k { color: var(--muted, #6b7280); font-weight: 600; }
 .sleep-row-v { font-weight: 700; }
+
+/* ===== v41: once-a-day welcome screen =====
+   Full-screen, on the app's layered gradient. The greeting is set in
+   Great Vibes — a formal script that's still legible at this size —
+   fading/rising in gently, the date under it in spaced small caps.
+   It fades out on its own (~3.4s) or on tap; shown once per day. */
+.greet-overlay {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(320px 170px at 85% -5%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(300px 170px at 10% 105%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(150deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+  opacity: 0; transition: opacity .6s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.greet-overlay[hidden] { display: none; }
+.greet-overlay.is-in { opacity: 1; }
+.greet-overlay.is-out { opacity: 0; }
+.greet-inner { text-align: center; padding: 24px; }
+.greet-script {
+  font-family: "Great Vibes", "Snell Roundhand", "Apple Chancery", cursive;
+  font-size: clamp(46px, 13.5vw, 66px); line-height: 1.2; font-weight: 400;
+  color: var(--text); padding: 0 .15em; /* script swashes need side room */
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .9s ease .15s, transform .9s ease .15s;
+}
+.greet-overlay.is-in .greet-script { opacity: 1; transform: none; }
+.greet-date {
+  margin-top: 16px; font-size: 12px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+  opacity: 0; transition: opacity .9s ease .5s;
+}
+.greet-overlay.is-in .greet-date { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .greet-overlay, .greet-script, .greet-date { transition: none; }
+}
