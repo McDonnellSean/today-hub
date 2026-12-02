@@ -962,8 +962,13 @@ function dayBlocks(date) {
 /* v38: Week is no longer seven stacked day cards (too text-heavy).
    A slim day strip (MON 1 · TUE 2 · …) sits on top and ONE day's
    ledger shows underneath — today by default, tap any day to swap.
-   Same compact-by-default pattern as the command center. */
+   Same compact-by-default pattern as the command center.
+   v39: ranges (Sean's idea) — tap a second day and the view spans
+   from the current day to that one, stacking a panel per day in the
+   range (e.g. Tue–Thu shows three). Tap any day again to collapse
+   back to just that day. weekFromKey holds the range's other end. */
 let weekSelKey = null;
+let weekFromKey = null;
 function renderWeek() {
   const now = new Date();
   const monday = new Date(now);
@@ -972,47 +977,57 @@ function renderWeek() {
   wrap.innerHTML = "";
   const days = [];
   for (let i = 0; i < 7; i++) { const d = new Date(monday); d.setDate(monday.getDate() + i); days.push(d); }
-  if (!weekSelKey || !days.some((d) => dateKey(d) === weekSelKey)) weekSelKey = todayKey();
+  if (!weekSelKey || !days.some((d) => dateKey(d) === weekSelKey)) { weekSelKey = todayKey(); weekFromKey = null; }
+  if (weekFromKey && !days.some((d) => dateKey(d) === weekFromKey)) weekFromKey = null;
+  const lo = weekFromKey ? (weekFromKey < weekSelKey ? weekFromKey : weekSelKey) : weekSelKey;
+  const hi = weekFromKey ? (weekFromKey < weekSelKey ? weekSelKey : weekFromKey) : weekSelKey;
 
   const strip = el("div", "week-strip");
   days.forEach((d) => {
     const key = dateKey(d);
     const btn = el("button", "ws-day"
-      + (key === weekSelKey ? " is-selected" : "")
+      + (weekFromKey && key >= lo && key <= hi ? " is-inrange" : "")
+      + (key === lo || key === hi ? " is-selected" : "")
       + (key === todayKey() ? " is-today" : "")
       + (key < todayKey() ? " is-past" : ""));
     btn.type = "button";
     btn.setAttribute("aria-label", d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }));
     btn.appendChild(el("span", "ws-dow", d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase()));
     btn.appendChild(el("span", "ws-num", String(d.getDate())));
-    btn.addEventListener("click", () => { weekSelKey = key; renderWeek(); });
+    btn.addEventListener("click", () => {
+      if (weekFromKey) { weekFromKey = null; weekSelKey = key; }       // range on → collapse to tapped day
+      else if (key !== weekSelKey) { weekFromKey = weekSelKey; weekSelKey = key; } // extend into a range
+      renderWeek();
+    });
     strip.appendChild(btn);
   });
   wrap.appendChild(strip);
+  wrap.appendChild(el("div", "week-hint", weekFromKey ? "Tap any day to go back to a single day" : "Tap another day to see a range"));
 
-  const sel = days.find((d) => dateKey(d) === weekSelKey);
-  const key = dateKey(sel);
-  const panel = el("div", "week-panel");
-  const head = el("div", "week-day-head");
-  const nameWrap = el("span", "week-day-name");
-  nameWrap.appendChild(el("span", "", sel.toLocaleDateString("en-US", { weekday: "long" })));
-  if (key === todayKey()) nameWrap.appendChild(el("span", "today-chip", "TODAY"));
-  head.appendChild(nameWrap);
-  head.appendChild(el("span", "date", sel.toLocaleDateString("en-US", { month: "long", day: "numeric" })));
-  panel.appendChild(head);
-  const blocks = dayBlocks(sel);
-  state.events.filter((e) => e.date === key).forEach((e) => {
-    blocks.push({ time: e.time, title: e.title + (e.place ? " · " + e.place : ""), event: true });
+  days.filter((d) => { const k = dateKey(d); return k >= lo && k <= hi; }).forEach((sel) => {
+    const key = dateKey(sel);
+    const panel = el("div", "week-panel");
+    const head = el("div", "week-day-head");
+    const nameWrap = el("span", "week-day-name");
+    nameWrap.appendChild(el("span", "", sel.toLocaleDateString("en-US", { weekday: "long" })));
+    if (key === todayKey()) nameWrap.appendChild(el("span", "today-chip", "TODAY"));
+    head.appendChild(nameWrap);
+    head.appendChild(el("span", "date", sel.toLocaleDateString("en-US", { month: "long", day: "numeric" })));
+    panel.appendChild(head);
+    const blocks = dayBlocks(sel);
+    state.events.filter((e) => e.date === key).forEach((e) => {
+      blocks.push({ time: e.time, title: e.title + (e.place ? " · " + e.place : ""), event: true });
+    });
+    const ledger = el("div", "week-blocks");
+    blocks.forEach((b) => {
+      const row = el("div", "week-block" + (b.event ? " is-event" : ""));
+      row.appendChild(el("span", "wb-time", b.time));
+      row.appendChild(el("span", "wb-title", b.title));
+      ledger.appendChild(row);
+    });
+    panel.appendChild(ledger);
+    wrap.appendChild(panel);
   });
-  const ledger = el("div", "week-blocks");
-  blocks.forEach((b) => {
-    const row = el("div", "week-block" + (b.event ? " is-event" : ""));
-    row.appendChild(el("span", "wb-time", b.time));
-    row.appendChild(el("span", "wb-title", b.title));
-    ledger.appendChild(row);
-  });
-  panel.appendChild(ledger);
-  wrap.appendChild(panel);
   const evList = document.getElementById("weekEvents");
   evList.innerHTML = "";
   const upcoming = state.events.slice().sort((a, b) => a.date.localeCompare(b.date));
