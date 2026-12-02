@@ -912,3 +912,50 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   border: 1px solid var(--divider); border-radius: 10px; padding: 8px;
   background: #fff; color: var(--text); resize: vertical;
 }
+
+/* ===== v44: Coaching tab in the Today/Week style =====
+   Same layered gradient as the command center (v18 recipe), anchors
+   shifted per card like slices of one large image; flat hairline
+   rows; colour only where it carries meaning. Event rows reuse the
+   v40 design (classes built by buildEventRow, shared with Week). */
+#page-coaching .coach-practice {
+  background:
+    radial-gradient(220px 90px at 84% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-coaching .coach-events {
+  background:
+    radial-gradient(220px 90px at 94% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-coaching .coach-drills {
+  background:
+    radial-gradient(220px 90px at 76% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 18% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-coaching select, #page-coaching textarea { background: rgba(255,255,255,.85); }
+#page-coaching #coachingEvents { list-style: none; margin: 0; padding: 0; }
+#page-coaching #coachingEvents li.ev-row {
+  display: flex; align-items: center; gap: 13px;
+  padding: 9px 0; border-bottom: 1px solid rgba(36, 56, 110, .09);
+}
+#page-coaching #coachingEvents li.ev-row:last-child { border-bottom: none; }
+#page-coaching #coachingEvents li.ev-empty { color: var(--muted); font-size: 13.5px; border-bottom: none; }
+#page-coaching .ev-date {
+  flex: 0 0 42px; display: flex; flex-direction: column; align-items: center; gap: 0;
+  padding-right: 13px; border-right: 1px solid rgba(36, 56, 110, .12);
+}
+#page-coaching .ev-mon { font-size: 10px; font-weight: 800; letter-spacing: .14em; color: var(--muted); }
+#page-coaching .ev-dom { font-size: 20px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+#page-coaching .ev-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#page-coaching .ev-title { font-size: 14.5px; font-weight: 650; line-height: 1.3; }
+#page-coaching .ev-sub { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+#page-coaching .ev-time { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Drill collections: flat translucent tiles, hairline border, left-aligned. */
+#page-coaching .drill-card {
+  background: rgba(255,255,255,.72); border: 1px solid rgba(36,56,110,.12);
+  text-align: left; padding: 12px;
+}

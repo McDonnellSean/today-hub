@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -109,7 +109,7 @@
   <section class="tab-page" id="page-coaching" hidden>
     <h2>Coaching — Beach FC BU09</h2>
 
-    <div class="card">
+    <div class="card coach-panel coach-practice">
       <h3>Next practice</h3>
       <p class="muted-note" id="nextPracticeWhen">Mon / Wed · 5:30–7:00pm</p>
       <label class="field-label" for="themeSelect">Session theme</label>
@@ -119,12 +119,12 @@
       <p class="muted-note">Theme and notes save automatically on this device.</p>
     </div>
 
-    <div class="card">
+    <div class="card coach-panel coach-events">
       <h3>Upcoming events</h3>
-      <ul class="plain-list" id="coachingEvents"></ul>
+      <ul id="coachingEvents"></ul>
     </div>
 
-    <div class="card">
+    <div class="card coach-panel coach-drills">
       <h3>Drill collections</h3>
       <div class="chip-grid" id="drillCollections"></div>
       <p class="muted-note">Your Instagram saved collections — tap a card in a future version to jump straight to the reels.</p>
@@ -256,7 +256,7 @@
   </div>
 </div>
 
-<script src="app.js?v=43"></script>
+<script src="app.js?v=44"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new

@@ -1038,23 +1038,27 @@ function renderWeek() {
   evList.innerHTML = "";
   const upcoming = state.events.slice().sort((a, b) => a.date.localeCompare(b.date));
   if (!upcoming.length) evList.appendChild(el("li", "ev-empty", "Nothing coming up."));
-  upcoming.forEach((e) => {
-    const d = new Date(e.date + "T12:00:00");
-    const diff = Math.round((new Date(e.date + "T12:00:00") - new Date(todayKey() + "T12:00:00")) / 86400000);
-    const rel = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : diff > 1 ? "In " + diff + " days" : Math.abs(diff) + (Math.abs(diff) === 1 ? " day ago" : " days ago");
-    const li = el("li", "ev-row");
-    const dateBlock = el("span", "ev-date");
-    dateBlock.appendChild(el("span", "ev-mon", d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()));
-    dateBlock.appendChild(el("span", "ev-dom", String(d.getDate())));
-    li.appendChild(dateBlock);
-    const main = el("span", "ev-main");
-    main.appendChild(el("span", "ev-title", e.title));
-    const sub = [d.toLocaleDateString("en-US", { weekday: "long" }), e.place, rel].filter(Boolean).join(" · ");
-    main.appendChild(el("span", "ev-sub", sub));
-    li.appendChild(main);
-    if (e.time) li.appendChild(el("span", "ev-time", e.time));
-    evList.appendChild(li);
-  });
+  upcoming.forEach((e) => evList.appendChild(buildEventRow(e)));
+}
+
+/* v44: one shared event row (v40 design — quiet date block, title +
+   muted subline, right-aligned time) used by Week and Coaching. */
+function buildEventRow(e) {
+  const d = new Date(e.date + "T12:00:00");
+  const diff = Math.round((new Date(e.date + "T12:00:00") - new Date(todayKey() + "T12:00:00")) / 86400000);
+  const rel = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : diff > 1 ? "In " + diff + " days" : Math.abs(diff) + (Math.abs(diff) === 1 ? " day ago" : " days ago");
+  const li = el("li", "ev-row");
+  const dateBlock = el("span", "ev-date");
+  dateBlock.appendChild(el("span", "ev-mon", d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()));
+  dateBlock.appendChild(el("span", "ev-dom", String(d.getDate())));
+  li.appendChild(dateBlock);
+  const main = el("span", "ev-main");
+  main.appendChild(el("span", "ev-title", e.title));
+  const sub = [d.toLocaleDateString("en-US", { weekday: "long" }), e.place, rel].filter(Boolean).join(" · ");
+  main.appendChild(el("span", "ev-sub", sub));
+  li.appendChild(main);
+  if (e.time) li.appendChild(el("span", "ev-time", e.time));
+  return li;
 }
 
 /* ---------- COACHING ---------- */
@@ -1074,12 +1078,9 @@ function renderCoaching() {
 
   const list = document.getElementById("coachingEvents");
   list.innerHTML = "";
-  state.events.forEach((e) => {
-    const li = el("li");
-    li.appendChild(el("span", "when", e.date + " · " + e.time + " — "));
-    li.appendChild(document.createTextNode(e.title + (e.place ? " · " + e.place : "")));
-    list.appendChild(li);
-  });
+  const upcomingC = state.events.slice().sort((a, b) => a.date.localeCompare(b.date));
+  if (!upcomingC.length) list.appendChild(el("li", "ev-empty", "Nothing coming up."));
+  upcomingC.forEach((e) => list.appendChild(buildEventRow(e)));
 
   const grid = document.getElementById("drillCollections");
   grid.innerHTML = "";
