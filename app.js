@@ -777,7 +777,7 @@ function swipeReminderRow(item) {
     content.style.transition = animate ? "transform .22s ease" : "none";
     content.style.transform = "translateX(" + x + "px)";
   }
-  function close() { li.classList.remove("is-open"); setX(0, true); if (openSwipeRow === li) openSwipeRow = null; }
+  function close() { li.classList.remove("is-open", "is-swiping"); setX(0, true); if (openSwipeRow === li) openSwipeRow = null; }
   content.addEventListener("pointerdown", (e) => {
     startX = e.clientX; startY = e.clientY;
     baseX = li.classList.contains("is-open") ? OPEN_X : 0;
@@ -788,6 +788,7 @@ function swipeReminderRow(item) {
     const mx = e.clientX - startX, my = e.clientY - startY;
     if (!horizontal && Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) {
       horizontal = true;
+      li.classList.add("is-swiping"); // reveals the Delete pill only while swiping/open
       if (openSwipeRow && openSwipeRow !== li) openSwipeRow.dispatchEvent(new Event("swipe-close"));
     }
     if (horizontal) { dx = Math.max(OPEN_X, Math.min(0, baseX + mx)); setX(dx, false); }
@@ -797,6 +798,7 @@ function swipeReminderRow(item) {
     dragging = false;
     if (!horizontal) return;
     suppressClick = true;
+    li.classList.remove("is-swiping");
     if (dx < OPEN_X / 2) { li.classList.add("is-open"); setX(OPEN_X, true); openSwipeRow = li; }
     else close();
   }
