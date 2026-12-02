@@ -241,35 +241,45 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 .tonight-plan { font-size: 16px; font-weight: 600; line-height: 1.4; }
 
 /* Week view — v36: restyled to match the Today tab (Sean green-lit
-   copying the proven Today style to Week). The seven days now live in
-   ONE panel with the command center's full layered gradient (v18:
+   copying the proven Today style to Week), with the selected day's
+   panel carrying the command center's full layered gradient (v18:
    pale wash + violet/green radial glows, anchors shifted like another
-   slice of the same image), and each day is a flat row separated by a
-   hairline — the v30 lesson: no boxed cards inside the panel.
-   v37: the coloured evening-type dots are gone (Sean's call) — the
-   only marks left are the TODAY chip and past days dimmed like past
-   timeline blocks, and each day's plan reads as a time ledger. */
-#page-week #weekList {
+   slice of the same image).
+   v37: coloured dots removed; each day's plan reads as a time ledger.
+   v38: seven stacked day cards felt text-heavy (Sean) — now a slim
+   day strip (MON 1 · TUE 2 · …) with only ONE day's ledger visible
+   underneath, today by default. Past days dim in the strip; today
+   gets a blue ring, and the selected day a soft white cell (filled
+   blue number when the selected day is today). */
+#page-week .week-strip { display: flex; gap: 4px; margin-bottom: 12px; }
+#page-week .ws-day {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 9px 0 8px; background: transparent; border: 1px solid transparent;
+  border-radius: 14px; cursor: pointer; font: inherit; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+#page-week .ws-dow { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--muted); }
+#page-week .ws-num {
+  font-size: 16.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+  width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%;
+}
+#page-week .ws-day.is-past .ws-dow, #page-week .ws-day.is-past .ws-num { opacity: .45; }
+#page-week .ws-day.is-today .ws-num { color: #2456a6; box-shadow: inset 0 0 0 1.5px #2456a6; opacity: 1; }
+#page-week .ws-day.is-selected {
+  background: rgba(255, 255, 255, .9); border-color: #dfe6f2;
+  box-shadow: 0 6px 16px -10px rgba(28,36,52,.25);
+}
+#page-week .ws-day.is-selected.is-today .ws-num { background: #2456a6; color: #fff; box-shadow: none; }
+#page-week .week-panel {
   border: 1px solid var(--card-border); border-radius: 16px;
-  padding: 4px 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+  padding: 13px 15px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
   background:
     radial-gradient(220px 90px at 84% -10%, rgba(139,92,246,.20), transparent 70%),
     radial-gradient(200px 90px at 10% 115%, rgba(34,181,115,.16), transparent 70%),
     linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+  animation: heroExpand .3s cubic-bezier(.2,.7,.3,1) both;
 }
-#page-week .week-day {
-  padding: 10px 2px 11px;
-  border-bottom: 1px solid rgba(36, 56, 110, .09);
-}
-#page-week .week-day:last-child { border-bottom: none; }
-#page-week .week-day.is-past { opacity: .55; }
-#page-week .week-day.is-today {
-  background: rgba(255, 255, 255, .75);
-  border: 1px solid #dfe6f2; border-radius: 12px;
-  padding: 10px 10px 11px; margin: 5px -8px;
-  box-shadow: 0 6px 16px -10px rgba(28,36,52,.25);
-}
-#page-week .week-day-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 15px; margin-bottom: 3px; }
+#page-week .week-day-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 15px; margin-bottom: 6px; }
 #page-week .week-day-head .date { color: var(--muted); font-weight: 600; font-size: 13px; }
 #page-week .week-day-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 #page-week .today-chip {
