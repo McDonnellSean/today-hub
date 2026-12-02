@@ -517,3 +517,17 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
 }
 #page-today .today-card::before { display: none; }
+
+/* ===== v17: Tonight + Add cards fully match the light set (Today only) =====
+   v16's light gradient replaced Tonight's old dark-violet background but
+   left its white text behind — white on near-white. Restore dark text,
+   the standard card border/shadow, and a solid border on the Add card. */
+#page-today .tonight-card {
+  color: var(--text);
+  border: 1px solid #dfe6f2;
+  box-shadow: 0 10px 26px -14px rgba(28,36,52,.25), 0 2px 8px rgba(28,36,52,.04);
+}
+#page-today .tonight-card > h3 { color: var(--text); }
+#page-today .tonight-card .tonight-plan { text-shadow: none; }
+#page-today .tonight-card .muted-note { color: var(--muted); }
+#page-today .add-card { border-style: solid; }
