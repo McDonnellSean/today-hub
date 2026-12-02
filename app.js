@@ -1028,14 +1028,30 @@ function renderWeek() {
     panel.appendChild(ledger);
     wrap.appendChild(panel);
   });
+  /* v40: Upcoming events rebuilt to match the rest of the app —
+     no more raw "2026-12-05 · 10:30 AM —" text in gold. Each event
+     is a flat row: a quiet date block (DEC over a big 5), the title
+     with a muted subline (weekday · place · in 3 days), and the
+     time right-aligned in tabular type. */
   const evList = document.getElementById("weekEvents");
   evList.innerHTML = "";
   const upcoming = state.events.slice().sort((a, b) => a.date.localeCompare(b.date));
-  if (!upcoming.length) evList.appendChild(el("li", "", "Nothing coming up."));
+  if (!upcoming.length) evList.appendChild(el("li", "ev-empty", "Nothing coming up."));
   upcoming.forEach((e) => {
-    const li = el("li");
-    li.appendChild(el("span", "when", e.date + " · " + e.time + " — "));
-    li.appendChild(document.createTextNode(e.title + (e.place ? " (" + e.place + ")" : "")));
+    const d = new Date(e.date + "T12:00:00");
+    const diff = Math.round((new Date(e.date + "T12:00:00") - new Date(todayKey() + "T12:00:00")) / 86400000);
+    const rel = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : diff > 1 ? "In " + diff + " days" : Math.abs(diff) + (Math.abs(diff) === 1 ? " day ago" : " days ago");
+    const li = el("li", "ev-row");
+    const dateBlock = el("span", "ev-date");
+    dateBlock.appendChild(el("span", "ev-mon", d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()));
+    dateBlock.appendChild(el("span", "ev-dom", String(d.getDate())));
+    li.appendChild(dateBlock);
+    const main = el("span", "ev-main");
+    main.appendChild(el("span", "ev-title", e.title));
+    const sub = [d.toLocaleDateString("en-US", { weekday: "long" }), e.place, rel].filter(Boolean).join(" · ");
+    main.appendChild(el("span", "ev-sub", sub));
+    li.appendChild(main);
+    if (e.time) li.appendChild(el("span", "ev-time", e.time));
     evList.appendChild(li);
   });
 }
