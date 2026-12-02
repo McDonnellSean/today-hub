@@ -442,8 +442,6 @@ function renderToday() {
 
   // Now-awareness: where are we in the day right now?
   const day = dayStateFor(tlItems, now);
-  const clock = document.getElementById("tlClock");
-  if (clock) clock.textContent = fmtClock(now.getTime());
   renderDayStrip(day);
   renderTodayHero(day, tlItems);
 
@@ -1277,8 +1275,6 @@ function startTodayClock() {
   todayTick = setInterval(() => {
     const page = document.getElementById("page-today");
     if (!page || page.hidden) return;
-    const clock = document.getElementById("tlClock");
-    if (clock) clock.textContent = fmtClock(Date.now());
     const active = document.activeElement;
     const typing = active && page.contains(active)
       && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT")
