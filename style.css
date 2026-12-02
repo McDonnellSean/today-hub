@@ -574,6 +574,18 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: conic-gradient(from -90deg, var(--score-c, #22b573) calc(var(--p) * 1%), #e7ecf5 calc(var(--p) * 1%));
 }
 
+/* ===== v33: Sleep Score ring is a night-theme purple gradient =====
+   Sean: the Sleep ring shouldn't use the Day Score's red->green scale.
+   Its filled arc sweeps from a lighter purple (--sleep-from) into the
+   score's own depth (--sleep-c, set from sleepColor() in app.js), and
+   that depth darkens as the score rises — darkest purple only at 100.
+   Applies to the stacked ring on Today and the ring in Health, so
+   they match. The Day Score ring is untouched. */
+#page-today .systems-hero .sleep-big-ring {
+  background: conic-gradient(from -90deg, var(--sleep-from, #c4b0f0) 0%, var(--sleep-c, #6d28d9) calc(var(--p) * 1%), #e9e4f7 calc(var(--p) * 1%));
+}
+#page-today .sleep-big-ring small { color: #5b3aa8; }
+
 /* ===== v14: Hide the mini ring while expanded (Today only) ===== */
 #page-today .systems-hero.is-open .mini-ring { display: none; }
 
@@ -735,7 +747,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 .sleep-ring {
   --p: 0; flex: none; width: 62px; height: 62px; border-radius: 50%;
   display: grid; place-items: center;
-  background: conic-gradient(from -90deg, var(--score-c, #22b573) calc(var(--p) * 1%), #e7ecf5 calc(var(--p) * 1%));
+  /* v33: night-purple gradient (see the v33 block above) — this later
+     definition wins over that block, so it carries the gradient too. */
+  background: conic-gradient(from -90deg, var(--sleep-from, #c4b0f0) 0%, var(--sleep-c, #6d28d9) calc(var(--p) * 1%), #e9e4f7 calc(var(--p) * 1%));
 }
 .sleep-ring-in {
   width: 48px; height: 48px; border-radius: 50%; background: #fff;

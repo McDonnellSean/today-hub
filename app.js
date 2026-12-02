@@ -590,6 +590,35 @@ function scoreColor(p) {
   }
   return "hsl(146 92% 37%)";
 }
+function sleepColor(p) {
+  // v33: Sleep Score gets its own night-theme scale — purples that
+  // deepen with the score, instead of the Day Score's red->green.
+  // Light lavender at low scores, darkest purple only at 100, so
+  // 75 / 86 / 95 are visibly different depths like the green scale.
+  const stops = [
+    [0, 262, 65, 84], [35, 263, 68, 72], [50, 264, 72, 63],
+    [65, 265, 76, 55], [80, 266, 80, 48], [90, 268, 84, 43], [100, 270, 88, 36],
+  ];
+  p = Math.max(0, Math.min(100, p));
+  for (let i = 1; i < stops.length; i++) {
+    if (p <= stops[i][0]) {
+      const [p0, h0, s0, l0] = stops[i - 1];
+      const [p1, h1, s1, l1] = stops[i];
+      const t = (p - p0) / (p1 - p0);
+      const h = h0 + (h1 - h0) * t, s = s0 + (s1 - s0) * t, l = l0 + (l1 - l0) * t;
+      return "hsl(" + h.toFixed(0) + " " + s.toFixed(0) + "% " + l.toFixed(0) + "%)";
+    }
+  }
+  return "hsl(270 88% 36%)";
+}
+function setSleepRingVars(elm, score) {
+  // --sleep-c is the score's depth; --sleep-from is a lighter tint of
+  // the same purple, so the filled arc itself reads as a light->dark
+  // gradient as it sweeps around the ring.
+  elm.style.setProperty("--score-c", sleepColor(score));
+  elm.style.setProperty("--sleep-c", sleepColor(score));
+  elm.style.setProperty("--sleep-from", sleepColor(Math.max(0, score - 55)));
+}
 function renderTodayHero(day, tlItems) {
   const hero = document.getElementById("todayHero");
   if (!hero || !day) return;
@@ -677,7 +706,7 @@ function renderTodayHero(day, tlItems) {
   sleepRing.type = "button";
   sleepRing.setAttribute("aria-label", "Sleep Score " + DUMMY_SLEEP.score + (DUMMY_SLEEP.sample ? " (sample data)" : "") + " — tap to open the full sleep breakdown in Health");
   sleepRing.style.setProperty("--p", DUMMY_SLEEP.score);
-  sleepRing.style.setProperty("--score-c", scoreColor(DUMMY_SLEEP.score));
+  setSleepRingVars(sleepRing, DUMMY_SLEEP.score);
   const si = el("div");
   si.appendChild(el("b", "", String(DUMMY_SLEEP.score)));
   si.appendChild(el("small", "", "SLEEP SCORE"));
@@ -993,7 +1022,7 @@ function renderSleepPreview() {
   const left = el("span", "sleep-score-left");
   const ring = el("span", "sleep-ring");
   ring.style.setProperty("--p", s.score);
-  ring.style.setProperty("--score-c", scoreColor(s.score));
+  setSleepRingVars(ring, s.score);
   const rin = el("span", "sleep-ring-in");
   rin.appendChild(el("b", "", String(s.score)));
   ring.appendChild(rin);
