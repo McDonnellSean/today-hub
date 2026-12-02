@@ -421,7 +421,7 @@ function renderToday() {
     const open = state.reminders.filter((r) => !r.done).length;
     rCount.textContent = open === 0 ? "all clear" : open + (open === 1 ? " open" : " open");
   }
-  state.reminders.forEach((r) => rList.appendChild(checkRow(r, () => renderToday())));
+  state.reminders.forEach((r) => rList.appendChild(swipeReminderRow(r)));
 
   // Hour-by-hour timeline: Sean's persisted items merged (at render time
   // only, never saved) with today's live games at their start times.
@@ -731,6 +731,78 @@ function checkRow(item, rerender, onDelete) {
     del.addEventListener("click", () => { onDelete(); rerender(); });
     li.appendChild(del);
   }
+  return li;
+}
+
+// v21: Top reminders — swipe left on a reminder to reveal a Delete
+// button (iOS style), tap Delete to remove it. The row content sits on
+// an opaque layer above the button; vertical scrolling still works
+// (touch-action: pan-y), only a horizontal-dominant drag slides the row.
+// Opening one row closes any other open reminder row.
+let openSwipeRow = null;
+function swipeReminderRow(item) {
+  const li = el("li", "swipe-row");
+  const del = el("button", "swipe-del", "Delete");
+  del.type = "button";
+  del.setAttribute("aria-label", "Delete reminder");
+  del.addEventListener("click", () => {
+    state.reminders = state.reminders.filter((x) => x.id !== item.id);
+    openSwipeRow = null;
+    save(); renderToday();
+  });
+  li.appendChild(del);
+
+  const content = el("div", "swipe-content");
+  const cb = document.createElement("input");
+  cb.type = "checkbox"; cb.checked = !!item.done;
+  cb.addEventListener("change", () => { item.done = cb.checked; save(); renderToday(); });
+  const span = el("span", "item-text" + (item.done ? " done" : ""), item.text);
+  span.title = "Tap to edit";
+  span.addEventListener("click", () => {
+    if (li.classList.contains("is-open")) { close(); return; } // tap while open just closes
+    const next = prompt("Edit", item.text);
+    if (next !== null && next.trim()) { item.text = next.trim(); save(); renderToday(); }
+  });
+  content.appendChild(cb); content.appendChild(span);
+  li.appendChild(content);
+
+  const OPEN_X = -84;
+  let startX = 0, startY = 0, baseX = 0, dx = 0, dragging = false, horizontal = false, suppressClick = false;
+  // The click a swipe gesture fires on release must not edit/toggle/close
+  // the row it just opened — swallow exactly that one click, in capture.
+  content.addEventListener("click", (e) => {
+    if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  function setX(x, animate) {
+    content.style.transition = animate ? "transform .22s ease" : "none";
+    content.style.transform = "translateX(" + x + "px)";
+  }
+  function close() { li.classList.remove("is-open"); setX(0, true); if (openSwipeRow === li) openSwipeRow = null; }
+  content.addEventListener("pointerdown", (e) => {
+    startX = e.clientX; startY = e.clientY;
+    baseX = li.classList.contains("is-open") ? OPEN_X : 0;
+    dx = 0; dragging = true; horizontal = false;
+  });
+  content.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const mx = e.clientX - startX, my = e.clientY - startY;
+    if (!horizontal && Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) {
+      horizontal = true;
+      if (openSwipeRow && openSwipeRow !== li) openSwipeRow.dispatchEvent(new Event("swipe-close"));
+    }
+    if (horizontal) { dx = Math.max(OPEN_X, Math.min(0, baseX + mx)); setX(dx, false); }
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    if (!horizontal) return;
+    suppressClick = true;
+    if (dx < OPEN_X / 2) { li.classList.add("is-open"); setX(OPEN_X, true); openSwipeRow = li; }
+    else close();
+  }
+  content.addEventListener("pointerup", endDrag);
+  content.addEventListener("pointercancel", endDrag);
+  li.addEventListener("swipe-close", close);
   return li;
 }
 
