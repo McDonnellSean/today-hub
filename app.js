@@ -702,9 +702,14 @@ function renderTodayHero(day, tlItems) {
     const barEl = el("span", "sys-bar");
     const fill = el("span", "sys-fill");
     fill.style.width = s.pct + "%";
+    // v29: every system's status bar uses the same red -> yellow ->
+    // green scale as the rings, coloured by its own percentage.
+    fill.style.background = scoreColor(s.pct);
     barEl.appendChild(fill);
     card.appendChild(barEl);
-    card.appendChild(el("span", "sys-pct", s.pct + "%"));
+    const pctEl = el("span", "sys-pct", s.pct + "%");
+    pctEl.style.color = scoreColor(s.pct);
+    card.appendChild(pctEl);
     card.addEventListener("click", () => {
       // v28: Recovery card is back to its pre-sleep-score behaviour
       // (just jumps to Health). The Sleep Score lives in its ring now;
