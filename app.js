@@ -900,6 +900,33 @@ function startTodayClock() {
   }, 60 * 1000);
 }
 
+
+/* v8/v9 Today space-savers: smooth jump + meal flash + collapsible reminders */
+function scrollToId(id) {
+  const n = document.getElementById(id);
+  if (n) n.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function flashTimelineType(type) {
+  setTimeout(() => {
+    document.querySelectorAll(".tl-item.type-" + type).forEach((n) => {
+      n.classList.add("tl-flash");
+      setTimeout(() => n.classList.remove("tl-flash"), 1600);
+    });
+  }, 350);
+}
+let remindersOpen = false;
+function setRemindersOpen(open) {
+  remindersOpen = open;
+  const card = document.getElementById("remindersCard");
+  const body = document.getElementById("remindersBody");
+  const btn = document.getElementById("remindersToggle");
+  if (!card || !body || !btn) return;
+  body.hidden = !open;
+  card.classList.toggle("is-collapsed", !open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+document.getElementById("remindersToggle").addEventListener("click", () => setRemindersOpen(!remindersOpen));
+
 renderAll();
 refreshLiveGames(true);
 startTodayClock();
