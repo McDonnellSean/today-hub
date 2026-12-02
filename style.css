@@ -403,3 +403,37 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .reminders-body { margin-top: 6px; }
 #page-today .day-strip { padding: 9px 13px 8px; margin-bottom: 12px; }
 #page-today .tl-head { margin: 10px 0 6px; }
+
+/* ===== v10: Protocol command center — dark Bond/billionaire panel (Today only) ===== */
+#page-today .today-hero.protocol {
+  background: linear-gradient(150deg, #0a0f1c 0%, #101a2e 55%, #0d1526 100%);
+  border: 1px solid border-color: #2a3450; color: #eef2fb;
+  box-shadow: 0 22px 40px -18px rgba(10,15,28,.65), inset 0 1px 0 rgba(255,255,255,.06);
+  padding: 15px 16px;
+}
+#page-today .today-hero.protocol::before {
+  background: radial-gradient(240px 110px at 92% -10%, rgba(212,175,55,.22), transparent 70%),
+              radial-gradient(220px 100px at 4% 115%, rgba(45,212,191,.16), transparent 70%);
+}
+#page-today .p-ring {
+  width: 84px; height: 84px; cursor: pointer; font: inherit;
+  background: conic-gradient(from -90deg, #2dd4bf calc(var(--p)*1%), #d4af37 calc(var(--p)*1% + 10%), #22304d calc(var(--p)*1% + 10%));
+  box-shadow: 0 0 0 1px #2a3450, 0 0 22px rgba(45,212,191,.28);
+}
+#page-today .p-ring::after { inset: 8px; background: #0c1424; }
+#page-today .p-ring b { color: #fff; font-size: 24px; }
+#page-today .p-ring small { color: #d4af37; font-size: 8px; margin-top: -16px; letter-spacing: .16em; }
+#page-today .p-kicker { color: #d4af37; display: flex; align-items: center; gap: 7px; }
+#page-today .p-live { width: 7px; height: 7px; border-radius: 50%; background: #2dd4bf; box-shadow: 0 0 8px rgba(45,212,191,.9); animation: dsPulse 2s ease-out infinite; }
+#page-today .p-now { color: #fff; font-size: 16px; }
+#page-today .p-next { color: #9fb0cc; }
+.p-systems { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.p-system { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; padding: 8px 11px 9px; cursor: pointer; font: inherit; text-align: left; width: 100%; }
+.p-system:active { transform: scale(.99); background: rgba(255,255,255,.08); }
+.p-sys-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.p-sys-label { font-size: 10.5px; font-weight: 800; letter-spacing: .15em; color: #c8d3e8; }
+.p-sys-val { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: #2dd4bf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 6px; }
+.p-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2dd4bf, #d4af37); transition: width .6s ease; }
+.p-fill.sys-nutrition { background: linear-gradient(90deg, #f5a623, #2dd4bf); }
+.p-fill.sys-connection { background: linear-gradient(90deg, #8b5cf6, #ff5a5f); }
