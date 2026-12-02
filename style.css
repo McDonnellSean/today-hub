@@ -646,3 +646,39 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: linear-gradient(90deg, var(--amber), var(--green), var(--blue));
   transition: width .6s ease;
 }
+
+/* ===== v24: in-app edit sheet (replaces Safari prompt()) ===== */
+.edit-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(20, 26, 43, .38); backdrop-filter: blur(3px);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; transition: opacity .2s ease;
+}
+.edit-backdrop[hidden] { display: none; }
+.edit-backdrop.is-open { opacity: 1; }
+.edit-sheet {
+  width: 100%; max-width: 540px; margin: 0 12px calc(12px + env(safe-area-inset-bottom));
+  border-radius: 20px; padding: 18px;
+  background: linear-gradient(150deg, #ffffff 0%, #f2f7ff 55%, #eefaf3 85%, #fff7ea 100%);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 24px 48px -16px rgba(20, 26, 43, .35);
+  transform: translateY(16px); transition: transform .22s ease;
+}
+.edit-backdrop.is-open .edit-sheet { transform: translateY(0); }
+.edit-sheet-title { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+.edit-sheet textarea {
+  width: 100%; font-size: 16px; line-height: 1.4; resize: none;
+  border-radius: 12px; padding: 12px 14px;
+}
+.edit-sheet-actions { display: flex; gap: 10px; margin-top: 14px; }
+.edit-sheet-actions button {
+  flex: 1; border-radius: 12px; padding: 12px 14px;
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.edit-cancel {
+  background: #ffffff; color: var(--text); border: 1px solid #dde1e9;
+}
+.edit-save {
+  background: linear-gradient(135deg, #2563eb, #7c5cf6); color: #fff; border: none;
+  box-shadow: 0 8px 16px -8px rgba(37, 99, 235, .6);
+}
