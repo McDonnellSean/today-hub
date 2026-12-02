@@ -501,11 +501,16 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   .hc-dot b { font-size: 12px; }
 }
 .hc-chev { color: var(--muted); font-size: 15px; flex: 0 0 auto; }
-.hero-expanded { display: flex; gap: 15px; align-items: center; margin-top: 13px; animation: heroExpand .35s cubic-bezier(.2,.7,.3,1) both; }
+.hero-expanded { display: flex; gap: 12px; align-items: center; margin-top: 9px; animation: heroExpand .35s cubic-bezier(.2,.7,.3,1) both; }
 .hero-expanded[hidden] { display: none; }
 @keyframes heroExpand { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-#page-today .big-ring { width: 88px; height: 88px; flex: 0 0 auto; }
-#page-today .big-ring b { font-size: 25px; }
+/* v31: rings a touch smaller and thinner so they sit in proportion
+   with the minimal rows (88px -> 76px, band slimmer via a larger
+   white-centre inset). */
+#page-today .big-ring { width: 76px; height: 76px; flex: 0 0 auto; }
+#page-today .big-ring b { font-size: 22px; }
+#page-today .systems-hero .big-ring::after,
+#page-today .systems-hero .sleep-big-ring::after { inset: 9px; }
 #page-today .big-ring small { color: #2456a6; }
 /* v30: systems are no longer boxed cards — Sean wanted a cleaner,
    more futuristic minimal read-out. Each system is now a flat row
@@ -517,7 +522,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 .sys-grid { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
 .sys-card {
   background: transparent; border: none; border-bottom: 1px solid rgba(36, 56, 110, .09);
-  border-radius: 0; padding: 7px 2px 8px; cursor: pointer; font: inherit; text-align: left;
+  border-radius: 0; padding: 5px 2px 6px; cursor: pointer; font: inherit; text-align: left;
   display: flex; flex-direction: column; gap: 1px; -webkit-tap-highlight-color: transparent;
 }
 .sys-card:last-child { border-bottom: none; }
@@ -525,7 +530,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 .sys-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .sys-label { font-size: 10px; font-weight: 800; letter-spacing: .14em; color: var(--muted); }
 .sys-val { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sys-bar { height: 3px; border-radius: 999px; background: rgba(36, 56, 110, .08); overflow: hidden; margin-top: 5px; }
+.sys-bar { height: 3px; border-radius: 999px; background: rgba(36, 56, 110, .08); overflow: hidden; margin-top: 4px; }
 /* The fill colour is set inline from scoreColor(pct) in app.js —
    the same red -> yellow -> green scale as the rings. */
 .sys-fill { display: block; height: 100%; border-radius: 999px; background: var(--blue); transition: width .6s ease; }
@@ -535,17 +540,18 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 /* ===== v27: Stacked Sleep Score ring above Day Score (Today only) =====
    Expanded command center: a Sleep Score ring sits above the Day Score
    ring in a left column; tapping it opens Health with sleep expanded. */
-#page-today .hero-rings { display: flex; flex-direction: column; align-items: center; gap: 10px; flex: 0 0 auto; }
+#page-today .hero-rings { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 0 0 auto; }
 #page-today .sleep-big-ring {
-  /* v28: same size as the Day Score ring so the pair match */
-  width: 88px; height: 88px; flex: 0 0 auto; cursor: pointer;
+  /* v28: same size as the Day Score ring so the pair match.
+     v31: both rings down to 76px together. */
+  width: 76px; height: 76px; flex: 0 0 auto; cursor: pointer;
   border: none; padding: 0; font: inherit; color: inherit;
 }
 #page-today .sleep-big-ring > div {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; position: relative; z-index: 1; line-height: 1; text-align: center;
 }
-#page-today .sleep-big-ring b { font-size: 25px; line-height: 1; display: block; }
+#page-today .sleep-big-ring b { font-size: 22px; line-height: 1; display: block; }
 #page-today .sleep-big-ring small { margin-top: 0; font-size: 7.5px; letter-spacing: .04em; white-space: nowrap; line-height: 1.1; display: block; }
 
 /* ===== v12: Big ring centering fix (Today only) =====
@@ -556,8 +562,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; position: relative; z-index: 1; line-height: 1; text-align: center;
 }
-#page-today .big-ring b { font-size: 25px; line-height: 1; display: block; }
-#page-today .big-ring small { margin-top: 0; font-size: 8.5px; line-height: 1.1; display: block; }
+#page-today .big-ring b { font-size: 22px; line-height: 1; display: block; }
+#page-today .big-ring small { margin-top: 0; font-size: 8px; letter-spacing: .08em; line-height: 1.1; display: block; }
 
 /* ===== v13: Day Score ring follows a red -> yellow -> green gradient (Today only) ===== */
 #page-today .systems-hero .hero-ring {
