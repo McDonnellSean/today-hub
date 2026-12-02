@@ -531,3 +531,44 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .tonight-card .tonight-plan { text-shadow: none; }
 #page-today .tonight-card .muted-note { color: var(--muted); }
 #page-today .add-card { border-style: solid; }
+
+/* ===== v18: All Today cards share the command center's full gradient (Today only) =====
+   Sean confirmed from screenshots: Tonight + Add looked much paler than the
+   command center. The hero's colour strength actually comes from TWO layers —
+   its pale linear wash PLUS radial glows in its ::before (violet top-right
+   .20, green bottom-left .16). v16/v17 only copied the linear wash to the
+   other cards, so they lost the glows and washed out.
+   Fix: give every Today card the hero's exact layered background (same
+   colours, same glow strength), with each card's glow anchors / angle
+   shifted slightly — like slices of one large gradient image, so cards
+   look related but not identical. */
+#page-today .today-card {
+  background:
+    radial-gradient(220px 90px at 88% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-today .focus-card {
+  background:
+    radial-gradient(220px 90px at 92% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 4% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(140deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-today .games-card {
+  background:
+    radial-gradient(220px 90px at 78% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 18% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(125deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-today .tonight-card {
+  background:
+    radial-gradient(220px 90px at 98% -5%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at -2% 110%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(150deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-today .add-card {
+  background:
+    radial-gradient(220px 90px at 82% -15%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 12% 120%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(130deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
