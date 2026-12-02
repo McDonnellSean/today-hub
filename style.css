@@ -501,3 +501,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-today .big-ring b { font-size: 25px; line-height: 1; display: block; }
 #page-today .big-ring small { margin-top: 0; font-size: 8.5px; line-height: 1.1; display: block; }
+
+/* ===== v13: Day Score ring follows a red -> yellow -> green gradient (Today only) ===== */
+#page-today .systems-hero .hero-ring {
+  background: conic-gradient(from -90deg, var(--score-c, #22b573) calc(var(--p) * 1%), #e7ecf5 calc(var(--p) * 1%));
+}

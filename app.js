@@ -539,6 +539,10 @@ function gotoTab(name) {
   const b = document.querySelector('.tab-btn[data-tab="' + name + '"]');
   if (b) b.click();
 }
+function scoreColor(p) { // red (low) -> yellow (mid) -> green (high)
+  const hue = p <= 50 ? 4 + (48 - 4) * (p / 50) : 48 + (145 - 48) * ((p - 50) / 50);
+  return "hsl(" + hue + " 85% 42%)";
+}
 function renderTodayHero(day, tlItems) {
   const hero = document.getElementById("todayHero");
   if (!hero || !day) return;
@@ -587,6 +591,7 @@ function renderTodayHero(day, tlItems) {
   bar.setAttribute("aria-label", "Day score and systems — tap to " + (heroOpen ? "collapse" : "expand"));
   const mini = el("span", "hero-ring mini-ring");
   mini.style.setProperty("--p", score);
+  mini.style.setProperty("--score-c", scoreColor(score));
   const mi = el("span", "mini-in");
   mi.appendChild(el("b", "", String(score)));
   mini.appendChild(mi);
@@ -611,6 +616,7 @@ function renderTodayHero(day, tlItems) {
   panel.hidden = !heroOpen;
   const big = el("div", "hero-ring big-ring");
   big.style.setProperty("--p", score);
+  big.style.setProperty("--score-c", scoreColor(score));
   const bi = el("div");
   bi.appendChild(el("b", "", String(score)));
   bi.appendChild(el("small", "", "DAY SCORE"));
