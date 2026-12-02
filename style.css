@@ -572,3 +572,40 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
     radial-gradient(200px 90px at 12% 120%, rgba(34,181,115,.16), transparent 70%),
     linear-gradient(130deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
 }
+
+/* ===== v19: Minimal Now strip (Today only) =====
+   Sean: the old Now card in Hour by Hour was too in-your-face and took
+   too much space. Replace the boxy card with one slim, quiet line:
+   no card background/shadow, small text, a tiny pulsing dot, next info
+   inline in muted text, done count as a faint chip, and progress as a
+   3px hairline under the line instead of a thick bar + label row. */
+#page-today .day-strip {
+  background: none; border: none; box-shadow: none;
+  padding: 0 2px; margin: -2px 0 10px; border-radius: 0;
+}
+#page-today .ds-row {
+  display: flex; align-items: center; gap: 8px; min-width: 0; line-height: 1.3;
+}
+#page-today .ds-row .ds-dot { width: 7px; height: 7px; }
+#page-today .ds-main {
+  font-size: 13.5px; font-weight: 800; letter-spacing: .01em; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#page-today .ds-sub {
+  font-size: 12.5px; font-weight: 600; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0;
+}
+#page-today .ds-sub::before { content: "·"; margin-right: 8px; opacity: .6; }
+#page-today .ds-chip {
+  flex: 0 0 auto; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
+  color: #2456a6; background: rgba(227,236,255,.75); border-radius: 999px; padding: 2px 8px;
+}
+#page-today .ds-track {
+  height: 3px; border-radius: 999px; background: rgba(233,237,245,.9);
+  overflow: hidden; margin-top: 7px;
+}
+#page-today .ds-track .ds-fill {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--amber), var(--green), var(--blue));
+  transition: width .6s ease;
+}
