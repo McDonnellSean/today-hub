@@ -79,6 +79,14 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 .tl-item.is-done .tl-title { color: var(--muted); text-decoration: line-through; }
 .tl-detail { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
 .tonight-card { border-color: #a06bff; }
+
+/* Live games (ESPN) inside the Games today card */
+.games-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.games-head .small-btn { padding: 6px 11px; font-size: 13px; }
+.check-list li.live-game { gap: 8px; }
+.live-game .team-logo { width: 26px; height: 26px; object-fit: contain; flex: 0 0 auto; }
+.live-game-body { flex: 1; min-width: 0; }
+.live-game-title { font-size: 15px; font-weight: 700; line-height: 1.3; }
 .tonight-plan { font-size: 16px; font-weight: 600; line-height: 1.4; }
 
 /* Week view */

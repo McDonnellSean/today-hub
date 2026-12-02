@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Today Hub">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="app-header">
@@ -44,9 +44,10 @@
     <div id="timeline" class="timeline"></div>
 
     <div class="card" id="gamesCard">
-      <h3>Games today</h3>
+      <h3 class="games-head">Games today <button type="button" class="small-btn" id="gamesRefresh">↻ Refresh</button></h3>
       <ul class="check-list" id="gamesList"></ul>
-      <p class="muted-note">Lakers · Arsenal · Real Madrid. Seeded by hand for now — tap an entry to edit, or add one below.</p>
+      <p class="muted-note" id="gamesStatus"></p>
+      <p class="muted-note">Live games pull from ESPN (same feed as First Whistle). You can still add your own below — tap a manual entry to edit it.</p>
       <form class="add-row" id="gameForm">
         <input type="text" id="gameInput" placeholder="e.g. Lakers vs Celtics — 7:30pm" autocomplete="off">
         <button type="submit">Add</button>
@@ -219,7 +220,7 @@
   <button data-tab="life" class="tab-btn">Life</button>
 </nav>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));

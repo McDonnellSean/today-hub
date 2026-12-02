@@ -22,6 +22,151 @@ function prettyDate(d) {
 }
 let uidCounter = Date.now();
 function uid() { return "id" + (++uidCounter).toString(36); }
+function fmtClock(ms) { // epoch ms -> "6:42pm"
+  return new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+}
+
+/* ---------- live games from ESPN (same feeds as First Whistle) ---------- */
+const ESPN = "https://site.api.espn.com/apis/site/v2/sports";
+const GAMES_CACHE_KEY = "todayHub.gamesCache.v1";
+const GAME_COMP = {
+  nba: { label: "NBA", sport: "basketball" },
+  epl: { label: "Premier League", sport: "soccer" },
+  laliga: { label: "La Liga", sport: "soccer" },
+  ucl: { label: "Champions League", sport: "soccer" },
+};
+// Live games for TODAY only, mirrored to localStorage (see loadGamesCache).
+// stale = the last refresh failed, so what's shown may be out of date.
+let liveGames = loadGamesCache();
+let lastGamesFetch = 0;
+
+function loadGamesCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(GAMES_CACHE_KEY) || "null");
+    if (c && c.dateKey === todayKey() && Array.isArray(c.games)) {
+      return { games: c.games, updatedAt: c.updatedAt || null, stale: false };
+    }
+  } catch (e) { /* no usable cache */ }
+  return { games: [], updatedAt: null, stale: false };
+}
+
+async function fetchJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+
+function teamNames(e) {
+  const comp = (e.competitions && e.competitions[0]) || {};
+  return (comp.competitors || []).map((c) => (c.team && c.team.displayName) || "");
+}
+
+// Same shape as First Whistle's toGame, trimmed to what Today Hub renders.
+function toLiveGame(e, compKey) {
+  const comp = (e.competitions && e.competitions[0]) || {};
+  const venue = comp.venue && comp.venue.fullName ? comp.venue.fullName : "";
+  const competitors = comp.competitors || [];
+  const sport = GAME_COMP[compKey].sport;
+  const side = (which) => {
+    const c = competitors.find((x) => x.homeAway === which) || {};
+    const t = c.team || {};
+    const logo = t.logo || (t.id ? "https://a.espncdn.com/i/teamlogos/" + (sport === "basketball" ? "nba" : "soccer") + "/500/" + t.id + ".png" : "");
+    return { name: t.shortDisplayName || t.displayName || "", logo };
+  };
+  const home = side("home");
+  const away = side("away");
+  const d = new Date(e.date);
+  return {
+    id: "espn-" + e.id, // dedupe key everywhere (card, timeline, cache)
+    eventId: String(e.id),
+    date: e.date,
+    time: pad(d.getHours()) + ":" + pad(d.getMinutes()), // local "HH:MM", sorts like the timeline
+    title: away.name && home.name ? away.name + " vs " + home.name : (e.name || "Game"),
+    comp: GAME_COMP[compKey].label,
+    compKey,
+    venue,
+    home,
+    away,
+  };
+}
+
+// First Whistle's loadSoccerLeague, except it returns null when both year
+// fetches fail so refreshLiveGames can tell "no data" from "no connection".
+async function loadSoccerLeague(slug) {
+  const year = new Date().getFullYear();
+  const byId = new Map();
+  let ok = false;
+  await Promise.all(
+    [year, year + 1].map(async (y) => {
+      try {
+        const data = await fetchJSON(ESPN + "/soccer/" + slug + "/scoreboard?dates=" + y + "&limit=1000");
+        ok = true;
+        (data.events || []).forEach((e) => byId.set(e.id, e));
+      } catch (err) { /* one year failing should not kill the league */ }
+    })
+  );
+  return ok ? [...byId.values()] : null;
+}
+
+// Fetch all four feeds, keep only Sean's teams playing TODAY (local date),
+// dedupe by ESPN event id. Failures never throw: cached games stay on
+// screen, flagged stale, and the rest of the Today tab is untouched.
+async function refreshLiveGames(force) {
+  const nowMs = Date.now();
+  if (!force && nowMs - lastGamesFetch < 60 * 1000) return; // throttle tab taps
+  lastGamesFetch = nowMs;
+  const key = todayKey();
+  const isToday = (e) => e.date && dateKey(new Date(e.date)) === key;
+  const [lakersData, eng, esp, ucl] = await Promise.all([
+    fetchJSON(ESPN + "/basketball/nba/teams/13/schedule").catch(() => null),
+    loadSoccerLeague("eng.1"),
+    loadSoccerLeague("esp.1"),
+    loadSoccerLeague("uefa.champions"),
+  ]);
+  if (!lakersData && !eng && !esp && !ucl) {
+    liveGames.stale = true;
+    renderToday();
+    return;
+  }
+  const byId = new Map();
+  const add = (e, compKey) => {
+    if (isToday(e) && !byId.has(String(e.id))) byId.set(String(e.id), toLiveGame(e, compKey));
+  };
+  if (lakersData) (lakersData.events || []).forEach((e) => add(e, "nba"));
+  (eng || []).forEach((e) => { if (teamNames(e).includes("Arsenal")) add(e, "epl"); });
+  (esp || []).forEach((e) => { if (teamNames(e).includes("Real Madrid")) add(e, "laliga"); });
+  (ucl || []).forEach((e) => {
+    const names = teamNames(e);
+    if (names.includes("Arsenal") || names.includes("Real Madrid")) add(e, "ucl");
+  });
+  const games = [...byId.values()].sort((a, b) => a.time.localeCompare(b.time));
+  liveGames = { games, updatedAt: Date.now(), stale: false };
+  try {
+    localStorage.setItem(GAMES_CACHE_KEY, JSON.stringify({ dateKey: key, updatedAt: liveGames.updatedAt, games }));
+  } catch (e) { /* storage full/blocked — live games still show for this session */ }
+  renderToday();
+}
+
+function liveGameRow(g) {
+  const li = el("li", "live-game");
+  [g.away, g.home].forEach((s) => {
+    if (s && s.logo) {
+      const img = document.createElement("img");
+      img.className = "team-logo";
+      img.src = s.logo;
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("error", () => { img.style.display = "none"; });
+      li.appendChild(img);
+    }
+  });
+  const body = el("div", "live-game-body");
+  body.appendChild(el("div", "live-game-title", fmtTime(g.time) + " · " + g.title));
+  body.appendChild(el("div", "tl-detail", g.comp + (g.venue ? " · " + g.venue : "")));
+  li.appendChild(body);
+  li.appendChild(el("span", "pill", "ESPN"));
+  return li;
+}
 
 /* ---------- seeded / default state ---------- */
 // Gym rotation for non-coaching weekdays (Tue / Thu / Fri).
@@ -99,28 +244,33 @@ function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
 function templateFor(date) {
   const dow = date.getDay(); // 0 Sun … 6 Sat
   const items = [];
-  const add = (time, end, title, detail, type) =>
-    items.push({ id: uid(), time, end: end || "", title, detail: detail || "", type, done: false });
+  // locked = foundational item (the 3 meals, Work, coaching and gym —
+  // Sean asked for coaching/gym locked too, 2026-12-01): persisted on the
+  // generated day instance, renders with no delete control, the delete
+  // path refuses it, and its templated time is not editable. Check-off
+  // still works.
+  const add = (time, end, title, detail, type, locked) =>
+    items.push({ id: uid(), time, end: end || "", title, detail: detail || "", type, done: false, locked: !!locked });
 
   if (dow === 0 || dow === 6) {
     // Weekend: lighter template, no work block.
-    add("09:00", "", "Breakfast", "Meal 1 of 3", "meal");
-    add("13:00", "", "Lunch", "Meal 2 of 3", "meal");
-    add("19:00", "", "Dinner", "Meal 3 of 3", "meal");
+    add("09:00", "", "Breakfast", "Meal 1 of 3", "meal", true);
+    add("13:00", "", "Lunch", "Meal 2 of 3", "meal", true);
+    add("19:00", "", "Dinner", "Meal 3 of 3", "meal", true);
     add("20:00", "", "Tonight", "", "tonight");
     return items;
   }
   // Weekday (Mon–Fri): work 8–5 remote, 3 meals.
-  add("07:30", "", "Breakfast", "Meal 1 of 3", "meal");
-  add("08:00", "17:00", "Work", "Remote · Satwic / City of LA Housing", "work");
-  add("12:30", "", "Lunch", "Meal 2 of 3 — step away from the desk", "meal");
+  add("07:30", "", "Breakfast", "Meal 1 of 3", "meal", true);
+  add("08:00", "17:00", "Work", "Remote · Satwic / City of LA Housing", "work", true);
+  add("12:30", "", "Lunch", "Meal 2 of 3 — step away from the desk", "meal", true);
   if (dow === 1 || dow === 3) {
-    add("17:30", "19:00", "Coaching — Beach FC BU09 practice", "El Segundo · then call Hayley to debrief", "coaching");
-    add("19:30", "", "Dinner", "Meal 3 of 3", "meal");
-    add("20:15", "", "Gym (optional, light)", "Only if energy allows after practice", "gym");
+    add("17:30", "19:00", "Coaching — Beach FC BU09 practice", "El Segundo · then call Hayley to debrief", "coaching", true);
+    add("19:30", "", "Dinner", "Meal 3 of 3", "meal", true);
+    add("20:15", "", "Gym (optional, light)", "Only if energy allows after practice", "gym", true);
   } else {
-    add("17:45", "19:00", "Gym — " + (GYM_PLAN[dow] || "Full body"), "After work", "gym");
-    add("19:30", "", "Dinner", "Meal 3 of 3", "meal");
+    add("17:45", "19:00", "Gym — " + (GYM_PLAN[dow] || "Full body"), "After work", "gym", true);
+    add("19:30", "", "Dinner", "Meal 3 of 3", "meal", true);
   }
   add("20:30", "", "Tonight", "", "tonight");
   return items;
@@ -155,14 +305,23 @@ function renderToday() {
   rList.innerHTML = "";
   state.reminders.forEach((r) => rList.appendChild(checkRow(r, () => renderToday())));
 
-  // Hour-by-hour timeline
+  // Hour-by-hour timeline: Sean's persisted items merged (at render time
+  // only, never saved) with today's live games at their start times.
+  // Deduped by ESPN event id, so re-fetches/re-renders can't double up.
   const tl = document.getElementById("timeline");
   tl.innerHTML = "";
-  timelineFor(todayKey()).forEach((item) => {
+  const baseItems = timelineFor(todayKey());
+  const seenIds = new Set(baseItems.map((i) => i.id));
+  const gameItems = liveGames.games
+    .filter((g) => !seenIds.has(g.id))
+    .map((g) => ({
+      id: g.id, time: g.time, end: "", title: g.title,
+      detail: g.comp + (g.venue ? " · " + g.venue : ""),
+      type: "game", done: false, live: true,
+    }));
+  const tlItems = baseItems.concat(gameItems).sort((a, b) => a.time.localeCompare(b.time));
+  tlItems.forEach((item) => {
     const row = el("div", "tl-item type-" + item.type + (item.done ? " is-done" : ""));
-    const cb = document.createElement("input");
-    cb.type = "checkbox"; cb.checked = item.done;
-    cb.addEventListener("change", () => { item.done = cb.checked; save(); renderToday(); renderHealth(); });
     const body = el("div", "tl-body");
     const when = item.end ? fmtTime(item.time) + " – " + fmtTime(item.end) : fmtTime(item.time);
     body.appendChild(el("div", "tl-time", when));
@@ -171,27 +330,55 @@ function renderToday() {
       ? "Tonight — " + state.life.tonightPlan : item.title;
     body.appendChild(el("div", "tl-title", title));
     if (item.detail) body.appendChild(el("div", "tl-detail", item.detail));
-    body.title = "Tap to edit";
-    body.addEventListener("click", () => editTimelineItem(item));
-    const del = el("button", "del-btn", "×");
-    del.setAttribute("aria-label", "Delete");
-    del.addEventListener("click", () => {
-      const items = state.timelines[todayKey()];
-      state.timelines[todayKey()] = items.filter((i) => i.id !== item.id);
-      save(); renderToday(); renderHealth();
-    });
-    row.appendChild(cb); row.appendChild(body); row.appendChild(del);
+    if (item.live) {
+      // Live ESPN rows are read-only: no check-off, edit or delete.
+      row.appendChild(body);
+    } else {
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = item.done;
+      cb.addEventListener("change", () => { item.done = cb.checked; save(); renderToday(); renderHealth(); });
+      row.appendChild(cb); row.appendChild(body);
+      if (!item.locked) {
+        // Locked foundational items (meals + Work) get check-off only:
+        // no edit prompt and no delete control at all.
+        body.title = "Tap to edit";
+        body.addEventListener("click", () => editTimelineItem(item));
+        const del = el("button", "del-btn", "×");
+        del.setAttribute("aria-label", "Delete");
+        del.addEventListener("click", () => {
+          if (item.locked) return; // delete path refuses locked items, not just the hidden button
+          const items = state.timelines[todayKey()];
+          state.timelines[todayKey()] = items.filter((i) => i.id !== item.id);
+          save(); renderToday(); renderHealth();
+        });
+        row.appendChild(del);
+      }
+    }
     tl.appendChild(row);
   });
 
-  // Games today (seeded / hand-entered for v1 — no live feed yet)
+  // Games today: live ESPN games first, then Sean's manual entries
+  // (manual entries still add / check / edit / delete exactly as before).
   const gList = document.getElementById("gamesList");
   gList.innerHTML = "";
-  const games = state.gamesByDate[todayKey()] || [];
-  if (!games.length) gList.appendChild(el("li", "", "No games entered for today."));
-  games.forEach((g) => gList.appendChild(checkRow(g, () => renderToday(), () => {
-    state.gamesByDate[todayKey()] = games.filter((x) => x.id !== g.id); save();
+  const manualGames = state.gamesByDate[todayKey()] || [];
+  liveGames.games.forEach((g) => gList.appendChild(liveGameRow(g)));
+  manualGames.forEach((g) => gList.appendChild(checkRow(g, () => renderToday(), () => {
+    state.gamesByDate[todayKey()] = manualGames.filter((x) => x.id !== g.id); save();
   })));
+  if (!liveGames.games.length && !manualGames.length) {
+    gList.appendChild(el("li", "", "No Lakers, Arsenal or Real Madrid games today."));
+  }
+  const gStatus = document.getElementById("gamesStatus");
+  if (liveGames.stale) {
+    gStatus.textContent = liveGames.games.length && liveGames.updatedAt
+      ? "Couldn't refresh games — showing the last update from " + fmtClock(liveGames.updatedAt) + "."
+      : "Couldn't refresh games right now — check your connection.";
+  } else if (liveGames.updatedAt) {
+    gStatus.textContent = "Live from ESPN · updated " + fmtClock(liveGames.updatedAt) + ".";
+  } else {
+    gStatus.textContent = "Loading games from ESPN…";
+  }
 
   // Tonight (from Life)
   document.getElementById("tonightPlan").textContent =
@@ -199,6 +386,7 @@ function renderToday() {
 }
 
 function editTimelineItem(item) {
+  if (item.locked) return; // foundational items keep their templated time — check-off only
   const time = prompt("Time (24h, e.g. 17:30)", item.time);
   if (time === null) return;
   const title = prompt("Title", item.title);
@@ -379,6 +567,7 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
     document.querySelectorAll(".tab-page").forEach((p) => { p.hidden = p.id !== "page-" + btn.dataset.tab; });
     window.scrollTo(0, 0);
+    if (btn.dataset.tab === "today") refreshLiveGames(false); // throttled inside
   });
 });
 
@@ -434,5 +623,7 @@ document.getElementById("lifeTonight").addEventListener("input", (e) => { state.
   });
 document.getElementById("hayleyAdd").addEventListener("click", () => { state.money.hayleyTotal += 50; save(); renderMoney(); });
 document.getElementById("italyAdd").addEventListener("click", () => { state.money.italyTotal += 50; save(); renderMoney(); });
+document.getElementById("gamesRefresh").addEventListener("click", () => refreshLiveGames(true));
 
 renderAll();
+refreshLiveGames(true);
