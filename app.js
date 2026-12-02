@@ -87,6 +87,7 @@ function toLiveGame(e, compKey) {
     venue,
     home,
     away,
+    state: (e.status && e.status.type && e.status.type.state) || "pre", // pre | in | post
   };
 }
 
@@ -164,7 +165,6 @@ function liveGameRow(g) {
   body.appendChild(el("div", "live-game-title", fmtTime(g.time) + " · " + g.title));
   body.appendChild(el("div", "tl-detail", g.comp + (g.venue ? " · " + g.venue : "")));
   li.appendChild(body);
-  li.appendChild(el("span", "pill", "ESPN"));
   return li;
 }
 
@@ -509,15 +509,24 @@ function renderToday() {
   if (!liveGames.games.length && !manualGames.length) {
     gList.appendChild(el("li", "", "No Lakers, Arsenal or Real Madrid games today."));
   }
+  const gameFinished = (g) => {
+    if (g.state) return g.state === "post";
+    const s = timeToMinutes(g.time); // older cache entries have no state: estimate start + 3h
+    return s !== null && Date.now() > new Date().setHours(0, 0, 0, 0) + (s + 180) * 60000;
+  };
+  const allFinished = liveGames.games.length > 0 && liveGames.games.every(gameFinished);
+  const hideGames = !manualGames.length && !!liveGames.updatedAt &&
+    (liveGames.games.length === 0 || allFinished);
+  document.getElementById("gamesCard").style.display = hideGames ? "none" : "";
   const gStatus = document.getElementById("gamesStatus");
   if (liveGames.stale) {
     gStatus.textContent = liveGames.games.length && liveGames.updatedAt
       ? "Couldn't refresh games — showing the last update from " + fmtClock(liveGames.updatedAt) + "."
       : "Couldn't refresh games right now — check your connection.";
   } else if (liveGames.updatedAt) {
-    gStatus.textContent = "Live from ESPN · updated " + fmtClock(liveGames.updatedAt) + ".";
+    gStatus.textContent = "Updated " + fmtClock(liveGames.updatedAt) + ".";
   } else {
-    gStatus.textContent = "Loading games from ESPN…";
+    gStatus.textContent = "Loading games…";
   }
 
   // Tonight (from Life)
@@ -905,10 +914,6 @@ function bindAddForm(formId, inputId, onAdd) {
   });
 }
 bindAddForm("reminderForm", "reminderInput", (v) => state.reminders.push({ id: uid(), text: v, done: false }));
-bindAddForm("gameForm", "gameInput", (v) => {
-  const k = todayKey();
-  (state.gamesByDate[k] = state.gamesByDate[k] || []).push({ id: uid(), text: v, done: false });
-});
 bindAddForm("dateForm", "dateInput", (v) => state.life.dateIdeas.push({ id: uid(), text: v, done: false }));
 bindAddForm("windForm", "windInput", (v) => state.life.windDown.push({ id: uid(), text: v, done: false }));
 bindAddForm("runForm", "runDetail", (v) => {
