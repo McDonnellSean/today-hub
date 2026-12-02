@@ -697,19 +697,20 @@ function renderTodayHero(day, tlItems) {
   systems.forEach((s) => {
     const card = el("button", "sys-card sys-" + s.key);
     card.type = "button";
-    card.appendChild(el("span", "sys-label", s.label));
+    // v30: flat minimal row — label + neutral % on the top line,
+    // value in plain dark text, hair-thin status bar underneath.
+    // The bar is the only colour, on the rings' scale.
+    const top = el("span", "sys-top");
+    top.appendChild(el("span", "sys-label", s.label));
+    top.appendChild(el("span", "sys-pct", s.pct + "%"));
+    card.appendChild(top);
     card.appendChild(el("span", "sys-val", s.val));
     const barEl = el("span", "sys-bar");
     const fill = el("span", "sys-fill");
     fill.style.width = s.pct + "%";
-    // v29: every system's status bar uses the same red -> yellow ->
-    // green scale as the rings, coloured by its own percentage.
     fill.style.background = scoreColor(s.pct);
     barEl.appendChild(fill);
     card.appendChild(barEl);
-    const pctEl = el("span", "sys-pct", s.pct + "%");
-    pctEl.style.color = scoreColor(s.pct);
-    card.appendChild(pctEl);
     card.addEventListener("click", () => {
       // v28: Recovery card is back to its pre-sleep-score behaviour
       // (just jumps to Health). The Sleep Score lives in its ring now;
