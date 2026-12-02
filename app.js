@@ -539,9 +539,25 @@ function gotoTab(name) {
   const b = document.querySelector('.tab-btn[data-tab="' + name + '"]');
   if (b) b.click();
 }
-function scoreColor(p) { // red (low) -> yellow (mid) -> green (high)
-  const hue = p <= 50 ? 4 + (48 - 4) * (p / 50) : 48 + (145 - 48) * ((p - 50) / 50);
-  return "hsl(" + hue + " 85% 42%)";
+function scoreColor(p) {
+  // Multi-stop grading: red -> orange -> BRIGHT yellow (not brownish)
+  // -> yellow-green -> green that keeps deepening all the way to 100,
+  // so 75, 85 and 95 are visibly different greens.
+  const stops = [
+    [0, 4, 85, 48], [35, 28, 95, 50], [50, 50, 100, 50],
+    [65, 78, 85, 44], [80, 108, 78, 42], [90, 128, 82, 40], [100, 146, 92, 37],
+  ];
+  p = Math.max(0, Math.min(100, p));
+  for (let i = 1; i < stops.length; i++) {
+    if (p <= stops[i][0]) {
+      const [p0, h0, s0, l0] = stops[i - 1];
+      const [p1, h1, s1, l1] = stops[i];
+      const t = (p - p0) / (p1 - p0);
+      const h = h0 + (h1 - h0) * t, s = s0 + (s1 - s0) * t, l = l0 + (l1 - l0) * t;
+      return "hsl(" + h.toFixed(0) + " " + s.toFixed(0) + "% " + l.toFixed(0) + "%)";
+    }
+  }
+  return "hsl(146 92% 37%)";
 }
 function renderTodayHero(day, tlItems) {
   const hero = document.getElementById("todayHero");

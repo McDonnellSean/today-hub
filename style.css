@@ -506,3 +506,6 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .systems-hero .hero-ring {
   background: conic-gradient(from -90deg, var(--score-c, #22b573) calc(var(--p) * 1%), #e7ecf5 calc(var(--p) * 1%));
 }
+
+/* ===== v14: Hide the mini ring while expanded (Today only) ===== */
+#page-today .systems-hero.is-open .mini-ring { display: none; }
