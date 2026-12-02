@@ -326,7 +326,86 @@ function el(tag, cls, text) {
 }
 function esc(s) { return String(s == null ? "" : s); }
 
+/* ---------- day-state logic (pure — exercised by a node test) ---------- */
+/*__PURE_DAY_LOGIC_START__*/
+function timeToMinutes(t) { // "17:30" -> 1050, null when unusable
+  if (!t || typeof t !== "string") return null;
+  const parts = t.split(":");
+  const h = Number(parts[0]);
+  const m = Number(parts[1] || 0);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return null;
+  return h * 60 + m;
+}
+function fmtDuration(start, end) { // "08:00","17:00" -> "9h" · "17:45","19:00" -> "1h 15m"
+  const a = timeToMinutes(start);
+  const b = timeToMinutes(end);
+  if (a === null || b === null || b <= a) return "";
+  const d = b - a;
+  const h = Math.floor(d / 60);
+  const m = d % 60;
+  if (h && m) return h + "h " + m + "m";
+  if (h) return h + "h";
+  return m + "m";
+}
+function humanizeCountdown(diffMins) { // 45 -> "in 45m" · 80 -> "in 1h 20m" · 120 -> "in 2h"
+  if (diffMins <= 0) return "now";
+  if (diffMins < 60) return "in " + diffMins + "m";
+  const h = Math.floor(diffMins / 60);
+  const m = diffMins % 60;
+  return m ? "in " + h + "h " + m + "m" : "in " + h + "h";
+}
+// Work out where "now" sits in a sorted day of items.
+// current = the item whose explicit start–end window contains now
+// (latest start wins if windows overlap); if no window contains now,
+// the latest item that has started and hasn't ended. Everything that
+// started earlier is "past", everything later is "upcoming".
+// Live (read-only ESPN) items take part in now/next but never in progress.
+function dayStateFor(items, nowDate) {
+  const nowMins = nowDate.getHours() * 60 + nowDate.getMinutes();
+  const states = {};
+  let windowCurrent = null; // start <= now < end
+  let startedCurrent = null; // start <= now, not ended, no containing window
+  let next = null;
+  items.forEach((item) => {
+    const s = timeToMinutes(item.time);
+    if (s === null) { states[item.id] = "upcoming"; return; }
+    const e = item.end ? timeToMinutes(item.end) : null;
+    const ended = e !== null && nowMins >= e;
+    if (s > nowMins) {
+      states[item.id] = "upcoming";
+      if (!next) next = item;
+    } else if (ended) {
+      states[item.id] = "past";
+    } else if (e !== null) {
+      states[item.id] = "started";
+      if (!windowCurrent || s >= (timeToMinutes(windowCurrent.time) || 0)) windowCurrent = item;
+    } else {
+      states[item.id] = "started";
+      if (!startedCurrent || s >= (timeToMinutes(startedCurrent.time) || 0)) startedCurrent = item;
+    }
+  });
+  const current = windowCurrent || startedCurrent;
+  items.forEach((item) => {
+    if (current && item.id === current.id) states[item.id] = "current";
+    else if (states[item.id] === "started") states[item.id] = "past";
+  });
+  const countable = items.filter((i) => !i.live);
+  const doneCount = countable.filter((i) => i.done).length;
+  return {
+    states,
+    current,
+    next,
+    doneCount,
+    total: countable.length,
+    complete: !current && !next && items.length > 0,
+    nowMins,
+  };
+}
+/*__PURE_DAY_LOGIC_END__*/
+
 /* ---------- TODAY ---------- */
+let tlEntrancePlayed = false; // entrance animation plays on first render only
+
 function renderToday() {
   const now = new Date();
   document.getElementById("headerDate").textContent = "Hi Sean · " + prettyDate(now);
@@ -342,6 +421,7 @@ function renderToday() {
   // Deduped by ESPN event id, so re-fetches/re-renders can't double up.
   const tl = document.getElementById("timeline");
   tl.innerHTML = "";
+  tl.classList.toggle("anim-in", !tlEntrancePlayed); // entrance sweep on first render only
   const baseItems = timelineFor(todayKey());
   const seenIds = new Set(baseItems.map((i) => i.id));
   const gameItems = liveGames.games
@@ -352,11 +432,32 @@ function renderToday() {
       type: "game", done: false, live: true,
     }));
   const tlItems = baseItems.concat(gameItems).sort((a, b) => a.time.localeCompare(b.time));
-  tlItems.forEach((item) => {
-    const row = el("div", "tl-item type-" + item.type + (item.done ? " is-done" : ""));
+
+  // Now-awareness: where are we in the day right now?
+  const day = dayStateFor(tlItems, now);
+  const clock = document.getElementById("tlClock");
+  if (clock) clock.textContent = fmtClock(now.getTime());
+  renderDayStrip(day);
+
+  tlItems.forEach((item, idx) => {
+    const itemState = day.states[item.id] || "upcoming";
+    const row = el("div", "tl-item type-" + item.type + " state-" + itemState + (item.done ? " is-done" : ""));
+    if (!tlEntrancePlayed) row.style.animationDelay = Math.min(idx * 45, 400) + "ms";
+    // Glowing node on the journey rail, colored by type (via CSS var).
+    row.appendChild(el("span", "tl-node"));
     const body = el("div", "tl-body");
-    const when = item.end ? fmtTime(item.time) + " – " + fmtTime(item.end) : fmtTime(item.time);
-    body.appendChild(el("div", "tl-time", when));
+    const meta = el("div", "tl-meta");
+    let when = item.end ? fmtTime(item.time) + " – " + fmtTime(item.end) : fmtTime(item.time);
+    const dur = item.end ? fmtDuration(item.time, item.end) : "";
+    if (dur) when += " · " + dur;
+    meta.appendChild(el("span", "tl-time", when));
+    if (itemState === "current") {
+      const chip = el("span", "now-chip");
+      chip.appendChild(el("span", "now-dot"));
+      chip.appendChild(document.createTextNode("NOW"));
+      meta.appendChild(chip);
+    }
+    body.appendChild(meta);
     // The Tonight row mirrors the Life tab's tonight plan.
     const title = item.type === "tonight" && state.life.tonightPlan
       ? "Tonight — " + state.life.tonightPlan : item.title;
@@ -388,6 +489,7 @@ function renderToday() {
     }
     tl.appendChild(row);
   });
+  tlEntrancePlayed = true;
 
   // Games today: live ESPN games first, then Sean's manual entries
   // (manual entries still add / check / edit / delete exactly as before).
@@ -415,6 +517,48 @@ function renderToday() {
   // Tonight (from Life)
   document.getElementById("tonightPlan").textContent =
     state.life.tonightPlan || "Nothing planned yet — set tonight's plan in the Life tab.";
+}
+
+// The sleek summary strip above the journey rail: Now / Next with a
+// humanized countdown, plus the day's check-off progress.
+function renderDayStrip(day) {
+  const strip = document.getElementById("dayStrip");
+  if (!strip) return;
+  strip.innerHTML = "";
+  const nowLine = el("div", "ds-line ds-now");
+  const nextLine = el("div", "ds-line ds-next");
+  if (day.current) {
+    let txt = "Now · " + day.current.title;
+    if (day.current.end) txt += " — until " + fmtTime(day.current.end);
+    nowLine.appendChild(el("span", "ds-dot"));
+    nowLine.appendChild(el("span", "ds-text", txt));
+  } else if (day.complete) {
+    nowLine.appendChild(el("span", "ds-text", "Day complete — everything's wrapped up. Nice work, Sean."));
+  } else if (day.next) {
+    nowLine.appendChild(el("span", "ds-text", "Your day starts with " + day.next.title + " at " + fmtTime(day.next.time) + "."));
+  } else {
+    nowLine.appendChild(el("span", "ds-text", "Nothing on the timeline yet today."));
+  }
+  strip.appendChild(nowLine);
+  if (day.next) {
+    const s = timeToMinutes(day.next.time);
+    const cd = s === null ? "" : " (" + humanizeCountdown(s - day.nowMins) + ")";
+    nextLine.appendChild(el("span", "ds-text",
+      "Next · " + day.next.title + " at " + fmtTime(day.next.time) + cd));
+    strip.appendChild(nextLine);
+  } else if (day.current) {
+    nextLine.appendChild(el("span", "ds-text", "That's the last one today — wind-down time after this."));
+    strip.appendChild(nextLine);
+  }
+  const pct = day.total ? Math.round((day.doneCount / day.total) * 100) : 0;
+  const prog = el("div", "ds-progress");
+  const bar = el("div", "ds-bar");
+  const fill = el("span", "ds-fill");
+  fill.style.width = pct + "%";
+  bar.appendChild(fill);
+  prog.appendChild(bar);
+  prog.appendChild(el("span", "ds-count", day.doneCount + " of " + day.total + " done · " + pct + "%"));
+  strip.appendChild(prog);
 }
 
 function editTimelineItem(item) {
@@ -678,5 +822,26 @@ document.getElementById("appRefresh").addEventListener("click", async (e) => {
   }, 600);
 });
 
+// Keep the now/next/progress state fresh: re-render the Today tab
+// every minute. Guarded so the interval never stacks, and a tick is
+// skipped while Sean is typing in a Today-tab form (don't steal focus).
+let todayTick = null;
+function startTodayClock() {
+  if (todayTick) return;
+  todayTick = setInterval(() => {
+    const page = document.getElementById("page-today");
+    if (!page || page.hidden) return;
+    const clock = document.getElementById("tlClock");
+    if (clock) clock.textContent = fmtClock(Date.now());
+    const active = document.activeElement;
+    const typing = active && page.contains(active)
+      && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT")
+      && active.type !== "checkbox";
+    if (typing) return;
+    renderToday();
+  }, 60 * 1000);
+}
+
 renderAll();
 refreshLiveGames(true);
+startTodayClock();
