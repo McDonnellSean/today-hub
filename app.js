@@ -625,5 +625,26 @@ document.getElementById("hayleyAdd").addEventListener("click", () => { state.mon
 document.getElementById("italyAdd").addEventListener("click", () => { state.money.italyTotal += 50; save(); renderMoney(); });
 document.getElementById("gamesRefresh").addEventListener("click", () => refreshLiveGames(true));
 
+// Header refresh button (top corner): check for a new app version,
+// refresh the live games, then reload so the newest shell shows.
+// If a new service worker takes over, the controllerchange handler
+// in index.html reloads first and this timer becomes a no-op.
+document.getElementById("appRefresh").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  btn.classList.add("spinning");
+  try {
+    if ("serviceWorker" in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) await reg.update();
+    }
+  } catch (err) { /* offline etc. — reload anyway */ }
+  refreshLiveGames(true);
+  setTimeout(() => {
+    if (window.__thReloading) return;
+    window.__thReloading = true;
+    window.location.reload();
+  }, 600);
+});
+
 renderAll();
 refreshLiveGames(true);

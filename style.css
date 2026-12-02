@@ -19,7 +19,15 @@ body {
   max-width: 640px;
   margin: 0 auto;
 }
-.app-header { padding: 20px 0 6px; }
+.app-header { padding: 20px 0 6px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.app-refresh-btn {
+  flex: 0 0 auto; width: 40px; height: 40px; margin-top: 4px;
+  border-radius: 999px; border: 1px solid var(--card-border);
+  background: var(--card); color: var(--text); font-size: 20px; line-height: 1;
+  cursor: pointer;
+}
+.app-refresh-btn:active { transform: scale(.94); }
+.app-refresh-btn.spinning { opacity: .55; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-icon { width: 48px; height: 48px; border-radius: 12px; }
 h1 { font-size: 26px; letter-spacing: .2px; }
