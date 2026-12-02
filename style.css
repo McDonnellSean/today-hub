@@ -686,3 +686,58 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: linear-gradient(135deg, #2563eb, #7c5cf6); color: #fff; border: none;
   box-shadow: 0 8px 16px -8px rgba(37, 99, 235, .6);
 }
+
+/* ===== v26: Sleep Score preview in Health (sample data) =====
+   Compact score card in the command center's full-strength layered
+   gradient; tap expands the full breakdown in place. */
+.sleep-score-card {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; text-align: left; cursor: pointer; font: inherit; color: var(--text);
+  border: 1px solid var(--card-border); border-radius: 16px; padding: 14px 16px;
+  margin-bottom: 12px;
+  background:
+    radial-gradient(220px 90px at 88% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+  box-shadow: 0 10px 24px -18px rgba(20,26,43,.35);
+}
+.sleep-score-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.sleep-ring {
+  --p: 0; flex: none; width: 62px; height: 62px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: conic-gradient(from -90deg, var(--score-c, #22b573) calc(var(--p) * 1%), #e7ecf5 calc(var(--p) * 1%));
+}
+.sleep-ring-in {
+  width: 48px; height: 48px; border-radius: 50%; background: #fff;
+  display: grid; place-items: center;
+}
+.sleep-ring-in b { font-size: 20px; font-weight: 800; line-height: 1; }
+.sleep-score-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sleep-score-label { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--muted, #6b7280); }
+.sleep-score-sub { font-size: 14px; font-weight: 600; }
+.sleep-sample-pill {
+  align-self: flex-start; font-size: 10px; font-weight: 800; letter-spacing: .08em;
+  color: #7c2d12; background: linear-gradient(135deg, #fde68a, #fcd34d);
+  border-radius: 999px; padding: 3px 8px;
+}
+.sleep-detail { margin: 2px 0 14px; }
+.stage-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #eef1f6; }
+.stage-seg { display: block; height: 100%; }
+.stage-seg.st-deep { background: #4338ca; }
+.stage-seg.st-rem { background: #8b5cf6; }
+.stage-seg.st-core { background: #3b82f6; }
+.stage-seg.st-awake { background: #f5a623; }
+.stage-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 2px 12px; font-size: 12.5px; font-weight: 600; }
+.stage-key { display: inline-flex; align-items: center; gap: 6px; }
+.stage-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.stage-dot.st-deep { background: #4338ca; }
+.stage-dot.st-rem { background: #8b5cf6; }
+.stage-dot.st-core { background: #3b82f6; }
+.stage-dot.st-awake { background: #f5a623; }
+.sleep-rows { border-top: 1px solid #edf0f5; }
+.sleep-row {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 9px 2px; border-bottom: 1px solid #edf0f5; font-size: 14.5px;
+}
+.sleep-row-k { color: var(--muted, #6b7280); font-weight: 600; }
+.sleep-row-v { font-weight: 700; }

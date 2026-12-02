@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Today Hub">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <header class="app-header">
@@ -142,8 +142,9 @@
       </form>
     </div>
 
-    <div class="card">
+    <div class="card" id="sleepCard">
       <h3>Sleep</h3>
+      <div id="sleepPreview"></div>
       <p class="big-line">Usual: ~12:30am – 8:00am</p>
       <ul class="plain-list" id="sleepLog"></ul>
       <form class="stack-form" id="sleepForm">
@@ -239,7 +240,7 @@
   </div>
 </div>
 
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
