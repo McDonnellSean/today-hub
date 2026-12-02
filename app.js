@@ -438,6 +438,7 @@ function renderToday() {
   const clock = document.getElementById("tlClock");
   if (clock) clock.textContent = fmtClock(now.getTime());
   renderDayStrip(day);
+  renderTodayHero(day, tlItems);
 
   tlItems.forEach((item, idx) => {
     const itemState = day.states[item.id] || "upcoming";
@@ -521,6 +522,48 @@ function renderToday() {
 
 // The sleek summary strip above the journey rail: Now / Next with a
 // humanized countdown, plus the day's check-off progress.
+
+/* v7 Today hero (Today tab only): command-center ring + stats.
+   Reuses the day state already computed for the Hour-by-Hour strip. */
+function renderTodayHero(day, tlItems) {
+  const hero = document.getElementById("todayHero");
+  if (!hero || !day) return;
+  hero.innerHTML = "";
+  const pct = day.total ? Math.round((day.doneCount / day.total) * 100) : 0;
+  const ring = el("div", "hero-ring");
+  ring.style.setProperty("--p", pct);
+  const ringInner = el("div");
+  ringInner.appendChild(el("b", "", pct + "%"));
+  ringInner.appendChild(el("small", "", "OF TODAY"));
+  ring.appendChild(ringInner);
+  hero.appendChild(ring);
+  const main = el("div", "hero-main");
+  main.appendChild(el("div", "hero-kicker", day.complete ? "Day complete" : "Today · Command center"));
+  if (day.current) {
+    main.appendChild(el("div", "hero-now", "Now · " + day.current.title));
+    main.appendChild(el("div", "hero-next", day.next ? "Next · " + day.next.title + " at " + fmtTime(day.next.time) : "Last block of the day — wind-down after this."));
+  } else if (day.complete) {
+    main.appendChild(el("div", "hero-now", "Everything wrapped up"));
+    main.appendChild(el("div", "hero-next", "Nice work, Sean."));
+  } else if (day.next) {
+    main.appendChild(el("div", "hero-now", "Up first · " + day.next.title));
+    main.appendChild(el("div", "hero-next", "Starts at " + fmtTime(day.next.time)));
+  } else {
+    main.appendChild(el("div", "hero-now", "A clear day ahead"));
+  }
+  const meals = tlItems.filter((i) => i.type === "meal");
+  const mealsDone = meals.filter((i) => i.done).length;
+  const chips = el("div", "hero-chips");
+  const chip = (cls, label, val) => { const c = el("span", "hero-chip " + cls); c.appendChild(el("b", "", val)); c.appendChild(document.createTextNode(" " + label)); return c; };
+  chips.appendChild(chip("chip-done", "done", day.doneCount + "/" + day.total));
+  chips.appendChild(chip("chip-meal", "meals", mealsDone + "/" + meals.length));
+  chips.appendChild(chip("chip-game", liveGames.games.length === 1 ? "game today" : "games today", String(liveGames.games.length)));
+  const openRem = state.reminders.filter((r) => !r.done).length;
+  chips.appendChild(chip("", openRem === 1 ? "reminder open" : "reminders open", String(openRem)));
+  main.appendChild(chips);
+  hero.appendChild(main);
+}
+
 function renderDayStrip(day) {
   const strip = document.getElementById("dayStrip");
   if (!strip) return;
