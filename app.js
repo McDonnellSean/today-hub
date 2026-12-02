@@ -1435,22 +1435,26 @@ async function inboxSetup() {
   checkInbox();
 }
 function renderInboxBox(showKey) {
-  const status = document.getElementById("inboxStatus");
-  if (!status) return;
+  // v43: no status text, no public-key button — once the inbox is set
+  // up the whole box stays hidden and reminders just arrive. The box
+  // only appears when there's no key yet (setup button), and in the
+  // moment right after setup (so the key can be copied and sent).
+  const box = document.getElementById("inboxBox");
+  if (!box) return;
   const hasKey = !!localStorage.getItem(INBOX_PRIV_KEY);
   const setupBtn = document.getElementById("inboxSetupBtn");
-  const showBtn = document.getElementById("inboxShowKeyBtn");
   const keyWrap = document.getElementById("inboxKeyWrap");
   const pubTa = document.getElementById("inboxPubKey");
   if (!hasKey) {
-    status.textContent = "Reminder inbox: not set up — Milo can't add reminders yet.";
-    setupBtn.hidden = false; showBtn.hidden = true; keyWrap.hidden = true;
+    box.hidden = false; setupBtn.hidden = false; keyWrap.hidden = true;
     return;
   }
-  status.textContent = "Reminder inbox: on — reminders Milo adds appear here automatically.";
-  setupBtn.hidden = true; showBtn.hidden = false;
-  if (pubTa && !pubTa.value) { try { pubTa.value = localStorage.getItem(INBOX_PUB_KEY) || ""; } catch (e) {} }
-  if (showKey) keyWrap.hidden = false;
+  if (showKey) {
+    box.hidden = false; setupBtn.hidden = true; keyWrap.hidden = false;
+    if (pubTa && !pubTa.value) { try { pubTa.value = localStorage.getItem(INBOX_PUB_KEY) || ""; } catch (e) {} }
+    return;
+  }
+  box.hidden = true;
 }
 async function checkInbox() {
   if (inboxBusy) return;
@@ -1491,10 +1495,6 @@ async function checkInbox() {
   inboxBusy = false;
 }
 document.getElementById("inboxSetupBtn").addEventListener("click", () => { inboxSetup().catch(() => {}); });
-document.getElementById("inboxShowKeyBtn").addEventListener("click", () => {
-  const wrap = document.getElementById("inboxKeyWrap");
-  wrap.hidden = !wrap.hidden;
-});
 document.getElementById("inboxCopyBtn").addEventListener("click", async (e) => {
   const ta = document.getElementById("inboxPubKey");
   try { await navigator.clipboard.writeText(ta.value); }
