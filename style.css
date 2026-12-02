@@ -490,3 +490,14 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 .sys-card.sys-connection .sys-fill { background: linear-gradient(90deg, #ff5a5f, #8b5cf6); }
 .sys-pct { font-size: 11px; font-weight: 800; color: #2456a6; }
 @media (prefers-reduced-motion: reduce) { .hero-expanded { animation: none; } }
+
+/* ===== v12: Big ring centering fix (Today only) =====
+   The expanded ring inherited margin-top:-14px on its label from the
+   original small ring, which pulled "DAY SCORE" up into the number.
+   Give the big ring a proper centered column instead. */
+#page-today .big-ring > div {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; position: relative; z-index: 1; line-height: 1; text-align: center;
+}
+#page-today .big-ring b { font-size: 25px; line-height: 1; display: block; }
+#page-today .big-ring small { margin-top: 0; font-size: 8.5px; line-height: 1.1; display: block; }
