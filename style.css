@@ -509,3 +509,11 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 
 /* ===== v14: Hide the mini ring while expanded (Today only) ===== */
 #page-today .systems-hero.is-open .mini-ring { display: none; }
+
+/* ===== v16: Today cards match the command center gradient (Today only) =====
+   Sean likes the hero's full-card wash, so every Today card gets the same
+   gradient background and the old 3px top strip goes away. */
+#page-today .today-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-today .today-card::before { display: none; }
