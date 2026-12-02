@@ -513,18 +513,16 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   padding: 9px 11px; cursor: pointer; font: inherit; text-align: left; position: relative; overflow: hidden;
   display: flex; flex-direction: column; gap: 2px;
 }
+/* v29: all system cards share ONE accent colour (the left edge) —
+   no more per-system colours. */
 .sys-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--blue); }
-.sys-card.sys-nutrition::before { background: var(--amber); } .sys-card.sys-movement::before { background: var(--orange); }
-.sys-card.sys-recovery::before { background: var(--violet); } .sys-card.sys-connection::before { background: var(--coral); }
 .sys-card.sys-connection { grid-column: span 2; }
 .sys-label { font-size: 10px; font-weight: 800; letter-spacing: .13em; color: var(--muted); }
 .sys-val { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sys-bar { height: 5px; border-radius: 999px; background: #e9edf5; overflow: hidden; margin-top: 4px; }
-.sys-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width .6s ease; }
-.sys-card.sys-nutrition .sys-fill { background: linear-gradient(90deg, #f5a623, #22b573); }
-.sys-card.sys-movement .sys-fill { background: linear-gradient(90deg, #f97316, #ff5a5f); }
-.sys-card.sys-recovery .sys-fill { background: linear-gradient(90deg, #8b5cf6, #3b82f6); }
-.sys-card.sys-connection .sys-fill { background: linear-gradient(90deg, #ff5a5f, #8b5cf6); }
+/* v29: the fill colour is set inline from scoreColor(pct) in app.js —
+   the same red -> yellow -> green scale as the rings. */
+.sys-fill { display: block; height: 100%; border-radius: 999px; background: var(--blue); transition: width .6s ease; }
 .sys-pct { font-size: 11px; font-weight: 800; color: #2456a6; }
 @media (prefers-reduced-motion: reduce) { .hero-expanded { animation: none; } }
 
