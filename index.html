@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today Hub — Sean's day in one place</title>
+<meta name="description" content="Sean's daily hub: hour-by-hour today view, week, coaching, health, money and life.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0f19">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Today Hub">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" class="brand-icon">
+    <div>
+      <h1>Today Hub</h1>
+      <p class="tagline" id="headerDate">Sean's day</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ TODAY ============ -->
+  <section class="tab-page" id="page-today">
+    <h2 id="todayHeading">Today</h2>
+
+    <div class="card" id="remindersCard">
+      <h3>Top reminders</h3>
+      <ul class="check-list" id="remindersList"></ul>
+      <form class="add-row" id="reminderForm">
+        <input type="text" id="reminderInput" placeholder="Add a reminder…" autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+    </div>
+
+    <h3 class="section-label">Hour by hour</h3>
+    <div id="timeline" class="timeline"></div>
+
+    <div class="card" id="gamesCard">
+      <h3>Games today</h3>
+      <ul class="check-list" id="gamesList"></ul>
+      <p class="muted-note">Lakers · Arsenal · Real Madrid. Seeded by hand for now — tap an entry to edit, or add one below.</p>
+      <form class="add-row" id="gameForm">
+        <input type="text" id="gameInput" placeholder="e.g. Lakers vs Celtics — 7:30pm" autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+    </div>
+
+    <div class="card tonight-card">
+      <h3>Tonight</h3>
+      <p id="tonightPlan" class="tonight-plan"></p>
+      <p class="muted-note">Pulled from your Life tab — change it there and it updates here.</p>
+    </div>
+
+    <details class="card">
+      <summary>Add to today's timeline</summary>
+      <form id="timelineAddForm" class="stack-form">
+        <label>Time <input type="time" id="tlTime" required></label>
+        <label>End (optional) <input type="time" id="tlEnd"></label>
+        <label>Title <input type="text" id="tlTitle" placeholder="What's happening?" required></label>
+        <label>Detail (optional) <input type="text" id="tlDetail" placeholder="Where / notes"></label>
+        <button type="submit" class="primary-btn">Add item</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- ============ WEEK ============ -->
+  <section class="tab-page" id="page-week" hidden>
+    <h2>This week</h2>
+    <div id="weekList"></div>
+    <div class="card">
+      <h3>Upcoming deadlines &amp; events</h3>
+      <ul class="plain-list" id="weekEvents"></ul>
+    </div>
+  </section>
+
+  <!-- ============ COACHING ============ -->
+  <section class="tab-page" id="page-coaching" hidden>
+    <h2>Coaching — Beach FC BU09</h2>
+
+    <div class="card">
+      <h3>Next practice</h3>
+      <p class="muted-note" id="nextPracticeWhen">Mon / Wed · 5:30–7:00pm</p>
+      <label class="field-label" for="themeSelect">Session theme</label>
+      <select id="themeSelect"></select>
+      <label class="field-label" for="planNote">Practice plan notes</label>
+      <textarea id="planNote" rows="4" placeholder="Warm-up, drills in order, scrimmage finish…"></textarea>
+      <p class="muted-note">Theme and notes save automatically on this device.</p>
+    </div>
+
+    <div class="card">
+      <h3>Upcoming events</h3>
+      <ul class="plain-list" id="coachingEvents"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Drill collections</h3>
+      <div class="chip-grid" id="drillCollections"></div>
+      <p class="muted-note">Your Instagram saved collections — tap a card in a future version to jump straight to the reels.</p>
+    </div>
+  </section>
+
+  <!-- ============ HEALTH ============ -->
+  <section class="tab-page" id="page-health" hidden>
+    <h2>Health</h2>
+
+    <div class="card">
+      <h3>Today's meals <span class="pill" id="mealCount"></span></h3>
+      <ul class="check-list" id="healthMeals"></ul>
+      <p class="muted-note">Same check-offs as the Today timeline — tick a meal in either place.</p>
+    </div>
+
+    <div class="card">
+      <h3>Today's workout</h3>
+      <p id="workoutToday" class="big-line"></p>
+      <label class="field-label" for="workoutNote">Workout notes</label>
+      <input type="text" id="workoutNote" placeholder="e.g. Felt strong, added 5 lbs">
+    </div>
+
+    <div class="card">
+      <h3>Running / sprint progress</h3>
+      <ul class="plain-list" id="runLog"></ul>
+      <form class="stack-form" id="runForm">
+        <label>Date <input type="date" id="runDate"></label>
+        <label>Session <input type="text" id="runDetail" placeholder="e.g. 2 miles easy · 6 × 100m sprints" required></label>
+        <button type="submit" class="primary-btn">Log run</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Sleep</h3>
+      <p class="big-line">Usual: ~12:30am – 8:00am</p>
+      <ul class="plain-list" id="sleepLog"></ul>
+      <form class="stack-form" id="sleepForm">
+        <label>Last night <input type="text" id="sleepDetail" placeholder="e.g. 12:45am – 7:50am, felt rested" required></label>
+        <button type="submit" class="primary-btn">Log sleep</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ MONEY ============ -->
+  <section class="tab-page" id="page-money" hidden>
+    <h2>Money</h2>
+    <p class="muted-note">Planned only — your own numbers, stored on this device. No bank data.</p>
+
+    <div class="card stack-form">
+      <h3>This pay period</h3>
+      <label>Pay period <input type="text" id="moneyPeriod" placeholder="e.g. Dec 1 – Dec 14"></label>
+      <label>Planned income ($) <input type="number" id="moneyIncome" inputmode="decimal" min="0" step="1"></label>
+      <label>Next payday <input type="text" id="moneyPayday" placeholder="e.g. Fri Dec 12"></label>
+      <label>Bi-weekly budget tab status <input type="text" id="moneyBudgetStatus" placeholder="e.g. Tab built / waiting on net pay"></label>
+    </div>
+
+    <div class="card">
+      <h3>Sinking funds</h3>
+      <div class="fund-row">
+        <div><b>Hayley visit fund</b><br><span class="muted-note">$50 per pay period</span></div>
+        <div class="fund-total" id="hayleyTotal">$0</div>
+        <button class="small-btn" id="hayleyAdd">+ $50</button>
+      </div>
+      <div class="fund-row">
+        <div><b>Italy trip fund</b><br><span class="muted-note">$50 per pay period · early Q1 2027</span></div>
+        <div class="fund-total" id="italyTotal">$0</div>
+        <button class="small-btn" id="italyAdd">+ $50</button>
+      </div>
+      <p class="muted-note">Tap +$50 on payday when the transfer is planned. Totals save on this device.</p>
+    </div>
+  </section>
+
+  <!-- ============ LIFE ============ -->
+  <section class="tab-page" id="page-life" hidden>
+    <h2>Life</h2>
+
+    <div class="card">
+      <h3>Tonight's plan</h3>
+      <input type="text" id="lifeTonight" placeholder="e.g. Dinner + walk with Hayley">
+      <p class="muted-note">This is what shows up in Today's “Tonight” section.</p>
+    </div>
+
+    <div class="card">
+      <h3>Date ideas &amp; plans with Hayley</h3>
+      <ul class="check-list" id="dateIdeas"></ul>
+      <form class="add-row" id="dateForm">
+        <input type="text" id="dateInput" placeholder="Add a date idea…" autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Evening wind-down</h3>
+      <ul class="check-list" id="windDown"></ul>
+      <form class="add-row" id="windForm">
+        <input type="text" id="windInput" placeholder="Add a wind-down idea…" autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+      <p class="muted-note">Music lives in Spotify — your recent listening is the best picture of your taste.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Today Hub · your data stays on this device (localStorage).</p>
+</footer>
+
+<!-- Bottom tab bar: 6 tabs -->
+<nav class="tab-bar" aria-label="Today Hub tabs">
+  <button data-tab="today" class="tab-btn is-active">Today</button>
+  <button data-tab="week" class="tab-btn">Week</button>
+  <button data-tab="coaching" class="tab-btn">Coaching</button>
+  <button data-tab="health" class="tab-btn">Health</button>
+  <button data-tab="money" class="tab-btn">Money</button>
+  <button data-tab="life" class="tab-btn">Life</button>
+</nav>
+
+<script src="app.js?v=1"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+</script>
+</body>
+</html>
