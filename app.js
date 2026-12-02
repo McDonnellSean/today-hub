@@ -193,6 +193,7 @@ const SEEDED_EVENTS = [
 function defaultState() {
   return {
     timelines: {}, // dateKey -> [ {id,time,end,title,detail,type,done} ]
+    inboxSeen: [], // v42: inbox item ids already merged (or undecryptable) — a reminder deleted in-app must never resurrect from the inbox file
     reminders: [
       { id: uid(), text: "Reply to anyone I've read but not answered", done: false },
     ],
@@ -1389,6 +1390,121 @@ function setRemindersOpen(open) {
 }
 document.getElementById("remindersToggle").addEventListener("click", () => setRemindersOpen(!remindersOpen));
 
+/* v42: encrypted reminder inbox. Milo publishes reminders Sean asks
+   for in chat to inbox.json in the (public) repo — but each one is
+   sealed with a public key whose private half exists ONLY on this
+   phone (generated in Setup below, kept in localStorage, never sent
+   anywhere). Anyone reading the repo sees ciphertext. The app polls
+   inbox.json on open, every ~45s while open, and whenever Sean comes
+   back to it; new items are decrypted here and merged into Top
+   reminders. Ids are remembered in state.inboxSeen, so a reminder
+   Sean deletes in the app never resurrects. Crypto: per-item random
+   AES-256-GCM key, wrapped with RSA-OAEP (SHA-256) to the phone's
+   public key. */
+const INBOX_PRIV_KEY = "todayHub.inboxPrivJwk";
+const INBOX_PUB_KEY = "todayHub.inboxPubJwk";
+let inboxPrivKey = null;
+let inboxBusy = false;
+
+function b64ToBuf(b64) {
+  const bin = atob(b64);
+  const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  return buf.buffer;
+}
+async function inboxLoadKey() {
+  if (inboxPrivKey) return inboxPrivKey;
+  try {
+    const raw = localStorage.getItem(INBOX_PRIV_KEY);
+    if (!raw) return null;
+    inboxPrivKey = await crypto.subtle.importKey("jwk", JSON.parse(raw),
+      { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+    return inboxPrivKey;
+  } catch (e) { return null; }
+}
+async function inboxSetup() {
+  const pair = await crypto.subtle.generateKey(
+    { name: "RSA-OAEP", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+    true, ["encrypt", "decrypt"]);
+  const privJwk = await crypto.subtle.exportKey("jwk", pair.privateKey);
+  const pubJwk = await crypto.subtle.exportKey("jwk", pair.publicKey);
+  localStorage.setItem(INBOX_PRIV_KEY, JSON.stringify(privJwk));
+  localStorage.setItem(INBOX_PUB_KEY, JSON.stringify(pubJwk));
+  inboxPrivKey = pair.privateKey;
+  renderInboxBox(true);
+  checkInbox();
+}
+function renderInboxBox(showKey) {
+  const status = document.getElementById("inboxStatus");
+  if (!status) return;
+  const hasKey = !!localStorage.getItem(INBOX_PRIV_KEY);
+  const setupBtn = document.getElementById("inboxSetupBtn");
+  const showBtn = document.getElementById("inboxShowKeyBtn");
+  const keyWrap = document.getElementById("inboxKeyWrap");
+  const pubTa = document.getElementById("inboxPubKey");
+  if (!hasKey) {
+    status.textContent = "Reminder inbox: not set up — Milo can't add reminders yet.";
+    setupBtn.hidden = false; showBtn.hidden = true; keyWrap.hidden = true;
+    return;
+  }
+  status.textContent = "Reminder inbox: on — reminders Milo adds appear here automatically.";
+  setupBtn.hidden = true; showBtn.hidden = false;
+  if (pubTa && !pubTa.value) { try { pubTa.value = localStorage.getItem(INBOX_PUB_KEY) || ""; } catch (e) {} }
+  if (showKey) keyWrap.hidden = false;
+}
+async function checkInbox() {
+  if (inboxBusy) return;
+  inboxBusy = true;
+  try {
+    const res = await fetch("inbox.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const items = (data && data.items) || [];
+    if (!items.length) return;
+    const seen = new Set(state.inboxSeen || []);
+    const fresh = items.filter((it) => it && it.id && !seen.has(it.id)
+      && !state.reminders.some((r) => r.id === it.id));
+    if (!fresh.length) return;
+    const priv = await inboxLoadKey();
+    if (!priv) return; // not set up yet — leave items unseen so they merge after setup
+    let merged = 0, touched = false;
+    for (const it of fresh) {
+      try {
+        const aesRaw = await crypto.subtle.decrypt({ name: "RSA-OAEP" }, priv, b64ToBuf(it.ek));
+        const aesKey = await crypto.subtle.importKey("raw", aesRaw, { name: "AES-GCM" }, false, ["decrypt"]);
+        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(b64ToBuf(it.iv)) }, aesKey, b64ToBuf(it.ct));
+        const text = new TextDecoder().decode(plain).trim();
+        if (text) { state.reminders.push({ id: it.id, text, done: false }); merged++; }
+      } catch (e) { /* sealed for a different key or corrupted — mark seen below so it isn't retried forever */ }
+      seen.add(it.id); touched = true;
+    }
+    if (touched) {
+      state.inboxSeen = Array.from(seen).slice(-500);
+      save();
+      if (merged) {
+        const active = document.activeElement;
+        const typing = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA") && active.type !== "checkbox";
+        if (!typing) renderToday();
+      }
+    }
+  } catch (e) { /* offline / no inbox yet — try again next poll */ }
+  inboxBusy = false;
+}
+document.getElementById("inboxSetupBtn").addEventListener("click", () => { inboxSetup().catch(() => {}); });
+document.getElementById("inboxShowKeyBtn").addEventListener("click", () => {
+  const wrap = document.getElementById("inboxKeyWrap");
+  wrap.hidden = !wrap.hidden;
+});
+document.getElementById("inboxCopyBtn").addEventListener("click", async (e) => {
+  const ta = document.getElementById("inboxPubKey");
+  try { await navigator.clipboard.writeText(ta.value); }
+  catch (err) { ta.select(); document.execCommand("copy"); }
+  const btn = e.currentTarget;
+  const old = btn.textContent;
+  btn.textContent = "Copied ✓";
+  setTimeout(() => { btn.textContent = old; }, 1600);
+});
+
 /* v41: once-a-day welcome. The first open of each day shows a
    full-screen script greeting ("Good morning, Sean", Apple-style),
    then it fades on its own; a tap dismisses it sooner. The date is
@@ -1421,6 +1537,11 @@ function maybeShowGreeting() {
 
 renderAll();
 maybeShowGreeting();
+renderInboxBox(false);
+checkInbox();
+setInterval(checkInbox, 45000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkInbox(); });
+window.addEventListener("focus", checkInbox);
 refreshLiveGames(true);
 loadSleepData();
 startTodayClock();
