@@ -117,11 +117,9 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
    glassy type-tinted cards, and live now/next awareness. Light & clean. */
 .tl-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 8px; }
 .tl-head .tl-label { margin: 0; }
-.tl-clock {
-  font-size: 12.5px; font-weight: 800; letter-spacing: .04em; color: #2456a6;
-  background: #e3ecff; border-radius: 999px; padding: 3px 10px;
-  font-variant-numeric: tabular-nums; white-space: nowrap;
-}
+/* v35: the live-clock pill next to "Hour by hour" is gone (Sean's
+   request) — element, its per-minute update, and this styling removed.
+   The per-item time labels (.tl-time) stay. */
 
 /* Now / Next strip */
 .day-strip {
