@@ -507,23 +507,29 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .big-ring { width: 88px; height: 88px; flex: 0 0 auto; }
 #page-today .big-ring b { font-size: 25px; }
 #page-today .big-ring small { color: #2456a6; }
-.sys-grid { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* v30: systems are no longer boxed cards — Sean wanted a cleaner,
+   more futuristic minimal read-out. Each system is now a flat row
+   separated by a hairline: small-caps label + neutral % on the top
+   line, the value in plain dark text, and a hair-thin status bar
+   underneath. No side accent stripe, no coloured text — the ONLY
+   colour in a row is the status bar itself, on the rings'
+   red -> yellow -> green scale. */
+.sys-grid { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
 .sys-card {
-  background: rgba(255,255,255,.88); border: 1px solid var(--card-border); border-radius: 13px;
-  padding: 9px 11px; cursor: pointer; font: inherit; text-align: left; position: relative; overflow: hidden;
-  display: flex; flex-direction: column; gap: 2px;
+  background: transparent; border: none; border-bottom: 1px solid rgba(36, 56, 110, .09);
+  border-radius: 0; padding: 7px 2px 8px; cursor: pointer; font: inherit; text-align: left;
+  display: flex; flex-direction: column; gap: 1px; -webkit-tap-highlight-color: transparent;
 }
-/* v29: all system cards share ONE accent colour (the left edge) —
-   no more per-system colours. */
-.sys-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--blue); }
-.sys-card.sys-connection { grid-column: span 2; }
-.sys-label { font-size: 10px; font-weight: 800; letter-spacing: .13em; color: var(--muted); }
-.sys-val { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sys-bar { height: 5px; border-radius: 999px; background: #e9edf5; overflow: hidden; margin-top: 4px; }
-/* v29: the fill colour is set inline from scoreColor(pct) in app.js —
+.sys-card:last-child { border-bottom: none; }
+.sys-card:active { background: rgba(255, 255, 255, .45); }
+.sys-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sys-label { font-size: 10px; font-weight: 800; letter-spacing: .14em; color: var(--muted); }
+.sys-val { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sys-bar { height: 3px; border-radius: 999px; background: rgba(36, 56, 110, .08); overflow: hidden; margin-top: 5px; }
+/* The fill colour is set inline from scoreColor(pct) in app.js —
    the same red -> yellow -> green scale as the rings. */
 .sys-fill { display: block; height: 100%; border-radius: 999px; background: var(--blue); transition: width .6s ease; }
-.sys-pct { font-size: 11px; font-weight: 800; color: #2456a6; }
+.sys-pct { font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .hero-expanded { animation: none; } }
 
 /* ===== v27: Stacked Sleep Score ring above Day Score (Today only) =====
