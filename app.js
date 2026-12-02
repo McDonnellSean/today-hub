@@ -211,7 +211,18 @@ function defaultState() {
         { id: uid(), text: "Call Hayley to debrief the day", done: false },
       ],
     },
-    coaching: { theme: "Passing", planNote: "" },
+    coaching: {
+      theme: "Passing", planNote: "",
+      // v45: the 90-minute session as blocks (Sean's notes format —
+      // a duration, a drill, optional detail lines). Seeded with his
+      // "making runs / off the ball" session as the starter template.
+      blocks: [
+        { id: uid(), mins: 15, name: "Handball game", details: "" },
+        { id: uid(), mins: 20, name: "2v1 to 2 gates", details: "Diagonal run\nGive and go\nOverlap\nFree" },
+        { id: uid(), mins: 25, name: "3v2 to goal", details: "" },
+        { id: uid(), mins: 30, name: "Game", details: "Agility relay race" },
+      ],
+    },
     events: SEEDED_EVENTS.slice(),
     runLog: [],   // {id, date, detail}
     sleepLog: [], // {id, text}
@@ -1062,6 +1073,69 @@ function buildEventRow(e) {
 }
 
 /* ---------- COACHING ---------- */
+/* v45: session plan builder — the 90 minutes as blocks in Sean's
+   notes format (duration · drill · detail lines). The left column
+   shows each block's length and its clock range, counted from the
+   5:30pm practice start; the header tracks the running total
+   against 90. Tap a drill name to rename it (edit sheet). */
+let sessMins = 15;
+function fmtClock(totalMins) {
+  const h24 = Math.floor(totalMins / 60) % 24;
+  const m = totalMins % 60;
+  const ap = h24 >= 12 ? "pm" : "am";
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return h12 + ":" + String(m).padStart(2, "0") + ap;
+}
+function fmtRange(start, end) {
+  const e = fmtClock(end);
+  let s = fmtClock(start);
+  if (s.slice(-2) === e.slice(-2)) s = s.slice(0, -2);
+  return s + "–" + e;
+}
+function renderSessionBlocks() {
+  const wrap = document.getElementById("sessBlocks");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  const blocks = state.coaching.blocks || [];
+  let cursor = 17 * 60 + 30; // 5:30pm start
+  let total = 0;
+  blocks.forEach((b) => {
+    total += b.mins;
+    const row = el("div", "sess-block");
+    const when = el("span", "sess-when");
+    when.appendChild(el("span", "sess-mins", b.mins + " min"));
+    when.appendChild(el("span", "sess-range", fmtRange(cursor, cursor + b.mins)));
+    row.appendChild(when);
+    const main = el("span", "sess-main");
+    const nameEl = el("span", "sess-name", b.name);
+    nameEl.addEventListener("click", () => openTextEditor("Drill name", b.name, (v) => { b.name = v; save(); renderCoaching(); }));
+    main.appendChild(nameEl);
+    (b.details || "").split("\n").map((s) => s.trim()).filter(Boolean)
+      .forEach((line) => main.appendChild(el("span", "sess-detail", "— " + line)));
+    row.appendChild(main);
+    const del = el("button", "sess-del", "✕");
+    del.type = "button";
+    del.setAttribute("aria-label", "Remove block");
+    del.addEventListener("click", () => {
+      state.coaching.blocks = (state.coaching.blocks || []).filter((x) => x.id !== b.id);
+      save(); renderCoaching();
+    });
+    row.appendChild(del);
+    wrap.appendChild(row);
+    cursor += b.mins;
+  });
+  if (!blocks.length) wrap.appendChild(el("p", "muted-note", "No blocks yet — add your first drill below."));
+  const totalEl = document.getElementById("sessTotal");
+  const fill = document.getElementById("sessBarFill");
+  if (totalEl && fill) {
+    const left = 90 - total;
+    totalEl.textContent = total + " / 90 min" + (left > 0 ? " · " + left + " left" : left === 0 ? " · full session" : " · " + Math.abs(left) + " over");
+    totalEl.className = "sess-total" + (total === 90 ? " is-full" : total > 90 ? " is-over" : "");
+    fill.style.width = Math.min(100, (total / 90) * 100) + "%";
+    fill.className = total === 90 ? "is-full" : total > 90 ? "is-over" : "";
+  }
+}
+
 function renderCoaching() {
   const sel = document.getElementById("themeSelect");
   sel.innerHTML = "";
@@ -1072,6 +1146,7 @@ function renderCoaching() {
     sel.appendChild(opt);
   });
   document.getElementById("planNote").value = state.coaching.planNote || "";
+  renderSessionBlocks();
   const dow = new Date().getDay();
   document.getElementById("nextPracticeWhen").textContent =
     (dow === 1 || dow === 3) ? "Today · 5:30–7:00pm — practice day" : "Mon / Wed · 5:30–7:00pm";
@@ -1313,6 +1388,22 @@ document.getElementById("timelineAddForm").addEventListener("submit", (e) => {
 });
 
 document.getElementById("themeSelect").addEventListener("change", (e) => { state.coaching.theme = e.target.value; save(); });
+document.querySelectorAll("#sessDurs .sess-dur").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    sessMins = parseInt(btn.dataset.mins, 10) || 15;
+    document.querySelectorAll("#sessDurs .sess-dur").forEach((x) => x.classList.toggle("is-on", x === btn));
+  });
+});
+document.getElementById("sessForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("sessName").value.trim();
+  if (!name) return;
+  state.coaching.blocks = state.coaching.blocks || [];
+  state.coaching.blocks.push({ id: uid(), mins: sessMins, name, details: document.getElementById("sessDetails").value.trim() });
+  document.getElementById("sessName").value = "";
+  document.getElementById("sessDetails").value = "";
+  save(); renderCoaching();
+});
 document.getElementById("planNote").addEventListener("input", (e) => { state.coaching.planNote = e.target.value; save(); });
 document.getElementById("workoutNote").addEventListener("input", (e) => { state.workoutNote = e.target.value; save(); });
 document.getElementById("lifeTonight").addEventListener("input", (e) => { state.life.tonightPlan = e.target.value; save(); renderToday(); });

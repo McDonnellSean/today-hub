@@ -959,3 +959,32 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: rgba(255,255,255,.72); border: 1px solid rgba(36,56,110,.12);
   text-align: left; padding: 12px;
 }
+
+/* ===== v45: session plan builder (Coaching) ===== */
+#page-coaching .sess-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 16px 0 6px; }
+#page-coaching .sess-title { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+#page-coaching .sess-total { font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#page-coaching .sess-total.is-full { color: #15965c; }
+#page-coaching .sess-total.is-over { color: #e11d48; }
+#page-coaching .sess-bar { height: 5px; border-radius: 99px; background: rgba(36,56,110,.10); overflow: hidden; margin-bottom: 6px; }
+#page-coaching #sessBarFill { display: block; height: 100%; width: 0; border-radius: 99px; background: #2456a6; transition: width .3s ease; }
+#page-coaching #sessBarFill.is-full { background: #15965c; }
+#page-coaching #sessBarFill.is-over { background: #e11d48; }
+#page-coaching .sess-block { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid rgba(36,56,110,.09); }
+#page-coaching .sess-block:last-child { border-bottom: none; }
+#page-coaching .sess-when { flex: 0 0 88px; display: flex; flex-direction: column; gap: 0; }
+#page-coaching .sess-mins { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#page-coaching .sess-range { font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#page-coaching .sess-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#page-coaching .sess-name { font-size: 14.5px; font-weight: 650; line-height: 1.35; }
+#page-coaching .sess-detail { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+#page-coaching .sess-del { background: none; border: none; color: var(--muted); font-size: 13px; line-height: 1; padding: 3px 4px; cursor: pointer; opacity: .55; flex: 0 0 auto; }
+#page-coaching .sess-add { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+#page-coaching .sess-durs { display: flex; gap: 6px; }
+#page-coaching .sess-dur {
+  flex: 1; padding: 8px 0; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(36,56,110,.16); background: rgba(255,255,255,.7);
+  font-size: 14px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+#page-coaching .sess-dur.is-on { background: #2456a6; border-color: #2456a6; color: #fff; }
+#page-coaching .sess-add-btn { align-self: flex-start; }
