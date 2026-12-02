@@ -1,6 +1,6 @@
 // Today Hub service worker — caches the app shell so it opens instantly
 // and works offline. All user data lives in localStorage, not here.
-const CACHE = "today-hub-shell-v19";
+const CACHE = "today-hub-shell-v20";
 const SHELL = ["./", "./index.html", "./style.css?v=18", "./app.js?v=18", "./manifest.webmanifest", "./icons/icon.svg"];
 
 self.addEventListener("install", (event) => {
