@@ -546,6 +546,26 @@ function renderToday() {
    Nutrition / Movement / Focus / Recovery / Connection systems grid.
    Light, clean and wide to match the rest of the Today tab. */
 let heroOpen = false;
+
+/* v26: Sleep preview with SAMPLE data (Sean asked to see the design
+   before real Apple Health data flows). Compact Sleep Score by default;
+   tapping the score (in Health, or the Recovery card on Today) opens
+   the Health tab with the full breakdown expanded there. When the real
+   morning feed lands, replace DUMMY_SLEEP with the fetched values and
+   drop the sample flag. */
+const DUMMY_SLEEP = {
+  sample: true,
+  score: 86,
+  asleepMin: 444, inBedMin: 465,
+  bedTime: "12:18am", asleepTime: "12:38am", wakeTime: "8:03am",
+  efficiency: 95, awakenings: 3, awakeMin: 21,
+  deepMin: 72, remMin: 98, coreMin: 274,
+  restingHr: 54, avgHr: 61, hrvMs: 72,
+  respRate: 14.1, spo2: 98, wristTemp: "-0.2°",
+};
+let sleepOpen = false;
+function fmtDur(min) { return Math.floor(min / 60) + "h " + pad(min % 60) + "m"; }
+
 function gotoTab(name) {
   const b = document.querySelector('.tab-btn[data-tab="' + name + '"]');
   if (b) b.click();
@@ -594,8 +614,8 @@ function renderTodayHero(day, tlItems) {
       val: !move ? "Rest day" : move.done ? "Complete" : moveState === "current" ? "In session" : move.title.replace("Gym — ", "").replace("Coaching — ", "Coaching · "), tab: "health" },
     { key: "focus", label: "FOCUS", pct: !work ? 60 : work.done ? 100 : workState === "current" ? 55 : workState === "past" ? 35 : 10,
       val: !work ? "No desk block" : work.done ? "Complete" : workState === "current" ? "In session · Work" : "Work 8–5", tab: null },
-    { key: "recovery", label: "RECOVERY", pct: sleepLogged ? 100 : 65,
-      val: sleepLogged ? "Sleep logged" : "Usual 12:30–8:00", tab: "health" },
+    { key: "recovery", label: "RECOVERY", pct: DUMMY_SLEEP.score,
+      val: "Sleep Score " + DUMMY_SLEEP.score + (DUMMY_SLEEP.sample ? " · sample" : ""), tab: "health" },
     { key: "connection", label: "CONNECTION", pct: tonightSet ? 100 : 20,
       val: tonightSet ? "Tonight is set" : "Tonight not set", tab: "life" },
   ];
@@ -661,7 +681,18 @@ function renderTodayHero(day, tlItems) {
     barEl.appendChild(fill);
     card.appendChild(barEl);
     card.appendChild(el("span", "sys-pct", s.pct + "%"));
-    card.addEventListener("click", () => { if (s.tab) gotoTab(s.tab); else scrollToId("timeline"); });
+    card.addEventListener("click", () => {
+      if (s.key === "recovery") {
+        // v26: tapping Recovery/Sleep Score lands on Health with the
+        // full sleep breakdown already expanded.
+        sleepOpen = true;
+        gotoTab("health");
+        renderHealth();
+        const c = document.getElementById("sleepCard");
+        if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (s.tab) gotoTab(s.tab);
+      else scrollToId("timeline");
+    });
     grid.appendChild(card);
   });
   panel.appendChild(grid);
@@ -923,6 +954,89 @@ function renderCoaching() {
 }
 
 /* ---------- HEALTH ---------- */
+/* v26: compact Sleep Score card; tap toggles the full breakdown,
+   expanded in place here in the Health tab (no pop-up sheet). */
+function renderSleepPreview() {
+  const host = document.getElementById("sleepPreview");
+  if (!host) return;
+  const s = DUMMY_SLEEP;
+  host.innerHTML = "";
+
+  const card = el("button", "sleep-score-card");
+  card.type = "button";
+  card.setAttribute("aria-expanded", sleepOpen ? "true" : "false");
+  const left = el("span", "sleep-score-left");
+  const ring = el("span", "sleep-ring");
+  ring.style.setProperty("--p", s.score);
+  ring.style.setProperty("--score-c", scoreColor(s.score));
+  const rin = el("span", "sleep-ring-in");
+  rin.appendChild(el("b", "", String(s.score)));
+  ring.appendChild(rin);
+  left.appendChild(ring);
+  const txt = el("span", "sleep-score-txt");
+  txt.appendChild(el("span", "sleep-score-label", "SLEEP SCORE"));
+  txt.appendChild(el("span", "sleep-score-sub", fmtDur(s.asleepMin) + " asleep · " + s.bedTime + " – " + s.wakeTime));
+  if (s.sample) txt.appendChild(el("span", "sleep-sample-pill", "SAMPLE DATA"));
+  left.appendChild(txt);
+  card.appendChild(left);
+  card.appendChild(el("span", "hc-chev", sleepOpen ? "▾" : "▸"));
+  card.addEventListener("click", () => { sleepOpen = !sleepOpen; renderHealth(); });
+  host.appendChild(card);
+
+  const detail = el("div", "sleep-detail");
+  detail.hidden = !sleepOpen;
+  if (sleepOpen) {
+    // Stage bar, proportional to time in bed.
+    const bar = el("div", "stage-bar");
+    const seg = (min, cls, label) => {
+      const d = el("span", "stage-seg " + cls);
+      d.style.width = (min / s.inBedMin * 100) + "%";
+      d.title = label + " " + fmtDur(min);
+      return d;
+    };
+    bar.appendChild(seg(s.deepMin, "st-deep", "Deep"));
+    bar.appendChild(seg(s.remMin, "st-rem", "REM"));
+    bar.appendChild(seg(s.coreMin, "st-core", "Core"));
+    bar.appendChild(seg(s.awakeMin, "st-awake", "Awake"));
+    detail.appendChild(bar);
+    const legend = el("div", "stage-legend");
+    [["Deep", s.deepMin, "st-deep"], ["REM", s.remMin, "st-rem"], ["Core", s.coreMin, "st-core"], ["Awake", s.awakeMin, "st-awake"]]
+      .forEach(([label, min, cls]) => {
+        const item = el("span", "stage-key");
+        item.appendChild(el("i", "stage-dot " + cls));
+        item.appendChild(document.createTextNode(label + " " + fmtDur(min)));
+        legend.appendChild(item);
+      });
+    detail.appendChild(legend);
+
+    const rows = [
+      ["Time asleep", fmtDur(s.asleepMin)],
+      ["Time in bed", fmtDur(s.inBedMin)],
+      ["In bed", s.bedTime],
+      ["Fell asleep", s.asleepTime],
+      ["Woke up", s.wakeTime],
+      ["Sleep efficiency", s.efficiency + "%"],
+      ["Awakenings", String(s.awakenings)],
+      ["Resting heart rate", s.restingHr + " bpm"],
+      ["Avg heart rate", s.avgHr + " bpm"],
+      ["HRV", s.hrvMs + " ms"],
+      ["Respiratory rate", s.respRate + " /min"],
+      ["Blood oxygen", s.spo2 + "%"],
+      ["Wrist temp", s.wristTemp + " vs baseline"],
+    ];
+    const list = el("div", "sleep-rows");
+    rows.forEach(([k, v]) => {
+      const r = el("div", "sleep-row");
+      r.appendChild(el("span", "sleep-row-k", k));
+      r.appendChild(el("span", "sleep-row-v", v));
+      list.appendChild(r);
+    });
+    detail.appendChild(list);
+    if (s.sample) detail.appendChild(el("p", "muted-note", "Sample numbers so you can see the layout — your real night replaces these once your Watch tracks a full sleep."));
+  }
+  host.appendChild(detail);
+}
+
 function renderHealth() {
   // Meals are the same objects as Today's timeline meal rows -> fully synced.
   const meals = timelineFor(todayKey()).filter((i) => i.type === "meal");
@@ -957,6 +1071,8 @@ function renderHealth() {
     li.appendChild(document.createTextNode(r.detail));
     runs.appendChild(li);
   });
+
+  renderSleepPreview();
 
   const sleeps = document.getElementById("sleepLog");
   sleeps.innerHTML = "";
