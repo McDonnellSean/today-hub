@@ -437,3 +437,56 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 .p-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2dd4bf, #d4af37); transition: width .6s ease; }
 .p-fill.sys-nutrition { background: linear-gradient(90deg, #f5a623, #2dd4bf); }
 .p-fill.sys-connection { background: linear-gradient(90deg, #8b5cf6, #ff5a5f); }
+
+/* ===== v11: Bright expandable Protocol (Today only) — compact bar ⇄ full panel ===== */
+#page-today .today-hero.systems-hero {
+  display: block; padding: 10px 13px; margin-bottom: 10px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-today .today-hero.systems-hero.is-open { padding-bottom: 14px; }
+.hero-compact {
+  display: flex; align-items: center; gap: 11px; width: 100%;
+  background: none; border: none; cursor: pointer; font: inherit; color: inherit;
+  padding: 2px 0; text-align: left;
+}
+#page-today .mini-ring { width: 46px; height: 46px; flex: 0 0 auto; display: grid; place-items: center; }
+#page-today .mini-ring::after { inset: 5px; }
+#page-today .mini-ring b { font-size: 14px; position: relative; z-index: 1; }
+.mini-in { display: grid; place-items: center; }
+.hc-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.hc-now { font-size: 14.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hc-next { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hc-dots { display: none; }
+@media (min-width: 430px) {
+  .hc-dots { display: flex; gap: 9px; flex: 0 0 auto; }
+  .hc-dot { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+  .hc-dot i { font-style: normal; font-size: 8.5px; font-weight: 800; letter-spacing: .1em; color: var(--muted); }
+  .hc-dot b { font-size: 12px; }
+}
+.hc-chev { color: var(--muted); font-size: 15px; flex: 0 0 auto; }
+.hero-expanded { display: flex; gap: 15px; align-items: center; margin-top: 13px; animation: heroExpand .35s cubic-bezier(.2,.7,.3,1) both; }
+.hero-expanded[hidden] { display: none; }
+@keyframes heroExpand { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+#page-today .big-ring { width: 88px; height: 88px; flex: 0 0 auto; }
+#page-today .big-ring b { font-size: 25px; }
+#page-today .big-ring small { color: #2456a6; }
+.sys-grid { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sys-card {
+  background: rgba(255,255,255,.88); border: 1px solid var(--card-border); border-radius: 13px;
+  padding: 9px 11px; cursor: pointer; font: inherit; text-align: left; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.sys-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--blue); }
+.sys-card.sys-nutrition::before { background: var(--amber); } .sys-card.sys-movement::before { background: var(--orange); }
+.sys-card.sys-recovery::before { background: var(--violet); } .sys-card.sys-connection::before { background: var(--coral); }
+.sys-card.sys-connection { grid-column: span 2; }
+.sys-label { font-size: 10px; font-weight: 800; letter-spacing: .13em; color: var(--muted); }
+.sys-val { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sys-bar { height: 5px; border-radius: 999px; background: #e9edf5; overflow: hidden; margin-top: 4px; }
+.sys-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width .6s ease; }
+.sys-card.sys-nutrition .sys-fill { background: linear-gradient(90deg, #f5a623, #22b573); }
+.sys-card.sys-movement .sys-fill { background: linear-gradient(90deg, #f97316, #ff5a5f); }
+.sys-card.sys-recovery .sys-fill { background: linear-gradient(90deg, #8b5cf6, #3b82f6); }
+.sys-card.sys-connection .sys-fill { background: linear-gradient(90deg, #ff5a5f, #8b5cf6); }
+.sys-pct { font-size: 11px; font-weight: 800; color: #2456a6; }
+@media (prefers-reduced-motion: reduce) { .hero-expanded { animation: none; } }
