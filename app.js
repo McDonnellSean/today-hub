@@ -659,8 +659,31 @@ function renderTodayHero(day, tlItems) {
   hero.appendChild(bar);
 
   // --- expanded panel ---
+  const openSleep = () => {
+    // Tapping the Sleep Score ring (or the Recovery card) lands on
+    // Health with the full sleep breakdown already expanded.
+    sleepOpen = true;
+    gotoTab("health");
+    renderHealth();
+    const c = document.getElementById("sleepCard");
+    if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const panel = el("div", "hero-expanded");
   panel.hidden = !heroOpen;
+  // v27: two stacked rings — Sleep Score on top, Day Score below it.
+  // The Sleep ring is its own button, separate from the Recovery card.
+  const rings = el("div", "hero-rings");
+  const sleepRing = el("button", "hero-ring sleep-big-ring");
+  sleepRing.type = "button";
+  sleepRing.setAttribute("aria-label", "Sleep Score " + DUMMY_SLEEP.score + (DUMMY_SLEEP.sample ? " (sample data)" : "") + " — tap to open the full sleep breakdown in Health");
+  sleepRing.style.setProperty("--p", DUMMY_SLEEP.score);
+  sleepRing.style.setProperty("--score-c", scoreColor(DUMMY_SLEEP.score));
+  const si = el("div");
+  si.appendChild(el("b", "", String(DUMMY_SLEEP.score)));
+  si.appendChild(el("small", "", "SLEEP SCORE"));
+  sleepRing.appendChild(si);
+  sleepRing.addEventListener("click", openSleep);
+  rings.appendChild(sleepRing);
   const big = el("div", "hero-ring big-ring");
   big.style.setProperty("--p", score);
   big.style.setProperty("--score-c", scoreColor(score));
@@ -668,7 +691,8 @@ function renderTodayHero(day, tlItems) {
   bi.appendChild(el("b", "", String(score)));
   bi.appendChild(el("small", "", "DAY SCORE"));
   big.appendChild(bi);
-  panel.appendChild(big);
+  rings.appendChild(big);
+  panel.appendChild(rings);
   const grid = el("div", "sys-grid");
   systems.forEach((s) => {
     const card = el("button", "sys-card sys-" + s.key);
@@ -683,13 +707,7 @@ function renderTodayHero(day, tlItems) {
     card.appendChild(el("span", "sys-pct", s.pct + "%"));
     card.addEventListener("click", () => {
       if (s.key === "recovery") {
-        // v26: tapping Recovery/Sleep Score lands on Health with the
-        // full sleep breakdown already expanded.
-        sleepOpen = true;
-        gotoTab("health");
-        renderHealth();
-        const c = document.getElementById("sleepCard");
-        if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+        openSleep();
       } else if (s.tab) gotoTab(s.tab);
       else scrollToId("timeline");
     });
