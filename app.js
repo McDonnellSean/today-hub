@@ -182,7 +182,7 @@ const DRILL_COLLECTIONS = [
   { name: "U9 Defending", note: "Saved collection" },
   { name: "U9 Transitions", note: "Saved collection" },
 ];
-const PRACTICE_THEMES = ["Shooting", "Passing", "Dribbling", "Defending", "Transitions", "First touch", "Small-sided games"];
+const PRACTICE_THEMES = ["Shooting", "Passing", "Dribbling", "Defending", "Transitions", "Decision Making", "First touch", "Small-sided games"];
 // Standing events (also shown on Week when they fall in the visible week).
 const SEEDED_EVENTS = [
   { id: "evt-nordic", date: "2026-12-05", time: "10:30am", title: "Nordic Soccer U9 scrimmage / friendly", place: "LA Galaxy Sports Complex, Carson" },
@@ -1103,7 +1103,14 @@ function renderSessionBlocks() {
     total += b.mins;
     const row = el("div", "sess-block");
     const when = el("span", "sess-when");
-    when.appendChild(el("span", "sess-mins", b.mins + " min"));
+    const minsEl = el("span", "sess-mins", b.mins + " min");
+    minsEl.title = "Tap to change duration";
+    minsEl.addEventListener("click", () => {
+      const opts = [15, 20, 25, 30];
+      b.mins = opts.find((o) => o > b.mins) ?? 15;
+      save(); renderCoaching();
+    });
+    when.appendChild(minsEl);
     when.appendChild(el("span", "sess-range", fmtRange(cursor, cursor + b.mins)));
     row.appendChild(when);
     const main = el("span", "sess-main");
@@ -1157,13 +1164,95 @@ function renderCoaching() {
   if (!upcomingC.length) list.appendChild(el("li", "ev-empty", "Nothing coming up."));
   upcomingC.forEach((e) => list.appendChild(buildEventRow(e)));
 
-  const grid = document.getElementById("drillCollections");
-  grid.innerHTML = "";
-  DRILL_COLLECTIONS.forEach((c) => {
-    const card = el("div", "drill-card", c.name);
-    card.appendChild(el("span", "", c.note));
-    grid.appendChild(card);
+  renderDrills();
+}
+
+/* v46: drill collections, full version. Real drills come from
+   drills.json — a feed Milo builds from Sean's Instagram saved
+   collections (same pattern as sleep.json). Collections are
+   expandable; the one matching the session theme sorts first and
+   opens by default. Tap + on a drill to drop it into the session
+   plan at the currently selected duration; Watch opens the reel. */
+let drillsData = null;
+let openCollectionId = null;
+async function loadDrills() {
+  try {
+    const res = await fetch("drills.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    drillsData = await res.json();
+    renderDrills();
+  } catch (e) { /* offline — fallback names render instead */ }
+}
+function drillCollections() {
+  if (drillsData && Array.isArray(drillsData.collections)) return drillsData.collections;
+  return DRILL_COLLECTIONS.map((c) => ({
+    id: "local-" + c.name, name: c.name,
+    theme: c.name.replace(/^U9 /, ""), drills: [],
+  }));
+}
+function renderDrills() {
+  const wrap = document.getElementById("drillCollections");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  const theme = (state.coaching.theme || "").toLowerCase();
+  const cols = drillCollections().slice().sort((a, b) => {
+    const am = (a.theme || "").toLowerCase() === theme ? 0 : 1;
+    const bm = (b.theme || "").toLowerCase() === theme ? 0 : 1;
+    return am - bm;
   });
+  if (openCollectionId === null && cols.length) {
+    const match = cols.find((c) => (c.theme || "").toLowerCase() === theme);
+    openCollectionId = (match || cols[0]).id;
+  }
+  cols.forEach((c) => {
+    const isOpen = c.id === openCollectionId;
+    const head = el("button", "dc-head");
+    head.type = "button";
+    const nameWrap = el("span", "dc-namewrap");
+    nameWrap.appendChild(el("span", "dc-name", c.name));
+    if ((c.theme || "").toLowerCase() === theme) nameWrap.appendChild(el("span", "dc-themechip", "THEME"));
+    head.appendChild(nameWrap);
+    const right = el("span", "dc-right");
+    right.appendChild(el("span", "dc-count", (c.drills || []).length + " drills"));
+    right.appendChild(el("span", "dc-chev", isOpen ? "▾" : "▸"));
+    head.appendChild(right);
+    head.addEventListener("click", () => {
+      openCollectionId = isOpen ? "" : c.id;
+      renderDrills();
+    });
+    wrap.appendChild(head);
+    if (!isOpen) return;
+    const body = el("div", "dc-body");
+    (c.drills || []).forEach((d) => {
+      const row = el("div", "dc-drill");
+      const main = el("span", "dc-main");
+      main.appendChild(el("span", "dc-title", d.title));
+      if (d.creator) main.appendChild(el("span", "dc-creator", "@" + d.creator));
+      row.appendChild(main);
+      if (d.url) {
+        const watch = el("a", "dc-watch", "Watch ↗");
+        watch.href = d.url; watch.target = "_blank"; watch.rel = "noopener";
+        row.appendChild(watch);
+      }
+      const add = el("button", "dc-add", "+");
+      add.type = "button";
+      add.setAttribute("aria-label", "Add " + d.title + " to the session plan");
+      add.addEventListener("click", () => {
+        state.coaching.blocks = state.coaching.blocks || [];
+        state.coaching.blocks.push({ id: uid(), mins: sessMins, name: d.title, details: d.creator ? "From " + c.name + " · @" + d.creator : "From " + c.name });
+        save(); renderCoaching();
+      });
+      row.appendChild(add);
+      body.appendChild(row);
+    });
+    if (!(c.drills || []).length) body.appendChild(el("p", "muted-note", "Drills sync from Instagram — ask Milo to refresh the feed."));
+    wrap.appendChild(body);
+  });
+  const note = document.getElementById("drillsNote");
+  if (note && drillsData && drillsData.updatedAt) {
+    const d = new Date(drillsData.updatedAt);
+    note.textContent = "Synced from your Instagram collections · " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " — tap + to add a drill to the plan.";
+  }
 }
 
 /* ---------- HEALTH ---------- */
@@ -1387,7 +1476,7 @@ document.getElementById("timelineAddForm").addEventListener("submit", (e) => {
   save(); renderAll();
 });
 
-document.getElementById("themeSelect").addEventListener("change", (e) => { state.coaching.theme = e.target.value; save(); });
+document.getElementById("themeSelect").addEventListener("change", (e) => { state.coaching.theme = e.target.value; save(); openCollectionId = null; renderDrills(); });
 document.querySelectorAll("#sessDurs .sess-dur").forEach((btn) => {
   btn.addEventListener("click", () => {
     sessMins = parseInt(btn.dataset.mins, 10) || 15;
@@ -1636,4 +1725,5 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) chec
 window.addEventListener("focus", checkInbox);
 refreshLiveGames(true);
 loadSleepData();
+loadDrills();
 startTodayClock();
