@@ -1510,11 +1510,12 @@ function renderHealth() {
 
   const runs = document.getElementById("runLog");
   runs.innerHTML = "";
-  if (!state.runLog.length) runs.appendChild(el("li", "", "No runs logged yet."));
+  if (!state.runLog.length) runs.appendChild(el("li", "run-empty", "No runs logged yet."));
   state.runLog.slice().reverse().forEach((r) => {
-    const li = el("li");
-    li.appendChild(el("span", "when", r.date + " — "));
-    li.appendChild(document.createTextNode(r.detail));
+    const li = el("li", "run-row");
+    const d = new Date(r.date + "T12:00:00");
+    li.appendChild(el("span", "run-date", isNaN(d) ? r.date : d.toLocaleDateString("en-US", { month: "short", day: "numeric" })));
+    li.appendChild(el("span", "run-detail", r.detail));
     runs.appendChild(li);
   });
 
@@ -1522,8 +1523,8 @@ function renderHealth() {
 
   const sleeps = document.getElementById("sleepLog");
   sleeps.innerHTML = "";
-  if (!state.sleepLog.length) sleeps.appendChild(el("li", "", "No sleep logged yet."));
-  state.sleepLog.slice().reverse().forEach((s) => sleeps.appendChild(el("li", "", s.text)));
+  if (!state.sleepLog.length) sleeps.appendChild(el("li", "run-empty", "No sleep logged yet."));
+  state.sleepLog.slice().reverse().forEach((s) => sleeps.appendChild(el("li", "sleep-log-row", s.text)));
 }
 
 /* ---------- MONEY ---------- */

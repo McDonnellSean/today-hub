@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=49">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -156,37 +156,37 @@
   <section class="tab-page" id="page-health" hidden>
     <h2>Health</h2>
 
-    <div class="card">
+    <div class="card health-panel hp-meals">
       <h3>Today's meals <span class="pill" id="mealCount"></span></h3>
       <ul class="check-list" id="healthMeals"></ul>
       <p class="muted-note">Same check-offs as the Today timeline — tick a meal in either place.</p>
     </div>
 
-    <div class="card">
+    <div class="card health-panel hp-workout">
       <h3>Today's workout</h3>
       <p id="workoutToday" class="big-line"></p>
       <label class="field-label" for="workoutNote">Workout notes</label>
       <input type="text" id="workoutNote" placeholder="e.g. Felt strong, added 5 lbs">
     </div>
 
-    <div class="card">
+    <div class="card health-panel hp-run">
       <h3>Running / sprint progress</h3>
-      <ul class="plain-list" id="runLog"></ul>
+      <ul id="runLog"></ul>
       <form class="stack-form" id="runForm">
         <label>Date <input type="date" id="runDate"></label>
         <label>Session <input type="text" id="runDetail" placeholder="e.g. 2 miles easy · 6 × 100m sprints" required></label>
-        <button type="submit" class="primary-btn">Log run</button>
+        <button type="submit" class="small-btn health-btn">Log run</button>
       </form>
     </div>
 
-    <div class="card" id="sleepCard">
+    <div class="card health-panel hp-sleep" id="sleepCard">
       <h3>Sleep</h3>
       <div id="sleepPreview"></div>
-      <p class="big-line">Usual: ~12:30am – 8:00am</p>
-      <ul class="plain-list" id="sleepLog"></ul>
+      <p class="muted-note sleep-usual">Usual window · ~12:30am – 8:00am</p>
+      <ul id="sleepLog"></ul>
       <form class="stack-form" id="sleepForm">
         <label>Last night <input type="text" id="sleepDetail" placeholder="e.g. 12:45am – 7:50am, felt rested" required></label>
-        <button type="submit" class="primary-btn">Log sleep</button>
+        <button type="submit" class="small-btn health-btn">Log sleep</button>
       </form>
     </div>
   </section>
@@ -277,7 +277,7 @@
   </div>
 </div>
 
-<script src="app.js?v=48"></script>
+<script src="app.js?v=49"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
