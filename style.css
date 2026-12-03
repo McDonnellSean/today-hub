@@ -1093,3 +1093,82 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-coaching #sessBarFill { background: linear-gradient(90deg, #2456a6, #6a4fd0); }
 #page-coaching #sessBarFill.is-full { background: linear-gradient(90deg, #15965c, #2fbf71); box-shadow: 0 0 8px rgba(34,181,115,.5); }
 #page-coaching #sessBarFill.is-over { background: #e11d48; box-shadow: none; }
+
+/* ===== v49: Health tab in the Today/Week/Coaching style =====
+   Layered-gradient panels (v18 recipe, anchors shifted per card),
+   glass fields and gradient buttons (v48 language), flat hairline
+   ledger rows for the run and sleep logs, and a glass sleep score
+   card — the Health sleep section's proper pass. */
+#page-health .hp-meals {
+  background:
+    radial-gradient(220px 90px at 84% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-health .hp-workout {
+  background:
+    radial-gradient(220px 90px at 94% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-health .hp-run {
+  background:
+    radial-gradient(220px 90px at 76% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 18% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-health .hp-sleep {
+  background:
+    radial-gradient(240px 100px at 88% -10%, rgba(91,58,168,.22), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(34,181,115,.14), transparent 70%),
+    linear-gradient(142deg, #ffffff 0%, #f2f4ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+/* Glass fields + gradient buttons, echoing the Coaching builder */
+#page-health .health-panel input[type="text"],
+#page-health .health-panel input[type="date"] {
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 3px rgba(28,36,52,.06);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#page-health .health-panel input[type="text"]:focus,
+#page-health .health-panel input[type="date"]:focus {
+  outline: none; border-color: rgba(36,86,166,.55); background: rgba(255,255,255,.85);
+  box-shadow: 0 0 0 3px rgba(36,86,166,.14), inset 0 1px 3px rgba(28,36,52,.05);
+}
+#page-health .health-btn {
+  align-self: stretch; border-radius: 99px; padding: 10px 0;
+  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff; border: none;
+  font-size: 14px; font-weight: 700; letter-spacing: .02em;
+  box-shadow: 0 8px 20px -8px rgba(70,80,200,.6), inset 0 1px 0 rgba(255,255,255,.35);
+}
+/* Run log as a ledger: quiet date column, detail beside it */
+#page-health #runLog, #page-health #sleepLog { list-style: none; margin: 0; padding: 0; }
+#page-health .run-row {
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid rgba(36,56,110,.09);
+}
+#page-health .run-row:last-child { border-bottom: none; }
+#page-health .run-date {
+  flex: 0 0 58px; font-size: 11.5px; font-weight: 700; letter-spacing: .05em;
+  color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+#page-health .run-detail { font-size: 13.5px; font-weight: 550; line-height: 1.4; }
+#page-health .run-empty { color: var(--muted); font-size: 13.5px; padding: 4px 0; }
+#page-health .sleep-log-row {
+  font-size: 13.5px; font-weight: 550; line-height: 1.4;
+  padding: 8px 0; border-bottom: 1px solid rgba(36,56,110,.09);
+}
+#page-health .sleep-log-row:last-child { border-bottom: none; }
+/* Sleep score card in glass, on the night-tinted panel */
+#page-health .sleep-score-card {
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 3px rgba(28,36,52,.05), 0 10px 24px -18px rgba(60,40,120,.45);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+#page-health .sleep-usual { margin: 12px 0 2px; }
+#page-health .check-list li { border-bottom-color: rgba(36,56,110,.09); }
