@@ -988,3 +988,32 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-coaching .sess-dur.is-on { background: #2456a6; border-color: #2456a6; color: #fff; }
 #page-coaching .sess-add-btn { align-self: flex-start; }
+
+/* ===== v46: drill collections — expandable library ===== */
+#page-coaching .dc-head {
+  display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 10px;
+  background: none; border: none; border-bottom: 1px solid rgba(36,56,110,.09);
+  padding: 10px 0; cursor: pointer; text-align: left; font-family: inherit;
+}
+#page-coaching .dc-namewrap { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+#page-coaching .dc-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
+#page-coaching .dc-themechip {
+  font-size: 9.5px; font-weight: 800; letter-spacing: .1em;
+  color: #2456a6; background: #e3ecff; border-radius: 999px; padding: 2px 7px;
+}
+#page-coaching .dc-right { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+#page-coaching .dc-count { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+#page-coaching .dc-chev { color: var(--muted); font-size: 12px; }
+#page-coaching .dc-body { padding: 2px 0 6px; }
+#page-coaching .dc-drill { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(36,56,110,.06); }
+#page-coaching .dc-drill:last-child { border-bottom: none; }
+#page-coaching .dc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+#page-coaching .dc-title { font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--text); }
+#page-coaching .dc-creator { font-size: 12px; color: var(--muted); }
+#page-coaching .dc-watch { font-size: 12.5px; font-weight: 700; color: #2456a6; text-decoration: none; white-space: nowrap; }
+#page-coaching .dc-add {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: none;
+  background: #2456a6; color: #fff; font-size: 17px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; padding: 0 0 2px;
+}
+#page-coaching .sess-mins { cursor: pointer; }

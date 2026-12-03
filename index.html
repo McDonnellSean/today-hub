@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -143,8 +143,8 @@
 
     <div class="card coach-panel coach-drills">
       <h3>Drill collections</h3>
-      <div class="chip-grid" id="drillCollections"></div>
-      <p class="muted-note">Your Instagram saved collections — tap a card in a future version to jump straight to the reels.</p>
+      <div id="drillCollections"></div>
+      <p class="muted-note" id="drillsNote">Your Instagram saved collections.</p>
     </div>
   </section>
 
@@ -273,7 +273,7 @@
   </div>
 </div>
 
-<script src="app.js?v=45"></script>
+<script src="app.js?v=46"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
