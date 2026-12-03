@@ -1432,3 +1432,99 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   font-weight: 700; letter-spacing: .02em; white-space: nowrap;
   box-shadow: 0 8px 20px -8px rgba(70,80,200,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
+
+/* ===== v57: allocation, investments, spending (Money) =====
+   Sean's budget rules funneled in: fixed per-period allocations,
+   leftover split 80% VOO / 20% HYSA, lifetime investment totals,
+   and a spending-money tracker with quick-add chips. */
+#page-money .mp-alloc {
+  background:
+    radial-gradient(220px 90px at 80% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 12% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(144deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-money .mp-invest {
+  background:
+    radial-gradient(220px 90px at 24% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 92% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(130deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-money .mp-spend {
+  background:
+    radial-gradient(220px 90px at 92% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(156deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+/* Allocation: stacked bar + ledger rows with glass amount inputs */
+#page-money .alloc-bar {
+  display: flex; height: 10px; border-radius: 99px; overflow: hidden;
+  background: rgba(36,56,110,.08); margin: 4px 0 8px;
+}
+#page-money .alloc-seg { display: block; height: 100%; transition: width .3s ease; }
+#page-money .seg-hayley { background: #8b5cf6; }
+#page-money .seg-italy { background: #22b573; }
+#page-money .seg-chase { background: #2456a6; }
+#page-money .seg-lafcu { background: #159a8c; }
+#page-money .seg-voo { background: #6a4fd0; }
+#page-money .seg-hysa { background: #8fd0b6; }
+#page-money .alloc-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 0; border-bottom: 1px solid rgba(36,56,110,.09);
+}
+#page-money .alloc-row:last-child { border-bottom: none; }
+#page-money .alloc-dot { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; }
+#page-money .dot-hayley { background: #8b5cf6; }
+#page-money .dot-italy { background: #22b573; }
+#page-money .dot-chase { background: #2456a6; }
+#page-money .dot-lafcu { background: #159a8c; }
+#page-money .dot-voo { background: #6a4fd0; }
+#page-money .dot-hysa { background: #8fd0b6; }
+#page-money .alloc-name { flex: 1; font-size: 13.5px; font-weight: 550; }
+#page-money .alloc-amt { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#page-money .alloc-leftover .alloc-name,
+#page-money .alloc-leftover .alloc-amt { font-weight: 700; }
+#page-money .alloc-input { display: flex; align-items: center; gap: 2px; font-size: 13.5px; font-weight: 700; }
+#page-money .alloc-input input {
+  width: 62px; text-align: right; padding: 5px 8px; font-size: 13.5px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* Investments header total */
+#page-money .invest-total {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 2px 2px 10px;
+}
+#page-money .invest-total-amt { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+/* Spending money */
+#page-money .spend-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+#page-money .spend-remaining { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#page-money .spend-remaining.is-over { color: #d64545; }
+#page-money .spend-budget {
+  background: none; border: none; padding: 4px 0;
+  color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+#page-money .spend-bar {
+  height: 8px; border-radius: 99px; background: rgba(36,56,110,.08);
+  overflow: hidden; margin: 10px 0 6px;
+}
+#page-money .spend-bar span {
+  display: block; height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, #2fae72, #22b573);
+  transition: width .3s ease;
+}
+#page-money .spend-bar span.is-warn { background: linear-gradient(90deg, #e3b008, #f2c418); }
+#page-money .spend-bar span.is-over { background: linear-gradient(90deg, #d64545, #e2604d); }
+#page-money .spend-chips { display: flex; gap: 8px; margin: 10px 0; }
+#page-money .spend-chip {
+  flex: 1; padding: 9px 0; border-radius: 99px; cursor: pointer;
+  background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.75);
+  box-shadow: inset 0 1px 3px rgba(28,36,52,.05);
+  font-size: 13.5px; font-weight: 700; color: var(--ink);
+}
+#page-money .spend-chip:active { background: rgba(255,255,255,.9); }
+#page-money .spend-form { display: flex; gap: 8px; align-items: center; }
+#page-money .spend-form input { flex: 1; min-width: 0; }
+#page-money .spend-actions { display: flex; justify-content: space-between; margin-top: 10px; }
+#page-money .spend-link {
+  background: none; border: none; padding: 4px 0; cursor: pointer;
+  color: var(--muted); font-size: 12.5px; font-weight: 600;
+}

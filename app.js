@@ -235,6 +235,9 @@ function defaultState() {
     money: {
       period: "", income: "", payday: "", budgetStatus: "",
       hayleyTotal: 0, italyTotal: 0,
+      alloc: { hayley: 50, italy: 50, chase: 150, lafcu: 150 }, // v57: per-period fixed allocations (Sean's budget rules)
+      invest: { voo: 0, hysa: 0, roth: 0 },                     // v57: lifetime invested totals
+      spending: { budget: 200, spent: 0, log: [] },             // v57: spending-money tracker for the period
     },
   };
 }
@@ -1804,6 +1807,34 @@ function renderHealth() {
 }
 
 /* ---------- MONEY ---------- */
+function moneyNum(v) { const n = parseFloat(v); return isFinite(n) ? n : 0; }
+function fmtMoney(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+function allocCalc() {
+  const income = moneyNum(state.money.income);
+  const a = state.money.alloc;
+  const fixed = a.hayley + a.italy + a.chase + a.lafcu;
+  const leftover = Math.max(0, income - fixed);
+  return { income, fixed, leftover, voo: leftover * 0.8, hysa: leftover * 0.2 };
+}
+/* Updates only computed displays — never input values — so it is
+   safe to call while Sean is typing in an allocation field. */
+function updateAllocUI() {
+  const c = allocCalc();
+  const bar = document.getElementById("allocBar");
+  if (bar) {
+    const segs = bar.children;
+    const parts = [state.money.alloc.hayley, state.money.alloc.italy, state.money.alloc.chase, state.money.alloc.lafcu, c.voo, c.hysa];
+    for (let i = 0; i < segs.length; i++) {
+      segs[i].style.width = c.income > 0 ? (parts[i] / c.income * 100) + "%" : "0%";
+    }
+    bar.style.opacity = c.income > 0 ? "1" : ".25";
+  }
+  document.getElementById("allocLeftover").textContent = c.income > 0 ? fmtMoney(c.leftover) : "—";
+  document.getElementById("allocVoo").textContent = c.income > 0 ? fmtMoney(c.voo) : "—";
+  document.getElementById("allocHysa").textContent = c.income > 0 ? fmtMoney(c.hysa) : "—";
+  document.getElementById("vooAdd").textContent = c.voo > 0 ? "+ " + fmtMoney(c.voo) : "+ period";
+  document.getElementById("hysaAdd").textContent = c.hysa > 0 ? "+ " + fmtMoney(c.hysa) : "+ period";
+}
 function renderMoney() {
   document.getElementById("moneyPeriod").value = state.money.period || "";
   document.getElementById("moneyIncome").value = state.money.income || "";
@@ -1811,6 +1842,29 @@ function renderMoney() {
   document.getElementById("moneyBudgetStatus").value = state.money.budgetStatus || "";
   document.getElementById("hayleyTotal").textContent = "$" + state.money.hayleyTotal;
   document.getElementById("italyTotal").textContent = "$" + state.money.italyTotal;
+  // v57: allocation inputs (renderMoney is never called mid-typing)
+  document.getElementById("allocHayley").value = state.money.alloc.hayley;
+  document.getElementById("allocItaly").value = state.money.alloc.italy;
+  document.getElementById("allocChase").value = state.money.alloc.chase;
+  document.getElementById("allocLafcu").value = state.money.alloc.lafcu;
+  updateAllocUI();
+  // v57: investments
+  const inv = state.money.invest;
+  document.getElementById("vooTotal").textContent = fmtMoney(inv.voo);
+  document.getElementById("hysaTotal").textContent = fmtMoney(inv.hysa);
+  document.getElementById("rothTotal").textContent = fmtMoney(inv.roth);
+  document.getElementById("investTotal").textContent = fmtMoney(inv.voo + inv.hysa + inv.roth);
+  // v57: spending money
+  const sp = state.money.spending;
+  const remaining = sp.budget - sp.spent;
+  document.getElementById("spendRemaining").textContent = fmtMoney(remaining);
+  document.getElementById("spendRemaining").classList.toggle("is-over", remaining < 0);
+  document.getElementById("spendBudgetBtn").textContent = "of " + fmtMoney(sp.budget) + " · tap to change";
+  const pct = sp.budget > 0 ? Math.min(100, sp.spent / sp.budget * 100) : 0;
+  const fill = document.getElementById("spendBarFill");
+  fill.style.width = pct + "%";
+  fill.className = remaining < 0 ? "is-over" : (pct >= 85 ? "is-warn" : "");
+  document.getElementById("spendMeta").textContent = "Spent " + fmtMoney(sp.spent) + " this period" + (sp.log.length ? " · last " + fmtMoney(sp.log[sp.log.length - 1]) : "");
 }
 
 /* ---------- LIFE ---------- */
@@ -1904,6 +1958,58 @@ document.getElementById("lifeTonight").addEventListener("input", (e) => { state.
   });
 document.getElementById("hayleyAdd").addEventListener("click", () => { state.money.hayleyTotal += 50; save(); renderMoney(); });
 document.getElementById("italyAdd").addEventListener("click", () => { state.money.italyTotal += 50; save(); renderMoney(); });
+/* v57: allocation + investments + spending listeners */
+[["moneyIncome"]].forEach(([id]) => {
+  document.getElementById(id).addEventListener("input", () => updateAllocUI());
+});
+[["allocHayley", "hayley"], ["allocItaly", "italy"], ["allocChase", "chase"], ["allocLafcu", "lafcu"]]
+  .forEach(([id, key]) => {
+    document.getElementById(id).addEventListener("input", (e) => {
+      state.money.alloc[key] = moneyNum(e.target.value);
+      save(); updateAllocUI();
+    });
+  });
+document.getElementById("vooAdd").addEventListener("click", () => {
+  const c = allocCalc(); if (c.voo <= 0) return;
+  state.money.invest.voo += Math.round(c.voo); save(); renderMoney();
+});
+document.getElementById("hysaAdd").addEventListener("click", () => {
+  const c = allocCalc(); if (c.hysa <= 0) return;
+  state.money.invest.hysa += Math.round(c.hysa); save(); renderMoney();
+});
+document.getElementById("rothAdd").addEventListener("click", () => {
+  openTextEditor("Add to Roth IRA total ($)", "", (v) => {
+    const n = moneyNum(String(v).replace(/[^0-9.]/g, ""));
+    if (n > 0) { state.money.invest.roth += n; save(); renderMoney(); }
+  });
+});
+function spendAdd(n) {
+  if (!(n > 0)) return;
+  state.money.spending.spent += n;
+  state.money.spending.log.push(n);
+  if (state.money.spending.log.length > 200) state.money.spending.log = state.money.spending.log.slice(-200);
+  save(); renderMoney();
+}
+document.querySelectorAll(".spend-chip").forEach((b) => b.addEventListener("click", () => spendAdd(moneyNum(b.dataset.amt))));
+document.getElementById("spendForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("spendCustom");
+  spendAdd(moneyNum(inp.value));
+  inp.value = "";
+});
+document.getElementById("spendUndo").addEventListener("click", () => {
+  const last = state.money.spending.log.pop();
+  if (last != null) { state.money.spending.spent = Math.max(0, state.money.spending.spent - last); save(); renderMoney(); }
+});
+document.getElementById("spendReset").addEventListener("click", () => {
+  state.money.spending.spent = 0; state.money.spending.log = []; save(); renderMoney();
+});
+document.getElementById("spendBudgetBtn").addEventListener("click", () => {
+  openTextEditor("Spending money per period ($)", String(state.money.spending.budget), (v) => {
+    const n = moneyNum(String(v).replace(/[^0-9.]/g, ""));
+    if (n > 0) { state.money.spending.budget = n; save(); renderMoney(); }
+  });
+});
 document.getElementById("gamesRefresh").addEventListener("click", () => refreshLiveGames(true));
 
 // Header refresh button (top corner): check for a new app version,
