@@ -228,6 +228,8 @@ function defaultState() {
     events: SEEDED_EVENTS.slice(),
     runLog: [],   // {id, date, detail}
     sleepLog: [], // {id, text}
+    proteinGoal: 170, // v50: Sean's daily protein target (g)
+    proteinLog: {},   // v50: { "YYYY-MM-DD": { Breakfast: 40, Lunch: 55, ... } }
     workoutNote: "",
     money: {
       period: "", income: "", payday: "", budgetStatus: "",
@@ -1483,6 +1485,42 @@ function renderSleepPreview() {
   host.appendChild(detail);
 }
 
+/* v50: daily protein bar — total vs goal, on the same red → yellow
+   → green scale as the Day Score systems. Tap the goal to change it. */
+function renderProteinSummary(meals) {
+  const host = document.getElementById("proteinSummary");
+  if (!host) return;
+  host.innerHTML = "";
+  const goal = state.proteinGoal || 170;
+  const day = (state.proteinLog && state.proteinLog[todayKey()]) || {};
+  const total = meals.reduce((s, m) => s + (Number(day[m.title]) || 0), 0);
+  const pct = Math.max(0, Math.min(100, Math.round(total / goal * 100)));
+
+  const wrap = el("div", "protein-summary");
+  const head = el("div", "protein-head");
+  head.appendChild(el("span", "protein-label", "PROTEIN TODAY"));
+  const val = el("button", "protein-val", total + " / " + goal + " g");
+  val.type = "button";
+  val.title = "Tap to change your daily protein goal";
+  val.addEventListener("click", () => {
+    openTextEditor("Daily protein goal (grams)", String(goal), (v) => {
+      const n = parseInt(v, 10);
+      if (n > 0) { state.proteinGoal = n; save(); renderHealth(); }
+    });
+  });
+  head.appendChild(val);
+  wrap.appendChild(head);
+  const bar = el("div", "protein-bar");
+  const fill = el("i", "");
+  fill.style.width = pct + "%";
+  fill.style.background = scoreColor(pct);
+  if (pct >= 100) fill.style.boxShadow = "0 0 10px rgba(34,181,115,.65)";
+  bar.appendChild(fill);
+  wrap.appendChild(bar);
+  wrap.appendChild(el("p", "protein-sub", total >= goal ? "Goal reached — nice work." : (goal - total) + " g to go · aim for ~" + Math.round(goal / 3) + " g per meal across 3 meals"));
+  host.appendChild(wrap);
+}
+
 function renderHealth() {
   // Meals are the same objects as Today's timeline meal rows -> fully synced.
   const meals = timelineFor(todayKey()).filter((i) => i.type === "meal");
@@ -1499,6 +1537,28 @@ function renderHealth() {
   });
   const doneCount = meals.filter((m) => m.done).length;
   document.getElementById("mealCount").textContent = doneCount + " / " + meals.length + " done";
+
+  // v50: per-meal protein (grams) + a daily bar toward Sean's goal.
+  const key = todayKey();
+  const dayProtein = (state.proteinLog && state.proteinLog[key]) || {};
+  list.querySelectorAll("li").forEach((li, i) => {
+    const m = meals[i];
+    const inp = document.createElement("input");
+    inp.type = "number"; inp.min = "0"; inp.inputMode = "numeric";
+    inp.className = "protein-input";
+    inp.placeholder = "g protein";
+    inp.setAttribute("aria-label", "Protein grams for " + m.title);
+    if (dayProtein[m.title]) inp.value = dayProtein[m.title];
+    inp.addEventListener("change", () => {
+      state.proteinLog = state.proteinLog || {};
+      state.proteinLog[key] = state.proteinLog[key] || {};
+      const v = parseInt(inp.value, 10);
+      if (v > 0) state.proteinLog[key][m.title] = v; else delete state.proteinLog[key][m.title];
+      save(); renderHealth();
+    });
+    li.appendChild(inp);
+  });
+  renderProteinSummary(meals);
 
   const dow = new Date().getDay();
   let workout = "Rest day";
