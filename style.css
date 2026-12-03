@@ -1246,3 +1246,94 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-health .recipe-block:last-child { border-bottom: none; }
 #page-health .recipe-name { margin: 0 0 3px; font-size: 13.5px; font-weight: 750; }
 #page-health .recipe-steps { margin: 0; font-size: 12.5px; line-height: 1.55; color: #3c4a63; }
+
+/* ===== v52: visual meal cards (Health) ===== */
+#page-health #healthMeals { display: flex; flex-direction: column; gap: 14px; }
+#page-health .meal-card {
+  display: block; padding: 0; overflow: hidden;
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px -18px rgba(28,36,52,.45);
+}
+#page-health .meal-photo { position: relative; height: 150px; background: linear-gradient(135deg, #dbeafe, #ede9fe 55%, #fef3c7); }
+#page-health .meal-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#page-health .meal-photo.no-img img { display: none; }
+#page-health .meal-slot {
+  position: absolute; left: 10px; top: 10px;
+  font-size: 10px; font-weight: 800; letter-spacing: .14em;
+  color: #1c2434; background: rgba(255,255,255,.88);
+  padding: 4px 8px; border-radius: 999px;
+  box-shadow: 0 4px 10px -6px rgba(28,36,52,.5);
+}
+#page-health .meal-protein-chip {
+  position: absolute; left: 10px; bottom: 10px;
+  font-size: 11px; font-weight: 750;
+  color: #fff; background: linear-gradient(120deg, #2f7cf6, #7c5cf0);
+  padding: 4px 9px; border-radius: 999px;
+  box-shadow: 0 6px 14px -6px rgba(80,90,220,.7);
+}
+#page-health .meal-check {
+  position: absolute; right: 10px; top: 10px;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.95);
+  background: rgba(255,255,255,.35);
+  backdrop-filter: blur(4px);
+  color: #fff; font-size: 17px; font-weight: 800; line-height: 1;
+  cursor: pointer; padding: 0;
+  box-shadow: 0 6px 14px -6px rgba(28,36,52,.55);
+}
+#page-health .meal-card.is-done .meal-check {
+  background: linear-gradient(135deg, #2fbf71, #22b573);
+  border-color: #fff;
+}
+#page-health .meal-card.is-done .meal-photo img { filter: saturate(.75); }
+#page-health .meal-body { padding: 11px 13px 13px; }
+#page-health .meal-title { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
+#page-health .meal-title.done { color: var(--muted); text-decoration: line-through; }
+#page-health .meal-detail { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+#page-health .meal-macros { margin: 5px 0 0; font-size: 11.5px; font-weight: 650; color: #5b6b84; font-variant-numeric: tabular-nums; }
+#page-health .meal-actions { display: flex; gap: 8px; margin-top: 10px; }
+#page-health .meal-act {
+  flex: 1; padding: 8px 0; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(36,56,110,.16);
+  background: rgba(255,255,255,.65);
+  font-size: 12.5px; font-weight: 700; color: #2456c8;
+}
+#page-health .meal-act.on {
+  background: linear-gradient(120deg, #2f7cf6, #7c5cf0); color: #fff; border-color: transparent;
+  box-shadow: 0 8px 16px -10px rgba(80,90,220,.8);
+}
+#page-health .meal-recipe {
+  margin-top: 11px; padding: 11px 12px; border-radius: 13px;
+  background: rgba(240,246,255,.75); border: 1px solid rgba(36,56,110,.08);
+}
+#page-health .meal-recipe-label { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .13em; color: #7c5cf0; margin: 6px 0 2px; }
+#page-health .meal-recipe-label:first-child { margin-top: 0; }
+#page-health .meal-recipe-text { margin: 0; font-size: 12.5px; line-height: 1.55; color: #33405a; }
+#page-health .meal-swaps { margin-top: 11px; }
+#page-health .meal-swaps-note { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+#page-health .swap-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 8px; border-radius: 13px;
+  background: rgba(255,255,255,.7); border: 1px solid rgba(36,56,110,.08);
+  margin-bottom: 7px;
+}
+#page-health .swap-thumb { width: 52px; height: 40px; object-fit: cover; border-radius: 9px; flex: none; }
+#page-health .swap-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+#page-health .swap-title { font-size: 13px; font-weight: 650; }
+#page-health .swap-macros { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#page-health .swap-use {
+  flex: none; padding: 6px 13px; border: none; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(120deg, #2f7cf6, #7c5cf0); color: #fff;
+  font-size: 12px; font-weight: 750;
+  box-shadow: 0 6px 12px -8px rgba(80,90,220,.8);
+}
+#page-health .groc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 16px 0 8px; }
+#page-health .groc-title { font-size: 13px; font-weight: 750; letter-spacing: .02em; }
+#page-health .groc-total-chip {
+  font-size: 11px; font-weight: 700; color: #2456c8;
+  background: rgba(47,124,246,.12); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+}
+#page-health .groc-store { margin: 10px 0 3px; font-size: 9.5px; font-weight: 800; letter-spacing: .13em; color: #7c5cf0; }
+#page-health .groc-store:first-child { margin-top: 0; }
