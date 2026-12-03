@@ -1493,6 +1493,8 @@ function renderSleepPreview() {
 let PLAN_DATA = null;
 let planGroceriesOpen = false;
 let planRecipesOpen = false;
+let openRecipeId = null;   // v52: which meal card shows its recipe
+let openSwapSlot = null;   // v52: which slot shows its swap list
 async function loadPlanFeed() {
   try {
     const res = await fetch("plan.json?ts=" + Date.now(), { cache: "no-store" });
@@ -1511,45 +1513,27 @@ function renderPlanExtras() {
     "Coach targets · " + (t.protein || 170) + "g protein · ~" + (t.carbs || "") + "g carbs · ~" + (t.fat || "") + "g fat · ~" + (t.fiber || "") + "g fiber · ~" + (t.calories || "") + " kcal");
   host.appendChild(head);
 
-  const mkToggle = (label, open, onClick) => {
-    const b = el("button", "plan-toggle");
-    b.type = "button";
-    b.appendChild(el("span", "", label));
-    b.appendChild(el("span", "hc-chev", open ? "▾" : "▸"));
-    b.addEventListener("click", onClick);
-    return b;
-  };
-
+  // v52: the grocery list is a plain, scannable section grouped by
+  // store (no dropdown). Recipes moved onto the meal cards.
   const total = (PLAN_DATA.groceries || []).reduce((s, g) => s + (g.est || 0), 0);
-  host.appendChild(mkToggle("Grocery list · ~$" + total + "/week", planGroceriesOpen, () => { planGroceriesOpen = !planGroceriesOpen; renderHealth(); }));
-  if (planGroceriesOpen) {
-    const box = el("div", "plan-box");
-    (PLAN_DATA.groceries || []).forEach((g) => {
+  const gHead = el("div", "groc-head");
+  gHead.appendChild(el("span", "groc-title", "Weekly grocery run"));
+  gHead.appendChild(el("span", "groc-total-chip", "~$" + total + "/week \u00b7 ~$" + Math.round(total * 4.33) + "/month"));
+  host.appendChild(gHead);
+  const box = el("div", "plan-box groc-box");
+  const stores = [];
+  (PLAN_DATA.groceries || []).forEach((g) => { const s = g.store || "Store"; if (!stores.includes(s)) stores.push(s); });
+  stores.forEach((s) => {
+    box.appendChild(el("p", "groc-store", s.toUpperCase()));
+    (PLAN_DATA.groceries || []).filter((g) => (g.store || "Store") === s).forEach((g) => {
       const r = el("div", "groc-row");
       r.appendChild(el("span", "groc-item", g.item));
       r.appendChild(el("span", "groc-qty", g.qty));
       r.appendChild(el("span", "groc-est", "$" + g.est));
       box.appendChild(r);
     });
-    const tr = el("div", "groc-row groc-total");
-    tr.appendChild(el("span", "groc-item", "Weekly total"));
-    tr.appendChild(el("span", "groc-qty", "≈ $" + total * 4 + "/month"));
-    tr.appendChild(el("span", "groc-est", "$" + total));
-    box.appendChild(tr);
-    host.appendChild(box);
-  }
-
-  host.appendChild(mkToggle("Recipes", planRecipesOpen, () => { planRecipesOpen = !planRecipesOpen; renderHealth(); }));
-  if (planRecipesOpen) {
-    const box = el("div", "plan-box");
-    (PLAN_DATA.recipes || []).forEach((r) => {
-      const blk = el("div", "recipe-block");
-      blk.appendChild(el("h4", "recipe-name", r.name));
-      blk.appendChild(el("p", "recipe-steps", r.steps));
-      box.appendChild(blk);
-    });
-    host.appendChild(box);
-  }
+  });
+  host.appendChild(box);
 }
 
 /* v50: daily protein bar — total vs goal, on the same red → yellow
@@ -1597,56 +1581,124 @@ function renderHealth() {
   const key = todayKey();
   const planMeals = (typeof PLAN_DATA !== "undefined" && PLAN_DATA && Array.isArray(PLAN_DATA.meals)) ? PLAN_DATA.meals : null;
   if (planMeals) {
-    // v51: coach-plan menu rows. Checking a row ticks the matching
-    // timeline meal (breakfast / lunch / dinner) and auto-logs the
-    // planned protein; snack + dessert are Health-only checks.
-    const checks = ((state.planChecks || {})[key]) || {};
+    // v52: visual meal cards. Each slot (breakfast / lunch / snack /
+    // dinner / dessert) shows ONE active meal as a photo card; tap
+    // Recipe for ingredients + steps, tap Swap to exchange it for
+    // another meal that fits the same macros. Picks are per-day.
+    state.planChecks = state.planChecks || {};
+    state.planChecks[key] = state.planChecks[key] || {};
+    const checks = state.planChecks[key];
+    checks.picks = checks.picks || {};
+    checks.doneSlots = checks.doneSlots || {};
     const mealByTitle = (t) => meals.find((m) => m.title === t);
-    const setProtein = (label, grams) => {
+    const SLOT_LABEL = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snack: "Snack", dessert: "Dessert" };
+    const PROTEIN_LABELS = { breakfast: ["Breakfast"], lunch: ["Lunch"], dinner: ["Dinner", "Dinner \u00b7 Salmon", "Dinner \u00b7 Beef"], snack: ["Snack"], dessert: ["Dessert"] };
+    const setSlotProtein = (slot, grams) => {
       state.proteinLog = state.proteinLog || {};
       state.proteinLog[key] = state.proteinLog[key] || {};
-      if (grams) state.proteinLog[key][label] = grams; else delete state.proteinLog[key][label];
+      (PROTEIN_LABELS[slot] || []).forEach((l) => { delete state.proteinLog[key][l]; });
+      if (grams) state.proteinLog[key][SLOT_LABEL[slot]] = grams;
     };
-    planMeals.forEach((pm) => {
-      const li = el("li", "menu-row");
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      let done = false;
-      if (pm.key === "breakfast" || pm.key === "lunch") done = !!(mealByTitle(pm.name) || {}).done;
-      else if (pm.key === "dinner") done = checks.dinnerOption === pm.option && !!(mealByTitle("Dinner") || {}).done;
-      else done = !!checks[pm.key];
-      cb.checked = done;
-      cb.addEventListener("change", () => {
-        state.planChecks = state.planChecks || {};
-        state.planChecks[key] = state.planChecks[key] || {};
-        const c = state.planChecks[key];
-        if (pm.key === "breakfast" || pm.key === "lunch") {
-          const tm = mealByTitle(pm.name);
-          if (tm) tm.done = cb.checked;
-          setProtein(pm.name, cb.checked ? pm.protein : 0);
-        } else if (pm.key === "dinner") {
-          const tm = mealByTitle("Dinner");
-          if (cb.checked) {
-            c.dinnerOption = pm.option;
-            if (tm) tm.done = true;
-            setProtein("Dinner", pm.protein);
-          } else {
-            if (c.dinnerOption === pm.option) delete c.dinnerOption;
-            if (tm) tm.done = false;
-            setProtein("Dinner", 0);
-          }
-        } else {
-          c[pm.key] = cb.checked;
-          setProtein(pm.name, cb.checked ? pm.protein : 0);
+    const slotKeys = [];
+    planMeals.forEach((pm) => { if (!slotKeys.includes(pm.key)) slotKeys.push(pm.key); });
+    slotKeys.forEach((slot) => {
+      const defaults = planMeals.filter((x) => x.key === slot);
+      const poolById = new Map();
+      defaults.forEach((d) => {
+        poolById.set(d.id, d);
+        (d.alts || []).forEach((a) => { if (!poolById.has(a.id)) poolById.set(a.id, Object.assign({ key: slot }, a)); });
+      });
+      const pool = Array.from(poolById.values());
+      let active = pool.find((m) => m.id === checks.picks[slot]) || defaults[0];
+      if (slot === "dinner" && !checks.picks[slot] && checks.dinnerOption) {
+        active = defaults.find((d) => d.option === checks.dinnerOption) || active;
+      }
+      let done;
+      if (checks.doneSlots[slot] !== undefined) done = !!checks.doneSlots[slot];
+      else if (slot === "breakfast" || slot === "lunch") done = !!((mealByTitle(SLOT_LABEL[slot]) || {}).done);
+      else if (slot === "dinner") done = !!checks.dinnerOption && !!((mealByTitle("Dinner") || {}).done);
+      else done = !!checks[slot];
+
+      const li = el("li", "meal-card" + (done ? " is-done" : ""));
+      const photo = el("div", "meal-photo");
+      if (active.img) {
+        const im = document.createElement("img");
+        im.src = (window.MEAL_IMGS && window.MEAL_IMGS[active.id]) || active.img; im.alt = active.title; im.loading = "lazy";
+        im.addEventListener("error", () => photo.classList.add("no-img"));
+        photo.appendChild(im);
+      } else photo.classList.add("no-img");
+      photo.appendChild(el("span", "meal-slot", SLOT_LABEL[slot].toUpperCase()));
+      photo.appendChild(el("span", "meal-protein-chip", active.protein + "g protein"));
+      const checkBtn = el("button", "meal-check", done ? "\u2713" : "");
+      checkBtn.type = "button";
+      checkBtn.setAttribute("aria-label", "Mark " + SLOT_LABEL[slot] + " as eaten");
+      checkBtn.addEventListener("click", () => {
+        const nowDone = !done;
+        checks.doneSlots[slot] = nowDone;
+        if (slot === "breakfast" || slot === "lunch" || slot === "dinner") {
+          const tm = mealByTitle(SLOT_LABEL[slot]);
+          if (tm) tm.done = nowDone;
         }
+        setSlotProtein(slot, nowDone ? active.protein : 0);
         save(); renderHealth(); renderToday();
       });
-      li.appendChild(cb);
-      const txt = el("span", "menu-txt");
-      txt.appendChild(el("span", "menu-name" + (done ? " done" : ""), pm.name + " — " + pm.title));
-      txt.appendChild(el("span", "menu-detail", pm.detail));
-      txt.appendChild(el("span", "menu-macros", pm.protein + "g protein · " + pm.carbs + "g carbs · " + pm.fat + "g fat · " + pm.fiber + "g fiber"));
-      li.appendChild(txt);
+      photo.appendChild(checkBtn);
+      li.appendChild(photo);
+
+      const body = el("div", "meal-body");
+      body.appendChild(el("div", "meal-title" + (done ? " done" : ""), active.title));
+      body.appendChild(el("p", "meal-detail", active.detail));
+      body.appendChild(el("p", "meal-macros", active.protein + "g protein \u00b7 " + active.carbs + "g carbs \u00b7 " + active.fat + "g fat \u00b7 " + active.fiber + "g fiber"));
+      const actions = el("div", "meal-actions");
+      const recipeBtn = el("button", "meal-act" + (openRecipeId === active.id ? " on" : ""), "Recipe");
+      recipeBtn.type = "button";
+      recipeBtn.addEventListener("click", () => { openRecipeId = openRecipeId === active.id ? null : active.id; renderHealth(); });
+      actions.appendChild(recipeBtn);
+      const swapBtn = el("button", "meal-act" + (openSwapSlot === slot ? " on" : ""), checks.picks[slot] ? "Swap \u00b7 swapped" : "Swap");
+      swapBtn.type = "button";
+      swapBtn.addEventListener("click", () => { openSwapSlot = openSwapSlot === slot ? null : slot; renderHealth(); });
+      actions.appendChild(swapBtn);
+      body.appendChild(actions);
+
+      if (openRecipeId === active.id && active.recipe) {
+        const rp = el("div", "meal-recipe");
+        rp.appendChild(el("span", "meal-recipe-label", "INGREDIENTS"));
+        rp.appendChild(el("p", "meal-recipe-text", active.recipe.ingredients));
+        rp.appendChild(el("span", "meal-recipe-label", "HOW TO MAKE IT"));
+        rp.appendChild(el("p", "meal-recipe-text", active.recipe.steps));
+        body.appendChild(rp);
+      }
+      if (openSwapSlot === slot) {
+        const sp = el("div", "meal-swaps");
+        sp.appendChild(el("p", "meal-swaps-note", "Same slot, same macro target \u2014 pick what sounds good today:"));
+        pool.filter((m) => m.id !== active.id).forEach((m) => {
+          const row = el("div", "swap-row");
+          if (m.img) {
+            const th = document.createElement("img");
+            th.src = (window.MEAL_IMGS && window.MEAL_IMGS[m.id]) || m.img; th.alt = ""; th.className = "swap-thumb"; th.loading = "lazy";
+            th.addEventListener("error", () => th.remove());
+            row.appendChild(th);
+          }
+          const tx = el("span", "swap-txt");
+          tx.appendChild(el("span", "swap-title", m.title));
+          tx.appendChild(el("span", "swap-macros", m.protein + "g protein \u00b7 " + m.carbs + "g carbs \u00b7 " + m.fat + "g fat"));
+          row.appendChild(tx);
+          const use = el("button", "swap-use", "Use");
+          use.type = "button";
+          use.addEventListener("click", () => {
+            const isDefault = defaults.some((d) => d.id === m.id);
+            if (isDefault) delete checks.picks[slot]; else checks.picks[slot] = m.id;
+            if (slot === "dinner") { if (m.option) checks.dinnerOption = m.option; else delete checks.dinnerOption; }
+            if (checks.doneSlots[slot]) setSlotProtein(slot, m.protein);
+            openSwapSlot = null;
+            save(); renderHealth();
+          });
+          row.appendChild(use);
+          sp.appendChild(row);
+        });
+        body.appendChild(sp);
+      }
+      li.appendChild(body);
       list.appendChild(li);
     });
   } else {
@@ -2036,4 +2088,13 @@ refreshLiveGames(true);
 loadSleepData();
 loadDrills();
 loadPlanFeed();
+// v52: meal photos live in an async script — repaint Health when
+// they land so the cards pick them up.
+(function () {
+  let n = 0;
+  const t = setInterval(() => {
+    if (window.MEAL_IMGS) { clearInterval(t); renderHealth(); }
+    else if (++n > 40) clearInterval(t);
+  }, 250);
+})();
 startTodayClock();
