@@ -1,0 +1,176 @@
+{
+ "groceries": [
+  {
+   "est": 9,
+   "item": "Chicken breast",
+   "qty": "4 lb"
+  },
+  {
+   "est": 10,
+   "item": "Salmon fillets",
+   "qty": "1.5 lb"
+  },
+  {
+   "est": 9,
+   "item": "Sirloin steak",
+   "qty": "1.5 lb"
+  },
+  {
+   "est": 9,
+   "item": "Nonfat Greek yogurt",
+   "qty": "2 \u00d7 32 oz tubs"
+  },
+  {
+   "est": 4,
+   "item": "Eggs",
+   "qty": "18 ct"
+  },
+  {
+   "est": 3,
+   "item": "Rolled oats",
+   "qty": "1 canister"
+  },
+  {
+   "est": 3,
+   "item": "Quinoa",
+   "qty": "1 bag"
+  },
+  {
+   "est": 2,
+   "item": "Pita bread",
+   "qty": "1 pack"
+  },
+  {
+   "est": 5,
+   "item": "Whey protein",
+   "qty": "pantry \u00b7 weekly share"
+  },
+  {
+   "est": 1,
+   "item": "Peanut butter",
+   "qty": "pantry \u00b7 weekly share"
+  },
+  {
+   "est": 3,
+   "item": "Mozzarella cheese sticks",
+   "qty": "1 pack"
+  },
+  {
+   "est": 4,
+   "item": "Berries (fresh or frozen)",
+   "qty": "2 packs"
+  },
+  {
+   "est": 5,
+   "item": "Bananas + apples",
+   "qty": "7 + 5"
+  },
+  {
+   "est": 5,
+   "item": "Cucumber, tomato, red onion, lemons",
+   "qty": "weekly"
+  },
+  {
+   "est": 4,
+   "item": "Potatoes + sweet potatoes",
+   "qty": "weekly"
+  },
+  {
+   "est": 3,
+   "item": "Asparagus / green beans",
+   "qty": "weekly"
+  },
+  {
+   "est": 2,
+   "item": "Garlic, dill, oregano (fresh/dried)",
+   "qty": "as needed"
+  }
+ ],
+ "meals": [
+  {
+   "carbs": 79,
+   "detail": "3 eggs scrambled \u00b7 1 cup nonfat Greek yogurt with 1 cup oats and berries",
+   "fat": 17,
+   "fiber": 13,
+   "key": "breakfast",
+   "name": "Breakfast",
+   "protein": 46,
+   "title": "Eggs + Greek yogurt oat bowl"
+  },
+  {
+   "carbs": 94,
+   "detail": "6 oz lemon-oregano chicken \u00b7 1 cup quinoa \u00b7 cucumber, tomato, red onion \u00b7 pita \u00b7 tzatziki",
+   "fat": 17,
+   "fiber": 13,
+   "key": "lunch",
+   "name": "Lunch",
+   "protein": 56,
+   "title": "Mediterranean chicken bowl"
+  },
+  {
+   "carbs": 42,
+   "detail": "Pre-practice / pre-gym fuel, about 60\u201390 min before",
+   "fat": 16,
+   "fiber": 8,
+   "key": "snack",
+   "name": "Snack",
+   "protein": 16,
+   "title": "Apple + peanut butter + cheese stick"
+  },
+  {
+   "carbs": 52,
+   "detail": "8 oz salmon \u00b7 1\u00bd cups roasted potatoes \u00b7 asparagus or green beans",
+   "fat": 24,
+   "fiber": 8,
+   "key": "dinner",
+   "name": "Dinner \u00b7 Salmon",
+   "option": "A",
+   "protein": 50,
+   "title": "Salmon + roasted potatoes"
+  },
+  {
+   "carbs": 44,
+   "detail": "8 oz sirloin \u00b7 1 large sweet potato \u00b7 green beans or side salad",
+   "fat": 18,
+   "fiber": 9,
+   "key": "dinner",
+   "name": "Dinner \u00b7 Beef",
+   "option": "B",
+   "protein": 58,
+   "title": "Sirloin + sweet potato"
+  },
+  {
+   "carbs": 10,
+   "detail": "1 scoop whey in water or milk with a handful of frozen berries",
+   "fat": 1,
+   "fiber": 1,
+   "key": "dessert",
+   "name": "Dessert",
+   "protein": 24,
+   "title": "Protein shake"
+  }
+ ],
+ "recipes": [
+  {
+   "name": "Tzatziki (yogurt sauce)",
+   "steps": "1 cup nonfat Greek yogurt \u00b7 \u00bd cucumber, grated and squeezed dry in a towel (the key step \u2014 otherwise it turns watery) \u00b7 1\u20132 garlic cloves, minced \u00b7 1 tbsp lemon juice \u00b7 1 tbsp olive oil \u00b7 1 tbsp fresh dill (or 1 tsp dried) \u00b7 salt to taste. Stir, chill at least 30 min. Keeps 3\u20134 days."
+  },
+  {
+   "name": "Mediterranean chicken marinade",
+   "steps": "Juice of 1 lemon \u00b7 2 tbsp olive oil \u00b7 2 tsp dried oregano \u00b7 2 garlic cloves, minced \u00b7 1 tsp smoked paprika \u00b7 salt + pepper. Coat the chicken 30 min (or overnight). Grill or pan-sear 6\u20137 min per side to 165\u00b0F, rest 5 min, slice over the bowl."
+  },
+  {
+   "name": "Salmon, simple",
+   "steps": "Pat dry, salt, pepper, garlic powder, squeeze of lemon. Roast at 425\u00b0F for 12\u201314 min or pan-sear skin-side down 6 min, flip 2 min. Potatoes: cube, olive oil + salt, same oven 30\u201335 min \u2014 start them first."
+  }
+ ],
+ "targets": {
+  "budgetWeek": 80,
+  "calories": 2500,
+  "carbs": 285,
+  "fat": 75,
+  "fiber": 35,
+  "protein": 170
+ },
+ "updatedAt": "2026-12-02"
+}
