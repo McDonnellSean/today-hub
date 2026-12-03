@@ -1037,3 +1037,59 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   border-bottom-color: transparent;
 }
 #page-coaching #newPlanBtn { margin: 10px 0 2px; }
+
+/* ===== v48: current practice — futuristic glass builder ===== */
+/* Segmented glass duration control (replaces the old boxy chips) */
+#page-coaching .sess-durs {
+  gap: 3px; padding: 3px; border-radius: 99px;
+  background: rgba(255,255,255,.45);
+  border: 1px solid rgba(255,255,255,.75);
+  box-shadow: inset 0 1px 3px rgba(28,36,52,.08), 0 1px 0 rgba(255,255,255,.6);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+#page-coaching .sess-dur {
+  border: none; background: transparent; border-radius: 99px;
+  padding: 7px 0; color: #5a6a86; transition: all .18s ease;
+}
+#page-coaching .sess-dur::after { content: " min"; font-size: 10px; font-weight: 600; opacity: .75; }
+#page-coaching .sess-dur.is-on {
+  background: linear-gradient(120deg, #2456a6, #6a4fd0);
+  color: #fff; box-shadow: 0 4px 14px -4px rgba(70,80,200,.55), inset 0 1px 0 rgba(255,255,255,.35);
+}
+/* Glass fields */
+#page-coaching .coach-practice input[type="text"],
+#page-coaching .coach-practice textarea,
+#page-coaching .coach-practice select {
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 3px rgba(28,36,52,.06);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#page-coaching .coach-practice input[type="text"]:focus,
+#page-coaching .coach-practice textarea:focus,
+#page-coaching .coach-practice select:focus {
+  outline: none; border-color: rgba(36,86,166,.55);
+  box-shadow: 0 0 0 3px rgba(36,86,166,.14), inset 0 1px 3px rgba(28,36,52,.05);
+}
+/* Gradient add button */
+#page-coaching .sess-add-btn {
+  align-self: stretch; border-radius: 99px; padding: 10px 0;
+  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff; border: none;
+  font-size: 14px; font-weight: 700; letter-spacing: .02em;
+  box-shadow: 0 8px 20px -8px rgba(70,80,200,.6), inset 0 1px 0 rgba(255,255,255,.35);
+}
+/* Block duration as a glass pill; progress bar gets the gradient */
+#page-coaching .sess-when { flex-basis: 96px; }
+#page-coaching .sess-mins {
+  align-self: flex-start; padding: 2px 9px; border-radius: 99px;
+  background: rgba(255,255,255,.6); border: 1px solid rgba(120,130,220,.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  font-size: 12.5px;
+}
+#page-coaching .sess-range { margin-top: 3px; padding-left: 2px; }
+#page-coaching .sess-bar { height: 6px; background: rgba(36,56,110,.08); }
+#page-coaching #sessBarFill { background: linear-gradient(90deg, #2456a6, #6a4fd0); }
+#page-coaching #sessBarFill.is-full { background: linear-gradient(90deg, #15965c, #2fbf71); box-shadow: 0 0 8px rgba(34,181,115,.5); }
+#page-coaching #sessBarFill.is-over { background: #e11d48; box-shadow: none; }
