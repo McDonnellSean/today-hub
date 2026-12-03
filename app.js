@@ -1513,27 +1513,67 @@ function renderPlanExtras() {
     "Coach targets · " + (t.protein || 170) + "g protein · ~" + (t.carbs || "") + "g carbs · ~" + (t.fat || "") + "g fat · ~" + (t.fiber || "") + "g fiber · ~" + (t.calories || "") + " kcal");
   host.appendChild(head);
 
-  // v52: the grocery list is a plain, scannable section grouped by
-  // store (no dropdown). Recipes moved onto the meal cards.
+  // v54: Weekly grocery run — a collapsible panel that fits the
+  // meals card. Collapsed it is one tidy bar (title, totals, store
+  // count); expanded it opens into per-store cards whose rows can
+  // be ticked off while shopping (checks reset each week).
   const total = (PLAN_DATA.groceries || []).reduce((s, g) => s + (g.est || 0), 0);
-  const gHead = el("div", "groc-head");
-  gHead.appendChild(el("span", "groc-title", "Weekly grocery run"));
-  gHead.appendChild(el("span", "groc-total-chip", "~$" + total + "/week \u00b7 ~$" + Math.round(total * 4.33) + "/month"));
-  host.appendChild(gHead);
-  const box = el("div", "plan-box groc-box");
   const stores = [];
   (PLAN_DATA.groceries || []).forEach((g) => { const s = g.store || "Store"; if (!stores.includes(s)) stores.push(s); });
-  stores.forEach((s) => {
-    box.appendChild(el("p", "groc-store", s.toUpperCase()));
-    (PLAN_DATA.groceries || []).filter((g) => (g.store || "Store") === s).forEach((g) => {
-      const r = el("div", "groc-row");
-      r.appendChild(el("span", "groc-item", g.item));
-      r.appendChild(el("span", "groc-qty", g.qty));
-      r.appendChild(el("span", "groc-est", "$" + g.est));
-      box.appendChild(r);
+  const wk = (() => { const d = new Date(); const dow = (d.getDay() + 6) % 7; d.setDate(d.getDate() - dow); return dateKey(d); })();
+  state.grocChecked = state.grocChecked || {};
+  const checked = state.grocChecked[wk] || {};
+  const doneCount = (PLAN_DATA.groceries || []).filter((g) => checked[g.item]).length;
+
+  const panel = el("div", "groc-panel");
+  const headBtn = el("button", "groc-toggle");
+  headBtn.type = "button";
+  const hLeft = el("span", "groc-toggle-left");
+  hLeft.appendChild(el("span", "groc-toggle-title", "Weekly grocery run"));
+  hLeft.appendChild(el("span", "groc-toggle-sub", stores.length + " stops \u00b7 " + (PLAN_DATA.groceries || []).length + " items" + (doneCount ? " \u00b7 " + doneCount + " in the cart" : "")));
+  headBtn.appendChild(hLeft);
+  const hRight = el("span", "groc-toggle-right");
+  hRight.appendChild(el("span", "groc-total-chip", "~$" + total + "/wk"));
+  hRight.appendChild(el("span", "hc-chev", planGroceriesOpen ? "\u25be" : "\u25b8"));
+  headBtn.appendChild(hRight);
+  headBtn.addEventListener("click", () => { planGroceriesOpen = !planGroceriesOpen; renderHealth(); });
+  panel.appendChild(headBtn);
+
+  if (planGroceriesOpen) {
+    const bodyWrap = el("div", "groc-body");
+    stores.forEach((s) => {
+      const items = (PLAN_DATA.groceries || []).filter((g) => (g.store || "Store") === s);
+      const sub = items.reduce((sum, g) => sum + (g.est || 0), 0);
+      const card = el("div", "groc-store-card");
+      const sHead = el("div", "groc-store-head");
+      sHead.appendChild(el("span", "groc-store-name", s));
+      sHead.appendChild(el("span", "groc-store-sub", "$" + sub));
+      card.appendChild(sHead);
+      items.forEach((g) => {
+        const isDone = !!checked[g.item];
+        const row = el("button", "groc-item-row" + (isDone ? " is-done" : ""));
+        row.type = "button";
+        row.appendChild(el("span", "groc-check", isDone ? "\u2713" : ""));
+        const tx = el("span", "groc-item-txt");
+        tx.appendChild(el("span", "groc-item-name", g.item));
+        tx.appendChild(el("span", "groc-item-qty", g.qty));
+        row.appendChild(tx);
+        row.appendChild(el("span", "groc-item-est", "$" + g.est));
+        row.addEventListener("click", () => {
+          state.grocChecked[wk] = state.grocChecked[wk] || {};
+          if (state.grocChecked[wk][g.item]) delete state.grocChecked[wk][g.item];
+          else state.grocChecked[wk][g.item] = true;
+          save(); renderHealth();
+        });
+        card.appendChild(row);
+      });
+      bodyWrap.appendChild(card);
     });
-  });
-  host.appendChild(box);
+    const foot = el("p", "groc-foot", "Weekly total ~$" + total + " \u00b7 ~$" + Math.round(total * 4.33) + "/month \u00b7 tap an item as it goes in the cart");
+    bodyWrap.appendChild(foot);
+    panel.appendChild(bodyWrap);
+  }
+  host.appendChild(panel);
 }
 
 /* v50: daily protein bar — total vs goal, on the same red → yellow
