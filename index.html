@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=55">
+<link rel="stylesheet" href="style.css?v=56">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -197,7 +197,7 @@
     <h2>Money</h2>
     <p class="muted-note">Planned only — your own numbers, stored on this device. No bank data.</p>
 
-    <div class="card stack-form">
+    <div class="card stack-form money-panel mp-period">
       <h3>This pay period</h3>
       <label>Pay period <input type="text" id="moneyPeriod" placeholder="e.g. Dec 1 – Dec 14"></label>
       <label>Planned income ($) <input type="number" id="moneyIncome" inputmode="decimal" min="0" step="1"></label>
@@ -205,17 +205,17 @@
       <label>Bi-weekly budget tab status <input type="text" id="moneyBudgetStatus" placeholder="e.g. Tab built / waiting on net pay"></label>
     </div>
 
-    <div class="card">
+    <div class="card money-panel mp-funds">
       <h3>Sinking funds</h3>
       <div class="fund-row">
         <div><b>Hayley visit fund</b><br><span class="muted-note">$50 per pay period</span></div>
         <div class="fund-total" id="hayleyTotal">$0</div>
-        <button class="small-btn" id="hayleyAdd">+ $50</button>
+        <button class="small-btn money-add" id="hayleyAdd">+ $50</button>
       </div>
       <div class="fund-row">
         <div><b>Italy trip fund</b><br><span class="muted-note">$50 per pay period · early Q1 2027</span></div>
         <div class="fund-total" id="italyTotal">$0</div>
-        <button class="small-btn" id="italyAdd">+ $50</button>
+        <button class="small-btn money-add" id="italyAdd">+ $50</button>
       </div>
       <p class="muted-note">Tap +$50 on payday when the transfer is planned. Totals save on this device.</p>
     </div>
@@ -278,8 +278,8 @@
   </div>
 </div>
 
-<script src="app.js?v=55"></script>
-<script async src="meal-images.js?v=55"></script>
+<script src="app.js?v=56"></script>
+<script async src="meal-images.js?v=56"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
