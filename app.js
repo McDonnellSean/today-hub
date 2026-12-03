@@ -317,6 +317,33 @@ function nextPracticeKey(fromKey) {
   save();
 })();
 
+// v48: one live "current practice". When the active plan's date has
+// passed, roll forward automatically — reuse the next upcoming plan
+// if one exists, otherwise start a fresh one on the next practice
+// day — so the builder always shows the current practice and the
+// finished one files itself into Past sessions.
+(function ensureCurrentPlan() {
+  const plans = state.coaching.plans || [];
+  const active = plans.find((p) => p.id === state.coaching.activePlanId);
+  if (active && active.date >= todayKey()) return;
+  const upcoming = plans.filter((p) => p.date >= todayKey()).sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (upcoming) {
+    state.coaching.activePlanId = upcoming.id;
+    state.coaching.theme = upcoming.theme;
+    state.coaching.blocks = upcoming.blocks || [];
+    state.coaching.planNote = upcoming.note || "";
+  } else {
+    const plan = { id: uid(), date: nextPracticeKey(todayKey()), theme: "Passing", blocks: [], note: "" };
+    plans.push(plan);
+    state.coaching.plans = plans;
+    state.coaching.activePlanId = plan.id;
+    state.coaching.theme = plan.theme;
+    state.coaching.blocks = plan.blocks;
+    state.coaching.planNote = "";
+  }
+  save();
+})();
+
 /* ---------- timeline templates per day type ---------- */
 function templateFor(date) {
   const dow = date.getDay(); // 0 Sun … 6 Sat
@@ -1226,15 +1253,13 @@ function planRow(p) {
   return row;
 }
 function renderPlans() {
-  const up = document.getElementById("planList");
+  // v48: no trainings list — the builder IS the current practice.
+  // Only the Past sessions archive renders here.
   const past = document.getElementById("pastPlans");
-  if (!up || !past) return;
-  up.innerHTML = ""; past.innerHTML = "";
+  if (!past) return;
+  past.innerHTML = "";
   const plans = (state.coaching.plans || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-  const upcoming = plans.filter((p) => p.date >= todayKey());
   const old = plans.filter((p) => p.date < todayKey()).reverse();
-  if (!upcoming.length) up.appendChild(el("p", "muted-note", "No upcoming trainings — tap New plan."));
-  upcoming.forEach((p) => up.appendChild(planRow(p)));
   if (!old.length) past.appendChild(el("p", "muted-note", "Nothing here yet — finished trainings land here automatically."));
   old.forEach((p) => past.appendChild(planRow(p)));
   const title = document.getElementById("sessTitle");
@@ -1257,10 +1282,6 @@ function renderCoaching() {
   document.getElementById("planNote").value = state.coaching.planNote || "";
   renderPlans();
   renderSessionBlocks();
-  const dow = new Date().getDay();
-  document.getElementById("nextPracticeWhen").textContent =
-    (dow === 1 || dow === 3) ? "Today · 5:30–7:00pm — practice day" : "Mon / Wed · 5:30–7:00pm";
-
   const list = document.getElementById("coachingEvents");
   list.innerHTML = "";
   const upcomingC = state.events.slice().sort((a, b) => a.date.localeCompare(b.date));
@@ -1597,15 +1618,6 @@ document.getElementById("sessForm").addEventListener("submit", (e) => {
   save(); renderCoaching();
 });
 document.getElementById("planNote").addEventListener("input", (e) => { state.coaching.planNote = e.target.value; save(); });
-document.getElementById("newPlanBtn").addEventListener("click", () => {
-  const dates = (state.coaching.plans || []).map((p) => p.date).sort();
-  const latest = dates[dates.length - 1] || todayKey();
-  const d = new Date(latest + "T12:00:00");
-  d.setDate(d.getDate() + 1);
-  const plan = { id: uid(), date: nextPracticeKey(dateKey(d)), theme: "Passing", blocks: [], note: "" };
-  state.coaching.plans.push(plan);
-  loadPlan(plan.id);
-});
 document.getElementById("workoutNote").addEventListener("input", (e) => { state.workoutNote = e.target.value; save(); });
 document.getElementById("lifeTonight").addEventListener("input", (e) => { state.life.tonightPlan = e.target.value; save(); renderToday(); });
 
