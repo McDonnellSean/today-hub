@@ -222,6 +222,8 @@ function defaultState() {
         { id: uid(), mins: 25, name: "3v2 to goal", details: "" },
         { id: uid(), mins: 30, name: "Game", details: "Agility relay race" },
       ],
+      plans: null, // v47: [{id, date, theme, blocks, note}] — created by migratePlans
+      activePlanId: null,
     },
     events: SEEDED_EVENTS.slice(),
     runLog: [],   // {id, date, detail}
@@ -250,7 +252,16 @@ function loadState() {
   return defaultState();
 }
 let state = loadState();
-function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+function save() {
+  // v47: the builder's working copy (theme / blocks / planNote) is a
+  // view onto the active training plan — mirror it back on every save
+  // so plan switching never loses edits.
+  try {
+    const p = (state.coaching.plans || []).find((x) => x.id === state.coaching.activePlanId);
+    if (p) { p.theme = state.coaching.theme; p.blocks = state.coaching.blocks; p.note = state.coaching.planNote; }
+  } catch (e) { /* no plans yet — migration below creates them */ }
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
 
 // Migration (v4): day instances saved before the lock existed carry no
 // `locked` flag, so their foundational cards still showed a delete ✕.
@@ -282,6 +293,28 @@ function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
     }
   });
   if (changed) save();
+})();
+
+// Migration (v47): the single session plan becomes the first entry in
+// the trainings list, dated to the next practice day (today counts).
+function nextPracticeKey(fromKey) {
+  const d = new Date(fromKey + "T12:00:00");
+  for (let i = 0; i < 14; i++) {
+    if (d.getDay() === 1 || d.getDay() === 3) return dateKey(d);
+    d.setDate(d.getDate() + 1);
+  }
+  return fromKey;
+}
+(function migratePlans() {
+  if (Array.isArray(state.coaching.plans) && state.coaching.plans.length) return;
+  const plan = {
+    id: uid(), date: nextPracticeKey(todayKey()),
+    theme: state.coaching.theme, blocks: state.coaching.blocks || [],
+    note: state.coaching.planNote || "",
+  };
+  state.coaching.plans = [plan];
+  state.coaching.activePlanId = plan.id;
+  save();
 })();
 
 /* ---------- timeline templates per day type ---------- */
@@ -1143,6 +1176,75 @@ function renderSessionBlocks() {
   }
 }
 
+/* v47: trainings — multiple dated plans. The builder edits the
+   active plan (mirrored by save()); the list in the practice card
+   holds current/upcoming plans, and a Past sessions card archives
+   the rest. Tap a row to load that plan into the builder. */
+function planTotal(p) { return (p.blocks || []).reduce((s, b) => s + (b.mins || 0), 0); }
+function loadPlan(id) {
+  const p = (state.coaching.plans || []).find((x) => x.id === id);
+  if (!p) return;
+  state.coaching.activePlanId = id;
+  state.coaching.theme = p.theme;
+  state.coaching.blocks = p.blocks || [];
+  state.coaching.planNote = p.note || "";
+  save(); renderCoaching();
+}
+function deletePlan(id) {
+  state.coaching.plans = (state.coaching.plans || []).filter((p) => p.id !== id);
+  if (!state.coaching.plans.length) {
+    state.coaching.plans = [{ id: uid(), date: nextPracticeKey(todayKey()), theme: "Passing", blocks: [], note: "" }];
+  }
+  if (state.coaching.activePlanId === id) {
+    const sorted = state.coaching.plans.slice().sort((a, b) => a.date.localeCompare(b.date));
+    loadPlan((sorted.find((p) => p.date >= todayKey()) || sorted[sorted.length - 1]).id);
+    return;
+  }
+  save(); renderCoaching();
+}
+function planRow(p) {
+  const row = el("div", "plan-row" + (p.id === state.coaching.activePlanId ? " is-active" : ""));
+  const d = new Date(p.date + "T12:00:00");
+  const dateBlock = el("span", "ev-date");
+  dateBlock.appendChild(el("span", "ev-mon", d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()));
+  dateBlock.appendChild(el("span", "ev-dom", String(d.getDate())));
+  row.appendChild(dateBlock);
+  const main = el("span", "ev-main");
+  main.appendChild(el("span", "ev-title", p.theme || "Session"));
+  const n = (p.blocks || []).length;
+  const bits = [d.toLocaleDateString("en-US", { weekday: "long" }), planTotal(p) + " min", n + (n === 1 ? " block" : " blocks")];
+  if (p.date === todayKey()) bits.push("Today");
+  main.appendChild(el("span", "ev-sub", bits.join(" · ")));
+  row.appendChild(main);
+  if (p.id === state.coaching.activePlanId) row.appendChild(el("span", "dc-themechip", "EDITING"));
+  const del = el("button", "sess-del", "✕");
+  del.type = "button";
+  del.setAttribute("aria-label", "Delete this plan");
+  del.addEventListener("click", (ev) => { ev.stopPropagation(); deletePlan(p.id); });
+  row.appendChild(del);
+  row.addEventListener("click", () => { if (p.id !== state.coaching.activePlanId) loadPlan(p.id); });
+  return row;
+}
+function renderPlans() {
+  const up = document.getElementById("planList");
+  const past = document.getElementById("pastPlans");
+  if (!up || !past) return;
+  up.innerHTML = ""; past.innerHTML = "";
+  const plans = (state.coaching.plans || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+  const upcoming = plans.filter((p) => p.date >= todayKey());
+  const old = plans.filter((p) => p.date < todayKey()).reverse();
+  if (!upcoming.length) up.appendChild(el("p", "muted-note", "No upcoming trainings — tap New plan."));
+  upcoming.forEach((p) => up.appendChild(planRow(p)));
+  if (!old.length) past.appendChild(el("p", "muted-note", "Nothing here yet — finished trainings land here automatically."));
+  old.forEach((p) => past.appendChild(planRow(p)));
+  const title = document.getElementById("sessTitle");
+  const active = plans.find((p) => p.id === state.coaching.activePlanId);
+  if (title && active) {
+    const d = new Date(active.date + "T12:00:00");
+    title.textContent = "Session plan · " + d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  }
+}
+
 function renderCoaching() {
   const sel = document.getElementById("themeSelect");
   sel.innerHTML = "";
@@ -1153,6 +1255,7 @@ function renderCoaching() {
     sel.appendChild(opt);
   });
   document.getElementById("planNote").value = state.coaching.planNote || "";
+  renderPlans();
   renderSessionBlocks();
   const dow = new Date().getDay();
   document.getElementById("nextPracticeWhen").textContent =
@@ -1494,6 +1597,15 @@ document.getElementById("sessForm").addEventListener("submit", (e) => {
   save(); renderCoaching();
 });
 document.getElementById("planNote").addEventListener("input", (e) => { state.coaching.planNote = e.target.value; save(); });
+document.getElementById("newPlanBtn").addEventListener("click", () => {
+  const dates = (state.coaching.plans || []).map((p) => p.date).sort();
+  const latest = dates[dates.length - 1] || todayKey();
+  const d = new Date(latest + "T12:00:00");
+  d.setDate(d.getDate() + 1);
+  const plan = { id: uid(), date: nextPracticeKey(dateKey(d)), theme: "Passing", blocks: [], note: "" };
+  state.coaching.plans.push(plan);
+  loadPlan(plan.id);
+});
 document.getElementById("workoutNote").addEventListener("input", (e) => { state.workoutNote = e.target.value; save(); });
 document.getElementById("lifeTonight").addEventListener("input", (e) => { state.life.tonightPlan = e.target.value; save(); renderToday(); });
 
