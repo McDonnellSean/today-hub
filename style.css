@@ -1017,3 +1017,23 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   display: flex; align-items: center; justify-content: center; padding: 0 0 2px;
 }
 #page-coaching .sess-mins { cursor: pointer; }
+
+/* ===== v47: trainings list + past sessions (Coaching) ===== */
+#page-coaching .coach-past {
+  background:
+    radial-gradient(220px 90px at 18% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 88% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(158deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-coaching .plan-row {
+  display: flex; align-items: center; gap: 13px;
+  padding: 9px 6px; border-bottom: 1px solid rgba(36,56,110,.09);
+  border-radius: 12px; cursor: pointer;
+}
+#page-coaching .plan-row:last-child { border-bottom: none; }
+#page-coaching .plan-row.is-active {
+  background: rgba(255,255,255,.85);
+  box-shadow: 0 6px 16px -12px rgba(28,36,52,.35);
+  border-bottom-color: transparent;
+}
+#page-coaching #newPlanBtn { margin: 10px 0 2px; }
