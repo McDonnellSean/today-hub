@@ -230,6 +230,7 @@ function defaultState() {
     sleepLog: [], // {id, text}
     proteinGoal: 170, // v50: Sean's daily protein target (g)
     proteinLog: {},   // v50: { "YYYY-MM-DD": { Breakfast: 40, Lunch: 55, ... } }
+    planChecks: {},   // v51: { "YYYY-MM-DD": { snack, dessert, dinnerOption } }
     workoutNote: "",
     money: {
       period: "", income: "", payday: "", budgetStatus: "",
@@ -1485,6 +1486,72 @@ function renderSleepPreview() {
   host.appendChild(detail);
 }
 
+/* v51: the coach plan. plan.json is a feed Milo authors from Sean's
+   targets (protein, balanced carbs/fat/fiber, $300 budget): a daily
+   menu with macros, the weekly grocery list, and the recipes. Sean
+   states targets; the plan says what to eat. */
+let PLAN_DATA = null;
+let planGroceriesOpen = false;
+let planRecipesOpen = false;
+async function loadPlanFeed() {
+  try {
+    const res = await fetch("plan.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    PLAN_DATA = await res.json();
+    renderHealth();
+  } catch (e) { /* offline — meals fall back to plain check-offs */ }
+}
+function renderPlanExtras() {
+  const host = document.getElementById("planExtras");
+  if (!host) return;
+  host.innerHTML = "";
+  if (!PLAN_DATA) return;
+  const t = PLAN_DATA.targets || {};
+  const head = el("p", "plan-targets",
+    "Coach targets · " + (t.protein || 170) + "g protein · ~" + (t.carbs || "") + "g carbs · ~" + (t.fat || "") + "g fat · ~" + (t.fiber || "") + "g fiber · ~" + (t.calories || "") + " kcal");
+  host.appendChild(head);
+
+  const mkToggle = (label, open, onClick) => {
+    const b = el("button", "plan-toggle");
+    b.type = "button";
+    b.appendChild(el("span", "", label));
+    b.appendChild(el("span", "hc-chev", open ? "▾" : "▸"));
+    b.addEventListener("click", onClick);
+    return b;
+  };
+
+  const total = (PLAN_DATA.groceries || []).reduce((s, g) => s + (g.est || 0), 0);
+  host.appendChild(mkToggle("Grocery list · ~$" + total + "/week", planGroceriesOpen, () => { planGroceriesOpen = !planGroceriesOpen; renderHealth(); }));
+  if (planGroceriesOpen) {
+    const box = el("div", "plan-box");
+    (PLAN_DATA.groceries || []).forEach((g) => {
+      const r = el("div", "groc-row");
+      r.appendChild(el("span", "groc-item", g.item));
+      r.appendChild(el("span", "groc-qty", g.qty));
+      r.appendChild(el("span", "groc-est", "$" + g.est));
+      box.appendChild(r);
+    });
+    const tr = el("div", "groc-row groc-total");
+    tr.appendChild(el("span", "groc-item", "Weekly total"));
+    tr.appendChild(el("span", "groc-qty", "≈ $" + total * 4 + "/month"));
+    tr.appendChild(el("span", "groc-est", "$" + total));
+    box.appendChild(tr);
+    host.appendChild(box);
+  }
+
+  host.appendChild(mkToggle("Recipes", planRecipesOpen, () => { planRecipesOpen = !planRecipesOpen; renderHealth(); }));
+  if (planRecipesOpen) {
+    const box = el("div", "plan-box");
+    (PLAN_DATA.recipes || []).forEach((r) => {
+      const blk = el("div", "recipe-block");
+      blk.appendChild(el("h4", "recipe-name", r.name));
+      blk.appendChild(el("p", "recipe-steps", r.steps));
+      box.appendChild(blk);
+    });
+    host.appendChild(box);
+  }
+}
+
 /* v50: daily protein bar — total vs goal, on the same red → yellow
    → green scale as the Day Score systems. Tap the goal to change it. */
 function renderProteinSummary(meals) {
@@ -1493,7 +1560,8 @@ function renderProteinSummary(meals) {
   host.innerHTML = "";
   const goal = state.proteinGoal || 170;
   const day = (state.proteinLog && state.proteinLog[todayKey()]) || {};
-  const total = meals.reduce((s, m) => s + (Number(day[m.title]) || 0), 0);
+  // v51: count everything logged today (meals + snack + dessert).
+  const total = Object.values(day).reduce((s, v) => s + (Number(v) || 0), 0);
   const pct = Math.max(0, Math.min(100, Math.round(total / goal * 100)));
 
   const wrap = el("div", "protein-summary");
@@ -1526,39 +1594,95 @@ function renderHealth() {
   const meals = timelineFor(todayKey()).filter((i) => i.type === "meal");
   const list = document.getElementById("healthMeals");
   list.innerHTML = "";
-  meals.forEach((m) => {
-    const li = el("li");
-    const cb = document.createElement("input");
-    cb.type = "checkbox"; cb.checked = m.done;
-    cb.addEventListener("change", () => { m.done = cb.checked; save(); renderHealth(); renderToday(); });
-    li.appendChild(cb);
-    li.appendChild(el("span", "item-text" + (m.done ? " done" : ""), fmtTime(m.time) + " · " + m.title));
-    list.appendChild(li);
-  });
-  const doneCount = meals.filter((m) => m.done).length;
-  document.getElementById("mealCount").textContent = doneCount + " / " + meals.length + " done";
-
-  // v50: per-meal protein (grams) + a daily bar toward Sean's goal.
   const key = todayKey();
-  const dayProtein = (state.proteinLog && state.proteinLog[key]) || {};
-  list.querySelectorAll("li").forEach((li, i) => {
-    const m = meals[i];
-    const inp = document.createElement("input");
-    inp.type = "number"; inp.min = "0"; inp.inputMode = "numeric";
-    inp.className = "protein-input";
-    inp.placeholder = "g protein";
-    inp.setAttribute("aria-label", "Protein grams for " + m.title);
-    if (dayProtein[m.title]) inp.value = dayProtein[m.title];
-    inp.addEventListener("change", () => {
+  const planMeals = (typeof PLAN_DATA !== "undefined" && PLAN_DATA && Array.isArray(PLAN_DATA.meals)) ? PLAN_DATA.meals : null;
+  if (planMeals) {
+    // v51: coach-plan menu rows. Checking a row ticks the matching
+    // timeline meal (breakfast / lunch / dinner) and auto-logs the
+    // planned protein; snack + dessert are Health-only checks.
+    const checks = ((state.planChecks || {})[key]) || {};
+    const mealByTitle = (t) => meals.find((m) => m.title === t);
+    const setProtein = (label, grams) => {
       state.proteinLog = state.proteinLog || {};
       state.proteinLog[key] = state.proteinLog[key] || {};
-      const v = parseInt(inp.value, 10);
-      if (v > 0) state.proteinLog[key][m.title] = v; else delete state.proteinLog[key][m.title];
-      save(); renderHealth();
+      if (grams) state.proteinLog[key][label] = grams; else delete state.proteinLog[key][label];
+    };
+    planMeals.forEach((pm) => {
+      const li = el("li", "menu-row");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      let done = false;
+      if (pm.key === "breakfast" || pm.key === "lunch") done = !!(mealByTitle(pm.name) || {}).done;
+      else if (pm.key === "dinner") done = checks.dinnerOption === pm.option && !!(mealByTitle("Dinner") || {}).done;
+      else done = !!checks[pm.key];
+      cb.checked = done;
+      cb.addEventListener("change", () => {
+        state.planChecks = state.planChecks || {};
+        state.planChecks[key] = state.planChecks[key] || {};
+        const c = state.planChecks[key];
+        if (pm.key === "breakfast" || pm.key === "lunch") {
+          const tm = mealByTitle(pm.name);
+          if (tm) tm.done = cb.checked;
+          setProtein(pm.name, cb.checked ? pm.protein : 0);
+        } else if (pm.key === "dinner") {
+          const tm = mealByTitle("Dinner");
+          if (cb.checked) {
+            c.dinnerOption = pm.option;
+            if (tm) tm.done = true;
+            setProtein("Dinner", pm.protein);
+          } else {
+            if (c.dinnerOption === pm.option) delete c.dinnerOption;
+            if (tm) tm.done = false;
+            setProtein("Dinner", 0);
+          }
+        } else {
+          c[pm.key] = cb.checked;
+          setProtein(pm.name, cb.checked ? pm.protein : 0);
+        }
+        save(); renderHealth(); renderToday();
+      });
+      li.appendChild(cb);
+      const txt = el("span", "menu-txt");
+      txt.appendChild(el("span", "menu-name" + (done ? " done" : ""), pm.name + " — " + pm.title));
+      txt.appendChild(el("span", "menu-detail", pm.detail));
+      txt.appendChild(el("span", "menu-macros", pm.protein + "g protein · " + pm.carbs + "g carbs · " + pm.fat + "g fat · " + pm.fiber + "g fiber"));
+      li.appendChild(txt);
+      list.appendChild(li);
     });
-    li.appendChild(inp);
-  });
+  } else {
+    meals.forEach((m) => {
+      const li = el("li");
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = m.done;
+      cb.addEventListener("change", () => { m.done = cb.checked; save(); renderHealth(); renderToday(); });
+      li.appendChild(cb);
+      li.appendChild(el("span", "item-text" + (m.done ? " done" : ""), fmtTime(m.time) + " · " + m.title));
+      list.appendChild(li);
+    });
+    // v50 fallback (no plan feed): manual per-meal protein grams.
+    const dayProtein = (state.proteinLog && state.proteinLog[key]) || {};
+    list.querySelectorAll("li").forEach((li, i) => {
+      const m = meals[i];
+      const inp = document.createElement("input");
+      inp.type = "number"; inp.min = "0"; inp.inputMode = "numeric";
+      inp.className = "protein-input";
+      inp.placeholder = "g protein";
+      inp.setAttribute("aria-label", "Protein grams for " + m.title);
+      if (dayProtein[m.title]) inp.value = dayProtein[m.title];
+      inp.addEventListener("change", () => {
+        state.proteinLog = state.proteinLog || {};
+        state.proteinLog[key] = state.proteinLog[key] || {};
+        const v = parseInt(inp.value, 10);
+        if (v > 0) state.proteinLog[key][m.title] = v; else delete state.proteinLog[key][m.title];
+        save(); renderHealth();
+      });
+      li.appendChild(inp);
+    });
+  }
+  const doneCount = meals.filter((m) => m.done).length;
+  document.getElementById("mealCount").textContent = doneCount + " / " + meals.length + " done";
   renderProteinSummary(meals);
+  renderPlanExtras();
 
   const dow = new Date().getDay();
   let workout = "Rest day";
@@ -1911,4 +2035,5 @@ window.addEventListener("focus", checkInbox);
 refreshLiveGames(true);
 loadSleepData();
 loadDrills();
+loadPlanFeed();
 startTodayClock();

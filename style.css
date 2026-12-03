@@ -1207,3 +1207,42 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   transition: width .35s ease, background .35s ease;
 }
 #page-health .protein-sub { margin: 7px 0 0; font-size: 12px; color: var(--muted); }
+
+/* ===== v51: coach plan in the meals card ===== */
+#page-health .menu-row { align-items: flex-start; }
+#page-health .menu-row input[type="checkbox"] { margin-top: 3px; }
+#page-health .menu-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+#page-health .menu-name { font-size: 13.5px; font-weight: 650; }
+#page-health .menu-name.done { color: var(--muted); text-decoration: line-through; }
+#page-health .menu-detail { font-size: 12px; color: var(--muted); line-height: 1.4; }
+#page-health .menu-macros {
+  font-size: 11px; font-weight: 700; letter-spacing: .02em; color: #2456a6;
+  font-variant-numeric: tabular-nums;
+}
+#page-health .plan-targets {
+  margin: 12px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+  color: var(--muted); line-height: 1.5;
+}
+#page-health .plan-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; margin-top: 10px; padding: 10px 12px; cursor: pointer;
+  background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.75);
+  border-radius: 14px; font-size: 13px; font-weight: 700; color: var(--ink);
+  box-shadow: inset 0 1px 3px rgba(28,36,52,.05);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+#page-health .plan-box { margin-top: 6px; }
+#page-health .groc-row {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 7px 2px; border-bottom: 1px solid rgba(36,56,110,.09);
+  font-size: 13px;
+}
+#page-health .groc-row:last-child { border-bottom: none; }
+#page-health .groc-item { font-weight: 600; }
+#page-health .groc-qty { margin-left: auto; color: var(--muted); font-size: 12px; text-align: right; }
+#page-health .groc-est { flex: 0 0 34px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+#page-health .groc-total { font-weight: 800; }
+#page-health .recipe-block { padding: 8px 2px; border-bottom: 1px solid rgba(36,56,110,.09); }
+#page-health .recipe-block:last-child { border-bottom: none; }
+#page-health .recipe-name { margin: 0 0 3px; font-size: 13.5px; font-weight: 750; }
+#page-health .recipe-steps { margin: 0; font-size: 12.5px; line-height: 1.55; color: #3c4a63; }
