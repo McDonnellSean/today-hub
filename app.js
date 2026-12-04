@@ -2045,7 +2045,11 @@ function renderNews() {
   // Filtered / latest feed view
   if (newsTopics.size || newsMode === "latest") {
     topCard.hidden = true; wrap.style.display = "none"; feedCard.hidden = false;
-    let list = newsTopics.size ? stories.filter((s) => newsTopics.has(s.topic)) : stories.slice();
+    // v62: a topic filter searches Top Stories too — filtering to a
+    // team whose only story is a top story must not come back empty.
+    let pool = stories.slice();
+    if (newsTopics.size) (NEWS.top || []).forEach((s) => { if (newsTopics.has(s.topic)) pool.push(s); });
+    let list = newsTopics.size ? pool.filter((s) => newsTopics.has(s.topic)) : pool;
     list.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
     document.getElementById("newsFeedTitle").textContent =
       newsTopics.size === 1 ? [...newsTopics][0].replace(" — league-wide", "") :
