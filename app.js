@@ -1879,14 +1879,26 @@ async function loadNews() {
   } catch (e) { /* offline — keep whatever is on screen */ }
 }
 function storyTime(iso) {
-  const t = new Date(iso).getTime();
-  if (!isFinite(t)) return "";
-  const mins = Math.max(1, Math.round((Date.now() - t) / 60000));
-  if (mins < 60) return mins + "m ago";
-  const hrs = Math.round(mins / 60);
-  if (hrs < 24) return hrs + "h ago";
-  const days = Math.round(hrs / 24);
-  return days === 1 ? "Yesterday" : days + "d ago";
+  if (!iso) return "";
+  // v60: date-only values ("2026-12-03") parse as UTC midnight, which
+  // made today's stories read "Yesterday" in California. Treat a bare
+  // date as that LOCAL calendar day, and bucket by local days, not 24h.
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(iso);
+  const d = new Date(dateOnly ? iso + "T12:00:00" : iso);
+  if (isNaN(d)) return "";
+  const now = new Date();
+  const dayMs = 86400000;
+  const dayDiff = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) -
+    new Date(d.getFullYear(), d.getMonth(), d.getDate())) / dayMs);
+  if (dayDiff <= 0) {
+    if (dateOnly) return "Today";
+    const mins = Math.max(1, Math.round((now - d) / 60000));
+    if (mins < 60) return mins + "m ago";
+    return Math.round(mins / 60) + "h ago";
+  }
+  if (dayDiff === 1) return "Yesterday";
+  if (dayDiff < 7) return dayDiff + "d ago";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 /* v59: topic accent colours — the one place News uses colour,
    a small dot/chip tint per topic so sections scan fast. */
@@ -1947,27 +1959,46 @@ function topRow(s, i) {
   a.appendChild(body);
   return a;
 }
+function topUrlSet() { return new Set((NEWS.top || []).map((s) => s.url)); }
 function allStories() {
-  const seen = new Set(); const out = [];
+  // v60: Top Stories never repeat — not in their sections, not in Latest.
+  const seen = topUrlSet(); const out = [];
   (NEWS.sections || []).forEach((sec) => (sec.stories || []).forEach((s) => {
     if (!seen.has(s.url)) { seen.add(s.url); out.push(s); }
   }));
   return out;
 }
+/* v60: topic filter is a grouped panel (by section, chips wrap) —
+   no more horizontal pill scrolling. */
 function renderNewsChips() {
-  const bar = document.getElementById("newsChips");
-  if (!bar || !NEWS) return;
-  bar.innerHTML = "";
-  const counts = {};
-  allStories().forEach((s) => { counts[s.topic] = (counts[s.topic] || 0) + 1; });
+  const btn = document.getElementById("newsFilterBtn");
+  const panel = document.getElementById("newsFilterPanel");
+  if (!btn || !panel || !NEWS) return;
+  btn.innerHTML = "";
+  btn.appendChild(document.createTextNode(newsTopic ? newsTopic.replace(" — league-wide", "") : "All topics"));
+  btn.appendChild(el("span", "nfb-caret", "▾"));
+  panel.innerHTML = "";
   const mk = (label, topic) => {
     const b = el("button", "news-chip" + (newsTopic === topic ? " is-on" : ""), label);
     b.type = "button";
-    b.addEventListener("click", () => { newsTopic = topic; renderNews(); });
+    b.addEventListener("click", () => { newsTopic = topic; panel.hidden = true; renderNews(); });
     return b;
   };
-  bar.appendChild(mk("All topics", null));
-  Object.keys(counts).sort((a, b) => counts[b] - counts[a]).forEach((t) => bar.appendChild(mk(t.replace(" — league-wide", ""), t)));
+  const allRow = el("div", "nfp-group");
+  allRow.appendChild(mk("All topics", null));
+  panel.appendChild(allRow);
+  const topUrls = topUrlSet();
+  (NEWS.sections || []).forEach((sec) => {
+    const topics = [];
+    (sec.stories || []).forEach((s) => { if (!topics.includes(s.topic)) topics.push(s.topic); });
+    if (!topics.length) return;
+    const g = el("div", "nfp-group");
+    g.appendChild(el("div", "nfp-label", sec.title));
+    const row = el("div", "nfp-chips");
+    topics.forEach((t) => row.appendChild(mk(t.replace(" — league-wide", ""), t)));
+    g.appendChild(row);
+    panel.appendChild(g);
+  });
 }
 function renderNews() {
   const top = document.getElementById("newsTop");
@@ -1985,7 +2016,7 @@ function renderNews() {
   const upd = document.getElementById("newsUpdated");
   if (upd && NEWS.updatedAt) {
     const d = new Date(NEWS.updatedAt);
-    upd.textContent = (NEWS.edition || "Latest edition") + " · " + stories.length + " stories · updated " +
+    upd.textContent = (NEWS.edition || "Latest edition") + " · " + (stories.length + (NEWS.top || []).length) + " stories · updated " +
       d.toLocaleDateString("en-US", { weekday: "short" }) + " " +
       d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + ".";
   }
@@ -2006,14 +2037,16 @@ function renderNews() {
   const tops = NEWS.top || [];
   if (!tops.length) top.appendChild(el("p", "muted-note", "Nothing major right now."));
   tops.forEach((s, i) => top.appendChild(i === 0 ? storyHero(s) : topRow(s, i)));
+  const topUrls = topUrlSet();
   (NEWS.sections || []).forEach((sec, i) => {
-    if (!sec.stories || !sec.stories.length) return;
+    const list = (sec.stories || []).filter((s) => !topUrls.has(s.url));
+    if (!list.length) return;
     const card = el("div", "card news-panel np-sec-" + (i % 5));
     const head = el("div", "news-sec-head");
     head.appendChild(el("h3", "", sec.title));
-    head.appendChild(el("span", "news-sec-count", String(sec.stories.length)));
+    head.appendChild(el("span", "news-sec-count", String(list.length)));
     card.appendChild(head);
-    sec.stories.forEach((s) => card.appendChild(storyRow(s)));
+    list.forEach((s) => card.appendChild(storyRow(s)));
     wrap.appendChild(card);
   });
 }
@@ -2088,6 +2121,10 @@ document.getElementById("workoutNote").addEventListener("input", (e) => { state.
 document.querySelectorAll("#newsSeg button").forEach((b) => b.addEventListener("click", () => {
   newsMode = b.dataset.mode; renderNews();
 }));
+document.getElementById("newsFilterBtn").addEventListener("click", () => {
+  const p = document.getElementById("newsFilterPanel");
+  p.hidden = !p.hidden;
+});
 document.getElementById("tonightPlan").addEventListener("click", () => {
   openTextEditor("Tonight's plan", state.life.tonightPlan || "", (v) => {
     state.life.tonightPlan = v; save(); renderToday();
