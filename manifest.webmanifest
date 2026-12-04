@@ -1,1 +1,30 @@
-{"background_color":"#ffffff","description":"Sean's daily hub: hour-by-hour today view, week, coaching, health, money and life — all in one app.","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icons/icon.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"any","src":"icons/icon.svg","type":"image/svg+xml"}],"name":"Today Hub — Sean's day in one place","scope":".","short_name":"Today Hub","start_url":".","theme_color":"#ffffff"}
+{
+ "background_color": "#ffffff",
+ "description": "Sean's daily hub: hour-by-hour today view, week, coaching, health, money and life \u2014 all in one app.",
+ "display": "standalone",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "name": "Today Hub \u2014 Sean's day in one place",
+ "scope": ".",
+ "short_name": "Today Hub",
+ "start_url": ".",
+ "theme_color": "#ffffff"
+}
