@@ -107,7 +107,7 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
   margin: 6px 0; padding: 10px 12px; font-size: 15px; touch-action: pan-y;
   border: 1px solid var(--card-border); border-radius: 14px;
   /* v23: fully opaque (v22's 90-94% alpha let the red pill bleed through) */
-  background: linear-gradient(135deg, #ffffff 0%, #f7faff 55%, #fffaf1 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f7faff 55%, #f7f3ff 100%);
   box-shadow: 0 2px 8px -4px rgba(30, 41, 82, .14);
   will-change: transform;
 }
