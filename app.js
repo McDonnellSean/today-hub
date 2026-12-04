@@ -1888,11 +1888,24 @@ function storyTime(iso) {
   const days = Math.round(hrs / 24);
   return days === 1 ? "Yesterday" : days + "d ago";
 }
+/* v59: topic accent colours — the one place News uses colour,
+   a small dot/chip tint per topic so sections scan fast. */
+const TOPIC_COLORS = {
+  "Los Angeles Lakers": "#552583", "Arsenal": "#c8102e", "Real Madrid": "#8a6d1f",
+  "FC Barcelona": "#a50044", "Premier League — league-wide": "#3d195b",
+  "UEFA Champions League": "#1a2a8f", "World soccer & transfer news": "#0e7a3d",
+  "Los Angeles Dodgers": "#005a9c", "Fitness & training science": "#e0651f",
+};
+function topicColor(t) { return TOPIC_COLORS[t] || "#2456a6"; }
+let newsMode = "digest";   // "digest" | "latest"
+let newsTopic = null;      // selected topic filter, or null
 function storyRow(s) {
   const a = el("a", "story-row");
   a.href = s.url; a.target = "_blank"; a.rel = "noopener";
   const meta = el("div", "story-meta");
-  meta.appendChild(el("span", "story-topic", s.topic || ""));
+  const chip = el("span", "story-topic", s.topic || "");
+  chip.style.setProperty("--tc", topicColor(s.topic));
+  meta.appendChild(chip);
   const when = storyTime(s.publishedAt);
   if (when) meta.appendChild(el("span", "story-time", when));
   a.appendChild(meta);
@@ -1901,29 +1914,105 @@ function storyRow(s) {
   a.appendChild(el("div", "story-source", s.source || ""));
   return a;
 }
+function storyHero(s) {
+  const a = el("a", "story-hero");
+  a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+  a.style.setProperty("--tc", topicColor(s.topic));
+  const meta = el("div", "story-meta");
+  const chip = el("span", "story-topic", s.topic || "");
+  chip.style.setProperty("--tc", topicColor(s.topic));
+  meta.appendChild(chip);
+  const when = storyTime(s.publishedAt);
+  if (when) meta.appendChild(el("span", "story-time", when));
+  a.appendChild(meta);
+  a.appendChild(el("div", "story-hero-title", s.title));
+  if (s.blurb) a.appendChild(el("div", "story-blurb", s.blurb));
+  a.appendChild(el("div", "story-source", s.source || ""));
+  return a;
+}
+function topRow(s, i) {
+  const a = el("a", "story-row top-row");
+  a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+  a.appendChild(el("span", "top-idx", String(i + 1).padStart(2, "0")));
+  const body = el("span", "top-body");
+  const meta = el("div", "story-meta");
+  const chip = el("span", "story-topic", s.topic || "");
+  chip.style.setProperty("--tc", topicColor(s.topic));
+  meta.appendChild(chip);
+  const when = storyTime(s.publishedAt);
+  if (when) meta.appendChild(el("span", "story-time", when));
+  body.appendChild(meta);
+  body.appendChild(el("div", "story-title", s.title));
+  body.appendChild(el("div", "story-source", s.source || ""));
+  a.appendChild(body);
+  return a;
+}
+function allStories() {
+  const seen = new Set(); const out = [];
+  (NEWS.sections || []).forEach((sec) => (sec.stories || []).forEach((s) => {
+    if (!seen.has(s.url)) { seen.add(s.url); out.push(s); }
+  }));
+  return out;
+}
+function renderNewsChips() {
+  const bar = document.getElementById("newsChips");
+  if (!bar || !NEWS) return;
+  bar.innerHTML = "";
+  const counts = {};
+  allStories().forEach((s) => { counts[s.topic] = (counts[s.topic] || 0) + 1; });
+  const mk = (label, topic) => {
+    const b = el("button", "news-chip" + (newsTopic === topic ? " is-on" : ""), label);
+    b.type = "button";
+    b.addEventListener("click", () => { newsTopic = topic; renderNews(); });
+    return b;
+  };
+  bar.appendChild(mk("All topics", null));
+  Object.keys(counts).sort((a, b) => counts[b] - counts[a]).forEach((t) => bar.appendChild(mk(t.replace(" — league-wide", ""), t)));
+}
 function renderNews() {
   const top = document.getElementById("newsTop");
   const wrap = document.getElementById("newsSections");
-  if (!top || !wrap) return;
-  top.innerHTML = ""; wrap.innerHTML = "";
+  const topCard = document.getElementById("newsTopCard");
+  const feedCard = document.getElementById("newsFeedCard");
+  const feed = document.getElementById("newsFeed");
+  if (!top || !wrap || !feed) return;
+  top.innerHTML = ""; wrap.innerHTML = ""; feed.innerHTML = "";
   if (!NEWS) {
     top.appendChild(el("p", "muted-note", "Your first digest is on its way."));
     return;
   }
+  const stories = allStories();
   const upd = document.getElementById("newsUpdated");
   if (upd && NEWS.updatedAt) {
     const d = new Date(NEWS.updatedAt);
-    upd.textContent = (NEWS.edition || "Latest edition") + " · updated " +
+    upd.textContent = (NEWS.edition || "Latest edition") + " · " + stories.length + " stories · updated " +
       d.toLocaleDateString("en-US", { weekday: "short" }) + " " +
-      d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) +
-      " — curated by Milo, refreshed morning and afternoon.";
+      d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + ".";
   }
-  (NEWS.top || []).forEach((s) => top.appendChild(storyRow(s)));
-  if (!(NEWS.top || []).length) top.appendChild(el("p", "muted-note", "Nothing major right now."));
+  document.querySelectorAll("#newsSeg button").forEach((b) => b.classList.toggle("is-on", b.dataset.mode === newsMode));
+  renderNewsChips();
+  // Filtered / latest feed view
+  if (newsTopic || newsMode === "latest") {
+    topCard.hidden = true; wrap.style.display = "none"; feedCard.hidden = false;
+    let list = newsTopic ? stories.filter((s) => s.topic === newsTopic) : stories.slice();
+    list.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+    document.getElementById("newsFeedTitle").textContent = newsTopic || "Latest";
+    if (!list.length) feed.appendChild(el("p", "muted-note", "Nothing here in this edition."));
+    list.forEach((s) => feed.appendChild(storyRow(s)));
+    return;
+  }
+  // Digest view: hero + numbered top stories + sections
+  topCard.hidden = false; wrap.style.display = ""; feedCard.hidden = true;
+  const tops = NEWS.top || [];
+  if (!tops.length) top.appendChild(el("p", "muted-note", "Nothing major right now."));
+  tops.forEach((s, i) => top.appendChild(i === 0 ? storyHero(s) : topRow(s, i)));
   (NEWS.sections || []).forEach((sec, i) => {
     if (!sec.stories || !sec.stories.length) return;
     const card = el("div", "card news-panel np-sec-" + (i % 5));
-    card.appendChild(el("h3", "", sec.title));
+    const head = el("div", "news-sec-head");
+    head.appendChild(el("h3", "", sec.title));
+    head.appendChild(el("span", "news-sec-count", String(sec.stories.length)));
+    card.appendChild(head);
     sec.stories.forEach((s) => card.appendChild(storyRow(s)));
     wrap.appendChild(card);
   });
@@ -1996,6 +2085,9 @@ document.getElementById("sessForm").addEventListener("submit", (e) => {
 });
 document.getElementById("planNote").addEventListener("input", (e) => { state.coaching.planNote = e.target.value; save(); });
 document.getElementById("workoutNote").addEventListener("input", (e) => { state.workoutNote = e.target.value; save(); });
+document.querySelectorAll("#newsSeg button").forEach((b) => b.addEventListener("click", () => {
+  newsMode = b.dataset.mode; renderNews();
+}));
 document.getElementById("tonightPlan").addEventListener("click", () => {
   openTextEditor("Tonight's plan", state.life.tonightPlan || "", (v) => {
     state.life.tonightPlan = v; save(); renderToday();

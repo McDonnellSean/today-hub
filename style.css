@@ -1585,3 +1585,72 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-news .story-blurb { font-size: 13px; line-height: 1.45; color: #3c465c; margin-top: 2px; }
 #page-news .story-source { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
 #page-today .tonight-plan { cursor: pointer; }
+
+/* ===== v59: News — hero, numbered top stories, sort + filter ===== */
+/* Controls: glass segmented Digest/Latest + scrollable topic chips */
+#page-news .news-controls { margin: 2px 0 12px; }
+#page-news .news-seg {
+  display: flex; gap: 4px; padding: 4px; border-radius: 99px;
+  background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.75);
+  box-shadow: inset 0 1px 3px rgba(28,36,52,.06);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+#page-news .news-seg button {
+  flex: 1; border: none; background: none; cursor: pointer;
+  padding: 8px 0; border-radius: 99px;
+  font-size: 13.5px; font-weight: 700; color: var(--muted);
+}
+#page-news .news-seg button.is-on {
+  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(70,80,200,.6), inset 0 1px 0 rgba(255,255,255,.35);
+}
+#page-news .news-chips {
+  display: flex; gap: 7px; margin-top: 10px;
+  overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
+}
+#page-news .news-chips::-webkit-scrollbar { display: none; }
+#page-news .news-chip {
+  flex: 0 0 auto; cursor: pointer; padding: 6px 12px; border-radius: 99px;
+  background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8);
+  box-shadow: inset 0 1px 2px rgba(28,36,52,.05);
+  font-size: 12.5px; font-weight: 650; color: #3c465c; white-space: nowrap;
+}
+#page-news .news-chip.is-on {
+  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff; border-color: transparent;
+  box-shadow: 0 6px 16px -6px rgba(70,80,200,.55);
+}
+/* Topic chip picks up its per-topic accent */
+#page-news .story-topic { color: var(--tc, #2456a6); }
+/* Hero: the #1 story, big type on a deeper slice of the gradient */
+#page-news .story-hero {
+  display: block; text-decoration: none; color: inherit;
+  margin: 2px -4px 6px; padding: 14px 14px 12px; border-radius: 18px;
+  background:
+    radial-gradient(200px 90px at 85% -10%, rgba(139,92,246,.28), transparent 70%),
+    linear-gradient(150deg, rgba(255,255,255,.85), rgba(233,240,255,.55));
+  border: 1px solid rgba(255,255,255,.85);
+  box-shadow: 0 14px 30px -18px rgba(60,50,160,.45), inset 0 1px 0 rgba(255,255,255,.8);
+}
+#page-news .story-hero-title { font-size: 21px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; margin-top: 2px; }
+/* Numbered top stories */
+#page-news .top-row { display: flex; gap: 12px; align-items: flex-start; }
+#page-news .top-idx {
+  flex: 0 0 auto; font-size: 19px; font-weight: 800; line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(140deg, #2456a6, #6a4fd0);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+#page-news .top-body { flex: 1; min-width: 0; }
+/* Section header with count pill */
+#page-news .news-sec-head { display: flex; align-items: center; justify-content: space-between; }
+#page-news .news-sec-count {
+  font-size: 11.5px; font-weight: 800; color: #2456a6;
+  background: rgba(255,255,255,.65); border: 1px solid rgba(255,255,255,.8);
+  border-radius: 99px; padding: 2px 9px; font-variant-numeric: tabular-nums;
+}
+#page-news .np-feed {
+  background:
+    radial-gradient(220px 90px at 60% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 20% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
