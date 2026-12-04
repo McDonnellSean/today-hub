@@ -2437,6 +2437,25 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) chec
 window.addEventListener("focus", checkInbox);
 refreshLiveGames(true);
 loadSleepData();
+/* v63: Today's meals card collapses so Health's workout/run/sleep
+   cards are reachable without scrolling past the whole meal plan.
+   State persists per device; default is open. */
+let mealsOpen = localStorage.getItem("todayHub.mealsOpen") !== "0";
+function applyMealsOpen() {
+  const body = document.getElementById("mealsBody");
+  const btn = document.getElementById("mealsToggle");
+  if (!body || !btn) return;
+  body.hidden = !mealsOpen;
+  btn.textContent = mealsOpen ? "▾" : "▸";
+  btn.setAttribute("aria-expanded", String(mealsOpen));
+}
+document.getElementById("mealsToggle").addEventListener("click", () => {
+  mealsOpen = !mealsOpen;
+  localStorage.setItem("todayHub.mealsOpen", mealsOpen ? "1" : "0");
+  applyMealsOpen();
+});
+applyMealsOpen();
+
 loadDrills();
 loadNews();
 loadPlanFeed();
