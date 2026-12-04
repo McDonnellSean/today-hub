@@ -1528,3 +1528,60 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: none; border: none; padding: 4px 0; cursor: pointer;
   color: var(--muted); font-size: 12.5px; font-weight: 600;
 }
+
+/* ===== v58: News tab (replaces Life) =====
+   Layered-gradient panels like the other tabs; stories are flat
+   hairline rows — topic chip + age, headline, one-line blurb,
+   source. Colour only in the topic chip. */
+#page-news .np-top {
+  background:
+    radial-gradient(220px 90px at 84% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(140deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-news .np-sec-0 {
+  background:
+    radial-gradient(220px 90px at 16% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 90% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(152deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-news .np-sec-1 {
+  background:
+    radial-gradient(220px 90px at 92% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(132deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-news .np-sec-2 {
+  background:
+    radial-gradient(220px 90px at 28% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 84% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(146deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-news .np-sec-3 {
+  background:
+    radial-gradient(220px 90px at 74% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 14% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(136deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-news .np-sec-4 {
+  background:
+    radial-gradient(220px 90px at 40% -10%, rgba(139,92,246,.20), transparent 70%),
+    radial-gradient(200px 90px at 78% 115%, rgba(34,181,115,.16), transparent 70%),
+    linear-gradient(158deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+}
+#page-news .story-row {
+  display: block; text-decoration: none; color: inherit;
+  padding: 10px 2px; border-bottom: 1px solid rgba(36,56,110,.09);
+}
+#page-news .story-row:last-child { border-bottom: none; }
+#page-news .story-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+#page-news .story-topic {
+  font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: #2456a6; background: rgba(255,255,255,.65);
+  border: 1px solid rgba(255,255,255,.8); border-radius: 99px; padding: 2px 8px;
+}
+#page-news .story-time { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+#page-news .story-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+#page-news .story-blurb { font-size: 13px; line-height: 1.45; color: #3c465c; margin-top: 2px; }
+#page-news .story-source { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+#page-today .tonight-plan { cursor: pointer; }

@@ -607,9 +607,9 @@ function renderToday() {
     gStatus.textContent = "Loading games…";
   }
 
-  // Tonight (from Life)
+  // Tonight — set right here in Today since v58 (Life tab became News)
   document.getElementById("tonightPlan").textContent =
-    state.life.tonightPlan || "Nothing planned yet — set tonight's plan in the Life tab.";
+    state.life.tonightPlan || "Nothing planned yet — tap to set tonight's plan.";
 }
 
 // The sleek summary strip above the journey rail: Now / Next with a
@@ -728,7 +728,7 @@ function renderTodayHero(day, tlItems) {
     { key: "recovery", label: "RECOVERY", pct: sleepLogged ? 100 : 65,
       val: sleepLogged ? "Sleep logged" : "Usual 12:30–8:00", tab: "health" },
     { key: "connection", label: "CONNECTION", pct: tonightSet ? 100 : 20,
-      val: tonightSet ? "Tonight is set" : "Tonight not set", tab: "life" },
+      val: tonightSet ? "Tonight is set" : "Tonight not set", tab: "today" },
   ];
   const score = Math.round(systems.reduce((a, s) => a + s.pct, 0) / systems.length);
 
@@ -1867,22 +1867,69 @@ function renderMoney() {
   document.getElementById("spendMeta").textContent = "Spent " + fmtMoney(sp.spent) + " this period" + (sp.log.length ? " · last " + fmtMoney(sp.log[sp.log.length - 1]) : "");
 }
 
-/* ---------- LIFE ---------- */
-function renderLife() {
-  document.getElementById("lifeTonight").value = state.life.tonightPlan || "";
-  const ideas = document.getElementById("dateIdeas");
-  ideas.innerHTML = "";
-  state.life.dateIdeas.forEach((d) => ideas.appendChild(checkRow(d, () => renderLife(), () => {
-    state.life.dateIdeas = state.life.dateIdeas.filter((x) => x.id !== d.id); save();
-  })));
-  const wind = document.getElementById("windDown");
-  wind.innerHTML = "";
-  state.life.windDown.forEach((w) => wind.appendChild(checkRow(w, () => renderLife(), () => {
-    state.life.windDown = state.life.windDown.filter((x) => x.id !== w.id); save();
-  })));
+/* ---------- NEWS (v58, replaces the Life tab) ----------
+   A digest Milo curates twice a day into news.json: importance-
+   filtered, deduped, reliable sources only, no hard caps. The app
+   just renders it. state.life survives only for tonightPlan. */
+let NEWS = null;
+async function loadNews() {
+  try {
+    const res = await fetch("news.json", { cache: "no-store" });
+    if (res.ok) { NEWS = await res.json(); renderNews(); }
+  } catch (e) { /* offline — keep whatever is on screen */ }
+}
+function storyTime(iso) {
+  const t = new Date(iso).getTime();
+  if (!isFinite(t)) return "";
+  const mins = Math.max(1, Math.round((Date.now() - t) / 60000));
+  if (mins < 60) return mins + "m ago";
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return hrs + "h ago";
+  const days = Math.round(hrs / 24);
+  return days === 1 ? "Yesterday" : days + "d ago";
+}
+function storyRow(s) {
+  const a = el("a", "story-row");
+  a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+  const meta = el("div", "story-meta");
+  meta.appendChild(el("span", "story-topic", s.topic || ""));
+  const when = storyTime(s.publishedAt);
+  if (when) meta.appendChild(el("span", "story-time", when));
+  a.appendChild(meta);
+  a.appendChild(el("div", "story-title", s.title));
+  if (s.blurb) a.appendChild(el("div", "story-blurb", s.blurb));
+  a.appendChild(el("div", "story-source", s.source || ""));
+  return a;
+}
+function renderNews() {
+  const top = document.getElementById("newsTop");
+  const wrap = document.getElementById("newsSections");
+  if (!top || !wrap) return;
+  top.innerHTML = ""; wrap.innerHTML = "";
+  if (!NEWS) {
+    top.appendChild(el("p", "muted-note", "Your first digest is on its way."));
+    return;
+  }
+  const upd = document.getElementById("newsUpdated");
+  if (upd && NEWS.updatedAt) {
+    const d = new Date(NEWS.updatedAt);
+    upd.textContent = (NEWS.edition || "Latest edition") + " · updated " +
+      d.toLocaleDateString("en-US", { weekday: "short" }) + " " +
+      d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) +
+      " — curated by Milo, refreshed morning and afternoon.";
+  }
+  (NEWS.top || []).forEach((s) => top.appendChild(storyRow(s)));
+  if (!(NEWS.top || []).length) top.appendChild(el("p", "muted-note", "Nothing major right now."));
+  (NEWS.sections || []).forEach((sec, i) => {
+    if (!sec.stories || !sec.stories.length) return;
+    const card = el("div", "card news-panel np-sec-" + (i % 5));
+    card.appendChild(el("h3", "", sec.title));
+    sec.stories.forEach((s) => card.appendChild(storyRow(s)));
+    wrap.appendChild(card);
+  });
 }
 
-function renderAll() { renderToday(); renderWeek(); renderCoaching(); renderHealth(); renderMoney(); renderLife(); }
+function renderAll() { renderToday(); renderWeek(); renderCoaching(); renderHealth(); renderMoney(); renderNews(); }
 
 /* ---------- tabs ---------- */
 document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -1891,6 +1938,7 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
     document.querySelectorAll(".tab-page").forEach((p) => { p.hidden = p.id !== "page-" + btn.dataset.tab; });
     window.scrollTo(0, 0);
     if (btn.dataset.tab === "today") refreshLiveGames(false); // throttled inside
+    if (btn.dataset.tab === "news") loadNews();
   });
 });
 
@@ -1907,8 +1955,6 @@ function bindAddForm(formId, inputId, onAdd) {
   });
 }
 bindAddForm("reminderForm", "reminderInput", (v) => state.reminders.push({ id: uid(), text: v, done: false }));
-bindAddForm("dateForm", "dateInput", (v) => state.life.dateIdeas.push({ id: uid(), text: v, done: false }));
-bindAddForm("windForm", "windInput", (v) => state.life.windDown.push({ id: uid(), text: v, done: false }));
 bindAddForm("runForm", "runDetail", (v) => {
   const d = document.getElementById("runDate").value || todayKey();
   state.runLog.push({ id: uid(), date: d, detail: v });
@@ -1950,7 +1996,11 @@ document.getElementById("sessForm").addEventListener("submit", (e) => {
 });
 document.getElementById("planNote").addEventListener("input", (e) => { state.coaching.planNote = e.target.value; save(); });
 document.getElementById("workoutNote").addEventListener("input", (e) => { state.workoutNote = e.target.value; save(); });
-document.getElementById("lifeTonight").addEventListener("input", (e) => { state.life.tonightPlan = e.target.value; save(); renderToday(); });
+document.getElementById("tonightPlan").addEventListener("click", () => {
+  openTextEditor("Tonight's plan", state.life.tonightPlan || "", (v) => {
+    state.life.tonightPlan = v; save(); renderToday();
+  });
+});
 
 [["moneyPeriod", "period"], ["moneyIncome", "income"], ["moneyPayday", "payday"], ["moneyBudgetStatus", "budgetStatus"]]
   .forEach(([id, key]) => {
@@ -2233,6 +2283,7 @@ window.addEventListener("focus", checkInbox);
 refreshLiveGames(true);
 loadSleepData();
 loadDrills();
+loadNews();
 loadPlanFeed();
 // v52: meal photos live in an async script — repaint Health when
 // they land so the cards pick them up.
