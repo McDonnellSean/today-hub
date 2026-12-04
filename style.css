@@ -26,6 +26,11 @@ body {
   padding: env(safe-area-inset-top) 16px calc(84px + env(safe-area-inset-bottom));
   max-width: 640px;
   margin: 0 auto;
+  /* v61: the page always fills the screen height, so switching to a
+     short view (filtered News) never changes the layout viewport the
+     fixed tab bar is pinned to. */
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 .app-header { padding: 20px 0 6px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .app-refresh-btn {
@@ -381,6 +386,11 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   border-top: 1px solid var(--card-border);
   padding-bottom: env(safe-area-inset-bottom);
   max-width: 640px; margin: 0 auto;
+  /* v61: own compositor layer so iOS never repaints it at an offset
+     when page height changes (e.g. a short filtered News list). */
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
 .tab-btn {
   flex: 1; background: none; border: none; color: var(--muted);
@@ -1687,4 +1697,21 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-news .news-chip.is-on {
   background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff; border-color: transparent;
   box-shadow: 0 6px 16px -6px rgba(70,80,200,.55);
+}
+
+/* ===== v61: News filter panel actions (multi-select) ===== */
+#page-news .nfp-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 12px; padding-top: 10px;
+  border-top: 1px solid rgba(36,56,110,.09);
+}
+#page-news .nfp-clear {
+  background: none; border: none; cursor: pointer; padding: 6px 2px;
+  color: var(--muted); font-size: 13px; font-weight: 650;
+}
+#page-news .nfp-done {
+  border: none; cursor: pointer; padding: 8px 18px; border-radius: 99px;
+  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff;
+  font-size: 13px; font-weight: 700; letter-spacing: .02em;
+  box-shadow: 0 8px 20px -8px rgba(70,80,200,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }

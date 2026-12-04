@@ -1910,7 +1910,7 @@ const TOPIC_COLORS = {
 };
 function topicColor(t) { return TOPIC_COLORS[t] || "#2456a6"; }
 let newsMode = "digest";   // "digest" | "latest"
-let newsTopic = null;      // selected topic filter, or null
+let newsTopics = new Set(); // v61: multi-select topic filter (empty = all)
 function storyRow(s) {
   const a = el("a", "story-row");
   a.href = s.url; a.target = "_blank"; a.rel = "noopener";
@@ -1975,17 +1975,27 @@ function renderNewsChips() {
   const panel = document.getElementById("newsFilterPanel");
   if (!btn || !panel || !NEWS) return;
   btn.innerHTML = "";
-  btn.appendChild(document.createTextNode(newsTopic ? newsTopic.replace(" — league-wide", "") : "All topics"));
+  const n = newsTopics.size;
+  btn.appendChild(document.createTextNode(
+    n === 0 ? "All topics" :
+    n === 1 ? [...newsTopics][0].replace(" — league-wide", "") :
+    n + " topics selected"));
   btn.appendChild(el("span", "nfb-caret", "▾"));
   panel.innerHTML = "";
   const mk = (label, topic) => {
-    const b = el("button", "news-chip" + (newsTopic === topic ? " is-on" : ""), label);
+    const b = el("button", "news-chip" + (newsTopics.has(topic) ? " is-on" : ""), label);
     b.type = "button";
-    b.addEventListener("click", () => { newsTopic = topic; panel.hidden = true; renderNews(); });
+    b.addEventListener("click", () => {
+      if (newsTopics.has(topic)) newsTopics.delete(topic); else newsTopics.add(topic);
+      renderNews();
+    });
     return b;
   };
   const allRow = el("div", "nfp-group");
-  allRow.appendChild(mk("All topics", null));
+  const allBtn = el("button", "news-chip" + (n === 0 ? " is-on" : ""), "All topics");
+  allBtn.type = "button";
+  allBtn.addEventListener("click", () => { newsTopics.clear(); renderNews(); });
+  allRow.appendChild(allBtn);
   panel.appendChild(allRow);
   const topUrls = topUrlSet();
   (NEWS.sections || []).forEach((sec) => {
@@ -1999,6 +2009,16 @@ function renderNewsChips() {
     g.appendChild(row);
     panel.appendChild(g);
   });
+  const actions = el("div", "nfp-actions");
+  const clear = el("button", "nfp-clear", "Clear");
+  clear.type = "button";
+  clear.addEventListener("click", () => { newsTopics.clear(); renderNews(); });
+  const done = el("button", "nfp-done", n === 0 ? "Show all" : "Show " + n + (n === 1 ? " topic" : " topics"));
+  done.type = "button";
+  done.addEventListener("click", () => { panel.hidden = true; });
+  actions.appendChild(clear);
+  actions.appendChild(done);
+  panel.appendChild(actions);
 }
 function renderNews() {
   const top = document.getElementById("newsTop");
@@ -2023,11 +2043,13 @@ function renderNews() {
   document.querySelectorAll("#newsSeg button").forEach((b) => b.classList.toggle("is-on", b.dataset.mode === newsMode));
   renderNewsChips();
   // Filtered / latest feed view
-  if (newsTopic || newsMode === "latest") {
+  if (newsTopics.size || newsMode === "latest") {
     topCard.hidden = true; wrap.style.display = "none"; feedCard.hidden = false;
-    let list = newsTopic ? stories.filter((s) => s.topic === newsTopic) : stories.slice();
+    let list = newsTopics.size ? stories.filter((s) => newsTopics.has(s.topic)) : stories.slice();
     list.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
-    document.getElementById("newsFeedTitle").textContent = newsTopic || "Latest";
+    document.getElementById("newsFeedTitle").textContent =
+      newsTopics.size === 1 ? [...newsTopics][0].replace(" — league-wide", "") :
+      newsTopics.size > 1 ? newsTopics.size + " topics" : "Latest";
     if (!list.length) feed.appendChild(el("p", "muted-note", "Nothing here in this edition."));
     list.forEach((s) => feed.appendChild(storyRow(s)));
     return;
