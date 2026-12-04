@@ -1676,7 +1676,7 @@ function renderWorkoutSession(dow) {
   state.workoutWeights = state.workoutWeights || {};
   const session = WORKOUT_ROUTINE[dow];
   if (!session) return;
-  const key = localKey(new Date());
+  const key = dateKey(new Date());
   const doneMap = state.workoutSets[key] || {};
   let doneEx = 0;
   session.exercises.forEach((ex) => {
@@ -1909,7 +1909,10 @@ function renderHealth() {
   else if (WORKOUT_ROUTINE[dow]) workout = WORKOUT_ROUTINE[dow].name + " day";
   document.getElementById("workoutToday").textContent = workout;
   document.getElementById("workoutNote").value = state.workoutNote || "";
-  renderWorkoutSession(dow);
+  // v65: isolated so a workout-card bug can never break the rest of
+  // the Health tab (or app init) again — that is exactly what caused
+  // the v64 meal-plan regression.
+  try { renderWorkoutSession(dow); } catch (e) { /* workout card only */ }
 
   const runs = document.getElementById("runLog");
   runs.innerHTML = "";
