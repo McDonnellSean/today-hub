@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="style.css?v=58">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -80,7 +80,7 @@
     <div class="card today-card tonight-card">
       <h3>Tonight</h3>
       <p id="tonightPlan" class="tonight-plan"></p>
-      <p class="muted-note">Pulled from your Life tab — change it there and it updates here.</p>
+      <p class="muted-note">Tap the plan to change it.</p>
     </div>
 
     <details class="card today-card add-card">
@@ -283,34 +283,17 @@
     </div>
   </section>
 
-  <!-- ============ LIFE ============ -->
-  <section class="tab-page" id="page-life" hidden>
-    <h2>Life</h2>
+  <!-- ============ NEWS ============ -->
+  <section class="tab-page" id="page-news" hidden>
+    <h2>News</h2>
+    <p class="muted-note" id="newsUpdated">Your digest — curated by Milo, refreshed morning and afternoon.</p>
 
-    <div class="card">
-      <h3>Tonight's plan</h3>
-      <input type="text" id="lifeTonight" placeholder="e.g. Dinner + walk with Hayley">
-      <p class="muted-note">This is what shows up in Today's “Tonight” section.</p>
+    <div class="card news-panel np-top">
+      <h3>Top stories</h3>
+      <div id="newsTop"></div>
     </div>
 
-    <div class="card">
-      <h3>Date ideas &amp; plans with Hayley</h3>
-      <ul class="check-list" id="dateIdeas"></ul>
-      <form class="add-row" id="dateForm">
-        <input type="text" id="dateInput" placeholder="Add a date idea…" autocomplete="off">
-        <button type="submit">Add</button>
-      </form>
-    </div>
-
-    <div class="card">
-      <h3>Evening wind-down</h3>
-      <ul class="check-list" id="windDown"></ul>
-      <form class="add-row" id="windForm">
-        <input type="text" id="windInput" placeholder="Add a wind-down idea…" autocomplete="off">
-        <button type="submit">Add</button>
-      </form>
-      <p class="muted-note">Music lives in Spotify — your recent listening is the best picture of your taste.</p>
-    </div>
+    <div id="newsSections"></div>
   </section>
 </main>
 
@@ -325,7 +308,7 @@
   <button data-tab="coaching" class="tab-btn">Coaching</button>
   <button data-tab="health" class="tab-btn">Health</button>
   <button data-tab="money" class="tab-btn">Money</button>
-  <button data-tab="life" class="tab-btn">Life</button>
+  <button data-tab="news" class="tab-btn">News</button>
 </nav>
 
 <!-- v25: in-app edit sheet (replaces Safari's prompt() dialog) -->
@@ -340,8 +323,8 @@
   </div>
 </div>
 
-<script src="app.js?v=57"></script>
-<script async src="meal-images.js?v=57"></script>
+<script src="app.js?v=58"></script>
+<script async src="meal-images.js?v=58"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
