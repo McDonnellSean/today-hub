@@ -1918,7 +1918,7 @@ function renderHealth() {
 
   const runs = document.getElementById("runLog");
   runs.innerHTML = "";
-  if (!state.runLog.length) runs.appendChild(el("li", "run-empty", "No runs logged yet."));
+  if (!state.runLog.length) runs.appendChild(el("li", "run-empty", "No cardio logged yet."));
   state.runLog.slice().reverse().forEach((r) => {
     const li = el("li", "run-row");
     const d = new Date(r.date + "T12:00:00");
@@ -1926,8 +1926,18 @@ function renderHealth() {
     li.appendChild(el("span", "run-detail", r.detail));
     runs.appendChild(li);
   });
+  const cpill = document.getElementById("cardioPill");
+  if (cpill) {
+    if (state.runLog.length) {
+      const last = state.runLog[state.runLog.length - 1];
+      const d = new Date(last.date + "T12:00:00");
+      cpill.textContent = "Last · " + (isNaN(d) ? last.date : d.toLocaleDateString("en-US", { month: "short", day: "numeric" }));
+    } else cpill.textContent = "";
+  }
 
   renderSleepPreview();
+  const spill = document.getElementById("sleepPill");
+  if (spill) spill.textContent = SLEEP_DATA && SLEEP_DATA.score ? "Score " + SLEEP_DATA.score : "";
 
   const sleeps = document.getElementById("sleepLog");
   sleeps.innerHTML = "";
@@ -2602,6 +2612,28 @@ document.getElementById("workoutToggle").addEventListener("click", () => {
   applyWorkoutOpen();
 });
 applyWorkoutOpen();
+
+/* v67: Cardio (formerly Running / sprints) and Sleep are dropdowns
+   too — same pattern, collapsed by default, persisted per device. */
+function wireCollapsible(toggleId, bodyId, storeKey) {
+  let open = localStorage.getItem(storeKey) === "1";
+  const apply = () => {
+    const body = document.getElementById(bodyId);
+    const btn = document.getElementById(toggleId);
+    if (!body || !btn) return;
+    body.hidden = !open;
+    btn.textContent = open ? "▾" : "▸";
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  document.getElementById(toggleId).addEventListener("click", () => {
+    open = !open;
+    localStorage.setItem(storeKey, open ? "1" : "0");
+    apply();
+  });
+  apply();
+}
+wireCollapsible("cardioToggle", "cardioBody", "todayHub.cardioOpen");
+wireCollapsible("sleepToggle", "sleepBody", "todayHub.sleepOpen");
 
 document.getElementById("workoutWeekToggle").addEventListener("click", () => {
   const wk = document.getElementById("workoutWeek");
