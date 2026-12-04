@@ -169,11 +169,59 @@ function liveGameRow(g) {
 }
 
 /* ---------- seeded / default state ---------- */
-// Gym rotation for non-coaching weekdays (Tue / Thu / Fri).
+// Gym rotation labels (Tue / Thu / Fri weekdays; Sat/Sun live in the routine).
 const GYM_PLAN = {
-  2: "Push — Chest & Triceps",
-  4: "Pull — Back & Biceps",
-  5: "Legs & Shoulders",
+  2: "Push",
+  4: "Pull",
+  5: "Legs",
+};
+
+/* v64: Sean's science-vetted PPL + Upper/Lower routine (2026-12-03),
+   built from his Anytime Fitness Culver City equipment. Keyed by
+   weekday (0=Sun). ss:true = superset with the NEXT exercise.
+   Mon/Wed are coaching/rest — no session. */
+const WORKOUT_ROUTINE = {
+  2: { name: "Push", exercises: [
+    { id: "inc-press", name: "Incline chest press machine (~30°)", sets: 3, reps: "8–12" },
+    { id: "sit-press", name: "Sitting chest press machine", sets: 3, reps: "8–12" },
+    { id: "cable-fly-push", name: "Cable fly", sets: 2, reps: "12–15", ss: true },
+    { id: "lat-raise-push", name: "Cable lateral raise", sets: 3, reps: "12–20" },
+    { id: "oh-ext", name: "Overhead cable triceps extension", sets: 2, reps: "10–15" },
+    { id: "pushdown-push", name: "Tricep pushdown machine", sets: 2, reps: "10–15" },
+  ]},
+  4: { name: "Pull", exercises: [
+    { id: "pulldown-pull", name: "Lat pulldown", sets: 3, reps: "8–12" },
+    { id: "tbar", name: "T-bar row", sets: 3, reps: "6–10" },
+    { id: "seated-row-pull", name: "Seated row", sets: 3, reps: "10–12" },
+    { id: "rev-deck", name: "Reverse pec deck", sets: 3, reps: "15–20", ss: true },
+    { id: "curl-machine-pull", name: "Bicep curl machine", sets: 3, reps: "10–15" },
+    { id: "inc-curl", name: "Incline dumbbell curl", sets: 2, reps: "8–12" },
+  ]},
+  5: { name: "Legs", exercises: [
+    { id: "squat", name: "Back squat, full depth", sets: 4, reps: "5–8" },
+    { id: "angled-press", name: "Angled leg press", sets: 3, reps: "8–12" },
+    { id: "leg-ext-legs", name: "Leg extension", sets: 2, reps: "12–15", ss: true },
+    { id: "ham-curl-legs", name: "Hamstring curl", sets: 3, reps: "10–15" },
+    { id: "calf-legs", name: "Pendulum calf raise", sets: 3, reps: "10–15" },
+    { id: "cable-crunch", name: "Cable crunch", sets: 2, reps: "12–15" },
+  ]},
+  6: { name: "Upper", exercises: [
+    { id: "smith-inc", name: "Smith incline press (~30°)", sets: 3, reps: "8–12", ss: true },
+    { id: "seated-row-upper", name: "Seated row", sets: 3, reps: "10–12" },
+    { id: "pulldown-upper", name: "Lat pulldown (different grip)", sets: 3, reps: "10–12" },
+    { id: "cable-fly-upper", name: "Cable fly", sets: 2, reps: "12–15", ss: true },
+    { id: "lat-raise-upper", name: "Cable lateral raise", sets: 3, reps: "15–20" },
+    { id: "curl-machine-upper", name: "Bicep curl machine", sets: 2, reps: "10–15", ss: true },
+    { id: "pushdown-upper", name: "Tricep pushdown machine", sets: 3, reps: "10–15" },
+  ]},
+  0: { name: "Lower", exercises: [
+    { id: "rdl", name: "Romanian deadlift", sets: 4, reps: "6–10" },
+    { id: "split-squat", name: "DB Bulgarian split squat /leg", sets: 3, reps: "8–10" },
+    { id: "ghr", name: "Glute-ham raise", sets: 3, reps: "6–12" },
+    { id: "ham-curl-lower", name: "Hamstring curl", sets: 2, reps: "10–15" },
+    { id: "calf-lower", name: "Pendulum calf raise", sets: 3, reps: "12–20" },
+    { id: "hip-abd", name: "Hip abduction machine (optional)", sets: 2, reps: "12–20" },
+  ]},
 };
 const DRILL_COLLECTIONS = [
   { name: "U9 Shooting", note: "Saved collection" },
@@ -232,6 +280,8 @@ function defaultState() {
     proteinLog: {},   // v50: { "YYYY-MM-DD": { Breakfast: 40, Lunch: 55, ... } }
     planChecks: {},   // v51: { "YYYY-MM-DD": { snack, dessert, dinnerOption } }
     workoutNote: "",
+    workoutSets: {},    // v64: { "YYYY-MM-DD": { exerciseId: [true, false, ...] } }
+    workoutWeights: {}, // v64: { exerciseId: "135 lb" } — carried forward week to week
     money: {
       period: "", income: "", payday: "", budgetStatus: "",
       hayleyTotal: 0, italyTotal: 0,
@@ -1616,6 +1666,80 @@ function renderProteinSummary(meals) {
   host.appendChild(wrap);
 }
 
+/* v64: today's session with per-set check-off pips and persistent
+   per-exercise weights, plus a collapsible full-routine view. */
+function renderWorkoutSession(dow) {
+  const wrap = document.getElementById("workoutSession");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  state.workoutSets = state.workoutSets || {};
+  state.workoutWeights = state.workoutWeights || {};
+  const session = WORKOUT_ROUTINE[dow];
+  if (!session) return;
+  const key = localKey(new Date());
+  const doneMap = state.workoutSets[key] || {};
+  let doneEx = 0;
+  session.exercises.forEach((ex) => {
+    const row = el("div", "wo-ex");
+    const main = el("div", "wo-main");
+    const title = el("div", "wo-name", ex.name);
+    if (ex.ss) title.appendChild(el("span", "wo-ss", "SS"));
+    main.appendChild(title);
+    main.appendChild(el("div", "wo-meta", ex.sets + " × " + ex.reps));
+    row.appendChild(main);
+    const w = el("button", "wo-weight" + (state.workoutWeights[ex.id] ? "" : " is-empty"),
+      state.workoutWeights[ex.id] || "+ weight");
+    w.type = "button";
+    w.addEventListener("click", () => {
+      openTextEditor("Weight — " + ex.name, state.workoutWeights[ex.id] || "", (v) => {
+        const t = v.trim();
+        if (t) state.workoutWeights[ex.id] = t; else delete state.workoutWeights[ex.id];
+        save(); renderHealth();
+      });
+    });
+    row.appendChild(w);
+    const pips = el("div", "wo-pips");
+    const arr = doneMap[ex.id] || [];
+    for (let i = 0; i < ex.sets; i++) {
+      const p = el("button", "wo-pip" + (arr[i] ? " is-done" : ""), String(i + 1));
+      p.type = "button";
+      p.addEventListener("click", () => {
+        state.workoutSets[key] = state.workoutSets[key] || {};
+        const a = state.workoutSets[key][ex.id] || [];
+        a[i] = !a[i];
+        state.workoutSets[key][ex.id] = a;
+        save(); renderHealth();
+      });
+      pips.appendChild(p);
+    }
+    if (arr.filter(Boolean).length >= ex.sets) doneEx++;
+    row.appendChild(pips);
+    wrap.appendChild(row);
+  });
+  wrap.appendChild(el("p", "wo-progress",
+    doneEx + " of " + session.exercises.length + " exercises complete · tap a weight to log it — it carries to next week"));
+  renderWorkoutWeek();
+}
+
+function renderWorkoutWeek() {
+  const wk = document.getElementById("workoutWeek");
+  if (!wk) return;
+  wk.innerHTML = "";
+  const order = [[2, "Tue"], [4, "Thu"], [5, "Fri"], [6, "Sat"], [0, "Sun"]];
+  order.forEach(([d, label]) => {
+    const s = WORKOUT_ROUTINE[d];
+    const block = el("div", "wo-day");
+    block.appendChild(el("div", "wo-day-title", label + " — " + s.name));
+    s.exercises.forEach((ex) => {
+      block.appendChild(el("div", "wo-day-ex",
+        ex.name + " · " + ex.sets + " × " + ex.reps + (ex.ss ? " (SS)" : "")));
+    });
+    wk.appendChild(block);
+  });
+  wk.appendChild(el("p", "wo-progress",
+    "Double progression: top the rep range on every set → +5 lb upper / +10 lb lower next session. Conditioning: 2 × 10-min rower or stair-climber finishers per week."));
+}
+
 function renderHealth() {
   // Meals are the same objects as Today's timeline meal rows -> fully synced.
   const meals = timelineFor(todayKey()).filter((i) => i.type === "meal");
@@ -1782,10 +1906,10 @@ function renderHealth() {
   const dow = new Date().getDay();
   let workout = "Rest day";
   if (dow === 1 || dow === 3) workout = "Coaching night — practice 5:30–7pm counts as the workout";
-  else if (GYM_PLAN[dow]) workout = "Gym — " + GYM_PLAN[dow];
-  else if (dow === 0 || dow === 6) workout = "Weekend — optional run / sprints";
+  else if (WORKOUT_ROUTINE[dow]) workout = WORKOUT_ROUTINE[dow].name + " day";
   document.getElementById("workoutToday").textContent = workout;
   document.getElementById("workoutNote").value = state.workoutNote || "";
+  renderWorkoutSession(dow);
 
   const runs = document.getElementById("runLog");
   runs.innerHTML = "";
@@ -2455,6 +2579,13 @@ document.getElementById("mealsToggle").addEventListener("click", () => {
   applyMealsOpen();
 });
 applyMealsOpen();
+
+document.getElementById("workoutWeekToggle").addEventListener("click", () => {
+  const wk = document.getElementById("workoutWeek");
+  const btn = document.getElementById("workoutWeekToggle");
+  wk.hidden = !wk.hidden;
+  btn.textContent = wk.hidden ? "Full routine ▾" : "Full routine ▴";
+});
 
 loadDrills();
 loadNews();
