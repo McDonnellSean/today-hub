@@ -609,7 +609,13 @@ function renderToday() {
         // Locked foundational items (meals + Work) get check-off only:
         // no edit prompt and no delete control at all.
         body.title = "Tap to edit";
-        body.addEventListener("click", () => editTimelineItem(item));
+        body.addEventListener("click", () => {
+          if (item.type === "tonight") {
+            openTextEditor("Tonight's plan", state.life.tonightPlan || "", (v) => {
+              state.life.tonightPlan = v; save(); renderToday();
+            });
+          } else editTimelineItem(item);
+        });
         const del = el("button", "del-btn", "×");
         del.setAttribute("aria-label", "Delete");
         del.addEventListener("click", () => {
@@ -657,9 +663,6 @@ function renderToday() {
     gStatus.textContent = "Loading games…";
   }
 
-  // Tonight — set right here in Today since v58 (Life tab became News)
-  document.getElementById("tonightPlan").textContent =
-    state.life.tonightPlan || "Nothing planned yet — tap to set tonight's plan.";
 }
 
 // The sleek summary strip above the journey rail: Now / Next with a
@@ -2262,6 +2265,22 @@ document.getElementById("timelineAddForm").addEventListener("submit", (e) => {
   });
   e.target.reset();
   save(); renderAll();
+  // v68: collapse the composer back to the minimal + Add pill.
+  const p = document.getElementById("tlAddPanel");
+  const b = document.getElementById("tlAddBtn");
+  if (p) p.hidden = true;
+  if (b) { b.setAttribute("aria-expanded", "false"); b.classList.remove("is-open"); }
+});
+
+/* v68: minimal + Add pill in the Hour by Hour header opens the
+   inline composer; tapping again closes it. */
+document.getElementById("tlAddBtn").addEventListener("click", () => {
+  const p = document.getElementById("tlAddPanel");
+  const b = document.getElementById("tlAddBtn");
+  p.hidden = !p.hidden;
+  b.setAttribute("aria-expanded", String(!p.hidden));
+  b.classList.toggle("is-open", !p.hidden);
+  if (!p.hidden) { const t = document.getElementById("tlTime"); if (t) t.focus(); }
 });
 
 document.getElementById("themeSelect").addEventListener("change", (e) => { state.coaching.theme = e.target.value; save(); openCollectionId = null; renderDrills(); });
@@ -2290,11 +2309,10 @@ document.getElementById("newsFilterBtn").addEventListener("click", () => {
   const p = document.getElementById("newsFilterPanel");
   p.hidden = !p.hidden;
 });
-document.getElementById("tonightPlan").addEventListener("click", () => {
-  openTextEditor("Tonight's plan", state.life.tonightPlan || "", (v) => {
-    state.life.tonightPlan = v; save(); renderToday();
-  });
-});
+/* v68: the Tonight card is gone (Sean's request). The plan itself
+   still lives on the 8pm "Tonight" row in Hour by Hour — tapping that
+   row opens this editor, and the command-center Connection system
+   still reads it. */
 
 [["moneyPeriod", "period"], ["moneyIncome", "income"], ["moneyPayday", "payday"], ["moneyBudgetStatus", "budgetStatus"]]
   .forEach(([id, key]) => {
