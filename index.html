@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=62">
+<link rel="stylesheet" href="style.css?v=63">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -156,11 +156,13 @@
   <section class="tab-page" id="page-health" hidden>
     <h2>Health</h2>
 
-    <div class="card health-panel hp-meals">
-      <h3>Today's meals <span class="pill" id="mealCount"></span></h3>
-      <ul class="check-list" id="healthMeals"></ul>
-      <div id="proteinSummary"></div>
-      <div id="planExtras"></div>
+    <div class="card health-panel hp-meals" id="mealsCard">
+      <h3 class="meals-head">Today's meals <span class="pill" id="mealCount"></span><button type="button" class="collapse-btn" id="mealsToggle" aria-label="Collapse or expand meals">▾</button></h3>
+      <div id="mealsBody">
+        <ul class="check-list" id="healthMeals"></ul>
+        <div id="proteinSummary"></div>
+        <div id="planExtras"></div>
+      </div>
     </div>
 
     <div class="card health-panel hp-workout">
@@ -337,8 +339,8 @@
   </div>
 </div>
 
-<script src="app.js?v=62"></script>
-<script async src="meal-images.js?v=62"></script>
+<script src="app.js?v=63"></script>
+<script async src="meal-images.js?v=63"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
