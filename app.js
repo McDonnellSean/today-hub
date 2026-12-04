@@ -1908,6 +1908,8 @@ function renderHealth() {
   if (dow === 1 || dow === 3) workout = "Coaching night — practice 5:30–7pm counts as the workout";
   else if (WORKOUT_ROUTINE[dow]) workout = WORKOUT_ROUTINE[dow].name + " day";
   document.getElementById("workoutToday").textContent = workout;
+  const wpill = document.getElementById("workoutPill");
+  if (wpill) wpill.textContent = (dow === 1 || dow === 3) ? "Coaching night" : (WORKOUT_ROUTINE[dow] ? WORKOUT_ROUTINE[dow].name : "Rest day");
   document.getElementById("workoutNote").value = state.workoutNote || "";
   // v65: isolated so a workout-card bug can never break the rest of
   // the Health tab (or app init) again — that is exactly what caused
@@ -2582,6 +2584,24 @@ document.getElementById("mealsToggle").addEventListener("click", () => {
   applyMealsOpen();
 });
 applyMealsOpen();
+
+/* v66: Today's workout card is also collapsible (dropdown). Default
+   is collapsed per Sean's request; the choice persists per device. */
+let workoutOpen = localStorage.getItem("todayHub.workoutOpen") === "1";
+function applyWorkoutOpen() {
+  const body = document.getElementById("workoutBody");
+  const btn = document.getElementById("workoutToggle");
+  if (!body || !btn) return;
+  body.hidden = !workoutOpen;
+  btn.textContent = workoutOpen ? "▾" : "▸";
+  btn.setAttribute("aria-expanded", String(workoutOpen));
+}
+document.getElementById("workoutToggle").addEventListener("click", () => {
+  workoutOpen = !workoutOpen;
+  localStorage.setItem("todayHub.workoutOpen", workoutOpen ? "1" : "0");
+  applyWorkoutOpen();
+});
+applyWorkoutOpen();
 
 document.getElementById("workoutWeekToggle").addEventListener("click", () => {
   const wk = document.getElementById("workoutWeek");
