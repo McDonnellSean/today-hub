@@ -538,7 +538,6 @@ let tlEntrancePlayed = false; // entrance animation plays on first render only
 
 function renderToday() {
   const now = new Date();
-  document.getElementById("headerDate").textContent = "Hi Sean · " + prettyDate(now);
   document.getElementById("todayHeading").textContent = prettyDate(now);
 
   // Reminders
