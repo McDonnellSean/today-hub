@@ -178,9 +178,9 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 .tl-node {
   position: absolute; left: -30px; top: 19px; width: 13px; height: 13px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2f6bff, #8b3dff);
+  background: #c3cad6;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 0 0 3px rgba(90, 92, 240, .16), 0 2px 6px rgba(47, 107, 255, .35);
+  box-shadow: 0 0 0 2px rgba(195, 202, 214, .4);
   z-index: 1;
 }
 /* Past: settled and quiet */
@@ -193,7 +193,11 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
   box-shadow: 0 18px 40px -12px rgba(90, 92, 240, .45), 0 0 0 4px rgba(90, 92, 240, .08);
   transform: scale(1.02); z-index: 2;
 }
-.tl-item.state-current .tl-node { animation: dsPulse 2s ease-out infinite; }
+.tl-item.state-current .tl-node {
+  background: linear-gradient(135deg, #2f6bff, #8b3dff);
+  box-shadow: 0 0 0 3px rgba(90, 92, 240, .25), 0 2px 8px rgba(90, 92, 240, .5);
+  animation: dsPulse 2s ease-out infinite;
+}
 .tl-item input[type="checkbox"] { width: 24px; height: 24px; accent-color: #3f6df6; margin-top: 1px; flex: 0 0 auto; }
 .tl-body { flex: 1; min-width: 0; cursor: pointer; }
 .tl-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; }
