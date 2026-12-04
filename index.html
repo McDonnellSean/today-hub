@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=67">
+<link rel="stylesheet" href="style.css?v=68">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -67,6 +67,16 @@
 
     <div class="tl-head">
       <h3 class="section-label tl-label">Hour by hour</h3>
+      <button type="button" class="tl-add-btn" id="tlAddBtn" aria-expanded="false"><span class="tl-add-plus">+</span> Add</button>
+    </div>
+    <div class="tl-add-panel" id="tlAddPanel" hidden>
+      <form id="timelineAddForm" class="tl-add-form">
+        <label>Time <input type="time" id="tlTime" required></label>
+        <label>End <input type="time" id="tlEnd"></label>
+        <label class="tl-add-wide">Title <input type="text" id="tlTitle" placeholder="What's happening?" required></label>
+        <label class="tl-add-wide">Detail <input type="text" id="tlDetail" placeholder="Where / notes (optional)"></label>
+        <button type="submit" class="tl-add-submit">Add item</button>
+      </form>
     </div>
     <div class="day-strip" id="dayStrip"></div>
     <div id="timeline" class="timeline"></div>
@@ -77,22 +87,6 @@
       <p class="muted-note" id="gamesStatus"></p>
     </div>
 
-    <div class="card today-card tonight-card">
-      <h3>Tonight</h3>
-      <p id="tonightPlan" class="tonight-plan"></p>
-      <p class="muted-note">Tap the plan to change it.</p>
-    </div>
-
-    <details class="card today-card add-card">
-      <summary>Add to today's timeline</summary>
-      <form id="timelineAddForm" class="stack-form">
-        <label>Time <input type="time" id="tlTime" required></label>
-        <label>End (optional) <input type="time" id="tlEnd"></label>
-        <label>Title <input type="text" id="tlTitle" placeholder="What's happening?" required></label>
-        <label>Detail (optional) <input type="text" id="tlDetail" placeholder="Where / notes"></label>
-        <button type="submit" class="primary-btn">Add item</button>
-      </form>
-    </details>
   </section>
 
   <!-- ============ WEEK ============ -->
@@ -348,8 +342,8 @@
   </div>
 </div>
 
-<script src="app.js?v=67"></script>
-<script async src="meal-images.js?v=67"></script>
+<script src="app.js?v=68"></script>
+<script async src="meal-images.js?v=68"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
