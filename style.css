@@ -1826,3 +1826,36 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   font-size: 13.5px; font-weight: 750; letter-spacing: .02em;
   box-shadow: 0 10px 22px -10px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
+
+/* ===== v81: coaching plan blocks — swipe-to-delete + tap-to-edit ===== */
+#page-coaching .sess-swipe {
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid rgba(36,56,110,.09);
+}
+#page-coaching .sess-swipe:last-child { border-bottom: none; }
+#page-coaching .sess-swipe .swipe-del { top: 4px; bottom: 4px; }
+#page-coaching .sess-swipe .swipe-content {
+  position: relative; display: flex; gap: 12px; align-items: flex-start;
+  padding: 8px 0; border-bottom: none; cursor: pointer;
+  background: linear-gradient(138deg, #fdfdff 0%, #f2f7ff 60%, #f8f5ff 100%);
+  touch-action: pan-y; will-change: transform;
+}
+/* Block editor sheet fields (the sheet lives outside #page-coaching,
+   so it needs its own chip + label styles). */
+.bs-label {
+  display: flex; flex-direction: column; gap: 5px; margin-top: 12px;
+  font-size: 11px; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--muted);
+}
+.bs-label input, .bs-label textarea { text-transform: none; letter-spacing: normal; font-weight: 500; }
+#blockSheet .sess-durs { display: flex; gap: 6px; margin-top: 6px; }
+#blockSheet .sess-dur {
+  flex: 1; padding: 9px 0; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(36,56,110,.16); background: rgba(255,255,255,.85);
+  font: inherit; font-size: 13.5px; font-weight: 700; color: var(--text);
+}
+#blockSheet .sess-dur::after { content: " min"; font-size: 10px; font-weight: 600; opacity: .75; }
+#blockSheet .sess-dur.is-on {
+  background: linear-gradient(120deg, #2f6bff, #8b3dff); border-color: transparent; color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(90,92,240,.55);
+}

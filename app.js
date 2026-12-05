@@ -1249,33 +1249,34 @@ function renderSessionBlocks() {
   let total = 0;
   blocks.forEach((b) => {
     total += b.mins;
-    const row = el("div", "sess-block");
-    const when = el("span", "sess-when");
-    const minsEl = el("span", "sess-mins", b.mins + " min");
-    minsEl.title = "Tap to change duration";
-    minsEl.addEventListener("click", () => {
-      const opts = [15, 20, 25, 30];
-      b.mins = opts.find((o) => o > b.mins) ?? 15;
-      save(); renderCoaching();
-    });
-    when.appendChild(minsEl);
-    when.appendChild(el("span", "sess-range", fmtRange(cursor, cursor + b.mins)));
-    row.appendChild(when);
-    const main = el("span", "sess-main");
-    const nameEl = el("span", "sess-name", b.name);
-    nameEl.addEventListener("click", () => openTextEditor("Drill name", b.name, (v) => { b.name = v; save(); renderCoaching(); }));
-    main.appendChild(nameEl);
-    (b.details || "").split("\n").map((s) => s.trim()).filter(Boolean)
-      .forEach((line) => main.appendChild(el("span", "sess-detail", "— " + line)));
-    row.appendChild(main);
-    const del = el("button", "sess-del", "✕");
+    // v81: swipe-to-delete like the Today reminders (the ✕ is gone),
+    // and tapping the block opens the full block editor.
+    const row = el("div", "swipe-row sess-swipe");
+    const del = el("button", "swipe-del", "Delete");
     del.type = "button";
-    del.setAttribute("aria-label", "Remove block");
+    del.setAttribute("aria-label", "Delete drill");
     del.addEventListener("click", () => {
       state.coaching.blocks = (state.coaching.blocks || []).filter((x) => x.id !== b.id);
+      openSwipeRow = null;
       save(); renderCoaching();
     });
     row.appendChild(del);
+    const content = el("div", "swipe-content sess-block");
+    const when = el("span", "sess-when");
+    when.appendChild(el("span", "sess-mins", b.mins + " min"));
+    when.appendChild(el("span", "sess-range", fmtRange(cursor, cursor + b.mins)));
+    content.appendChild(when);
+    const main = el("span", "sess-main");
+    main.appendChild(el("span", "sess-name", b.name));
+    (b.details || "").split("\n").map((s) => s.trim()).filter(Boolean)
+      .forEach((line) => main.appendChild(el("span", "sess-detail", "— " + line)));
+    content.appendChild(main);
+    content.addEventListener("click", () => {
+      if (row.classList.contains("is-open")) { row.dispatchEvent(new Event("swipe-close")); return; }
+      openBlockEditor(b);
+    });
+    row.appendChild(content);
+    makeSwipeable(row, content);
     wrap.appendChild(row);
     cursor += b.mins;
   });
@@ -1290,6 +1291,94 @@ function renderSessionBlocks() {
     fill.className = total === 90 ? "is-full" : total > 90 ? "is-over" : "";
   }
 }
+
+/* v81: swipe-to-delete mechanics shared with the Today reminders —
+   left swipe reveals the Delete pill; the click a swipe fires on
+   release is swallowed in capture so it can't open the editor. */
+function makeSwipeable(row, content) {
+  const OPEN_X = -84;
+  let startX = 0, startY = 0, baseX = 0, dx = 0, dragging = false, horizontal = false, suppressClick = false;
+  content.addEventListener("click", (e) => {
+    if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  function setX(x, animate) {
+    content.style.transition = animate ? "transform .22s ease" : "none";
+    content.style.transform = "translateX(" + x + "px)";
+  }
+  function close() { row.classList.remove("is-open", "is-swiping"); setX(0, true); if (openSwipeRow === row) openSwipeRow = null; }
+  content.addEventListener("pointerdown", (e) => {
+    startX = e.clientX; startY = e.clientY;
+    baseX = row.classList.contains("is-open") ? OPEN_X : 0;
+    dx = baseX; dragging = true; horizontal = false;
+  });
+  content.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const mx = e.clientX - startX, my = e.clientY - startY;
+    if (!horizontal && Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) {
+      horizontal = true;
+      row.classList.add("is-swiping");
+      if (openSwipeRow && openSwipeRow !== row) openSwipeRow.dispatchEvent(new Event("swipe-close"));
+    }
+    if (horizontal) { dx = Math.max(OPEN_X, Math.min(0, baseX + mx)); setX(dx, false); }
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    if (!horizontal) return;
+    suppressClick = true;
+    row.classList.remove("is-swiping");
+    if (dx < OPEN_X / 2) { row.classList.add("is-open"); setX(OPEN_X, true); openSwipeRow = row; }
+    else close();
+  }
+  content.addEventListener("pointerup", endDrag);
+  content.addEventListener("pointercancel", endDrag);
+  row.addEventListener("swipe-close", close);
+}
+
+/* v81: block editor sheet — name, duration chips, details. */
+let blockEditTarget = null, blockEditMins = 15;
+function openBlockEditor(b) {
+  const sheet = document.getElementById("blockSheet");
+  if (!sheet) return;
+  blockEditTarget = b;
+  blockEditMins = b.mins || 15;
+  document.getElementById("blockName").value = b.name || "";
+  document.getElementById("blockDetails").value = b.details || "";
+  document.querySelectorAll("#blockDurs .sess-dur").forEach((x) =>
+    x.classList.toggle("is-on", parseInt(x.dataset.mins, 10) === blockEditMins));
+  sheet.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("is-open")));
+}
+function closeBlockEditor() {
+  const sheet = document.getElementById("blockSheet");
+  if (!sheet) return;
+  sheet.classList.remove("is-open");
+  blockEditTarget = null;
+  setTimeout(() => { sheet.hidden = true; }, 190);
+}
+(function wireBlockSheet() {
+  const sheet = document.getElementById("blockSheet");
+  if (!sheet) return;
+  document.querySelectorAll("#blockDurs .sess-dur").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      blockEditMins = parseInt(btn.dataset.mins, 10) || 15;
+      document.querySelectorAll("#blockDurs .sess-dur").forEach((x) => x.classList.toggle("is-on", x === btn));
+    });
+  });
+  document.getElementById("blockSave").addEventListener("click", () => {
+    const b = blockEditTarget;
+    const name = document.getElementById("blockName").value.trim();
+    if (b && name) {
+      b.name = name;
+      b.mins = blockEditMins;
+      b.details = document.getElementById("blockDetails").value.trim();
+      save(); renderCoaching();
+    }
+    closeBlockEditor();
+  });
+  document.getElementById("blockCancel").addEventListener("click", closeBlockEditor);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) closeBlockEditor(); });
+})();
 
 /* v47: trainings — multiple dated plans. The builder edits the
    active plan (mirrored by save()); the list in the practice card
@@ -1353,8 +1442,10 @@ function renderPlans() {
   const title = document.getElementById("sessTitle");
   const active = plans.find((p) => p.id === state.coaching.activePlanId);
   if (title && active) {
+    // v81: just the date — Sean had the "Current practice" and
+    // "Session plan" headings removed.
     const d = new Date(active.date + "T12:00:00");
-    title.textContent = "Session plan · " + d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    title.textContent = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   }
 }
 
