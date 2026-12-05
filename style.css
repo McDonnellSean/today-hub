@@ -1798,14 +1798,14 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 /* v77: Time/End stacked full-width — iOS Safari gives time inputs a large
    intrinsic width that no flex/grid side-by-side layout reliably shrinks
    (v76 still overlapped on Sean's phone). Stacked rows cannot overlap. */
-#page-today .tl-add-row { display: flex; flex-direction: column; gap: 11px; }
-/* v79: every field the same box height. iOS ignores height on time
-   inputs while they keep their native appearance, which is why they
-   rendered ~58px tall next to the ~45px text fields — removing the
-   native appearance makes the time boxes obey the shared height
-   (the picker still opens on tap). */
+/* v80: Sean's call — the time boxes only need to fit the time itself.
+   With the native appearance removed (v79) they finally obey sizing, so
+   Time/End go back to one row as compact 118px boxes, just wide enough
+   for "12:30 PM"; Title/Detail stay full-width. */
+#page-today .tl-add-row { display: flex; gap: 10px; }
+#page-today .tl-add-row label { flex: 0 0 auto; }
 #page-today .tl-add-form input { height: 45px; }
-#page-today .tl-add-form input[type="time"] { -webkit-appearance: none; appearance: none; }
+#page-today .tl-add-form input[type="time"] { -webkit-appearance: none; appearance: none; width: 118px; }
 #page-today .tl-add-form label {
   display: flex; flex-direction: column; gap: 5px;
   font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
