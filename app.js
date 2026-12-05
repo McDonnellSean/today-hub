@@ -2279,7 +2279,8 @@ document.getElementById("tlAddBtn").addEventListener("click", () => {
   p.hidden = !p.hidden;
   b.setAttribute("aria-expanded", String(!p.hidden));
   b.classList.toggle("is-open", !p.hidden);
-  if (!p.hidden) { const t = document.getElementById("tlTime"); if (t) t.focus(); }
+  /* v76: no auto-focus — focusing the time input made iOS pop the time
+     picker open the moment the panel appeared. Sean just wants the fields. */
 });
 
 document.getElementById("themeSelect").addEventListener("change", (e) => { state.coaching.theme = e.target.value; save(); openCollectionId = null; renderDrills(); });
