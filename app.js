@@ -1164,8 +1164,14 @@ function renderWeek() {
   wrap.appendChild(strip);
   wrap.appendChild(el("div", "week-hint", weekFromKey ? "Tap any day to go back to a single day" : "Tap another day to see a range"));
 
+  /* v83: no Today panel in single-day view — the Today tab already
+     covers it. Today only appears when the selection is a range. */
+  const multiDay = lo !== hi;
+  let shownPanels = 0;
   days.filter((d) => { const k = dateKey(d); return k >= lo && k <= hi; }).forEach((sel) => {
     const key = dateKey(sel);
+    if (key === todayKey() && !multiDay) return;
+    shownPanels++;
     const panel = el("div", "week-panel");
     const head = el("div", "week-day-head");
     const nameWrap = el("span", "week-day-name");
@@ -1188,6 +1194,7 @@ function renderWeek() {
     panel.appendChild(ledger);
     wrap.appendChild(panel);
   });
+  if (!shownPanels) wrap.appendChild(el("div", "week-hint", "Today's on the Today tab — tap another day to view it here."));
   /* v40: Upcoming events rebuilt to match the rest of the app —
      no more raw "2026-12-05 · 10:30 AM —" text in gold. Each event
      is a flat row: a quiet date block (DEC over a big 5), the title
