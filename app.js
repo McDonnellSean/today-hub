@@ -761,28 +761,58 @@ function renderTodayHero(day, tlItems) {
   hero.classList.add("systems-hero");
   hero.classList.toggle("is-open", heroOpen);
 
-  const meals = tlItems.filter((i) => i.type === "meal");
-  const mealsDone = meals.filter((i) => i.done).length;
-  const move = tlItems.find((i) => i.type === "gym" || i.type === "coaching");
-  const work = tlItems.find((i) => i.type === "work");
   const stateOf = (item) => !item ? null : (day.states[item.id] || "upcoming");
-  const moveState = stateOf(move);
-  const workState = stateOf(work);
-  const sleepLogged = (state.sleepLog || []).length > 0;
-  const tonightSet = !!(state.life && state.life.tonightPlan);
+  /* v78: systems rebuilt to mirror what the app actually tracks now.
+     NUTRITION = protein grams vs goal (Health meals). WORKOUT = today's
+     routine set check-offs (coaching nights fall back to the session
+     state; rest days score full — rest is part of the plan). CARDIO =
+     sessions logged in the last 7 days vs the 2/week target. SLEEP =
+     the real Apple Sleep Score (null until data flows, and excluded
+     from the Day Score until then). MONEY = spending budget remaining
+     this period. Gone: FOCUS (a timeline block, never tracked) and
+     CONNECTION (backed the removed Life tab); RECOVERY's made-up
+     sleep-log maths is replaced by the real score. */
+  const pGoal = state.proteinGoal || 170;
+  const pLog = (state.proteinLog && state.proteinLog[todayKey()]) || {};
+  const pTotal = Object.values(pLog).reduce((a, g) => a + (Number(g) || 0), 0);
+
+  const routine = WORKOUT_ROUTINE[new Date().getDay()];
+  const coachItem = tlItems.find((i) => i.type === "coaching");
+  let wPct, wVal;
+  if (routine) {
+    const totalSets = routine.exercises.reduce((a, e) => a + e.sets, 0);
+    const doneMap = (state.workoutSets && state.workoutSets[todayKey()]) || {};
+    const doneSets = routine.exercises.reduce((a, e) => a + ((doneMap[e.id] || []).filter(Boolean).length), 0);
+    wPct = totalSets ? Math.round(doneSets / totalSets * 100) : 0;
+    wVal = routine.name + " · " + doneSets + "/" + totalSets + " sets";
+  } else if (coachItem) {
+    const cs = stateOf(coachItem);
+    wPct = coachItem.done ? 100 : cs === "current" ? 55 : cs === "past" ? 35 : 15;
+    wVal = coachItem.done ? "Coaching complete" : "Coaching · 5:30pm";
+  } else { wPct = 100; wVal = "Rest day"; }
+
+  const weekStart = new Date(); weekStart.setHours(0, 0, 0, 0); weekStart.setDate(weekStart.getDate() - 6);
+  const cardioCount = (state.runLog || []).filter((r) => {
+    const d = new Date(r.date + "T12:00:00");
+    return d >= weekStart && d <= new Date();
+  }).length;
+
+  const sp = (state.money && state.money.spending) || { budget: 200, spent: 0 };
+  const spLeft = Math.max(0, sp.budget - sp.spent);
+
   const systems = [
-    { key: "nutrition", label: "NUTRITION", pct: meals.length ? Math.round(mealsDone / meals.length * 100) : 0,
-      val: mealsDone + "/" + meals.length + " meals", tab: "health" },
-    { key: "movement", label: "MOVEMENT", pct: !move ? 60 : move.done ? 100 : moveState === "current" ? 55 : moveState === "past" ? 35 : 15,
-      val: !move ? "Rest day" : move.done ? "Complete" : moveState === "current" ? "In session" : move.title.replace("Gym — ", "").replace("Coaching — ", "Coaching · "), tab: "health" },
-    { key: "focus", label: "FOCUS", pct: !work ? 60 : work.done ? 100 : workState === "current" ? 55 : workState === "past" ? 35 : 10,
-      val: !work ? "No desk block" : work.done ? "Complete" : workState === "current" ? "In session · Work" : "Work 8–5", tab: null },
-    { key: "recovery", label: "RECOVERY", pct: sleepLogged ? 100 : 65,
-      val: sleepLogged ? "Sleep logged" : "Usual 12:30–8:00", tab: "health" },
-    { key: "connection", label: "CONNECTION", pct: tonightSet ? 100 : 20,
-      val: tonightSet ? "Tonight is set" : "Tonight not set", tab: "today" },
+    { key: "nutrition", label: "NUTRITION", pct: Math.min(100, Math.round(pTotal / pGoal * 100)),
+      val: pTotal + " / " + pGoal + " g protein", tab: "health" },
+    { key: "workout", label: "WORKOUT", pct: wPct, val: wVal, tab: "health" },
+    { key: "cardio", label: "CARDIO", pct: Math.min(100, cardioCount * 50),
+      val: cardioCount ? cardioCount + " session" + (cardioCount === 1 ? "" : "s") + " this week" : "None this week", tab: "health" },
+    { key: "sleep", label: "SLEEP", pct: SLEEP_DATA ? SLEEP_DATA.score : null,
+      val: SLEEP_DATA ? "Score " + SLEEP_DATA.score + " · " + fmtDur(SLEEP_DATA.asleepMin) + " asleep" : "No data yet", tab: "health" },
+    { key: "money", label: "MONEY", pct: sp.budget > 0 ? Math.round(spLeft / sp.budget * 100) : 100,
+      val: "$" + spLeft + " of $" + sp.budget + " left", tab: "money" },
   ];
-  const score = Math.round(systems.reduce((a, s) => a + s.pct, 0) / systems.length);
+  const scored = systems.filter((s) => typeof s.pct === "number");
+  const score = scored.length ? Math.round(scored.reduce((a, s) => a + s.pct, 0) / scored.length) : 0;
 
   let nowTxt = "A clear day ahead", nextTxt = "";
   if (day.current) {
@@ -814,7 +844,7 @@ function renderTodayHero(day, tlItems) {
   systems.forEach((s) => {
     const d = el("span", "hc-dot sys-" + s.key);
     d.appendChild(el("i", "", s.label.slice(0, 3)));
-    d.appendChild(el("b", "", s.pct + "%"));
+    d.appendChild(el("b", "", typeof s.pct === "number" ? s.pct + "%" : "—"));
     dots.appendChild(d);
   });
   bar.appendChild(dots);
@@ -865,13 +895,13 @@ function renderTodayHero(day, tlItems) {
     // The bar is the only colour, on the rings' scale.
     const top = el("span", "sys-top");
     top.appendChild(el("span", "sys-label", s.label));
-    top.appendChild(el("span", "sys-pct", s.pct + "%"));
+    top.appendChild(el("span", "sys-pct", typeof s.pct === "number" ? s.pct + "%" : "—"));
     card.appendChild(top);
     card.appendChild(el("span", "sys-val", s.val));
     const barEl = el("span", "sys-bar");
     const fill = el("span", "sys-fill");
-    fill.style.width = s.pct + "%";
-    fill.style.background = scoreColor(s.pct);
+    fill.style.width = (typeof s.pct === "number" ? s.pct : 0) + "%";
+    fill.style.background = scoreColor(typeof s.pct === "number" ? s.pct : 0);
     barEl.appendChild(fill);
     card.appendChild(barEl);
     card.addEventListener("click", () => {
