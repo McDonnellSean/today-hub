@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=80">
+<link rel="stylesheet" href="style.css?v=81">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -105,11 +105,10 @@
     <h2>Coaching — Beach FC BU09</h2>
 
     <div class="card coach-panel coach-practice">
-      <h3>Current practice</h3>
       <label class="field-label" for="themeSelect">Session theme</label>
       <select id="themeSelect"></select>
       <div class="sess-head">
-        <span class="sess-title" id="sessTitle">Session plan · 90 min</span>
+        <span class="sess-title" id="sessTitle"></span>
         <span class="sess-total" id="sessTotal"></span>
       </div>
       <div class="sess-bar"><span id="sessBarFill"></span></div>
@@ -339,8 +338,28 @@
   </div>
 </div>
 
-<script src="app.js?v=80"></script>
-<script async src="meal-images.js?v=80"></script>
+<!-- v81: drill block editor — tap any block in the session plan -->
+<div class="edit-backdrop" id="blockSheet" hidden>
+  <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="blockSheetTitle">
+    <div class="edit-sheet-title" id="blockSheetTitle">Edit drill</div>
+    <label class="bs-label">Name <input type="text" id="blockName" autocomplete="off"></label>
+    <span class="bs-label">Duration</span>
+    <div class="sess-durs" id="blockDurs">
+      <button type="button" class="sess-dur" data-mins="15">15</button>
+      <button type="button" class="sess-dur" data-mins="20">20</button>
+      <button type="button" class="sess-dur" data-mins="25">25</button>
+      <button type="button" class="sess-dur" data-mins="30">30</button>
+    </div>
+    <label class="bs-label">Details <textarea id="blockDetails" rows="3" placeholder="One detail per line"></textarea></label>
+    <div class="edit-sheet-actions">
+      <button type="button" class="edit-cancel" id="blockCancel">Cancel</button>
+      <button type="button" class="edit-save" id="blockSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=81"></script>
+<script async src="meal-images.js?v=81"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
