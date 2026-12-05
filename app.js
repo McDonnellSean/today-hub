@@ -1195,29 +1195,53 @@ function renderWeek() {
      time right-aligned in tabular type. */
   const evList = document.getElementById("weekEvents");
   evList.innerHTML = "";
-  const upcoming = state.events.slice().sort((a, b) => a.date.localeCompare(b.date));
+  const upcoming = upcomingEvents();
   if (!upcoming.length) evList.appendChild(el("li", "ev-empty", "Nothing coming up."));
   upcoming.forEach((e) => evList.appendChild(buildEventRow(e)));
 }
 
-/* v44: one shared event row (v40 design — quiet date block, title +
-   muted subline, right-aligned time) used by Week and Coaching. */
+/* v82: events Sean manages himself — the list shows today onward
+   only; once a day passes its events drop off on their own. */
+function upcomingEvents() {
+  const t = todayKey();
+  return state.events.filter((e) => e.date >= t).slice().sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/* v44/v82: one shared event row (v40 design — quiet date block,
+   title + muted subline, right-aligned time) used by Week and
+   Coaching. v82: the row is a swipe row like the rest of the app —
+   swipe left to delete, tap to edit in the event sheet. */
 function buildEventRow(e) {
   const d = new Date(e.date + "T12:00:00");
   const diff = Math.round((new Date(e.date + "T12:00:00") - new Date(todayKey() + "T12:00:00")) / 86400000);
-  const rel = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : diff > 1 ? "In " + diff + " days" : Math.abs(diff) + (Math.abs(diff) === 1 ? " day ago" : " days ago");
-  const li = el("li", "ev-row");
+  const rel = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : "In " + diff + " days";
+  const row = el("li", "swipe-row ev-swipe");
+  const del = el("button", "swipe-del", "Delete");
+  del.type = "button";
+  del.addEventListener("click", () => {
+    state.events = state.events.filter((x) => x.id !== e.id);
+    if (openSwipeRow === row) openSwipeRow = null;
+    save(); renderWeek(); renderCoaching();
+  });
+  row.appendChild(del);
+  const content = el("div", "swipe-content ev-content");
   const dateBlock = el("span", "ev-date");
   dateBlock.appendChild(el("span", "ev-mon", d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()));
   dateBlock.appendChild(el("span", "ev-dom", String(d.getDate())));
-  li.appendChild(dateBlock);
+  content.appendChild(dateBlock);
   const main = el("span", "ev-main");
   main.appendChild(el("span", "ev-title", e.title));
   const sub = [d.toLocaleDateString("en-US", { weekday: "long" }), e.place, rel].filter(Boolean).join(" · ");
   main.appendChild(el("span", "ev-sub", sub));
-  li.appendChild(main);
-  if (e.time) li.appendChild(el("span", "ev-time", e.time));
-  return li;
+  content.appendChild(main);
+  if (e.time) content.appendChild(el("span", "ev-time", e.time));
+  content.addEventListener("click", () => {
+    if (row.classList.contains("is-open")) { row.dispatchEvent(new Event("swipe-close")); return; }
+    openEventEditor(e);
+  });
+  row.appendChild(content);
+  makeSwipeable(row, content);
+  return row;
 }
 
 /* ---------- COACHING ---------- */
@@ -1380,6 +1404,48 @@ function closeBlockEditor() {
   sheet.addEventListener("click", (e) => { if (e.target === sheet) closeBlockEditor(); });
 })();
 
+/* v82: event editor sheet — date, time, title, place. Same fields
+   as the Week composer; edits land in state.events and both tabs
+   re-render. */
+let eventEditTarget = null;
+function openEventEditor(e) {
+  const sheet = document.getElementById("eventSheet");
+  if (!sheet) return;
+  eventEditTarget = e;
+  document.getElementById("eventDate").value = e.date || "";
+  document.getElementById("eventTime").value = e.time || "";
+  document.getElementById("eventTitle").value = e.title || "";
+  document.getElementById("eventPlace").value = e.place || "";
+  sheet.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("is-open")));
+}
+function closeEventEditor() {
+  const sheet = document.getElementById("eventSheet");
+  if (!sheet) return;
+  sheet.classList.remove("is-open");
+  eventEditTarget = null;
+  setTimeout(() => { sheet.hidden = true; }, 190);
+}
+(function wireEventSheet() {
+  const sheet = document.getElementById("eventSheet");
+  if (!sheet) return;
+  document.getElementById("eventSave").addEventListener("click", () => {
+    const e = eventEditTarget;
+    const title = document.getElementById("eventTitle").value.trim();
+    const date = document.getElementById("eventDate").value;
+    if (e && title && date) {
+      e.title = title;
+      e.date = date;
+      e.time = document.getElementById("eventTime").value.trim();
+      e.place = document.getElementById("eventPlace").value.trim();
+      save(); renderWeek(); renderCoaching();
+    }
+    closeEventEditor();
+  });
+  document.getElementById("eventCancel").addEventListener("click", closeEventEditor);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) closeEventEditor(); });
+})();
+
 /* v47: trainings — multiple dated plans. The builder edits the
    active plan (mirrored by save()); the list in the practice card
    holds current/upcoming plans, and a Past sessions card archives
@@ -1463,7 +1529,7 @@ function renderCoaching() {
   renderSessionBlocks();
   const list = document.getElementById("coachingEvents");
   list.innerHTML = "";
-  const upcomingC = state.events.slice().sort((a, b) => a.date.localeCompare(b.date));
+  const upcomingC = upcomingEvents();
   if (!upcomingC.length) list.appendChild(el("li", "ev-empty", "Nothing coming up."));
   upcomingC.forEach((e) => list.appendChild(buildEventRow(e)));
 
@@ -2402,6 +2468,38 @@ document.getElementById("tlAddBtn").addEventListener("click", () => {
   b.classList.toggle("is-open", !p.hidden);
   /* v76: no auto-focus — focusing the time input made iOS pop the time
      picker open the moment the panel appeared. Sean just wants the fields. */
+});
+
+/* v82: Week events composer — Sean adds his own deadlines/events
+   in-app (stored on the phone, no GitHub round-trip). Time is free
+   text on purpose: his events use "10:30am" and "Evening" alike. */
+document.getElementById("evAddBtn").addEventListener("click", () => {
+  const p = document.getElementById("evAddPanel");
+  const b = document.getElementById("evAddBtn");
+  p.hidden = !p.hidden;
+  b.setAttribute("aria-expanded", String(!p.hidden));
+  b.classList.toggle("is-open", !p.hidden);
+  if (!p.hidden) {
+    const d = document.getElementById("evDate");
+    if (d && !d.value) d.value = todayKey();
+  }
+});
+document.getElementById("eventAddForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = document.getElementById("evTitle").value.trim();
+  const date = document.getElementById("evDate").value;
+  if (!title || !date) return;
+  state.events.push({
+    id: uid(), date, title,
+    time: document.getElementById("evTime").value.trim(),
+    place: document.getElementById("evPlace").value.trim(),
+  });
+  e.target.reset();
+  save(); renderWeek(); renderCoaching();
+  const p = document.getElementById("evAddPanel");
+  const b = document.getElementById("evAddBtn");
+  if (p) p.hidden = true;
+  if (b) { b.setAttribute("aria-expanded", "false"); b.classList.remove("is-open"); }
 });
 
 document.getElementById("themeSelect").addEventListener("change", (e) => { state.coaching.theme = e.target.value; save(); openCollectionId = null; renderDrills(); });
