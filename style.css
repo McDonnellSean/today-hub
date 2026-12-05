@@ -1775,32 +1775,36 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .tl-add-btn {
   background: none; border: none; box-shadow: none; cursor: pointer;
   padding: 4px 2px;
-  color: #2456a6; font-size: 14px; font-weight: 750; letter-spacing: .02em;
+  color: var(--muted); font-size: 14px; font-weight: 750; letter-spacing: .02em;
 }
 #page-today .tl-add-plus {
   display: inline-block;
+  color: #2f6bff;
   font-size: 16px; font-weight: 800; line-height: 1;
   transition: transform .25s ease;
 }
 #page-today .tl-add-btn.is-open .tl-add-plus { transform: rotate(45deg); }
+/* v76: composer redesigned to match the unified timeline glass. Stacked
+   fields; Time/End share a row with min-width:0 so the iOS time inputs
+   can no longer overflow and overlap. */
 #page-today .tl-add-panel {
-  margin: 2px 0 10px; padding: 12px;
-  border-radius: 16px;
-  background:
-    radial-gradient(120% 160% at 12% 0%, rgba(120,90,255,.10), transparent 55%),
-    linear-gradient(180deg, rgba(255,255,255,.85), rgba(246,248,255,.75));
-  border: 1px solid rgba(255,255,255,.9);
-  box-shadow: 0 14px 30px -18px rgba(36,56,110,.35), inset 0 1px 0 rgba(255,255,255,.9);
+  margin: 2px 0 12px; padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #ffffff 0%, #f8faff 55%, #faf8ff 100%);
+  border: 1px solid #e3e9f5;
+  box-shadow: 0 1px 2px rgba(30, 41, 82, .05), 0 14px 30px -16px rgba(30, 41, 82, .25);
 }
-#page-today .tl-add-form { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+#page-today .tl-add-form { display: flex; flex-direction: column; gap: 11px; }
+#page-today .tl-add-row { display: flex; gap: 10px; }
+#page-today .tl-add-row label { flex: 1 1 0; min-width: 0; }
 #page-today .tl-add-form label {
-  display: flex; flex-direction: column; gap: 4px;
+  display: flex; flex-direction: column; gap: 5px;
   font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
 }
-#page-today .tl-add-form .tl-add-wide { grid-column: 1 / -1; }
 #page-today .tl-add-form input {
-  padding: 9px 11px; border-radius: 10px; font-size: 14.5px; color: var(--text);
-  background: rgba(255,255,255,.75); border: 1px solid rgba(36,56,110,.14);
+  width: 100%; min-width: 0; box-sizing: border-box;
+  padding: 10px 12px; border-radius: 12px; font-size: 15px; color: var(--text);
+  background: rgba(255,255,255,.9); border: 1px solid rgba(36,56,110,.14);
   text-transform: none; letter-spacing: normal; font-weight: 500;
 }
 #page-today .tl-add-form input:focus {
@@ -1808,8 +1812,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   box-shadow: 0 0 0 3px rgba(80,110,255,.18);
 }
 #page-today .tl-add-submit {
-  grid-column: 1 / -1; cursor: pointer; padding: 10px; border: none; border-radius: 99px;
-  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff;
+  cursor: pointer; padding: 11px; border: none; border-radius: 99px;
+  background: linear-gradient(90deg, #2f6bff, #8b3dff); color: #fff;
   font-size: 13.5px; font-weight: 750; letter-spacing: .02em;
-  box-shadow: 0 10px 22px -10px rgba(70,80,200,.65), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 10px 22px -10px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
