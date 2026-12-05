@@ -1799,7 +1799,13 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    intrinsic width that no flex/grid side-by-side layout reliably shrinks
    (v76 still overlapped on Sean's phone). Stacked rows cannot overlap. */
 #page-today .tl-add-row { display: flex; flex-direction: column; gap: 11px; }
-#page-today .tl-add-form input[type="time"] { height: 46px; }
+/* v79: every field the same box height. iOS ignores height on time
+   inputs while they keep their native appearance, which is why they
+   rendered ~58px tall next to the ~45px text fields — removing the
+   native appearance makes the time boxes obey the shared height
+   (the picker still opens on tap). */
+#page-today .tl-add-form input { height: 45px; }
+#page-today .tl-add-form input[type="time"] { -webkit-appearance: none; appearance: none; }
 #page-today .tl-add-form label {
   display: flex; flex-direction: column; gap: 5px;
   font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
