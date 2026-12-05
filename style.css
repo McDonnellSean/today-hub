@@ -42,7 +42,6 @@ body {
 .app-refresh-btn:active { transform: scale(.94); }
 .app-refresh-btn.spinning { opacity: .55; }
 .brand { display: flex; align-items: center; gap: 12px; }
-.brand-icon { width: 48px; height: 48px; border-radius: 12px; }
 h1 { font-size: 26px; letter-spacing: .2px; }
 .tagline { color: var(--muted); font-size: 13px; margin-top: 2px; }
 h2 { font-size: 20px; margin: 14px 0 12px; }
