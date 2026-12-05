@@ -1795,8 +1795,11 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   box-shadow: 0 1px 2px rgba(30, 41, 82, .05), 0 14px 30px -16px rgba(30, 41, 82, .25);
 }
 #page-today .tl-add-form { display: flex; flex-direction: column; gap: 11px; }
-#page-today .tl-add-row { display: flex; gap: 10px; }
-#page-today .tl-add-row label { flex: 1 1 0; min-width: 0; }
+/* v77: Time/End stacked full-width — iOS Safari gives time inputs a large
+   intrinsic width that no flex/grid side-by-side layout reliably shrinks
+   (v76 still overlapped on Sean's phone). Stacked rows cannot overlap. */
+#page-today .tl-add-row { display: flex; flex-direction: column; gap: 11px; }
+#page-today .tl-add-form input[type="time"] { height: 46px; }
 #page-today .tl-add-form label {
   display: flex; flex-direction: column; gap: 5px;
   font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
