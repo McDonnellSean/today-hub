@@ -95,7 +95,21 @@
     <h2>This week</h2>
     <div id="weekList"></div>
     <div class="card week-events-card">
-      <h3>Upcoming deadlines &amp; events</h3>
+      <div class="ev-head">
+        <h3>Upcoming deadlines &amp; events</h3>
+        <button type="button" class="tl-add-btn" id="evAddBtn" aria-expanded="false">Add <span class="tl-add-plus">+</span></button>
+      </div>
+      <div class="tl-add-panel ev-add-panel" id="evAddPanel" hidden>
+        <form id="eventAddForm" class="tl-add-form">
+          <div class="tl-add-row ev-add-row">
+            <label>Date <input type="date" id="evDate" required></label>
+            <label class="ev-time-label">Time <input type="text" id="evTime" placeholder="10:30am"></label>
+          </div>
+          <label>Title <input type="text" id="evTitle" placeholder="What's the deadline / event?" required></label>
+          <label>Place <input type="text" id="evPlace" placeholder="Where (optional)"></label>
+          <button type="submit" class="tl-add-submit">Add event</button>
+        </form>
+      </div>
       <ul class="plain-list" id="weekEvents"></ul>
     </div>
   </section>
@@ -358,8 +372,23 @@
   </div>
 </div>
 
-<script src="app.js?v=81"></script>
-<script async src="meal-images.js?v=81"></script>
+<!-- v82: event editor — tap any upcoming event (Week or Coaching) -->
+<div class="edit-backdrop" id="eventSheet" hidden>
+  <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="eventSheetTitle">
+    <div class="edit-sheet-title" id="eventSheetTitle">Edit event</div>
+    <label class="bs-label">Date <input type="date" id="eventDate"></label>
+    <label class="bs-label">Time <input type="text" id="eventTime" placeholder="10:30am (optional)" autocomplete="off"></label>
+    <label class="bs-label">Title <input type="text" id="eventTitle" autocomplete="off"></label>
+    <label class="bs-label">Place <input type="text" id="eventPlace" placeholder="Where (optional)" autocomplete="off"></label>
+    <div class="edit-sheet-actions">
+      <button type="button" class="edit-cancel" id="eventCancel">Cancel</button>
+      <button type="button" class="edit-save" id="eventSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=82"></script>
+<script async src="meal-images.js?v=82"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new

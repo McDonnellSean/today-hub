@@ -1859,3 +1859,64 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: linear-gradient(120deg, #2f6bff, #8b3dff); border-color: transparent; color: #fff;
   box-shadow: 0 6px 14px -6px rgba(90,92,240,.55);
 }
+
+/* ===== v82: in-app events — add / edit / swipe-delete ===== */
+/* Week card header: title left, bare Add right (mirrors the Hour by
+   Hour Add; those rules are #page-today-scoped so Week gets its own). */
+#page-week .ev-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#page-week .ev-head h3 { margin: 0; }
+#page-week .tl-add-btn {
+  background: none; border: none; box-shadow: none; cursor: pointer;
+  padding: 4px 2px;
+  color: var(--muted); font-size: 14px; font-weight: 750; letter-spacing: .02em;
+}
+#page-week .tl-add-plus {
+  display: inline-block;
+  color: #2f6bff;
+  font-size: 16px; font-weight: 800; line-height: 1;
+  transition: transform .25s ease;
+}
+#page-week .tl-add-btn.is-open .tl-add-plus { transform: rotate(45deg); }
+/* Composer: same glass as the Today composer. */
+#page-week .ev-add-panel {
+  margin: 10px 0 12px; padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #ffffff 0%, #f8faff 55%, #faf8ff 100%);
+  border: 1px solid #e3e9f5;
+  box-shadow: 0 1px 2px rgba(30, 41, 82, .05), 0 14px 30px -16px rgba(30, 41, 82, .25);
+}
+#page-week .ev-add-panel .tl-add-form { display: flex; flex-direction: column; gap: 11px; }
+#page-week .ev-add-row { display: flex; gap: 10px; }
+#page-week .ev-add-row label { flex: 0 0 auto; }
+#page-week .ev-add-row .ev-time-label { flex: 1 1 auto; min-width: 0; }
+#page-week .ev-add-panel label {
+  display: flex; flex-direction: column; gap: 5px;
+  font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+}
+#page-week .ev-add-panel input {
+  width: 100%; min-width: 0; box-sizing: border-box; height: 45px;
+  padding: 10px 12px; border-radius: 12px; font-size: 15px; color: var(--text);
+  background: rgba(255,255,255,.9); border: 1px solid rgba(36,56,110,.14);
+  text-transform: none; letter-spacing: normal; font-weight: 500;
+}
+#page-week .ev-add-panel input[type="date"] { -webkit-appearance: none; appearance: none; width: 158px; }
+#page-week .ev-add-panel input:focus {
+  outline: none; border-color: rgba(59,110,246,.65);
+  box-shadow: 0 0 0 3px rgba(80,110,255,.18);
+}
+#page-week .ev-add-panel .tl-add-submit {
+  cursor: pointer; padding: 11px; border: none; border-radius: 99px;
+  background: linear-gradient(90deg, #2f6bff, #8b3dff); color: #fff;
+  font-size: 13.5px; font-weight: 750; letter-spacing: .02em;
+  box-shadow: 0 10px 22px -10px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
+}
+/* Event rows are swipe rows now (both tabs): the shared .swipe-row
+   panel styling applies; kill the old flat ledger row chrome. */
+li.ev-swipe {
+  position: relative; overflow: hidden; display: block;
+  padding: 0; border-bottom: none; background: transparent; list-style: none;
+}
+.ev-swipe .ev-content { cursor: pointer; }
+.ev-swipe .swipe-del { top: 6px; bottom: 6px; }
+/* Event editor sheet: the date input matches the sheet's text fields. */
+#eventSheet input[type="date"] { -webkit-appearance: none; appearance: none; }
