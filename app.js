@@ -1311,7 +1311,7 @@ function renderSessionBlocks() {
     wrap.appendChild(row);
     cursor += b.mins;
   });
-  if (!blocks.length) wrap.appendChild(el("p", "muted-note", "No blocks yet — add your first drill below."));
+  /* v92: no empty-state line — Sean had "No blocks yet..." removed. */
   const totalEl = document.getElementById("sessTotal");
   const fill = document.getElementById("sessBarFill");
   if (totalEl && fill) {
