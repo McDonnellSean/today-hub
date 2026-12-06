@@ -178,48 +178,51 @@ const GYM_PLAN = {
 
 /* v64: Sean's science-vetted PPL + Upper/Lower routine (2026-12-03),
    built from his Anytime Fitness Culver City equipment. Keyed by
-   weekday (0=Sun). ss:true = superset with the NEXT exercise.
-   Mon/Wed are coaching/rest — no session. */
+   weekday (0=Sun). Mon/Wed are coaching/rest — no session.
+   v95 (2026-12-06): volume audit v3 + NO supersets anywhere —
+   Sean's gym is small, he can't hold two machines at once, so
+   every exercise is straight sets. */
 const WORKOUT_ROUTINE = {
   2: { name: "Push", exercises: [
     { id: "inc-press", name: "Incline chest press machine (~30°)", sets: 3, reps: "8–12" },
     { id: "sit-press", name: "Sitting chest press machine", sets: 3, reps: "8–12" },
-    { id: "cable-fly-push", name: "Cable fly", sets: 2, reps: "12–15", ss: true },
-    { id: "lat-raise-push", name: "Cable lateral raise", sets: 3, reps: "12–20" },
+    { id: "pec-deck-push", name: "Pec deck", sets: 2, reps: "12–15" },
+    { id: "lat-raise-push", name: "Cable lateral raise", sets: 4, reps: "12–20" },
     { id: "oh-ext", name: "Overhead cable triceps extension", sets: 2, reps: "10–15" },
     { id: "pushdown-push", name: "Tricep pushdown machine", sets: 2, reps: "10–15" },
   ]},
   4: { name: "Pull", exercises: [
     { id: "pulldown-pull", name: "Lat pulldown", sets: 3, reps: "8–12" },
     { id: "tbar", name: "T-bar row", sets: 3, reps: "6–10" },
-    { id: "seated-row-pull", name: "Seated row", sets: 3, reps: "10–12" },
-    { id: "rev-deck", name: "Reverse pec deck", sets: 3, reps: "15–20", ss: true },
+    { id: "seated-row-pull", name: "Seated row", sets: 2, reps: "10–12" },
+    { id: "rev-deck", name: "Reverse pec deck", sets: 3, reps: "15–20" },
     { id: "curl-machine-pull", name: "Bicep curl machine", sets: 3, reps: "10–15" },
     { id: "inc-curl", name: "Incline dumbbell curl", sets: 2, reps: "8–12" },
   ]},
   5: { name: "Legs", exercises: [
-    { id: "squat", name: "Back squat, full depth", sets: 4, reps: "5–8" },
+    { id: "squat", name: "Back squat, full depth", sets: 3, reps: "5–8" },
     { id: "angled-press", name: "Angled leg press", sets: 3, reps: "8–12" },
-    { id: "leg-ext-legs", name: "Leg extension", sets: 2, reps: "12–15", ss: true },
+    { id: "leg-ext-legs", name: "Leg extension", sets: 2, reps: "12–15" },
     { id: "ham-curl-legs", name: "Hamstring curl", sets: 3, reps: "10–15" },
-    { id: "calf-legs", name: "Pendulum calf raise", sets: 3, reps: "10–15" },
+    { id: "calf-legs", name: "Pendulum calf raise", sets: 4, reps: "10–15" },
     { id: "cable-crunch", name: "Cable crunch", sets: 2, reps: "12–15" },
   ]},
   6: { name: "Upper", exercises: [
-    { id: "smith-inc", name: "Smith incline press (~30°)", sets: 3, reps: "8–12", ss: true },
+    { id: "smith-inc", name: "Smith incline press (~30°)", sets: 3, reps: "8–12" },
     { id: "seated-row-upper", name: "Seated row", sets: 3, reps: "10–12" },
     { id: "pulldown-upper", name: "Lat pulldown (different grip)", sets: 3, reps: "10–12" },
-    { id: "cable-fly-upper", name: "Cable fly", sets: 2, reps: "12–15", ss: true },
-    { id: "lat-raise-upper", name: "Cable lateral raise", sets: 3, reps: "15–20" },
-    { id: "curl-machine-upper", name: "Bicep curl machine", sets: 2, reps: "10–15", ss: true },
+    { id: "pec-deck-upper", name: "Pec deck", sets: 2, reps: "12–15" },
+    { id: "lat-raise-upper", name: "Cable lateral raise", sets: 4, reps: "15–20" },
+    { id: "curl-machine-upper", name: "Bicep curl machine", sets: 2, reps: "10–15" },
     { id: "pushdown-upper", name: "Tricep pushdown machine", sets: 3, reps: "10–15" },
   ]},
   0: { name: "Lower", exercises: [
-    { id: "rdl", name: "Romanian deadlift", sets: 4, reps: "6–10" },
+    { id: "rdl", name: "Romanian deadlift", sets: 3, reps: "6–10" },
     { id: "split-squat", name: "DB Bulgarian split squat /leg", sets: 3, reps: "8–10" },
-    { id: "ghr", name: "Glute-ham raise", sets: 3, reps: "6–12" },
+    { id: "hip-ext", name: "45° hip extension", sets: 3, reps: "10–15" },
     { id: "ham-curl-lower", name: "Hamstring curl", sets: 2, reps: "10–15" },
-    { id: "calf-lower", name: "Pendulum calf raise", sets: 3, reps: "12–20" },
+    { id: "calf-lower", name: "Pendulum calf raise", sets: 4, reps: "12–20" },
+    { id: "cable-crunch-lower", name: "Cable crunch", sets: 2, reps: "12–15" },
     { id: "hip-abd", name: "Hip abduction machine (optional)", sets: 2, reps: "12–20" },
   ]},
 };
