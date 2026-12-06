@@ -1619,6 +1619,8 @@ function renderDrills() {
     meta.appendChild(el("span", "dx-card-count", (c.drills || []).length + " drills"));
     const inPlan = (c.drills || []).filter(drillInPlan).length;
     if (inPlan) meta.appendChild(el("span", "dx-card-inplan", inPlan + " in plan"));
+    const freshN = (c.drills || []).filter((d) => d.fresh).length;
+    if (freshN) meta.appendChild(el("span", "dx-card-new", freshN + " new"));
     card.appendChild(meta);
     if (isTheme) card.appendChild(el("span", "dx-themechip", "THEME"));
     card.addEventListener("click", () => {
@@ -1678,6 +1680,8 @@ function renderDrillList() {
     const c = drillCollections().find((x) => x.id === activeDeckId);
     if (c) (c.drills || []).forEach((d) => items.push({ d, c }));
   }
+  /* v88: fresh rotation picks always surface first. */
+  items.sort((a, b) => (b.d.fresh ? 1 : 0) - (a.d.fresh ? 1 : 0));
   if (!items.length) {
     list.appendChild(el("p", "muted-note", q ? "No drills match \u201C" + drillQuery.trim() + "\u201D." : "Drills sync from Instagram — ask Milo to refresh the feed."));
     return;
@@ -1690,6 +1694,7 @@ function renderDrillList() {
     const main = el("span", "dx-main");
     main.appendChild(el("span", "dx-title", d.title));
     const sub = el("span", "dx-sub");
+    if (d.fresh) sub.appendChild(el("span", "dx-newchip", "NEW"));
     if (d.creator) sub.appendChild(el("span", "dx-creator", "@" + d.creator));
     if (q && c.theme) sub.appendChild(el("span", "dx-coltag", c.theme));
     main.appendChild(sub);
