@@ -2069,3 +2069,18 @@ li.ev-swipe {
 /* Plan rows ride the shared swipe-content card; drop the old
    ledger-row border/padding from .plan-row in this context. */
 #page-coaching .plan-swipe .swipe-content { border-bottom: none; padding: 10px 12px; }
+
+/* ===== v96: per-set logging ===== */
+#page-health .wo-ex { flex-direction: column; align-items: stretch; gap: 7px; }
+#page-health .wo-last { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+#page-health .wo-setchips { display: flex; flex-wrap: wrap; gap: 6px; }
+#page-health .wo-setchip {
+  cursor: pointer; border-radius: 99px; padding: 6px 11px;
+  border: 1px solid rgba(36,56,110,.18); background: rgba(255,255,255,.65);
+  color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#page-health .wo-setchip.is-done {
+  background: linear-gradient(135deg, rgba(47,107,255,.16), rgba(139,61,255,.16));
+  border-color: rgba(90,92,240,.45); color: #2456a6;
+}

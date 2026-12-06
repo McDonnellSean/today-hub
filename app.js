@@ -285,6 +285,7 @@ function defaultState() {
     workoutNote: "",
     workoutSets: {},    // v64: { "YYYY-MM-DD": { exerciseId: [true, false, ...] } }
     workoutWeights: {}, // v64: { exerciseId: "135 lb" } — carried forward week to week
+    workoutLog: {},     // v96: { "YYYY-MM-DD": { exerciseId: [{w, r} | null, ...] } } — per-set weight + reps
     money: {
       period: "", income: "", payday: "", budgetStatus: "",
       hayleyTotal: 0, italyTotal: 0,
@@ -2070,60 +2071,133 @@ function renderProteinSummary(meals) {
   host.appendChild(wrap);
 }
 
-/* v64: today's session with per-set check-off pips and persistent
-   per-exercise weights, plus a collapsible full-routine view. */
+/* v96: most recent logged session for an exercise before a date —
+   drives the "Last time" line and the set editor's prefills. */
+function lastLogFor(exId, beforeKey) {
+  const log = state.workoutLog || {};
+  const keys = Object.keys(log).filter((k) => k < beforeKey).sort().reverse();
+  for (const k of keys) {
+    const sets = (log[k] || {})[exId];
+    if (sets && sets.some(Boolean)) return { key: k, sets };
+  }
+  return null;
+}
+
+/* v96: today's session with per-set logging — every set is a chip
+   showing its logged weight × reps; tap a chip to log or edit it
+   in the set editor sheet. (Replaces the v64 single-weight button
+   + check-off pips; the pip array is still mirrored so the Today
+   command center keeps counting completed sets.) */
 function renderWorkoutSession(dow) {
   const wrap = document.getElementById("workoutSession");
   if (!wrap) return;
   wrap.innerHTML = "";
   state.workoutSets = state.workoutSets || {};
   state.workoutWeights = state.workoutWeights || {};
+  state.workoutLog = state.workoutLog || {};
   const session = WORKOUT_ROUTINE[dow];
   if (!session) return;
   const key = dateKey(new Date());
-  const doneMap = state.workoutSets[key] || {};
+  const logToday = state.workoutLog[key] || {};
   let doneEx = 0;
   session.exercises.forEach((ex) => {
     const row = el("div", "wo-ex");
     const main = el("div", "wo-main");
-    const title = el("div", "wo-name", ex.name);
-    if (ex.ss) title.appendChild(el("span", "wo-ss", "SS"));
-    main.appendChild(title);
+    main.appendChild(el("div", "wo-name", ex.name));
     main.appendChild(el("div", "wo-meta", ex.sets + " × " + ex.reps));
-    row.appendChild(main);
-    const w = el("button", "wo-weight" + (state.workoutWeights[ex.id] ? "" : " is-empty"),
-      state.workoutWeights[ex.id] || "+ weight");
-    w.type = "button";
-    w.addEventListener("click", () => {
-      openTextEditor("Weight — " + ex.name, state.workoutWeights[ex.id] || "", (v) => {
-        const t = v.trim();
-        if (t) state.workoutWeights[ex.id] = t; else delete state.workoutWeights[ex.id];
-        save(); renderHealth();
-      });
-    });
-    row.appendChild(w);
-    const pips = el("div", "wo-pips");
-    const arr = doneMap[ex.id] || [];
-    for (let i = 0; i < ex.sets; i++) {
-      const p = el("button", "wo-pip" + (arr[i] ? " is-done" : ""), String(i + 1));
-      p.type = "button";
-      p.addEventListener("click", () => {
-        state.workoutSets[key] = state.workoutSets[key] || {};
-        const a = state.workoutSets[key][ex.id] || [];
-        a[i] = !a[i];
-        state.workoutSets[key][ex.id] = a;
-        save(); renderHealth();
-      });
-      pips.appendChild(p);
+    const last = lastLogFor(ex.id, key);
+    if (last) {
+      const bits = last.sets.filter(Boolean).map((s) => (s.w || "—") + "×" + (s.r || "—"));
+      if (bits.length) main.appendChild(el("div", "wo-last", "Last time: " + bits.join(" · ")));
     }
-    if (arr.filter(Boolean).length >= ex.sets) doneEx++;
-    row.appendChild(pips);
+    row.appendChild(main);
+    const chips = el("div", "wo-setchips");
+    const entries = logToday[ex.id] || [];
+    let doneSets = 0;
+    for (let i = 0; i < ex.sets; i++) {
+      const e = entries[i];
+      if (e) doneSets++;
+      const c = el("button", "wo-setchip" + (e ? " is-done" : ""),
+        (i + 1) + (e ? " · " + (e.w || "—") + " × " + (e.r || "—") : " · log"));
+      c.type = "button";
+      c.addEventListener("click", () => openSetEditor(ex, i));
+      chips.appendChild(c);
+    }
+    if (doneSets >= ex.sets) doneEx++;
+    row.appendChild(chips);
     wrap.appendChild(row);
   });
   wrap.appendChild(el("p", "wo-progress",
-    doneEx + " of " + session.exercises.length + " exercises complete · tap a weight to log it — it carries to next week"));
+    doneEx + " of " + session.exercises.length + " exercises complete · tap a set to log its weight and reps"));
   renderWorkoutWeek();
 }
+
+/* v96: per-set editor sheet — weight and reps for one set. */
+let setEditEx = null, setEditIdx = 0;
+function openSetEditor(ex, idx) {
+  const sheet = document.getElementById("setSheet");
+  if (!sheet) return;
+  setEditEx = ex; setEditIdx = idx;
+  const key = dateKey(new Date());
+  state.workoutLog = state.workoutLog || {};
+  const today = (state.workoutLog[key] || {})[ex.id] || [];
+  const cur = today[idx];
+  document.getElementById("setSheetTitle").textContent = ex.name + " — Set " + (idx + 1);
+  let w = cur ? (cur.w || "") : "", r = cur ? (cur.r || "") : "";
+  if (!cur) {
+    const last = lastLogFor(ex.id, key);
+    if (last && last.sets[idx]) { w = last.sets[idx].w || ""; r = last.sets[idx].r || ""; }
+    else if (idx > 0 && today[idx - 1]) { w = today[idx - 1].w || ""; }
+    else if (state.workoutWeights && state.workoutWeights[ex.id]) {
+      const m = String(state.workoutWeights[ex.id]).match(/[\d.]+/);
+      if (m) w = m[0];
+    }
+  }
+  document.getElementById("setWeight").value = w;
+  document.getElementById("setReps").value = r;
+  document.getElementById("setClear").style.display = cur ? "" : "none";
+  sheet.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("is-open")));
+}
+function closeSetEditor() {
+  const sheet = document.getElementById("setSheet");
+  if (!sheet) return;
+  sheet.classList.remove("is-open");
+  setTimeout(() => { sheet.hidden = true; }, 190);
+}
+function writeSetEntry(ex, idx, entry) {
+  const key = dateKey(new Date());
+  state.workoutLog = state.workoutLog || {};
+  state.workoutLog[key] = state.workoutLog[key] || {};
+  const arr = state.workoutLog[key][ex.id] || [];
+  arr[idx] = entry;
+  state.workoutLog[key][ex.id] = arr;
+  /* Mirror the pip array so the command center keeps counting. */
+  state.workoutSets = state.workoutSets || {};
+  state.workoutSets[key] = state.workoutSets[key] || {};
+  const pips = state.workoutSets[key][ex.id] || [];
+  pips[idx] = !!entry;
+  state.workoutSets[key][ex.id] = pips;
+  if (entry && entry.w) { state.workoutWeights = state.workoutWeights || {}; state.workoutWeights[ex.id] = entry.w + " lb"; }
+  save(); renderHealth();
+}
+(function wireSetSheet() {
+  const sheet = document.getElementById("setSheet");
+  if (!sheet) return;
+  document.getElementById("setCancel").addEventListener("click", closeSetEditor);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSetEditor(); });
+  document.getElementById("setClear").addEventListener("click", () => {
+    if (setEditEx) writeSetEntry(setEditEx, setEditIdx, null);
+    closeSetEditor();
+  });
+  document.getElementById("setSave").addEventListener("click", () => {
+    if (!setEditEx) return;
+    const w = document.getElementById("setWeight").value.trim();
+    const r = document.getElementById("setReps").value.trim();
+    writeSetEntry(setEditEx, setEditIdx, (w || r) ? { w, r } : null);
+    closeSetEditor();
+  });
+})();
 
 function renderWorkoutWeek() {
   const wk = document.getElementById("workoutWeek");

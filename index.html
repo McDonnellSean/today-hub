@@ -384,6 +384,24 @@
 </div>
 
 <!-- v89: past session viewer — read-only, what we did that day -->
+<!-- v96: per-set logger — weight and reps for one set -->
+<div class="edit-backdrop" id="setSheet" hidden>
+  <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="setSheetTitle">
+    <div class="edit-sheet-title" id="setSheetTitle">Set</div>
+    <label class="bs-label">Weight (lb)
+      <input type="number" id="setWeight" inputmode="decimal" min="0" step="2.5" placeholder="135">
+    </label>
+    <label class="bs-label">Reps
+      <input type="number" id="setReps" inputmode="numeric" min="0" step="1" placeholder="10">
+    </label>
+    <div class="edit-sheet-actions">
+      <button type="button" class="edit-cancel" id="setClear">Clear</button>
+      <button type="button" class="edit-cancel" id="setCancel">Cancel</button>
+      <button type="button" class="edit-save" id="setSave">Save set</button>
+    </div>
+  </div>
+</div>
+
 <div class="edit-backdrop" id="planSheet" hidden>
   <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="planSheetTitle">
     <div class="edit-sheet-title" id="planSheetTitle">Session</div>
@@ -421,8 +439,8 @@
   </div>
 </div>
 
-<script src="app.js?v=95"></script>
-<script async src="meal-images.js?v=95"></script>
+<script src="app.js?v=96"></script>
+<script async src="meal-images.js?v=96"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
