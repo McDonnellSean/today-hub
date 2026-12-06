@@ -1531,7 +1531,6 @@ function renderCoaching() {
     if (t === state.coaching.theme) opt.selected = true;
     sel.appendChild(opt);
   });
-  document.getElementById("planNote").value = state.coaching.planNote || "";
   renderPlans();
   renderSessionBlocks();
   const list = document.getElementById("coachingEvents");
@@ -2526,7 +2525,6 @@ document.getElementById("sessForm").addEventListener("submit", (e) => {
   document.getElementById("sessDetails").value = "";
   save(); renderCoaching();
 });
-document.getElementById("planNote").addEventListener("input", (e) => { state.coaching.planNote = e.target.value; save(); });
 document.getElementById("workoutNote").addEventListener("input", (e) => { state.workoutNote = e.target.value; save(); });
 document.querySelectorAll("#newsSeg button").forEach((b) => b.addEventListener("click", () => {
   newsMode = b.dataset.mode; renderNews();
