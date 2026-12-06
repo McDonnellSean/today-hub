@@ -1542,14 +1542,37 @@ function renderCoaching() {
   renderDrills();
 }
 
-/* v46: drill collections, full version. Real drills come from
-   drills.json — a feed Milo builds from Sean's Instagram saved
-   collections (same pattern as sleep.json). Collections are
-   expandable; the one matching the session theme sorts first and
-   opens by default. Tap + on a drill to drop it into the session
-   plan at the currently selected duration; Watch opens the reel. */
+/* v87: drill collections rebuilt as a drill deck. Real drills come
+   from drills.json — a feed Milo builds from Sean's Instagram saved
+   collections (same pattern as sleep.json). The six collections are
+   a snap-scroll rail of theme cards; the one matching the session
+   theme leads and is selected by default. Below it, the selected
+   collection's drills render as cards. A search field reaches
+   across all 150 drills by title or creator. Every drill card
+   shows whether the drill is already in the session plan — tap
+   toggles it in or out — and a progress strip mirrors the plan's
+   running total so the 90 minutes can be built without scrolling
+   back up to the builder. */
 let drillsData = null;
-let openCollectionId = null;
+let activeDeckId = null;
+let drillQuery = "";
+let dxAnimate = true;
+const THEME_ACCENTS = {
+  "Passing": "#2563eb", "Shooting": "#e0651f", "Dribbling": "#7c3aed",
+  "Defending": "#0e7a3d", "Transitions": "#0891b2", "Decision Making": "#db2777",
+};
+function themeGlyph(theme) {
+  const paths = {
+    "Passing": '<circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 11l9.6-4.2M7 13l9.6 4.2"/>',
+    "Shooting": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    "Dribbling": '<path d="M3 19l5-5-4-3 6-4-2-2.5"/><circle cx="18.5" cy="17.5" r="2.6"/>',
+    "Defending": '<path d="M12 3l7 2.8v5.4c0 4.8-2.9 7.9-7 9.8-4.1-1.9-7-5-7-9.8V5.8z"/>',
+    "Transitions": '<path d="M4 7.5h12.5L13 4M20 16.5H7.5L11 20"/>',
+    "Decision Making": '<circle cx="6" cy="5.5" r="2.3"/><circle cx="18" cy="8" r="2.3"/><circle cx="11.5" cy="18.5" r="2.3"/><path d="M7.6 7.2l2.6 8.8M15.8 9.7l-2.8 6M8.3 5.8l7.4 1.2"/>',
+  };
+  const inner = paths[theme] || '<circle cx="12" cy="12" r="7"/>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+}
 async function loadDrills() {
   try {
     const res = await fetch("drills.json?ts=" + Date.now(), { cache: "no-store" });
@@ -1565,69 +1588,133 @@ function drillCollections() {
     theme: c.name.replace(/^U9 /, ""), drills: [],
   }));
 }
+function drillInPlan(d) {
+  return (state.coaching.blocks || []).some((b) => b.name === d.title);
+}
 function renderDrills() {
-  const wrap = document.getElementById("drillCollections");
-  if (!wrap) return;
-  wrap.innerHTML = "";
+  const deck = document.getElementById("dxDeck");
+  if (!deck) return;
   const theme = (state.coaching.theme || "").toLowerCase();
   const cols = drillCollections().slice().sort((a, b) => {
     const am = (a.theme || "").toLowerCase() === theme ? 0 : 1;
     const bm = (b.theme || "").toLowerCase() === theme ? 0 : 1;
     return am - bm;
   });
-  if (openCollectionId === null && cols.length) {
+  if (!cols.some((c) => c.id === activeDeckId)) {
     const match = cols.find((c) => (c.theme || "").toLowerCase() === theme);
-    openCollectionId = (match || cols[0]).id;
+    activeDeckId = ((match || cols[0] || {}).id) || null;
   }
+  deck.innerHTML = "";
+  let activeCard = null;
   cols.forEach((c) => {
-    const isOpen = c.id === openCollectionId;
-    const head = el("button", "dc-head");
-    head.type = "button";
-    const nameWrap = el("span", "dc-namewrap");
-    nameWrap.appendChild(el("span", "dc-name", c.name));
-    if ((c.theme || "").toLowerCase() === theme) nameWrap.appendChild(el("span", "dc-themechip", "THEME"));
-    head.appendChild(nameWrap);
-    const right = el("span", "dc-right");
-    right.appendChild(el("span", "dc-count", (c.drills || []).length + " drills"));
-    right.appendChild(el("span", "dc-chev", isOpen ? "▾" : "▸"));
-    head.appendChild(right);
-    head.addEventListener("click", () => {
-      openCollectionId = isOpen ? "" : c.id;
+    const isTheme = (c.theme || "").toLowerCase() === theme;
+    const card = el("button", "dx-card" + (c.id === activeDeckId ? " is-active" : "") + (isTheme ? " is-theme" : ""));
+    card.type = "button";
+    card.style.setProperty("--acc", THEME_ACCENTS[c.theme] || "#2456a6");
+    const glyph = el("span", "dx-glyph");
+    glyph.innerHTML = themeGlyph(c.theme);
+    card.appendChild(glyph);
+    card.appendChild(el("span", "dx-card-name", c.theme || c.name));
+    const meta = el("span", "dx-card-meta");
+    meta.appendChild(el("span", "dx-card-count", (c.drills || []).length + " drills"));
+    const inPlan = (c.drills || []).filter(drillInPlan).length;
+    if (inPlan) meta.appendChild(el("span", "dx-card-inplan", inPlan + " in plan"));
+    card.appendChild(meta);
+    if (isTheme) card.appendChild(el("span", "dx-themechip", "THEME"));
+    card.addEventListener("click", () => {
+      activeDeckId = c.id;
+      drillQuery = "";
+      const s = document.getElementById("dxSearch");
+      if (s) s.value = "";
+      dxAnimate = true;
       renderDrills();
     });
-    wrap.appendChild(head);
-    if (!isOpen) return;
-    const body = el("div", "dc-body");
-    (c.drills || []).forEach((d) => {
-      const row = el("div", "dc-drill");
-      const main = el("span", "dc-main");
-      main.appendChild(el("span", "dc-title", d.title));
-      if (d.creator) main.appendChild(el("span", "dc-creator", "@" + d.creator));
-      row.appendChild(main);
-      if (d.url) {
-        const watch = el("a", "dc-watch", "Watch ↗");
-        watch.href = d.url; watch.target = "_blank"; watch.rel = "noopener";
-        row.appendChild(watch);
-      }
-      const add = el("button", "dc-add", "+");
-      add.type = "button";
-      add.setAttribute("aria-label", "Add " + d.title + " to the session plan");
-      add.addEventListener("click", () => {
-        state.coaching.blocks = state.coaching.blocks || [];
-        state.coaching.blocks.push({ id: uid(), mins: sessMins, name: d.title, details: d.creator ? "From " + c.name + " · @" + d.creator : "From " + c.name });
-        save(); renderCoaching();
-      });
-      row.appendChild(add);
-      body.appendChild(row);
-    });
-    if (!(c.drills || []).length) body.appendChild(el("p", "muted-note", "Drills sync from Instagram — ask Milo to refresh the feed."));
-    wrap.appendChild(body);
+    if (c.id === activeDeckId) activeCard = card;
+    deck.appendChild(card);
   });
+  if (activeCard && typeof activeCard.offsetLeft === "number") {
+    deck.scrollLeft = Math.max(0, activeCard.offsetLeft - 14);
+  }
+  const totalEl = document.getElementById("dxTotal");
+  if (totalEl) totalEl.textContent = cols.reduce((s, c) => s + (c.drills || []).length, 0) + " drills";
+  renderDrillProgress();
+  renderDrillList();
   const note = document.getElementById("drillsNote");
   if (note && drillsData && drillsData.updatedAt) {
     const d = new Date(drillsData.updatedAt);
-    note.textContent = "Synced from your Instagram collections · " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " — tap + to add a drill to the plan.";
+    note.textContent = "Synced from your Instagram collections · " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " — tap + Add to drop a drill into the plan.";
   }
+}
+function renderDrillProgress() {
+  const host = document.getElementById("dxProgress");
+  if (!host) return;
+  const blocks = state.coaching.blocks || [];
+  const total = blocks.reduce((s, b) => s + (b.mins || 0), 0);
+  const stateCls = total === 90 ? " is-full" : total > 90 ? " is-over" : "";
+  host.innerHTML = "";
+  const row = el("div", "dx-prog-row");
+  row.appendChild(el("span", "dx-prog-label", "Session plan"));
+  row.appendChild(el("span", "dx-prog-val" + stateCls, total + " / 90 min · " + blocks.length + (blocks.length === 1 ? " drill" : " drills")));
+  host.appendChild(row);
+  const bar = el("div", "dx-prog-bar");
+  const fill = el("span", "dx-prog-fill" + stateCls);
+  fill.style.width = Math.min(100, (total / 90) * 100) + "%";
+  bar.appendChild(fill);
+  host.appendChild(bar);
+}
+function renderDrillList() {
+  const list = document.getElementById("dxList");
+  if (!list) return;
+  list.innerHTML = "";
+  list.classList.toggle("dx-anim", dxAnimate);
+  dxAnimate = false;
+  const q = drillQuery.trim().toLowerCase();
+  const items = [];
+  if (q) {
+    drillCollections().forEach((c) => (c.drills || []).forEach((d) => {
+      if ((d.title || "").toLowerCase().includes(q) || (d.creator || "").toLowerCase().includes(q)) items.push({ d, c });
+    }));
+  } else {
+    const c = drillCollections().find((x) => x.id === activeDeckId);
+    if (c) (c.drills || []).forEach((d) => items.push({ d, c }));
+  }
+  if (!items.length) {
+    list.appendChild(el("p", "muted-note", q ? "No drills match \u201C" + drillQuery.trim() + "\u201D." : "Drills sync from Instagram — ask Milo to refresh the feed."));
+    return;
+  }
+  if (q) list.appendChild(el("div", "dx-results-label", items.length + (items.length === 1 ? " result" : " results") + " across all collections"));
+  items.forEach(({ d, c }, i) => {
+    const card = el("div", "dx-drill");
+    card.style.setProperty("--i", i);
+    card.style.setProperty("--acc", THEME_ACCENTS[c.theme] || "#2456a6");
+    const main = el("span", "dx-main");
+    main.appendChild(el("span", "dx-title", d.title));
+    const sub = el("span", "dx-sub");
+    if (d.creator) sub.appendChild(el("span", "dx-creator", "@" + d.creator));
+    if (q && c.theme) sub.appendChild(el("span", "dx-coltag", c.theme));
+    main.appendChild(sub);
+    card.appendChild(main);
+    if (d.url) {
+      const watch = el("a", "dx-watch", "Watch ↗");
+      watch.href = d.url; watch.target = "_blank"; watch.rel = "noopener";
+      card.appendChild(watch);
+    }
+    const inPlan = drillInPlan(d);
+    const btn = el("button", "dx-add" + (inPlan ? " is-in" : ""), inPlan ? "✓ In plan" : "+ Add");
+    btn.type = "button";
+    btn.setAttribute("aria-label", (inPlan ? "Remove " : "Add ") + d.title + (inPlan ? " from" : " to") + " the session plan");
+    btn.addEventListener("click", () => {
+      state.coaching.blocks = state.coaching.blocks || [];
+      if (drillInPlan(d)) {
+        state.coaching.blocks = state.coaching.blocks.filter((b) => b.name !== d.title);
+      } else {
+        state.coaching.blocks.push({ id: uid(), mins: sessMins, name: d.title, details: d.creator ? "From " + c.name + " · @" + d.creator : "From " + c.name });
+      }
+      save(); renderCoaching();
+    });
+    card.appendChild(btn);
+    list.appendChild(card);
+  });
 }
 
 /* ---------- HEALTH ---------- */
@@ -2508,7 +2595,8 @@ document.getElementById("eventAddForm").addEventListener("submit", (e) => {
   if (b) { b.setAttribute("aria-expanded", "false"); b.classList.remove("is-open"); }
 });
 
-document.getElementById("themeSelect").addEventListener("change", (e) => { state.coaching.theme = e.target.value; save(); openCollectionId = null; renderDrills(); });
+document.getElementById("themeSelect").addEventListener("change", (e) => { state.coaching.theme = e.target.value; save(); activeDeckId = null; dxAnimate = true; renderDrills(); });
+document.getElementById("dxSearch").addEventListener("input", (e) => { drillQuery = e.target.value; dxAnimate = true; renderDrillList(); });
 document.querySelectorAll("#sessDurs .sess-dur").forEach((btn) => {
   btn.addEventListener("click", () => {
     sessMins = parseInt(btn.dataset.mins, 10) || 15;
