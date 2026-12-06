@@ -2133,3 +2133,19 @@ li.ev-swipe {
   list-style: none; font-size: 11px; font-weight: 800; letter-spacing: .05em;
   text-transform: uppercase; color: var(--muted); padding: 10px 0 2px;
 }
+
+/* ===== v99: structured cardio session rows ===== */
+#page-health .cp-date {
+  flex: none; width: 40px; text-align: center; border-radius: 10px;
+  background: rgba(255,255,255,.65); border: 1px solid var(--line); padding: 5px 0 4px;
+}
+#page-health .cp-dow { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#page-health .cp-dom { display: block; font-size: 16px; font-weight: 800; line-height: 1.15; }
+#page-health .cp-name { font-size: 14px; font-weight: 700; }
+#page-health .cp-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+#page-health .cp-pill {
+  font-size: 11.5px; font-weight: 700; color: var(--muted);
+  background: rgba(36,56,110,.07); border-radius: 99px; padding: 2.5px 8px;
+  font-variant-numeric: tabular-nums;
+}
+#page-health .cp-pill-pace { color: #2456a6; background: rgba(47,107,255,.12); }

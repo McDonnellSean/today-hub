@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=98">
+<link rel="stylesheet" href="style.css?v=99">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -201,11 +201,6 @@
       <div id="cardioBody">
         <div id="cardioPlan"></div>
         <ul id="runLog"></ul>
-        <form class="stack-form" id="runForm">
-          <label>Date <input type="date" id="runDate"></label>
-          <label>Session <input type="text" id="runDetail" placeholder="e.g. 2 miles easy · rower intervals 8 × 250m · 12 min stair climber" required></label>
-          <button type="submit" class="small-btn health-btn">Log cardio</button>
-        </form>
       </div>
     </div>
 
@@ -418,6 +413,9 @@
 <div class="edit-backdrop" id="runSheet" hidden>
   <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="runSheetTitle">
     <div class="edit-sheet-title" id="runSheetTitle">Session</div>
+    <label class="bs-label">What you actually did
+      <input type="text" id="runActual" placeholder="Session">
+    </label>
     <div class="bs-label">How hard did it feel? · 1 = very easy, 10 = max effort</div>
     <div class="score-chips" id="scoreChips"></div>
     <label class="bs-label">Anything that stood out?
@@ -467,8 +465,8 @@
   </div>
 </div>
 
-<script src="app.js?v=98"></script>
-<script async src="meal-images.js?v=98"></script>
+<script src="app.js?v=99"></script>
+<script async src="meal-images.js?v=99"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
