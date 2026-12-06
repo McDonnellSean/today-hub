@@ -2234,10 +2234,18 @@ function renderCardioPlan() {
   CARDIO_DATA.sessions.forEach((s) => {
     const entry = (state.runLog || []).find((r) => r.sessionKey === s.key);
     const row = el("div", "cp-row" + (entry ? " is-done" : ""));
-    const main = el("div", "cp-main");
     const d = new Date(s.date + "T12:00:00");
-    main.appendChild(el("div", "cp-title",
-      (isNaN(d) ? s.date : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })) + " — " + s.title));
+    const dateBlock = el("div", "cp-date");
+    dateBlock.appendChild(el("span", "cp-dow", isNaN(d) ? "" : d.toLocaleDateString("en-US", { weekday: "short" })));
+    dateBlock.appendChild(el("span", "cp-dom", isNaN(d) ? "?" : String(d.getDate())));
+    row.appendChild(dateBlock);
+    const main = el("div", "cp-main");
+    main.appendChild(el("div", "cp-name", s.name || s.title));
+    const pills = el("div", "cp-pills");
+    if (s.dur) pills.appendChild(el("span", "cp-pill", s.dur));
+    if (s.pace) pills.appendChild(el("span", "cp-pill cp-pill-pace", s.pace));
+    if (s.extra) pills.appendChild(el("span", "cp-pill", s.extra));
+    if (pills.children.length) main.appendChild(pills);
     row.appendChild(main);
     if (entry && entry.score) row.appendChild(el("span", "cp-done", "✓ " + entry.score + "/10"));
     if (s.detail) row.appendChild(infoBtn(s.title, s.detail));
@@ -2300,9 +2308,8 @@ function renderRunHistory() {
   runs.innerHTML = "";
   const all = (state.runLog || []).slice().reverse(); // newest first
   if (!all.length) { runs.appendChild(el("li", "run-empty", "No cardio logged yet.")); return; }
-  const recent = all.slice(0, 3), rest = all.slice(3);
-  recent.forEach((r) => runs.appendChild(runRow(r)));
-  if (!rest.length) return;
+  /* v99: no recent entries on the card — everything lives behind
+     the All sessions toggle, grouped by week. */
   const li = el("li", "run-more-row");
   const btn = el("button", "run-more-btn", "All sessions (" + all.length + ") " + (runHistoryOpen ? "▴" : "▾"));
   btn.type = "button";
@@ -2315,7 +2322,7 @@ function renderRunHistory() {
   runs.appendChild(li);
   if (!runHistoryOpen) return;
   let lastGroup = null;
-  rest.forEach((r) => {
+  all.forEach((r) => {
     const g = runGroupLabel(r);
     if (g !== lastGroup) { lastGroup = g; runs.appendChild(el("li", "run-group", g)); }
     runs.appendChild(runRow(r));
@@ -2342,6 +2349,10 @@ function openRunSheet(session) {
   const entry = (state.runLog || []).find((r) => r.sessionKey === session.key);
   runEditScore = entry && entry.score ? Number(entry.score) : 0;
   document.getElementById("runSheetTitle").textContent = session.title;
+  /* v99: what he actually did is editable — if life replaced the
+     prescribed session (a friend's run, pickup soccer), he logs
+     that against this day instead. */
+  document.getElementById("runActual").value = entry ? (entry.detail || session.title) : session.title;
   document.getElementById("runNote").value = entry && entry.note ? entry.note : "";
   paintScoreChips();
   sheet.hidden = false;
@@ -2362,10 +2373,11 @@ function closeRunSheet() {
     if (!runEditSession) return;
     const s = runEditSession;
     const note = document.getElementById("runNote").value.trim();
+    const actual = document.getElementById("runActual").value.trim() || s.title;
     state.runLog = state.runLog || [];
     const entry = state.runLog.find((r) => r.sessionKey === s.key);
-    if (entry) { entry.score = runEditScore || null; entry.note = note; }
-    else state.runLog.push({ id: uid(), date: s.date || todayKey(), detail: s.title, score: runEditScore || null, note, sessionKey: s.key });
+    if (entry) { entry.score = runEditScore || null; entry.note = note; entry.detail = actual; }
+    else state.runLog.push({ id: uid(), date: s.date || todayKey(), detail: actual, score: runEditScore || null, note, sessionKey: s.key });
     save(); closeRunSheet(); renderHealth();
   });
 })();
@@ -2883,10 +2895,6 @@ function bindAddForm(formId, inputId, onAdd) {
   });
 }
 bindAddForm("reminderForm", "reminderInput", (v) => state.reminders.push({ id: uid(), text: v, done: false }));
-bindAddForm("runForm", "runDetail", (v) => {
-  const d = document.getElementById("runDate").value || todayKey();
-  state.runLog.push({ id: uid(), date: d, detail: v });
-});
 bindAddForm("sleepForm", "sleepDetail", (v) => state.sleepLog.push({ id: uid(), text: v }));
 
 document.getElementById("timelineAddForm").addEventListener("submit", (e) => {
