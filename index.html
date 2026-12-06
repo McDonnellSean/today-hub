@@ -31,8 +31,10 @@
       <h1>Today Hub</h1>
     </div>
   </div>
-  <button id="appRefresh" class="app-refresh-btn" aria-label="Refresh app and check for updates">↻</button>
 </header>
+
+<!-- v94: pull-to-refresh indicator (the header refresh button is gone) -->
+<div id="ptrIndicator" aria-hidden="true"><span class="ptr-glyph">↻</span></div>
 
 <main>
   <!-- ============ TODAY ============ -->
@@ -419,8 +421,8 @@
   </div>
 </div>
 
-<script src="app.js?v=93"></script>
-<script async src="meal-images.js?v=93"></script>
+<script src="app.js?v=94"></script>
+<script async src="meal-images.js?v=94"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
