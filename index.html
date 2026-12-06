@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=81">
+<link rel="stylesheet" href="style.css?v=97">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -199,6 +199,7 @@
     <div class="card health-panel hp-run" id="cardioCard">
       <h3 class="wo-head">Cardio <span class="pill" id="cardioPill"></span><button type="button" class="collapse-btn" id="cardioToggle" aria-label="Collapse or expand cardio">▾</button></h3>
       <div id="cardioBody">
+        <div id="cardioPlan"></div>
         <ul id="runLog"></ul>
         <form class="stack-form" id="runForm">
           <label>Date <input type="date" id="runDate"></label>
@@ -402,6 +403,22 @@
   </div>
 </div>
 
+<!-- v97: cardio session logger — difficulty score + note -->
+<div class="edit-backdrop" id="runSheet" hidden>
+  <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="runSheetTitle">
+    <div class="edit-sheet-title" id="runSheetTitle">Session</div>
+    <div class="bs-label">How hard did it feel? · 1 = very easy, 10 = max effort</div>
+    <div class="score-chips" id="scoreChips"></div>
+    <label class="bs-label">Anything that stood out?
+      <textarea id="runNote" rows="3" placeholder="e.g. Hamstrings tightened up in the last 5 minutes"></textarea>
+    </label>
+    <div class="edit-sheet-actions">
+      <button type="button" class="edit-cancel" id="runCancel">Cancel</button>
+      <button type="button" class="edit-save" id="runSave">Save</button>
+    </div>
+  </div>
+</div>
+
 <div class="edit-backdrop" id="planSheet" hidden>
   <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="planSheetTitle">
     <div class="edit-sheet-title" id="planSheetTitle">Session</div>
@@ -439,8 +456,8 @@
   </div>
 </div>
 
-<script src="app.js?v=96"></script>
-<script async src="meal-images.js?v=96"></script>
+<script src="app.js?v=97"></script>
+<script async src="meal-images.js?v=97"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new

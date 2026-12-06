@@ -808,7 +808,7 @@ function renderTodayHero(day, tlItems) {
     { key: "nutrition", label: "NUTRITION", pct: Math.min(100, Math.round(pTotal / pGoal * 100)),
       val: pTotal + " / " + pGoal + " g protein", tab: "health" },
     { key: "workout", label: "WORKOUT", pct: wPct, val: wVal, tab: "health" },
-    { key: "cardio", label: "CARDIO", pct: Math.min(100, cardioCount * 50),
+    { key: "cardio", label: "CARDIO", pct: Math.min(100, cardioCount * 34),
       val: cardioCount ? cardioCount + " session" + (cardioCount === 1 ? "" : "s") + " this week" : "None this week", tab: "health" },
     { key: "sleep", label: "SLEEP", pct: SLEEP_DATA ? SLEEP_DATA.score : null,
       val: SLEEP_DATA ? "Score " + SLEEP_DATA.score + " · " + fmtDur(SLEEP_DATA.asleepMin) + " asleep" : "No data yet", tab: "health" },
@@ -1961,6 +1961,19 @@ async function loadPlanFeed() {
     renderHealth();
   } catch (e) { /* offline — meals fall back to plain check-offs */ }
 }
+
+/* v97: the coached cardio plan. cardio.json is a feed Milo authors
+   weekly from Sean's difficulty scores and notes: the week's three
+   prescribed sessions, which Sean logs against with a 1–10 score. */
+let CARDIO_DATA = null;
+async function loadCardioFeed() {
+  try {
+    const res = await fetch("cardio.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    CARDIO_DATA = await res.json();
+    renderHealth();
+  } catch (e) { /* offline — cardio card falls back to the plain log */ }
+}
 function renderPlanExtras() {
   const host = document.getElementById("planExtras");
   if (!host) return;
@@ -2199,6 +2212,84 @@ function writeSetEntry(ex, idx, entry) {
   });
 })();
 
+/* v97: this week's prescribed cardio sessions from the coach feed.
+   Each row logs against the feed session with a difficulty score
+   and a note; Milo reviews them weekly and authors the next week. */
+function renderCardioPlan() {
+  const host = document.getElementById("cardioPlan");
+  if (!host) return;
+  host.innerHTML = "";
+  if (!CARDIO_DATA || !Array.isArray(CARDIO_DATA.sessions)) return;
+  const head = el("div", "cp-head");
+  head.appendChild(el("span", "cp-week", "Week " + CARDIO_DATA.week + " · " + CARDIO_DATA.phase));
+  host.appendChild(head);
+  if (CARDIO_DATA.coachNote) host.appendChild(el("p", "cp-note", CARDIO_DATA.coachNote));
+  CARDIO_DATA.sessions.forEach((s) => {
+    const entry = (state.runLog || []).find((r) => r.sessionKey === s.key);
+    const row = el("div", "cp-row" + (entry ? " is-done" : ""));
+    const main = el("div", "cp-main");
+    const d = new Date(s.date + "T12:00:00");
+    main.appendChild(el("div", "cp-title",
+      (isNaN(d) ? s.date : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })) + " — " + s.title));
+    main.appendChild(el("div", "cp-detail", s.detail));
+    row.appendChild(main);
+    if (entry && entry.score) row.appendChild(el("span", "cp-done", "✓ " + entry.score + "/10"));
+    const btn = el("button", "cp-log", entry ? "Edit" : "Log");
+    btn.type = "button";
+    btn.addEventListener("click", () => openRunSheet(s));
+    row.appendChild(btn);
+    host.appendChild(row);
+  });
+}
+
+/* v97: cardio session logger — difficulty 1–10 plus a note. */
+let runEditSession = null, runEditScore = 0;
+function paintScoreChips() {
+  const host = document.getElementById("scoreChips");
+  if (!host) return;
+  host.innerHTML = "";
+  for (let n = 1; n <= 10; n++) {
+    const b = el("button", "score-chip" + (n === runEditScore ? " is-sel" : ""), String(n));
+    b.type = "button";
+    b.addEventListener("click", () => { runEditScore = n; paintScoreChips(); });
+    host.appendChild(b);
+  }
+}
+function openRunSheet(session) {
+  const sheet = document.getElementById("runSheet");
+  if (!sheet) return;
+  runEditSession = session;
+  const entry = (state.runLog || []).find((r) => r.sessionKey === session.key);
+  runEditScore = entry && entry.score ? Number(entry.score) : 0;
+  document.getElementById("runSheetTitle").textContent = session.title;
+  document.getElementById("runNote").value = entry && entry.note ? entry.note : "";
+  paintScoreChips();
+  sheet.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("is-open")));
+}
+function closeRunSheet() {
+  const sheet = document.getElementById("runSheet");
+  if (!sheet) return;
+  sheet.classList.remove("is-open");
+  setTimeout(() => { sheet.hidden = true; }, 190);
+}
+(function wireRunSheet() {
+  const sheet = document.getElementById("runSheet");
+  if (!sheet) return;
+  document.getElementById("runCancel").addEventListener("click", closeRunSheet);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) closeRunSheet(); });
+  document.getElementById("runSave").addEventListener("click", () => {
+    if (!runEditSession) return;
+    const s = runEditSession;
+    const note = document.getElementById("runNote").value.trim();
+    state.runLog = state.runLog || [];
+    const entry = state.runLog.find((r) => r.sessionKey === s.key);
+    if (entry) { entry.score = runEditScore || null; entry.note = note; }
+    else state.runLog.push({ id: uid(), date: s.date || todayKey(), detail: s.title, score: runEditScore || null, note, sessionKey: s.key });
+    save(); closeRunSheet(); renderHealth();
+  });
+})();
+
 function renderWorkoutWeek() {
   const wk = document.getElementById("workoutWeek");
   if (!wk) return;
@@ -2394,6 +2485,7 @@ function renderHealth() {
   // the v64 meal-plan regression.
   try { renderWorkoutSession(dow); } catch (e) { /* workout card only */ }
 
+  try { renderCardioPlan(); } catch (e) { /* cardio plan only */ }
   const runs = document.getElementById("runLog");
   runs.innerHTML = "";
   if (!state.runLog.length) runs.appendChild(el("li", "run-empty", "No cardio logged yet."));
@@ -2402,6 +2494,8 @@ function renderHealth() {
     const d = new Date(r.date + "T12:00:00");
     li.appendChild(el("span", "run-date", isNaN(d) ? r.date : d.toLocaleDateString("en-US", { month: "short", day: "numeric" })));
     li.appendChild(el("span", "run-detail", r.detail));
+    if (r.score) li.appendChild(el("span", "run-score", r.score + "/10"));
+    if (r.note) li.appendChild(el("span", "run-note", r.note));
     runs.appendChild(li);
   });
   const cpill = document.getElementById("cardioPill");
@@ -3250,6 +3344,7 @@ document.getElementById("workoutWeekToggle").addEventListener("click", () => {
 loadDrills();
 loadNews();
 loadPlanFeed();
+loadCardioFeed();
 // v52: meal photos live in an async script — repaint Health when
 // they land so the cards pick them up.
 (function () {
