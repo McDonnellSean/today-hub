@@ -2807,13 +2807,15 @@ document.getElementById("spendBudgetBtn").addEventListener("click", () => {
 });
 document.getElementById("gamesRefresh").addEventListener("click", () => refreshLiveGames(true));
 
-// Header refresh button (top corner): check for a new app version,
+// v94: pull-to-refresh replaces the header refresh button. The
+// refresh action is unchanged: check for a new app version,
 // refresh the live games, then reload so the newest shell shows.
 // If a new service worker takes over, the controllerchange handler
 // in index.html reloads first and this timer becomes a no-op.
-document.getElementById("appRefresh").addEventListener("click", async (e) => {
-  const btn = e.currentTarget;
-  btn.classList.add("spinning");
+let ptrRefreshing = false;
+async function doAppRefresh() {
+  if (ptrRefreshing) return;
+  ptrRefreshing = true;
   try {
     if ("serviceWorker" in navigator) {
       const reg = await navigator.serviceWorker.getRegistration();
@@ -2826,7 +2828,60 @@ document.getElementById("appRefresh").addEventListener("click", async (e) => {
     window.__thReloading = true;
     window.location.reload();
   }, 600);
-});
+}
+
+/* Pull-to-refresh: a downward drag starting at the very top of
+   the page pulls in the indicator; release past the threshold to
+   refresh. Only single-finger, vertical-dominant gestures engage,
+   and never while an edit sheet is open. */
+(function wirePullToRefresh() {
+  const ind = document.getElementById("ptrIndicator");
+  if (!ind) return;
+  const glyph = ind.querySelector(".ptr-glyph");
+  const HIDDEN = -64, MAX = 84, ARM = 62;
+  let startX = 0, startY = 0, offset = 0, tracking = false, engaged = false;
+  const sheetOpen = () => ["blockSheet", "eventSheet", "planSheet", "dateSheet", "editSheet"]
+    .some((id) => { const s = document.getElementById(id); return s && !s.hidden; });
+  function setInd(o, animate) {
+    ind.style.transition = animate ? "transform .25s ease" : "none";
+    ind.style.transform = "translate(-50%, " + (HIDDEN + o) + "px)";
+    if (glyph) glyph.style.transform = "rotate(" + (o / MAX) * 300 + "deg)";
+  }
+  document.addEventListener("touchstart", (e) => {
+    if (ptrRefreshing || e.touches.length !== 1 || sheetOpen()) { tracking = false; return; }
+    if ((window.scrollY || 0) > 0) { tracking = false; return; }
+    tracking = true; engaged = false; offset = 0;
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener("touchmove", (e) => {
+    if (!tracking) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+    if (!engaged) {
+      if (dy > 10 && dy > Math.abs(dx) * 1.4 && (window.scrollY || 0) <= 0) engaged = true;
+      else if (Math.abs(dx) > 10 || dy < -10) { tracking = false; return; }
+      else return;
+    }
+    if (e.cancelable) e.preventDefault();
+    offset = Math.min(MAX, dy * 0.55);
+    setInd(offset, false);
+  }, { passive: false });
+  function endGesture() {
+    if (!tracking) return;
+    tracking = false;
+    if (engaged && offset >= ARM) {
+      ind.style.transition = "transform .2s ease";
+      ind.style.transform = "translate(-50%, " + (HIDDEN + 54) + "px)";
+      if (glyph) glyph.classList.add("ptr-spin");
+      doAppRefresh();
+    } else if (engaged) {
+      setInd(0, true);
+    }
+    engaged = false; offset = 0;
+  }
+  document.addEventListener("touchend", endGesture);
+  document.addEventListener("touchcancel", endGesture);
+})();
 
 // Keep the now/next/progress state fresh: re-render the Today tab
 // every minute. Guarded so the interval never stacks, and a tick is
