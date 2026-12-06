@@ -115,8 +115,6 @@
 
   <!-- ============ COACHING ============ -->
   <section class="tab-page" id="page-coaching" hidden>
-    <h2>Coaching — Beach FC BU09</h2>
-
     <div class="card coach-panel coach-practice">
       <label class="field-label" for="themeSelect">Session theme</label>
       <select id="themeSelect"></select>
@@ -146,8 +144,14 @@
     </div>
 
     <div class="card coach-panel coach-drills">
-      <h3>Drill collections</h3>
-      <div id="drillCollections"></div>
+      <div class="dx-head">
+        <h3>Drill collections</h3>
+        <span class="dx-total" id="dxTotal"></span>
+      </div>
+      <div class="dx-progress" id="dxProgress"></div>
+      <input type="search" id="dxSearch" class="dx-search" placeholder="Search all drills — title or creator" autocomplete="off">
+      <div class="dx-deck" id="dxDeck"></div>
+      <div class="dx-list" id="dxList"></div>
       <p class="muted-note" id="drillsNote">Your Instagram saved collections.</p>
     </div>
 
@@ -384,8 +388,8 @@
   </div>
 </div>
 
-<script src="app.js?v=86"></script>
-<script async src="meal-images.js?v=86"></script>
+<script src="app.js?v=87"></script>
+<script async src="meal-images.js?v=87"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
