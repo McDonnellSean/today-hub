@@ -974,7 +974,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 
 /* ===== v45: session plan builder (Coaching) ===== */
 #page-coaching .sess-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 16px 0 6px; }
-#page-coaching .sess-title { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+#page-coaching .sess-title { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 #page-coaching .sess-total { font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #page-coaching .sess-total.is-full { color: #15965c; }
 #page-coaching .sess-total.is-over { color: #e11d48; }
@@ -2027,11 +2027,11 @@ li.ev-swipe {
 
 /* ===== v89: finish session + past session viewer ===== */
 #page-coaching .sess-actions { display: flex; justify-content: flex-end; margin-top: 9px; }
+/* v90: discreet — plain quiet text, no pill (Sean's call). */
 #page-coaching .sess-finish {
-  cursor: pointer; border: none; border-radius: 99px; padding: 7px 13px;
-  background: linear-gradient(90deg, #2f6bff, #8b3dff); color: #fff;
-  font: inherit; font-size: 12.5px; font-weight: 750; letter-spacing: .02em;
-  box-shadow: 0 8px 18px -8px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  cursor: pointer; border: none; background: none; box-shadow: none;
+  padding: 2px; color: var(--muted);
+  font: inherit; font-size: 12.5px; font-weight: 650; letter-spacing: .02em;
 }
 /* Viewer sheet blocks mirror the builder's time column. */
 .pv-theme { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 4px; }
@@ -2049,3 +2049,15 @@ li.ev-swipe {
 .pv-name { font-size: 14.5px; font-weight: 650; line-height: 1.3; }
 .pv-detail { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
 .pv-total { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ===== v90: editable date, collapsible past sessions, swipe rows ===== */
+#page-coaching .sess-date-pen { margin-left: 5px; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+#page-coaching .past-head { display: flex; align-items: center; gap: 8px; }
+#page-coaching .collapse-btn {
+  margin-left: auto; flex: 0 0 auto; cursor: pointer;
+  background: none; border: none; box-shadow: none; padding: 4px 6px;
+  color: #2456a6; font-size: 16px; font-weight: 800; line-height: 1;
+}
+/* Plan rows ride the shared swipe-content card; drop the old
+   ledger-row border/padding from .plan-row in this context. */
+#page-coaching .plan-swipe .swipe-content { border-bottom: none; padding: 10px 12px; }

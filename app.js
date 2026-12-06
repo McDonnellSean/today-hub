@@ -1539,6 +1539,35 @@ function closePlanViewer() {
   document.getElementById("planClose").addEventListener("click", closePlanViewer);
   sheet.addEventListener("click", (e) => { if (e.target === sheet) closePlanViewer(); });
 })();
+
+/* v90: session date editor — tap the date in the session header
+   to move the current practice to a different day. */
+function openDateEditor() {
+  const p = (state.coaching.plans || []).find((x) => x.id === state.coaching.activePlanId);
+  const sheet = document.getElementById("dateSheet");
+  if (!p || !sheet) return;
+  document.getElementById("dateInput").value = p.date;
+  sheet.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("is-open")));
+}
+function closeDateEditor() {
+  const sheet = document.getElementById("dateSheet");
+  if (!sheet) return;
+  sheet.classList.remove("is-open");
+  setTimeout(() => { sheet.hidden = true; }, 190);
+}
+(function wireDateSheet() {
+  const sheet = document.getElementById("dateSheet");
+  if (!sheet) return;
+  document.getElementById("dateCancel").addEventListener("click", closeDateEditor);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) closeDateEditor(); });
+  document.getElementById("dateSave").addEventListener("click", () => {
+    const v = document.getElementById("dateInput").value;
+    const p = (state.coaching.plans || []).find((x) => x.id === state.coaching.activePlanId);
+    if (p && /^\d{4}-\d{2}-\d{2}$/.test(v)) { p.date = v; save(); renderCoaching(); }
+    closeDateEditor();
+  });
+})();
 function deletePlan(id) {
   state.coaching.plans = (state.coaching.plans || []).filter((p) => p.id !== id);
   if (!state.coaching.plans.length) {
@@ -1551,28 +1580,36 @@ function deletePlan(id) {
   }
   save(); renderCoaching();
 }
+/* v90: past sessions are swipe rows like the rest of the app —
+   swipe left for Delete; a tap opens the read-only viewer. */
 function planRow(p) {
-  const row = el("div", "plan-row" + (p.id === state.coaching.activePlanId ? " is-active" : ""));
+  const row = el("div", "swipe-row plan-swipe");
+  const del = el("button", "swipe-del", "Delete");
+  del.type = "button";
+  del.addEventListener("click", () => {
+    if (openSwipeRow === row) openSwipeRow = null;
+    deletePlan(p.id);
+  });
+  row.appendChild(del);
+  const content = el("div", "swipe-content plan-row" + (p.id === state.coaching.activePlanId ? " is-active" : ""));
   const d = new Date(p.date + "T12:00:00");
   const dateBlock = el("span", "ev-date");
   dateBlock.appendChild(el("span", "ev-mon", d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()));
   dateBlock.appendChild(el("span", "ev-dom", String(d.getDate())));
-  row.appendChild(dateBlock);
+  content.appendChild(dateBlock);
   const main = el("span", "ev-main");
   main.appendChild(el("span", "ev-title", p.theme || "Session"));
   const n = (p.blocks || []).length;
   const bits = [d.toLocaleDateString("en-US", { weekday: "long" }), planTotal(p) + " min", n + (n === 1 ? " block" : " blocks")];
   if (p.date === todayKey()) bits.push("Today");
   main.appendChild(el("span", "ev-sub", bits.join(" · ")));
-  row.appendChild(main);
-  const del = el("button", "sess-del", "✕");
-  del.type = "button";
-  del.setAttribute("aria-label", "Delete this plan");
-  del.addEventListener("click", (ev) => { ev.stopPropagation(); deletePlan(p.id); });
-  row.appendChild(del);
-  /* v89: tap opens the read-only viewer — past sessions no longer
-     load back into the builder. */
-  row.addEventListener("click", () => openPlanViewer(p));
+  content.appendChild(main);
+  content.addEventListener("click", () => {
+    if (row.classList.contains("is-open")) { row.dispatchEvent(new Event("swipe-close")); return; }
+    openPlanViewer(p);
+  });
+  row.appendChild(content);
+  makeSwipeable(row, content);
   return row;
 }
 function renderPlans() {
@@ -1585,6 +1622,8 @@ function renderPlans() {
   const old = plans.filter((p) => p.archived || p.date < todayKey()).reverse();
   if (!old.length) past.appendChild(el("p", "muted-note", "Nothing here yet — finished trainings land here automatically."));
   old.forEach((p) => past.appendChild(planRow(p)));
+  const pc = document.getElementById("pastCount");
+  if (pc) { pc.textContent = old.length ? String(old.length) : ""; pc.style.display = old.length ? "" : "none"; }
   const title = document.getElementById("sessTitle");
   const active = plans.find((p) => p.id === state.coaching.activePlanId);
   if (title && active) {
@@ -1592,6 +1631,8 @@ function renderPlans() {
     // "Session plan" headings removed.
     const d = new Date(active.date + "T12:00:00");
     title.textContent = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    /* v90: the date is tappable — the pencil marks it as editable. */
+    title.appendChild(el("span", "sess-date-pen", "✎"));
   }
 }
 
@@ -2682,6 +2723,7 @@ document.querySelectorAll("#sessDurs .sess-dur").forEach((btn) => {
   });
 });
 document.getElementById("sessFinish").addEventListener("click", finishSession);
+document.getElementById("sessTitle").addEventListener("click", openDateEditor);
 document.getElementById("sessForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("sessName").value.trim();
@@ -3043,6 +3085,7 @@ function wireCollapsible(toggleId, bodyId, storeKey) {
 }
 wireCollapsible("cardioToggle", "cardioBody", "todayHub.cardioOpen");
 wireCollapsible("sleepToggle", "sleepBody", "todayHub.sleepOpen");
+wireCollapsible("pastToggle", "pastBody", "todayHub.pastOpen");
 
 document.getElementById("workoutWeekToggle").addEventListener("click", () => {
   const wk = document.getElementById("workoutWeek");

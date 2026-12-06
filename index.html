@@ -159,8 +159,10 @@
     </div>
 
     <div class="card coach-panel coach-past">
-      <h3>Past sessions</h3>
-      <div id="pastPlans"></div>
+      <h3 class="past-head">Past sessions <span class="pill" id="pastCount"></span><button type="button" class="collapse-btn" id="pastToggle" aria-label="Collapse or expand past sessions">▸</button></h3>
+      <div id="pastBody" hidden>
+        <div id="pastPlans"></div>
+      </div>
     </div>
   </section>
 
@@ -387,6 +389,18 @@
   </div>
 </div>
 
+<!-- v90: session date editor — tap the date in the session header -->
+<div class="edit-backdrop" id="dateSheet" hidden>
+  <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="dateSheetTitle">
+    <div class="edit-sheet-title" id="dateSheetTitle">Session date</div>
+    <label class="bs-label">Practice date <input type="date" id="dateInput"></label>
+    <div class="edit-sheet-actions">
+      <button type="button" class="edit-cancel" id="dateCancel">Cancel</button>
+      <button type="button" class="edit-save" id="dateSave">Save date</button>
+    </div>
+  </div>
+</div>
+
 <!-- v82: event editor — tap any upcoming event (Week or Coaching) -->
 <div class="edit-backdrop" id="eventSheet" hidden>
   <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="eventSheetTitle">
@@ -402,8 +416,8 @@
   </div>
 </div>
 
-<script src="app.js?v=89"></script>
-<script async src="meal-images.js?v=89"></script>
+<script src="app.js?v=90"></script>
+<script async src="meal-images.js?v=90"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
