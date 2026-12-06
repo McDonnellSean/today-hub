@@ -2215,6 +2215,13 @@ function writeSetEntry(ex, idx, entry) {
 /* v97: this week's prescribed cardio sessions from the coach feed.
    Each row logs against the feed session with a difficulty score
    and a note; Milo reviews them weekly and authors the next week. */
+function infoBtn(title, body) {
+  const b = el("button", "cp-info", "i");
+  b.type = "button";
+  b.setAttribute("aria-label", "More info");
+  b.addEventListener("click", () => openInfoSheet(title, body));
+  return b;
+}
 function renderCardioPlan() {
   const host = document.getElementById("cardioPlan");
   if (!host) return;
@@ -2222,8 +2229,8 @@ function renderCardioPlan() {
   if (!CARDIO_DATA || !Array.isArray(CARDIO_DATA.sessions)) return;
   const head = el("div", "cp-head");
   head.appendChild(el("span", "cp-week", "Week " + CARDIO_DATA.week + " · " + CARDIO_DATA.phase));
+  if (CARDIO_DATA.coachNote) head.appendChild(infoBtn("Coach's note — Week " + CARDIO_DATA.week, CARDIO_DATA.coachNote));
   host.appendChild(head);
-  if (CARDIO_DATA.coachNote) host.appendChild(el("p", "cp-note", CARDIO_DATA.coachNote));
   CARDIO_DATA.sessions.forEach((s) => {
     const entry = (state.runLog || []).find((r) => r.sessionKey === s.key);
     const row = el("div", "cp-row" + (entry ? " is-done" : ""));
@@ -2231,14 +2238,87 @@ function renderCardioPlan() {
     const d = new Date(s.date + "T12:00:00");
     main.appendChild(el("div", "cp-title",
       (isNaN(d) ? s.date : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })) + " — " + s.title));
-    main.appendChild(el("div", "cp-detail", s.detail));
     row.appendChild(main);
     if (entry && entry.score) row.appendChild(el("span", "cp-done", "✓ " + entry.score + "/10"));
+    if (s.detail) row.appendChild(infoBtn(s.title, s.detail));
     const btn = el("button", "cp-log", entry ? "Edit" : "Log");
     btn.type = "button";
     btn.addEventListener("click", () => openRunSheet(s));
     row.appendChild(btn);
     host.appendChild(row);
+  });
+}
+
+/* v98: generic coach-info sheet — the explanations live here,
+   behind the ⓘ buttons, instead of filling the card. */
+function openInfoSheet(title, body) {
+  const sheet = document.getElementById("infoSheet");
+  if (!sheet) return;
+  document.getElementById("infoSheetTitle").textContent = title;
+  document.getElementById("infoSheetBody").textContent = body;
+  sheet.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("is-open")));
+}
+function closeInfoSheet() {
+  const sheet = document.getElementById("infoSheet");
+  if (!sheet) return;
+  sheet.classList.remove("is-open");
+  setTimeout(() => { sheet.hidden = true; }, 190);
+}
+(function wireInfoSheet() {
+  const sheet = document.getElementById("infoSheet");
+  if (!sheet) return;
+  document.getElementById("infoClose").addEventListener("click", closeInfoSheet);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) closeInfoSheet(); });
+})();
+
+/* v98: run history — only the 3 most recent entries are shown.
+   Everything older lives behind an "All sessions" toggle, grouped
+   by program week, so the card never turns into an endless scroll. */
+let runHistoryOpen = false;
+try { runHistoryOpen = localStorage.getItem("todayHub.runHistoryOpen") === "1"; } catch (e) { /* private mode */ }
+function runRow(r) {
+  const li = el("li", "run-row");
+  const d = new Date(r.date + "T12:00:00");
+  li.appendChild(el("span", "run-date", isNaN(d) ? r.date : d.toLocaleDateString("en-US", { month: "short", day: "numeric" })));
+  li.appendChild(el("span", "run-detail", r.detail));
+  if (r.score) li.appendChild(el("span", "run-score", r.score + "/10"));
+  if (r.note) li.appendChild(el("span", "run-note", r.note));
+  return li;
+}
+function runGroupLabel(r) {
+  const m = /^w(\d+)-/.exec(r.sessionKey || "");
+  if (m) return "Week " + m[1];
+  const d = new Date(r.date + "T12:00:00");
+  if (isNaN(d)) return r.date;
+  const mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return "Week of " + mon.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+function renderRunHistory() {
+  const runs = document.getElementById("runLog");
+  if (!runs) return;
+  runs.innerHTML = "";
+  const all = (state.runLog || []).slice().reverse(); // newest first
+  if (!all.length) { runs.appendChild(el("li", "run-empty", "No cardio logged yet.")); return; }
+  const recent = all.slice(0, 3), rest = all.slice(3);
+  recent.forEach((r) => runs.appendChild(runRow(r)));
+  if (!rest.length) return;
+  const li = el("li", "run-more-row");
+  const btn = el("button", "run-more-btn", "All sessions (" + all.length + ") " + (runHistoryOpen ? "▴" : "▾"));
+  btn.type = "button";
+  btn.addEventListener("click", () => {
+    runHistoryOpen = !runHistoryOpen;
+    try { localStorage.setItem("todayHub.runHistoryOpen", runHistoryOpen ? "1" : "0"); } catch (e) { /* ignore */ }
+    renderHealth();
+  });
+  li.appendChild(btn);
+  runs.appendChild(li);
+  if (!runHistoryOpen) return;
+  let lastGroup = null;
+  rest.forEach((r) => {
+    const g = runGroupLabel(r);
+    if (g !== lastGroup) { lastGroup = g; runs.appendChild(el("li", "run-group", g)); }
+    runs.appendChild(runRow(r));
   });
 }
 
@@ -2486,18 +2566,7 @@ function renderHealth() {
   try { renderWorkoutSession(dow); } catch (e) { /* workout card only */ }
 
   try { renderCardioPlan(); } catch (e) { /* cardio plan only */ }
-  const runs = document.getElementById("runLog");
-  runs.innerHTML = "";
-  if (!state.runLog.length) runs.appendChild(el("li", "run-empty", "No cardio logged yet."));
-  state.runLog.slice().reverse().forEach((r) => {
-    const li = el("li", "run-row");
-    const d = new Date(r.date + "T12:00:00");
-    li.appendChild(el("span", "run-date", isNaN(d) ? r.date : d.toLocaleDateString("en-US", { month: "short", day: "numeric" })));
-    li.appendChild(el("span", "run-detail", r.detail));
-    if (r.score) li.appendChild(el("span", "run-score", r.score + "/10"));
-    if (r.note) li.appendChild(el("span", "run-note", r.note));
-    runs.appendChild(li);
-  });
+  try { renderRunHistory(); } catch (e) { /* run history only */ }
   const cpill = document.getElementById("cardioPill");
   if (cpill) {
     if (state.runLog.length) {
@@ -3011,7 +3080,7 @@ async function doAppRefresh() {
   const glyph = ind.querySelector(".ptr-glyph");
   const HIDDEN = -64, MAX = 84, ARM = 62;
   let startX = 0, startY = 0, offset = 0, tracking = false, engaged = false;
-  const sheetOpen = () => ["blockSheet", "eventSheet", "planSheet", "dateSheet", "editSheet"]
+  const sheetOpen = () => ["blockSheet", "eventSheet", "planSheet", "dateSheet", "editSheet", "setSheet", "runSheet", "infoSheet"]
     .some((id) => { const s = document.getElementById(id); return s && !s.hidden; });
   function setInd(o, animate) {
     ind.style.transition = animate ? "transform .25s ease" : "none";
