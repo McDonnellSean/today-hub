@@ -3087,6 +3087,27 @@ wireCollapsible("cardioToggle", "cardioBody", "todayHub.cardioOpen");
 wireCollapsible("sleepToggle", "sleepBody", "todayHub.sleepOpen");
 wireCollapsible("pastToggle", "pastBody", "todayHub.pastOpen");
 
+/* v91: drill collections collapse too — Sean doesn't want to
+   scroll past 25+ drills to reach Past sessions. Default OPEN
+   (it's the working area); his choice persists. */
+(function wireDrillCollapse() {
+  const btn = document.getElementById("dxToggle");
+  const body = document.getElementById("dxBody");
+  if (!btn || !body) return;
+  let open = localStorage.getItem("todayHub.dxOpen") !== "0";
+  const apply = () => {
+    body.hidden = !open;
+    btn.textContent = open ? "▾" : "▸";
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.addEventListener("click", () => {
+    open = !open;
+    localStorage.setItem("todayHub.dxOpen", open ? "1" : "0");
+    apply();
+  });
+  apply();
+})();
+
 document.getElementById("workoutWeekToggle").addEventListener("click", () => {
   const wk = document.getElementById("workoutWeek");
   const btn = document.getElementById("workoutWeekToggle");
