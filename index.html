@@ -123,6 +123,9 @@
         <span class="sess-total" id="sessTotal"></span>
       </div>
       <div class="sess-bar"><span id="sessBarFill"></span></div>
+      <div class="sess-actions">
+        <button type="button" class="sess-finish" id="sessFinish">Finish session</button>
+      </div>
       <div class="sess-blocks" id="sessBlocks"></div>
       <form class="sess-add" id="sessForm">
         <input type="text" id="sessName" placeholder="Drill name — e.g. 2v1 to 2 gates" autocomplete="off">
@@ -373,6 +376,17 @@
   </div>
 </div>
 
+<!-- v89: past session viewer — read-only, what we did that day -->
+<div class="edit-backdrop" id="planSheet" hidden>
+  <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="planSheetTitle">
+    <div class="edit-sheet-title" id="planSheetTitle">Session</div>
+    <div id="planSheetBody"></div>
+    <div class="edit-sheet-actions">
+      <button type="button" class="edit-save" id="planClose">Close</button>
+    </div>
+  </div>
+</div>
+
 <!-- v82: event editor — tap any upcoming event (Week or Coaching) -->
 <div class="edit-backdrop" id="eventSheet" hidden>
   <div class="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="eventSheetTitle">
@@ -388,8 +402,8 @@
   </div>
 </div>
 
-<script src="app.js?v=88"></script>
-<script async src="meal-images.js?v=88"></script>
+<script src="app.js?v=89"></script>
+<script async src="meal-images.js?v=89"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new

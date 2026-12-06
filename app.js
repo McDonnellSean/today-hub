@@ -381,8 +381,8 @@ function nextPracticeKey(fromKey) {
 (function ensureCurrentPlan() {
   const plans = state.coaching.plans || [];
   const active = plans.find((p) => p.id === state.coaching.activePlanId);
-  if (active && active.date >= todayKey()) return;
-  const upcoming = plans.filter((p) => p.date >= todayKey()).sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (active && !active.archived && active.date >= todayKey()) return;
+  const upcoming = plans.filter((p) => !p.archived && p.date >= todayKey()).sort((a, b) => a.date.localeCompare(b.date))[0];
   if (upcoming) {
     state.coaching.activePlanId = upcoming.id;
     state.coaching.theme = upcoming.theme;
@@ -1467,6 +1467,78 @@ function loadPlan(id) {
   state.coaching.planNote = p.note || "";
   save(); renderCoaching();
 }
+
+/* v89: Sean finishes a session by hand — it files into Past
+   sessions immediately (archived flag, so it shows even before its
+   date has passed) and the builder rolls forward to the next
+   practice, same as the automatic roll. */
+function finishSession() {
+  const plans = state.coaching.plans || [];
+  const active = plans.find((p) => p.id === state.coaching.activePlanId);
+  if (!active || active.archived) return;
+  active.archived = true;
+  active.archivedAt = todayKey();
+  const upcoming = plans
+    .filter((p) => !p.archived && p.id !== active.id && p.date >= todayKey())
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (upcoming) { loadPlan(upcoming.id); return; }
+  const d = new Date(active.date + "T12:00:00");
+  d.setDate(d.getDate() + 1);
+  const plan = { id: uid(), date: nextPracticeKey(dateKey(d)), theme: "Passing", blocks: [], note: "" };
+  plans.push(plan);
+  state.coaching.plans = plans;
+  state.coaching.activePlanId = plan.id;
+  state.coaching.theme = plan.theme;
+  state.coaching.blocks = plan.blocks;
+  state.coaching.planNote = "";
+  save(); renderCoaching();
+}
+
+/* v89: past session viewer — tapping a past session shows what
+   was done that day in a read-only sheet; it no longer loads the
+   plan back into the builder. */
+function openPlanViewer(p) {
+  const sheet = document.getElementById("planSheet");
+  if (!sheet) return;
+  const d = new Date(p.date + "T12:00:00");
+  document.getElementById("planSheetTitle").textContent =
+    d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const body = document.getElementById("planSheetBody");
+  body.innerHTML = "";
+  body.appendChild(el("div", "pv-theme", "Theme · " + (p.theme || "Session")));
+  let cursor = 17 * 60 + 30; // 5:30pm start, same as the builder
+  (p.blocks || []).forEach((b) => {
+    const row = el("div", "pv-block");
+    const when = el("span", "pv-when");
+    when.appendChild(el("span", "pv-mins", b.mins + " min"));
+    when.appendChild(el("span", "pv-range", fmtRange(cursor, cursor + b.mins)));
+    row.appendChild(when);
+    const main = el("span", "pv-main");
+    main.appendChild(el("span", "pv-name", b.name));
+    (b.details || "").split("\n").map((s) => s.trim()).filter(Boolean)
+      .forEach((line) => main.appendChild(el("span", "pv-detail", "— " + line)));
+    row.appendChild(main);
+    body.appendChild(row);
+    cursor += b.mins;
+  });
+  if (!(p.blocks || []).length) body.appendChild(el("p", "muted-note", "No drills were recorded for this session."));
+  const n = (p.blocks || []).length;
+  body.appendChild(el("div", "pv-total", planTotal(p) + " min total · " + n + (n === 1 ? " drill" : " drills")));
+  sheet.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("is-open")));
+}
+function closePlanViewer() {
+  const sheet = document.getElementById("planSheet");
+  if (!sheet) return;
+  sheet.classList.remove("is-open");
+  setTimeout(() => { sheet.hidden = true; }, 190);
+}
+(function wirePlanSheet() {
+  const sheet = document.getElementById("planSheet");
+  if (!sheet) return;
+  document.getElementById("planClose").addEventListener("click", closePlanViewer);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) closePlanViewer(); });
+})();
 function deletePlan(id) {
   state.coaching.plans = (state.coaching.plans || []).filter((p) => p.id !== id);
   if (!state.coaching.plans.length) {
@@ -1474,7 +1546,7 @@ function deletePlan(id) {
   }
   if (state.coaching.activePlanId === id) {
     const sorted = state.coaching.plans.slice().sort((a, b) => a.date.localeCompare(b.date));
-    loadPlan((sorted.find((p) => p.date >= todayKey()) || sorted[sorted.length - 1]).id);
+    loadPlan((sorted.find((p) => !p.archived && p.date >= todayKey()) || sorted[sorted.length - 1]).id);
     return;
   }
   save(); renderCoaching();
@@ -1493,13 +1565,14 @@ function planRow(p) {
   if (p.date === todayKey()) bits.push("Today");
   main.appendChild(el("span", "ev-sub", bits.join(" · ")));
   row.appendChild(main);
-  if (p.id === state.coaching.activePlanId) row.appendChild(el("span", "dc-themechip", "EDITING"));
   const del = el("button", "sess-del", "✕");
   del.type = "button";
   del.setAttribute("aria-label", "Delete this plan");
   del.addEventListener("click", (ev) => { ev.stopPropagation(); deletePlan(p.id); });
   row.appendChild(del);
-  row.addEventListener("click", () => { if (p.id !== state.coaching.activePlanId) loadPlan(p.id); });
+  /* v89: tap opens the read-only viewer — past sessions no longer
+     load back into the builder. */
+  row.addEventListener("click", () => openPlanViewer(p));
   return row;
 }
 function renderPlans() {
@@ -1509,7 +1582,7 @@ function renderPlans() {
   if (!past) return;
   past.innerHTML = "";
   const plans = (state.coaching.plans || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-  const old = plans.filter((p) => p.date < todayKey()).reverse();
+  const old = plans.filter((p) => p.archived || p.date < todayKey()).reverse();
   if (!old.length) past.appendChild(el("p", "muted-note", "Nothing here yet — finished trainings land here automatically."));
   old.forEach((p) => past.appendChild(planRow(p)));
   const title = document.getElementById("sessTitle");
@@ -2608,6 +2681,7 @@ document.querySelectorAll("#sessDurs .sess-dur").forEach((btn) => {
     document.querySelectorAll("#sessDurs .sess-dur").forEach((x) => x.classList.toggle("is-on", x === btn));
   });
 });
+document.getElementById("sessFinish").addEventListener("click", finishSession);
 document.getElementById("sessForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("sessName").value.trim();
