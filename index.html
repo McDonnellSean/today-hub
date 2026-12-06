@@ -150,12 +150,15 @@
       <div class="dx-head">
         <h3>Drill collections</h3>
         <span class="dx-total" id="dxTotal"></span>
+        <button type="button" class="collapse-btn" id="dxToggle" aria-label="Collapse or expand drill collections">▾</button>
       </div>
-      <div class="dx-progress" id="dxProgress"></div>
-      <input type="search" id="dxSearch" class="dx-search" placeholder="Search all drills — title or creator" autocomplete="off">
-      <div class="dx-deck" id="dxDeck"></div>
-      <div class="dx-list" id="dxList"></div>
-      <p class="muted-note" id="drillsNote">Your Instagram saved collections.</p>
+      <div id="dxBody">
+        <div class="dx-progress" id="dxProgress"></div>
+        <input type="search" id="dxSearch" class="dx-search" placeholder="Search all drills — title or creator" autocomplete="off">
+        <div class="dx-deck" id="dxDeck"></div>
+        <div class="dx-list" id="dxList"></div>
+        <p class="muted-note" id="drillsNote">Your Instagram saved collections.</p>
+      </div>
     </div>
 
     <div class="card coach-panel coach-past">
@@ -416,8 +419,8 @@
   </div>
 </div>
 
-<script src="app.js?v=90"></script>
-<script async src="meal-images.js?v=90"></script>
+<script src="app.js?v=91"></script>
+<script async src="meal-images.js?v=91"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new

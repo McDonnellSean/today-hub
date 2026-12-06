@@ -2027,11 +2027,13 @@ li.ev-swipe {
 
 /* ===== v89: finish session + past session viewer ===== */
 #page-coaching .sess-actions { display: flex; justify-content: flex-end; margin-top: 9px; }
-/* v90: discreet — plain quiet text, no pill (Sean's call). */
+/* v91: middle ground (v90's plain text was TOO discreet) — a soft
+   tinted pill: light gradient wash, blue text, hairline border. */
 #page-coaching .sess-finish {
-  cursor: pointer; border: none; background: none; box-shadow: none;
-  padding: 2px; color: var(--muted);
-  font: inherit; font-size: 12.5px; font-weight: 650; letter-spacing: .02em;
+  cursor: pointer; border-radius: 99px; padding: 6px 12px;
+  background: linear-gradient(135deg, rgba(47,107,255,.13), rgba(139,61,255,.13));
+  border: 1px solid rgba(90,92,240,.38); color: #2f5fd0; box-shadow: none;
+  font: inherit; font-size: 12.5px; font-weight: 750; letter-spacing: .02em;
 }
 /* Viewer sheet blocks mirror the builder's time column. */
 .pv-theme { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 4px; }
