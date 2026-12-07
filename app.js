@@ -2719,8 +2719,218 @@ let NEWS = null;
 async function loadNews() {
   try {
     const res = await fetch("news.json", { cache: "no-store" });
-    if (res.ok) { NEWS = await res.json(); renderNews(); }
+    if (res.ok) { NEWS = await res.json(); renderNews(); loadLiveNews(); }
   } catch (e) { /* offline — keep whatever is on screen */ }
+}
+
+/* ---------- LIVE NEWS (v101, hybrid) ----------
+   Top Stories stay Milo-curated (news.json). The five sections
+   additionally poll GDELT — a free, keyless, CORS-open news index —
+   straight from the phone: per-section queries restricted to
+   reliable outlets, deduped against the curated edition, rumor /
+   opinion headlines dropped, each story tagged with one of Sean's
+   topics. GDELT allows ~1 request / 5s, so section fetches are
+   staggered and results cached ~20 min in localStorage. Any
+   section whose fetch fails simply keeps its curated stories. */
+let LIVE_NEWS = null; // { fetchedAt, sections: { title: [story] } }
+let liveLoading = false;
+let liveCacheLoaded = false;
+let LIVE_STAGGER_MS = 5500;
+const LIVE_TTL_MS = 20 * 60 * 1000;
+const LIVE_JUNK_RE = /rumou?r|power rankings|mock draft|best bets|betting odds|opinion:/i;
+const LIVE_SOURCE_LABELS = {
+  "espn.com": "ESPN", "theathletic.com": "The Athletic", "bbc.com": "BBC", "bbc.co.uk": "BBC",
+  "latimes.com": "LA Times", "reuters.com": "Reuters", "apnews.com": "AP", "nytimes.com": "NY Times",
+  "theverge.com": "The Verge", "techcrunch.com": "TechCrunch", "wired.com": "Wired",
+  "skysports.com": "Sky Sports", "cbssports.com": "CBS Sports", "marca.com": "Marca",
+  "laist.com": "LAist", "ktla.com": "KTLA", "abc7.com": "ABC7", "variety.com": "Variety",
+  "hollywoodreporter.com": "Hollywood Reporter", "rollingstone.com": "Rolling Stone",
+  "pitchfork.com": "Pitchfork", "theguardian.com": "The Guardian", "cnbc.com": "CNBC",
+  "bloomberg.com": "Bloomberg", "wsj.com": "WSJ", "npr.org": "NPR", "ign.com": "IGN",
+  "arstechnica.com": "Ars Technica", "macrumors.com": "MacRumors", "eater.com": "Eater",
+};
+const LIVE_SECTIONS = [
+  {
+    title: "Sports",
+    query: "(Lakers OR Arsenal OR \"Real Madrid\" OR Barcelona OR \"Premier League\" OR \"Champions League\" OR Dodgers OR NBA OR soccer)",
+    sources: ["espn.com", "theathletic.com", "bbc.com", "bbc.co.uk", "skysports.com", "cbssports.com", "nba.com", "mlb.com", "foxsports.com", "si.com", "latimes.com", "marca.com", "uefa.com", "premierleague.com", "nytimes.com", "reuters.com", "apnews.com", "theguardian.com"],
+    topics: [
+      ["Los Angeles Lakers", ["lakers", "lebron", "doncic", "austin reaves"]],
+      ["Arsenal", ["arsenal", "arteta", "saka"]],
+      ["Real Madrid", ["real madrid", "mbappe", "mbappé", "vinicius", "bellingham"]],
+      ["FC Barcelona", ["barcelona", "barca", "barça", "lamine yamal"]],
+      ["Premier League", ["premier league", "manchester united", "man city", "manchester city", "liverpool", "chelsea", "tottenham"]],
+      ["UEFA Champions League", ["champions league", "ucl"]],
+      ["Los Angeles Dodgers", ["dodgers", "ohtani"]],
+      ["Fitness & training science", ["vo2", "marathon", "strength training", "zone 2", "exercise study", "training study"]],
+      ["World soccer & transfers", ["transfer", "signs for", "world cup", "signing"]],
+    ],
+    defaultTopic: "",
+  },
+  {
+    title: "Local",
+    query: "(\"Los Angeles\" OR \"Santa Monica\" OR \"Culver City\" OR California)",
+    sources: ["latimes.com", "laist.com", "ktla.com", "abc7.com", "nbclosangeles.com", "eater.com", "smdp.com", "dailynews.com", "patch.com", "spectrumnews1.com", "foxla.com", "laweekly.com", "timeout.com"],
+    topics: [
+      ["Santa Monica news", ["santa monica"]],
+      ["Culver City news", ["culver city"]],
+      ["LA food & restaurants", ["restaurant", "chef", "dining", "taqueria", "bakery", "coffee shop", "food hall"]],
+      ["LA events", ["festival", "things to do", "exhibition", "concert", "street fair"]],
+      ["California news", ["california", "sacramento", "newsom", "statewide"]],
+      ["Los Angeles news", ["los angeles", "la county", "lapd", "metro line"]],
+    ],
+    defaultTopic: "Los Angeles news",
+  },
+  {
+    title: "World & Money",
+    query: "(economy OR \"stock market\" OR \"Federal Reserve\" OR inflation OR Congress OR \"White House\" OR tariffs OR election)",
+    sources: ["reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "nytimes.com", "wsj.com", "bloomberg.com", "cnbc.com", "ft.com", "washingtonpost.com", "marketwatch.com", "barrons.com", "politico.com", "thehill.com", "npr.org", "theguardian.com", "economist.com", "kiplinger.com", "nerdwallet.com", "forbes.com"],
+    topics: [
+      ["Stock market & investing", ["stock", "stocks", "s&p", "nasdaq", "dow ", "shares", "wall street", "earnings", "investors"]],
+      ["Personal finance", ["mortgage", "retirement", "401k", "savings account", "credit card debt", "social security", "tax refund"]],
+      ["US politics", ["trump", "congress", "senate", "white house", "election", "supreme court", "republican", "democrat"]],
+      ["Business & economy", ["economy", "inflation", "federal reserve", "jobs report", "unemployment", "gdp", "tariffs", "recession"]],
+      ["World news", ["ukraine", "gaza", "europe", "china", "russia", "nato", "united nations", "israel", "iran"]],
+    ],
+    defaultTopic: "US national news",
+  },
+  {
+    title: "Tech & Work",
+    query: "(Apple OR iPhone OR \"artificial intelligence\" OR OpenAI OR Nintendo OR programming OR gadgets OR \"video games\")",
+    sources: ["theverge.com", "techcrunch.com", "wired.com", "arstechnica.com", "engadget.com", "macrumors.com", "9to5mac.com", "ign.com", "gamespot.com", "eurogamer.net", "nintendolife.com", "bloomberg.com", "reuters.com", "nytimes.com", "zdnet.com", "theguardian.com", "bbc.com", "bbc.co.uk"],
+    topics: [
+      ["AI news", ["artificial intelligence", "openai", "chatgpt", "anthropic", "ai model", "machine learning", "gemini", "copilot", " ai "]],
+      ["Apple & iPhone", ["apple", "iphone", "ipad", "macbook", "ios "] ],
+      ["Video games & Nintendo", ["nintendo", "switch 2", "playstation", "xbox", "video game", "zelda", "mario"]],
+      ["Web dev & programming", ["javascript", "programming", "developer", "open source", "github", "coding"]],
+      ["Gadgets & apps", ["gadget", "headphones", "smartwatch", "android", "pixel", "samsung", "app store"]],
+    ],
+    defaultTopic: "Tech industry",
+  },
+  {
+    title: "Culture",
+    query: "(movies OR \"new album\" OR Netflix OR novel OR nutrition OR menswear OR \"TV series\")",
+    sources: ["variety.com", "hollywoodreporter.com", "rollingstone.com", "pitchfork.com", "vulture.com", "avclub.com", "nytimes.com", "latimes.com", "ign.com", "menshealth.com", "gq.com", "esquire.com", "theguardian.com", "npr.org", "healthline.com"],
+    topics: [
+      ["Movies & TV", ["movie", "film", "netflix", "hbo", "box office", "trailer", "streaming", "tv series", "season finale"]],
+      ["Music", ["album", "tour dates", "new single", "billboard", "concert tour"]],
+      ["Books & reading", ["novel", "author", "memoir", "bestseller", "book review"]],
+      ["Health & nutrition science", ["nutrition", "diet", "protein", "vitamin", "gut health", "sleep study"]],
+      ["Men's style & gear", ["menswear", "grooming", "sneakers", "fashion week"]],
+    ],
+    defaultTopic: "",
+  },
+];
+function liveDomainOf(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+}
+function liveTitleKey(t) {
+  return String(t || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean).slice(0, 7).join(" ");
+}
+function liveTopicFor(cfg, title) {
+  const t = " " + String(title || "").toLowerCase() + " ";
+  for (const [topic, keys] of cfg.topics) {
+    if (keys.some((k) => t.includes(k))) return topic;
+  }
+  return cfg.defaultTopic;
+}
+function gdeltIso(seen) {
+  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(String(seen || ""));
+  if (m) return m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5] + ":" + m[6] + "Z";
+  return seen || "";
+}
+function liveWordSet(t) {
+  return new Set(String(t || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1));
+}
+function cleanLiveArticles(cfg, articles) {
+  const seenUrl = new Set();
+  const seenTitles = []; // word sets — near-dup headlines count as dupes
+  const isDupTitle = (title) => {
+    const ws = liveWordSet(title);
+    if (ws.size < 4) return false;
+    return seenTitles.some((seen) => {
+      let inter = 0;
+      ws.forEach((w) => { if (seen.has(w)) inter++; });
+      return inter / (ws.size + seen.size - inter) >= 0.55;
+    });
+  };
+  if (NEWS) {
+    (NEWS.top || []).forEach((s) => { seenUrl.add(s.url); seenTitles.push(liveWordSet(s.title)); });
+    (NEWS.sections || []).forEach((sec) => (sec.stories || []).forEach((s) => seenUrl.add(s.url)));
+  }
+  const out = [];
+  (articles || []).forEach((a) => {
+    if (!a || !a.url || !a.title) return;
+    if (a.language && a.language !== "English") return;
+    const dom = liveDomainOf(a.url);
+    if (!cfg.sources.some((d) => dom === d || dom.endsWith("." + d))) return;
+    const title = String(a.title).trim();
+    if (title.length < 24 || LIVE_JUNK_RE.test(title)) return;
+    if (seenUrl.has(a.url) || isDupTitle(title)) return;
+    seenUrl.add(a.url); seenTitles.push(liveWordSet(title));
+    out.push({
+      topic: liveTopicFor(cfg, title), title,
+      source: LIVE_SOURCE_LABELS[dom] || dom, url: a.url,
+      publishedAt: gdeltIso(a.seendate), blurb: "",
+    });
+  });
+  return out.slice(0, 15);
+}
+async function fetchLiveSection(cfg) {
+  const url = "https://api.gdeltproject.org/api/v2/doc/doc?query=" +
+    encodeURIComponent(cfg.query + " sourcelang:english") +
+    "&mode=ArtList&maxrecords=75&format=json&timespan=24h&sort=DateDesc";
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+  try {
+    const res = await fetch(url, ctrl ? { signal: ctrl.signal } : {});
+    if (!res.ok) return null;
+    const data = await res.json();
+    return cleanLiveArticles(cfg, data && data.articles);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+function loadLiveCache() {
+  if (liveCacheLoaded) return;
+  liveCacheLoaded = true;
+  try {
+    const raw = localStorage.getItem("todayHub.liveNews.v1");
+    if (raw) { const p = JSON.parse(raw); if (p && p.sections) LIVE_NEWS = p; }
+  } catch (e) { /* no cache yet */ }
+}
+function saveLiveCache() {
+  try { localStorage.setItem("todayHub.liveNews.v1", JSON.stringify(LIVE_NEWS)); } catch (e) { /* storage full — live still renders */ }
+}
+async function loadLiveNews() {
+  loadLiveCache();
+  if (liveLoading) return;
+  if (LIVE_NEWS && Date.now() - (LIVE_NEWS.fetchedAt || 0) < LIVE_TTL_MS) return;
+  liveLoading = true;
+  renderNews();
+  for (let i = 0; i < LIVE_SECTIONS.length; i++) {
+    if (i > 0) await new Promise((r) => setTimeout(r, LIVE_STAGGER_MS));
+    try {
+      const stories = await fetchLiveSection(LIVE_SECTIONS[i]);
+      if (stories && stories.length) {
+        LIVE_NEWS = LIVE_NEWS || { fetchedAt: 0, sections: {} };
+        LIVE_NEWS.sections[LIVE_SECTIONS[i].title] = stories;
+        LIVE_NEWS.fetchedAt = Date.now();
+        saveLiveCache();
+        renderNews();
+      }
+    } catch (e) { /* this section keeps its curated stories */ }
+  }
+  liveLoading = false;
+  renderNews();
+}
+function liveStoriesAll() {
+  loadLiveCache();
+  const out = [];
+  if (LIVE_NEWS && LIVE_NEWS.sections) {
+    Object.keys(LIVE_NEWS.sections).forEach((k) => (LIVE_NEWS.sections[k] || []).forEach((s) => out.push(s)));
+  }
+  return out;
 }
 function storyTime(iso) {
   if (!iso) return "";
@@ -2842,9 +3052,13 @@ function renderNewsChips() {
   allRow.appendChild(allBtn);
   panel.appendChild(allRow);
   const topUrls = topUrlSet();
+  loadLiveCache();
   (NEWS.sections || []).forEach((sec) => {
     const topics = [];
-    (sec.stories || []).forEach((s) => { if (!topics.includes(s.topic)) topics.push(s.topic); });
+    (sec.stories || []).forEach((s) => { if (s.topic && !topics.includes(s.topic)) topics.push(s.topic); });
+    // v101: live stories can introduce topics the edition lacks.
+    const liveArr = LIVE_NEWS && LIVE_NEWS.sections ? LIVE_NEWS.sections[sec.title] : null;
+    (liveArr || []).forEach((s) => { if (s.topic && !topics.includes(s.topic)) topics.push(s.topic); });
     if (!topics.length) return;
     const g = el("div", "nfp-group");
     g.appendChild(el("div", "nfp-label", sec.title));
@@ -2883,6 +3097,13 @@ function renderNews() {
     upd.textContent = (NEWS.edition || "Latest edition") + " · " + (stories.length + (NEWS.top || []).length) + " stories · updated " +
       d.toLocaleDateString("en-US", { weekday: "short" }) + " " +
       d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + ".";
+    // v101: live layer status
+    loadLiveCache();
+    if (liveLoading && !LIVE_NEWS) upd.textContent += " Fetching live sections…";
+    else if (LIVE_NEWS && LIVE_NEWS.fetchedAt) {
+      const mins = Math.max(0, Math.round((Date.now() - LIVE_NEWS.fetchedAt) / 60000));
+      upd.textContent += mins < 1 ? " Live sections just updated." : " Live sections updated " + (mins < 60 ? mins + "m ago." : "over an hour ago.");
+    }
   }
   document.querySelectorAll("#newsSeg button").forEach((b) => b.classList.toggle("is-on", b.dataset.mode === newsMode));
   renderNewsChips();
@@ -2892,6 +3113,8 @@ function renderNews() {
     // v62: a topic filter searches Top Stories too — filtering to a
     // team whose only story is a top story must not come back empty.
     let pool = stories.slice();
+    // v101: the Latest / filtered feed also draws on live stories.
+    liveStoriesAll().forEach((s) => { if (!pool.some((p) => p.url === s.url)) pool.push(s); });
     if (newsTopics.size) (NEWS.top || []).forEach((s) => { if (newsTopics.has(s.topic)) pool.push(s); });
     let list = newsTopics.size ? pool.filter((s) => newsTopics.has(s.topic)) : pool;
     list.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
@@ -2908,12 +3131,19 @@ function renderNews() {
   if (!tops.length) top.appendChild(el("p", "muted-note", "Nothing major right now."));
   tops.forEach((s, i) => top.appendChild(i === 0 ? storyHero(s) : topRow(s, i)));
   const topUrls = topUrlSet();
+  loadLiveCache();
   (NEWS.sections || []).forEach((sec, i) => {
-    const list = (sec.stories || []).filter((s) => !topUrls.has(s.url));
+    // v101: live stories take over a section when they exist;
+    // otherwise the curated stories stay (also the failure fallback).
+    const curated = (sec.stories || []).filter((s) => !topUrls.has(s.url));
+    const live = LIVE_NEWS && LIVE_NEWS.sections ? (LIVE_NEWS.sections[sec.title] || []).filter((s) => !topUrls.has(s.url)) : [];
+    const usingLive = live.length > 0;
+    const list = usingLive ? live : curated;
     if (!list.length) return;
     const card = el("div", "card news-panel np-sec-" + (i % 5));
     const head = el("div", "news-sec-head");
     head.appendChild(el("h3", "", sec.title));
+    if (usingLive) head.appendChild(el("span", "news-live-tag", "LIVE"));
     head.appendChild(el("span", "news-sec-count", String(list.length)));
     card.appendChild(head);
     list.forEach((s) => card.appendChild(storyRow(s)));
