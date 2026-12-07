@@ -540,6 +540,46 @@ function dayStateFor(items, nowDate) {
 /* ---------- TODAY ---------- */
 let tlEntrancePlayed = false; // entrance animation plays on first render only
 
+/* v100: Hour by Hour meal rows mirror the meal plan — the row says
+   what the meal actually is, and tapping it opens that meal's
+   recipe in Health. Resolution matches the meal cards exactly
+   (per-day swap picks + the dinner option). */
+const MEAL_SLOT_BY_TITLE = { Breakfast: "breakfast", Lunch: "lunch", Dinner: "dinner" };
+function activePlanMeal(slot) {
+  if (typeof PLAN_DATA === "undefined" || !PLAN_DATA || !Array.isArray(PLAN_DATA.meals)) return null;
+  const checks = (state.planChecks && state.planChecks[todayKey()]) || {};
+  const picks = checks.picks || {};
+  const defaults = PLAN_DATA.meals.filter((x) => x.key === slot);
+  if (!defaults.length) return null;
+  const poolById = new Map();
+  defaults.forEach((d) => {
+    poolById.set(d.id, d);
+    (d.alts || []).forEach((a) => { if (!poolById.has(a.id)) poolById.set(a.id, Object.assign({ key: slot }, a)); });
+  });
+  let active = poolById.get(picks[slot]) || defaults[0];
+  if (slot === "dinner" && !picks[slot] && checks.dinnerOption) {
+    active = defaults.find((d) => d.option === checks.dinnerOption) || active;
+  }
+  return active;
+}
+function openMealRecipe(slot) {
+  const active = activePlanMeal(slot);
+  if (!active) return;
+  openRecipeId = active.id;
+  openSwapSlot = null;
+  if (!mealsOpen) {
+    mealsOpen = true;
+    try { localStorage.setItem("todayHub.mealsOpen", "1"); } catch (e) { /* ignore */ }
+    applyMealsOpen();
+  }
+  gotoTab("health");
+  renderHealth();
+  setTimeout(() => {
+    const card = document.getElementById("mealCard-" + slot);
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 60);
+}
+
 function renderToday() {
   const now = new Date();
   document.getElementById("todayHeading").textContent = prettyDate(now);
@@ -599,7 +639,11 @@ function renderToday() {
     const title = item.type === "tonight" && state.life.tonightPlan
       ? "Tonight — " + state.life.tonightPlan : item.title;
     body.appendChild(el("div", "tl-title", title));
-    if (item.detail) body.appendChild(el("div", "tl-detail", item.detail));
+    // v100: meal rows show the actual planned meal, not "Meal 1 of 3".
+    const mealSlot = item.type === "meal" ? MEAL_SLOT_BY_TITLE[item.title] : null;
+    const planMeal = mealSlot ? activePlanMeal(mealSlot) : null;
+    if (planMeal) body.appendChild(el("div", "tl-detail", planMeal.title));
+    else if (item.detail) body.appendChild(el("div", "tl-detail", item.detail));
     if (item.live) {
       // Live ESPN rows are read-only: no check-off, edit or delete.
       row.appendChild(body);
@@ -608,6 +652,12 @@ function renderToday() {
       cb.type = "checkbox"; cb.checked = item.done;
       cb.addEventListener("change", () => { item.done = cb.checked; save(); renderToday(); renderHealth(); });
       row.appendChild(cb); row.appendChild(body);
+      if (item.locked && planMeal) {
+        // v100: locked meal rows don't edit — they jump to the recipe.
+        body.classList.add("meal-link");
+        body.title = "See the recipe";
+        body.addEventListener("click", () => openMealRecipe(mealSlot));
+      }
       if (!item.locked) {
         // Locked foundational items (meals + Work) get check-off only:
         // no edit prompt and no delete control at all.
@@ -1959,6 +2009,7 @@ async function loadPlanFeed() {
     if (!res.ok) return;
     PLAN_DATA = await res.json();
     renderHealth();
+    renderToday(); // v100: meal names flow into Hour by Hour once the plan lands
   } catch (e) { /* offline — meals fall back to plain check-offs */ }
 }
 
@@ -2448,6 +2499,7 @@ function renderHealth() {
       else done = !!checks[slot];
 
       const li = el("li", "meal-card" + (done ? " is-done" : ""));
+      li.id = "mealCard-" + slot; // v100: Hour by Hour meal rows scroll here
       const photo = el("div", "meal-photo");
       if (active.img) {
         const im = document.createElement("img");
@@ -2519,7 +2571,7 @@ function renderHealth() {
             if (slot === "dinner") { if (m.option) checks.dinnerOption = m.option; else delete checks.dinnerOption; }
             if (checks.doneSlots[slot]) setSlotProtein(slot, m.protein);
             openSwapSlot = null;
-            save(); renderHealth();
+            save(); renderHealth(); renderToday();
           });
           row.appendChild(use);
           sp.appendChild(row);

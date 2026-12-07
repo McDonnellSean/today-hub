@@ -2149,3 +2149,8 @@ li.ev-swipe {
   font-variant-numeric: tabular-nums;
 }
 #page-health .cp-pill-pace { color: #2456a6; background: rgba(47,107,255,.12); }
+
+/* ===== v100: timeline meal rows link to their recipe ===== */
+#page-today .tl-body.meal-link { cursor: pointer; }
+#page-today .tl-body.meal-link .tl-detail { color: #2456a6; font-weight: 600; }
+#page-today .tl-body.meal-link .tl-detail::after { content: " ›"; color: var(--muted); font-weight: 700; }
