@@ -482,7 +482,7 @@ function templateFor(date) {
   // Weekday (Mon–Fri): work 8–5 remote, 3 meals.
   add("07:30", "", "Breakfast", "Meal 1 of 3", "meal", true);
   add("08:00", "17:00", "Work", "Remote · Satwic / City of LA Housing", "work", true);
-  add("12:30", "", "Lunch", "Meal 2 of 3 — step away from the desk", "meal", true);
+  add("13:00", "", "Lunch", "Meal 2 of 3 — post-workout", "meal", true); // v117: 1pm, right after the noon gym session (was 12:30)
   if (dow === 1 || dow === 3) {
     add("17:30", "19:00", "Coaching — Beach FC BU09 practice", "El Segundo · then call Hayley to debrief", "coaching", true);
     add("19:30", "", "Dinner", "Meal 3 of 3", "meal", true);
@@ -503,6 +503,30 @@ function timelineFor(key) {
   }
   return state.timelines[key].slice().sort((a, b) => a.time.localeCompare(b.time));
 }
+
+/* v117: meal times live in the template, but days already generated
+   on Sean's phone keep their persisted copies — so re-apply the
+   template's meal times to every stored day. Locked meal rows are
+   check-off only and never hand-edited, so this can't clobber
+   anything he set himself. */
+(function applyTemplateMealTimes() {
+  let changed = false;
+  Object.keys(state.timelines || {}).forEach((key) => {
+    const parts = key.split("-").map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return;
+    const times = {};
+    templateFor(new Date(parts[0], parts[1] - 1, parts[2]))
+      .filter((i) => i.type === "meal")
+      .forEach((i) => { times[i.title] = i.time; });
+    (state.timelines[key] || []).forEach((item) => {
+      if (item.type === "meal" && item.locked && times[item.title] && item.time !== times[item.title]) {
+        item.time = times[item.title];
+        changed = true;
+      }
+    });
+  });
+  if (changed) save();
+})();
 
 /* ---------- tiny DOM helpers ---------- */
 function el(tag, cls, text) {
