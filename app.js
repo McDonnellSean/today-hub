@@ -296,22 +296,34 @@ function defaultState() {
   };
 }
 
+const STORE_BAK_KEY = STORE_KEY + ".bak";
+const STORE_CORRUPT_KEY = STORE_KEY + ".corrupt";
+function mergeState(parsed) {
+  const base = defaultState();
+  return Object.assign(base, parsed, {
+    life: Object.assign(base.life, parsed.life || {}),
+    money: Object.assign(base.money, parsed.money || {}),
+    coaching: Object.assign(base.coaching, parsed.coaching || {}),
+  });
+}
 function loadState() {
-  try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      const base = defaultState();
-      return Object.assign(base, parsed, {
-        life: Object.assign(base.life, parsed.life || {}),
-        money: Object.assign(base.money, parsed.money || {}),
-        coaching: Object.assign(base.coaching, parsed.coaching || {}),
-      });
+  // v109: a corrupted main blob no longer means factory defaults — the
+  // raw string is quarantined and the last-good backup takes over.
+  let raw = null;
+  try { raw = localStorage.getItem(STORE_KEY); } catch (e) { /* ignore */ }
+  if (raw) {
+    try { return mergeState(JSON.parse(raw)); } catch (e) {
+      try { localStorage.setItem(STORE_CORRUPT_KEY, raw); } catch (e2) { /* ignore */ }
     }
-  } catch (e) { /* corrupted storage -> fall back to defaults */ }
+  }
+  try {
+    const bak = localStorage.getItem(STORE_BAK_KEY);
+    if (bak) return mergeState(JSON.parse(bak));
+  } catch (e) { /* backup unreadable too — defaults below */ }
   return defaultState();
 }
 let state = loadState();
+let storageFull = false;
 function save() {
   // v47: the builder's working copy (theme / blocks / planNote) is a
   // view onto the active training plan — mirror it back on every save
@@ -320,8 +332,49 @@ function save() {
     const p = (state.coaching.plans || []).find((x) => x.id === state.coaching.activePlanId);
     if (p) { p.theme = state.coaching.theme; p.blocks = state.coaching.blocks; p.note = state.coaching.planNote; }
   } catch (e) { /* no plans yet — migration below creates them */ }
-  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  // v109: rotate the last-good backup (only a blob that still parses is
+  // worth keeping), stamp the schema, and never let a full storage
+  // quota kill the app mid-interaction — the Data card surfaces it.
+  try {
+    const prev = localStorage.getItem(STORE_KEY);
+    if (prev) { try { JSON.parse(prev); localStorage.setItem(STORE_BAK_KEY, prev); } catch (e) { /* prev already corrupt — keep the older backup */ } }
+    if (!state.schema) state.schema = 1;
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    storageFull = false;
+  } catch (e) {
+    storageFull = true;
+    const ds = document.getElementById("dataStatus");
+    if (ds) ds.textContent = "⚠ This phone's app storage is full, so changes can't be saved. Export a backup below, then tell Milo.";
+  }
 }
+// v109: prune history that only ever grows — day timelines past 90
+// days and dated logs past ~a year. Keeps the single state blob (and
+// every save, which re-serializes all of it) from swelling toward the
+// localStorage quota. Workout/cardio history inside the window is
+// untouched, and "last time" prefills only ever look back days.
+(function pruneState() {
+  const DAY = 86400000, now = Date.now();
+  const cutDay = now - 90 * DAY, cutLog = now - 370 * DAY;
+  let changed = false;
+  const pruneMap = (obj, cut) => {
+    if (!obj) return;
+    Object.keys(obj).forEach((k) => {
+      const t = Date.parse(k);
+      if (!isNaN(t) && t < cut) { delete obj[k]; changed = true; }
+    });
+  };
+  pruneMap(state.timelines, cutDay);
+  pruneMap(state.gamesByDate, cutDay);
+  pruneMap(state.workoutLog, cutLog);
+  pruneMap(state.workoutSets, cutLog);
+  pruneMap(state.proteinLog, cutLog);
+  pruneMap(state.planChecks, cutLog);
+  if (Array.isArray(state.runLog)) {
+    const kept = state.runLog.filter((r) => { const t = Date.parse(r.date || ""); return isNaN(t) || t >= cutLog; });
+    if (kept.length !== state.runLog.length) { state.runLog = kept; changed = true; }
+  }
+  if (changed) save();
+})();
 
 // Migration (v4): day instances saved before the lock existed carry no
 // `locked` flag, so their foundational cards still showed a delete ✕.
@@ -3601,6 +3654,91 @@ async function checkInbox() {
   inboxBusy = false;
 }
 document.getElementById("inboxSetupBtn").addEventListener("click", () => { inboxSetup().catch(() => {}); });
+
+/* ===== v109: backup / restore (Today → Your data card) =====
+   The export bundles the whole state plus the inbox key pair — the
+   private key is what decrypts reminders AND the spend/sleep feeds,
+   so a backup without it would restore a husk. Treat the file like a
+   password: it contains that key in the clear. */
+let pendingRestore = null;
+function dataStatus(msg) {
+  const ds = document.getElementById("dataStatus");
+  if (ds) ds.textContent = msg || "";
+}
+async function exportBackup() {
+  const payload = JSON.stringify({
+    app: "today-hub", kind: "backup", v: 1,
+    exportedAt: new Date().toISOString(),
+    state,
+    inboxPrivJwk: localStorage.getItem(INBOX_PRIV_KEY),
+    inboxPubJwk: localStorage.getItem(INBOX_PUB_KEY),
+  }, null, 2);
+  const name = "today-hub-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  try {
+    const file = new File([payload], name, { type: "application/json" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file] });
+      dataStatus("Backup shared — keep the file somewhere safe.");
+      return;
+    }
+    throw new Error("share unavailable");
+  } catch (e) {
+    if (e && e.name === "AbortError") { dataStatus(""); return; }
+    try {
+      const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
+      const a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      dataStatus("Backup downloaded — keep the file somewhere safe.");
+    } catch (e2) {
+      dataStatus("Export didn't work on this device — tell Milo and he'll find another way.");
+    }
+  }
+}
+function handleBackupFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(String(reader.result || ""));
+      if (!obj || obj.app !== "today-hub" || !obj.state || typeof obj.state !== "object") throw new Error("shape");
+      pendingRestore = obj;
+      const when = obj.exportedAt ? new Date(obj.exportedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "an unknown date";
+      document.getElementById("dataRestoreText").textContent =
+        "Backup from " + when + ". Restoring replaces EVERYTHING currently in the app — today's data included — with this backup, then reloads.";
+      document.getElementById("dataRestoreBox").hidden = false;
+      dataStatus("");
+    } catch (e) {
+      pendingRestore = null;
+      dataStatus("That file isn't a Today Hub backup — nothing was changed.");
+    }
+  };
+  reader.readAsText(file);
+}
+function applyRestore() {
+  if (!pendingRestore) return;
+  try {
+    if (pendingRestore.inboxPrivJwk) localStorage.setItem(INBOX_PRIV_KEY, pendingRestore.inboxPrivJwk);
+    else localStorage.removeItem(INBOX_PRIV_KEY);
+    if (pendingRestore.inboxPubJwk) localStorage.setItem(INBOX_PUB_KEY, pendingRestore.inboxPubJwk);
+    else localStorage.removeItem(INBOX_PUB_KEY);
+    localStorage.setItem(STORE_KEY, JSON.stringify(pendingRestore.state));
+    localStorage.removeItem(STORE_BAK_KEY);
+    location.reload();
+  } catch (e) {
+    dataStatus("Restore failed — nothing was changed. Tell Milo.");
+  }
+}
+document.getElementById("dataExportBtn").addEventListener("click", () => { exportBackup().catch(() => {}); });
+document.getElementById("dataImportBtn").addEventListener("click", () => { document.getElementById("dataImportFile").click(); });
+document.getElementById("dataImportFile").addEventListener("change", (e) => { handleBackupFile(e.target.files && e.target.files[0]); e.target.value = ""; });
+document.getElementById("dataRestoreConfirm").addEventListener("click", applyRestore);
+document.getElementById("dataRestoreCancel").addEventListener("click", () => {
+  pendingRestore = null;
+  document.getElementById("dataRestoreBox").hidden = true;
+  dataStatus("");
+});
 document.getElementById("inboxCopyBtn").addEventListener("click", async (e) => {
   const ta = document.getElementById("inboxPubKey");
   try { await navigator.clipboard.writeText(ta.value); }
