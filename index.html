@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=102">
+<link rel="stylesheet" href="style.css?v=103">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -221,7 +221,7 @@
   <!-- ============ MONEY ============ -->
   <section class="tab-page" id="page-money" hidden>
     <h2>Money</h2>
-    <p class="muted-note">Your own numbers, stored on this device. No bank data.</p>
+    <p class="muted-note">Your own numbers, stored on this device. Spending money syncs automatically from your bank alert emails.</p>
 
     <div class="card stack-form money-panel mp-period">
       <h3>Payday</h3>
@@ -271,24 +271,11 @@
       <h3>Spending money</h3>
       <div class="spend-head">
         <div><span class="spend-remaining" id="spendRemaining">$0</span> <span class="muted-note">left</span></div>
-        <button type="button" class="spend-budget" id="spendBudgetBtn">of $200 · tap to change</button>
+        <span class="spend-budget" id="spendBudgetBtn">of $300 · Chase + LAFCU</span>
       </div>
       <div class="spend-bar"><span id="spendBarFill"></span></div>
-      <p class="muted-note" id="spendMeta">Spent $0 this period</p>
-      <div class="spend-chips">
-        <button type="button" class="spend-chip" data-amt="5">+$5</button>
-        <button type="button" class="spend-chip" data-amt="10">+$10</button>
-        <button type="button" class="spend-chip" data-amt="20">+$20</button>
-        <button type="button" class="spend-chip" data-amt="50">+$50</button>
-      </div>
-      <form id="spendForm" class="spend-form">
-        <input type="number" id="spendCustom" inputmode="decimal" min="0" step="0.01" placeholder="Custom amount spent">
-        <button type="submit" class="small-btn money-add">Add</button>
-      </form>
-      <div class="spend-actions">
-        <button type="button" class="spend-link" id="spendUndo">Undo last</button>
-        <button type="button" class="spend-link" id="spendReset">New period — reset</button>
-      </div>
+      <p class="muted-note" id="spendMeta">From your LAFCU and Chase alert emails — nothing to enter.</p>
+      <ul id="spendTxns"></ul>
     </div>
 
   </section>
@@ -449,8 +436,8 @@
   </div>
 </div>
 
-<script src="app.js?v=102"></script>
-<script async src="meal-images.js?v=102"></script>
+<script src="app.js?v=103"></script>
+<script async src="meal-images.js?v=103"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
