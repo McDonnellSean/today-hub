@@ -851,8 +851,8 @@ function renderTodayHero(day, tlItems) {
     return d >= weekStart && d <= new Date();
   }).length;
 
-  const sp = (state.money && state.money.spending) || { budget: 200, spent: 0 };
-  const spLeft = Math.max(0, sp.budget - sp.spent);
+  const sp = spendSummary(); // v103: same feed-driven numbers as the Money tab
+  const spLeft = Math.max(0, sp.remaining);
 
   const systems = [
     { key: "nutrition", label: "NUTRITION", pct: Math.min(100, Math.round(pTotal / pGoal * 100)),
@@ -2679,6 +2679,26 @@ function updateAllocUI() {
   document.getElementById("vooAdd").textContent = c.voo > 0 ? "+ " + fmtMoney(c.voo) : "+ period";
   document.getElementById("hysaAdd").textContent = c.hysa > 0 ? "+ " + fmtMoney(c.hysa) : "+ period";
 }
+/* v103: automatic spending. Milo reads Sean's LAFCU + Chase alert
+   emails (they land in his second Gmail), tallies the outflows, and
+   publishes them as spend.json; the app just sums the feed. The
+   budget is his combined Chase + LAFCU allocation — the money he
+   puts into his two spending accounts each period. */
+let SPEND_DATA = null;
+function spendSummary() {
+  const alloc = (state.money && state.money.alloc) || { chase: 150, lafcu: 150 };
+  const budget = (Number(alloc.chase) || 0) + (Number(alloc.lafcu) || 0);
+  const txns = (SPEND_DATA && Array.isArray(SPEND_DATA.transactions)) ? SPEND_DATA.transactions : [];
+  const spent = txns.reduce((a, t) => a + (Number(t.amount) || 0), 0);
+  return { budget, spent, remaining: budget - spent, txns };
+}
+async function loadSpendFeed() {
+  try {
+    const res = await fetch("spend.json", { cache: "no-store" });
+    if (res.ok) { SPEND_DATA = await res.json(); renderMoney(); renderToday(); }
+  } catch (e) { /* no feed yet — the card shows its empty state */ }
+}
+
 function renderMoney() {
   document.getElementById("moneyPeriod").value = state.money.period || "";
   document.getElementById("moneyIncome").value = state.money.income || "";
@@ -2694,17 +2714,48 @@ function renderMoney() {
   document.getElementById("hysaTotal").textContent = fmtMoney(inv.hysa);
   document.getElementById("rothTotal").textContent = fmtMoney(inv.roth);
   document.getElementById("investTotal").textContent = fmtMoney(inv.voo + inv.hysa + inv.roth);
-  // v57: spending money
-  const sp = state.money.spending;
-  const remaining = sp.budget - sp.spent;
+  // v103: spending money is automatic. The budget is what he puts
+  // toward his two checking accounts (Chase + LAFCU allocations);
+  // spent is summed from the bank-alert feed Milo publishes.
+  const sp = spendSummary();
+  const remaining = sp.remaining;
   document.getElementById("spendRemaining").textContent = fmtMoney(remaining);
   document.getElementById("spendRemaining").classList.toggle("is-over", remaining < 0);
-  document.getElementById("spendBudgetBtn").textContent = "of " + fmtMoney(sp.budget) + " · tap to change";
+  document.getElementById("spendBudgetBtn").textContent = "of " + fmtMoney(sp.budget) + " · Chase + LAFCU";
   const pct = sp.budget > 0 ? Math.min(100, sp.spent / sp.budget * 100) : 0;
   const fill = document.getElementById("spendBarFill");
   fill.style.width = pct + "%";
   fill.className = remaining < 0 ? "is-over" : (pct >= 85 ? "is-warn" : "");
-  document.getElementById("spendMeta").textContent = "Spent " + fmtMoney(sp.spent) + " this period" + (sp.log.length ? " · last " + fmtMoney(sp.log[sp.log.length - 1]) : "");
+  const meta = document.getElementById("spendMeta");
+  if (sp.txns.length) {
+    let updTxt = "";
+    if (SPEND_DATA && SPEND_DATA.updatedAt) {
+      const ud = new Date(SPEND_DATA.updatedAt);
+      if (!isNaN(ud)) updTxt = " · updated " + ud.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+    meta.textContent = "Spent " + fmtMoney(sp.spent) + " this period · " + sp.txns.length + (sp.txns.length === 1 ? " transaction" : " transactions") + updTxt;
+  } else {
+    meta.textContent = "No transactions yet — they'll appear here automatically from your LAFCU and Chase alert emails.";
+  }
+  const tList = document.getElementById("spendTxns");
+  if (tList) {
+    tList.innerHTML = "";
+    sp.txns.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8).forEach((t) => {
+      const li = el("li", "spend-txn");
+      const left = el("span", "spend-txn-main");
+      left.appendChild(el("span", "spend-txn-merchant", t.merchant || "Transaction"));
+      const d = new Date(String(t.date) + "T12:00:00");
+      const when = isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      left.appendChild(el("span", "spend-txn-sub", (t.source || "") + (when ? " · " + when : "")));
+      li.appendChild(left);
+      li.appendChild(el("span", "spend-txn-amt", "−" + fmtMoney(Number(t.amount) || 0)));
+      tList.appendChild(li);
+    });
+    if (sp.txns.length > 8) {
+      const more = el("li", "spend-txn-more", "+ " + (sp.txns.length - 8) + " more this period");
+      tList.appendChild(more);
+    }
+  }
 }
 
 /* ---------- NEWS (v58, replaces the Life tab) ----------
@@ -3302,33 +3353,8 @@ document.getElementById("rothAdd").addEventListener("click", () => {
     if (n > 0) { state.money.invest.roth += n; save(); renderMoney(); }
   });
 });
-function spendAdd(n) {
-  if (!(n > 0)) return;
-  state.money.spending.spent += n;
-  state.money.spending.log.push(n);
-  if (state.money.spending.log.length > 200) state.money.spending.log = state.money.spending.log.slice(-200);
-  save(); renderMoney();
-}
-document.querySelectorAll(".spend-chip").forEach((b) => b.addEventListener("click", () => spendAdd(moneyNum(b.dataset.amt))));
-document.getElementById("spendForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const inp = document.getElementById("spendCustom");
-  spendAdd(moneyNum(inp.value));
-  inp.value = "";
-});
-document.getElementById("spendUndo").addEventListener("click", () => {
-  const last = state.money.spending.log.pop();
-  if (last != null) { state.money.spending.spent = Math.max(0, state.money.spending.spent - last); save(); renderMoney(); }
-});
-document.getElementById("spendReset").addEventListener("click", () => {
-  state.money.spending.spent = 0; state.money.spending.log = []; save(); renderMoney();
-});
-document.getElementById("spendBudgetBtn").addEventListener("click", () => {
-  openTextEditor("Spending money per period ($)", String(state.money.spending.budget), (v) => {
-    const n = moneyNum(String(v).replace(/[^0-9.]/g, ""));
-    if (n > 0) { state.money.spending.budget = n; save(); renderMoney(); }
-  });
-});
+/* v103: the manual spending controls (chips, custom form, undo,
+   reset, budget editor) are gone — the card is feed-driven now. */
 document.getElementById("gamesRefresh").addEventListener("click", () => refreshLiveGames(true));
 
 // v94: pull-to-refresh replaces the header refresh button. The
@@ -3698,6 +3724,7 @@ loadDrills();
 loadNews();
 loadPlanFeed();
 loadCardioFeed();
+loadSpendFeed();
 // v52: meal photos live in an async script — repaint Health when
 // they land so the cards pick them up.
 (function () {
