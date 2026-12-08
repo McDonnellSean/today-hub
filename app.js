@@ -283,7 +283,6 @@ function defaultState() {
     proteinLog: {},   // v50: { "YYYY-MM-DD": { Breakfast: 40, Lunch: 55, ... } }
     planChecks: {},   // v51: { "YYYY-MM-DD": { snack, dessert, dinnerOption } }
     workoutNote: "",
-    lastBackupAt: null, // v110: ISO time of the last manual backup export
     workoutSets: {},    // v64: { "YYYY-MM-DD": { exerciseId: [true, false, ...] } }
     workoutWeights: {}, // v64: { exerciseId: "135 lb" } — carried forward week to week
     workoutLog: {},     // v96: { "YYYY-MM-DD": { exerciseId: [{w, r} | null, ...] } } — per-set weight + reps
@@ -335,7 +334,7 @@ function save() {
   } catch (e) { /* no plans yet — migration below creates them */ }
   // v109: rotate the last-good backup (only a blob that still parses is
   // worth keeping), stamp the schema, and never let a full storage
-  // quota kill the app mid-interaction — the Data card surfaces it.
+  // quota kill the app mid-interaction.
   try {
     const prev = localStorage.getItem(STORE_KEY);
     if (prev) { try { JSON.parse(prev); localStorage.setItem(STORE_BAK_KEY, prev); } catch (e) { /* prev already corrupt — keep the older backup */ } }
@@ -343,9 +342,10 @@ function save() {
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
     storageFull = false;
   } catch (e) {
+    // Quota exhausted: keep the app alive on in-memory state rather
+    // than crashing mid-interaction. (v111: the export UI Sean didn't
+    // want is gone; the automatic safety copy below is the backup.)
     storageFull = true;
-    const ds = document.getElementById("dataStatus");
-    if (ds) ds.textContent = "⚠ This phone's app storage is full, so changes can't be saved. Export a backup below, then tell Milo.";
   }
 }
 // v109: prune history that only ever grows — day timelines past 90
@@ -3656,119 +3656,6 @@ async function checkInbox() {
 }
 document.getElementById("inboxSetupBtn").addEventListener("click", () => { inboxSetup().catch(() => {}); });
 
-/* ===== v109: backup / restore (Today → Your data card) =====
-   The export bundles the whole state plus the inbox key pair — the
-   private key is what decrypts reminders AND the spend/sleep feeds,
-   so a backup without it would restore a husk. Treat the file like a
-   password: it contains that key in the clear. */
-let pendingRestore = null;
-function dataStatus(msg) {
-  const ds = document.getElementById("dataStatus");
-  if (ds) ds.textContent = msg || "";
-}
-// v110: the card lives as one slim collapsed row at the bottom of
-// Today (same pattern as Top reminders); the header chip shows when
-// the last off-phone backup was exported.
-function renderDataCard() {
-  const chip = document.getElementById("dataBackupState");
-  if (!chip) return;
-  if (state.lastBackupAt) {
-    const d = new Date(state.lastBackupAt);
-    chip.textContent = "Backup " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  } else {
-    chip.textContent = "No backup yet";
-  }
-}
-function markBackupDone() {
-  state.lastBackupAt = new Date().toISOString();
-  save();
-  renderDataCard();
-}
-document.getElementById("dataToggle").addEventListener("click", () => {
-  const card = document.getElementById("dataCard");
-  const body = document.getElementById("dataBody");
-  const open = body.hidden;
-  body.hidden = !open;
-  card.classList.toggle("is-collapsed", !open);
-  document.getElementById("dataToggle").setAttribute("aria-expanded", open ? "true" : "false");
-});
-async function exportBackup() {
-  const payload = JSON.stringify({
-    app: "today-hub", kind: "backup", v: 1,
-    exportedAt: new Date().toISOString(),
-    state,
-    inboxPrivJwk: localStorage.getItem(INBOX_PRIV_KEY),
-    inboxPubJwk: localStorage.getItem(INBOX_PUB_KEY),
-  }, null, 2);
-  const name = "today-hub-backup-" + new Date().toISOString().slice(0, 10) + ".json";
-  try {
-    const file = new File([payload], name, { type: "application/json" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file] });
-      markBackupDone();
-      dataStatus("Backup shared — keep the file somewhere safe.");
-      return;
-    }
-    throw new Error("share unavailable");
-  } catch (e) {
-    if (e && e.name === "AbortError") { dataStatus(""); return; }
-    try {
-      const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
-      const a = document.createElement("a");
-      a.href = url; a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-      markBackupDone();
-      dataStatus("Backup downloaded — keep the file somewhere safe.");
-    } catch (e2) {
-      dataStatus("Export didn't work on this device — tell Milo and he'll find another way.");
-    }
-  }
-}
-function handleBackupFile(file) {
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const obj = JSON.parse(String(reader.result || ""));
-      if (!obj || obj.app !== "today-hub" || !obj.state || typeof obj.state !== "object") throw new Error("shape");
-      pendingRestore = obj;
-      const when = obj.exportedAt ? new Date(obj.exportedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "an unknown date";
-      document.getElementById("dataRestoreText").textContent =
-        "Backup from " + when + ". Restoring replaces EVERYTHING currently in the app — today's data included — with this backup, then reloads.";
-      document.getElementById("dataRestoreBox").hidden = false;
-      dataStatus("");
-    } catch (e) {
-      pendingRestore = null;
-      dataStatus("That file isn't a Today Hub backup — nothing was changed.");
-    }
-  };
-  reader.readAsText(file);
-}
-function applyRestore() {
-  if (!pendingRestore) return;
-  try {
-    if (pendingRestore.inboxPrivJwk) localStorage.setItem(INBOX_PRIV_KEY, pendingRestore.inboxPrivJwk);
-    else localStorage.removeItem(INBOX_PRIV_KEY);
-    if (pendingRestore.inboxPubJwk) localStorage.setItem(INBOX_PUB_KEY, pendingRestore.inboxPubJwk);
-    else localStorage.removeItem(INBOX_PUB_KEY);
-    localStorage.setItem(STORE_KEY, JSON.stringify(pendingRestore.state));
-    localStorage.removeItem(STORE_BAK_KEY);
-    location.reload();
-  } catch (e) {
-    dataStatus("Restore failed — nothing was changed. Tell Milo.");
-  }
-}
-document.getElementById("dataExportBtn").addEventListener("click", () => { exportBackup().catch(() => {}); });
-document.getElementById("dataImportBtn").addEventListener("click", () => { document.getElementById("dataImportFile").click(); });
-document.getElementById("dataImportFile").addEventListener("change", (e) => { handleBackupFile(e.target.files && e.target.files[0]); e.target.value = ""; });
-document.getElementById("dataRestoreConfirm").addEventListener("click", applyRestore);
-document.getElementById("dataRestoreCancel").addEventListener("click", () => {
-  pendingRestore = null;
-  document.getElementById("dataRestoreBox").hidden = true;
-  dataStatus("");
-});
-renderDataCard();
 document.getElementById("inboxCopyBtn").addEventListener("click", async (e) => {
   const ta = document.getElementById("inboxPubKey");
   try { await navigator.clipboard.writeText(ta.value); }
