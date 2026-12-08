@@ -739,11 +739,27 @@ let heroOpen = false;
    coreMin, restingHr, avgHr, hrvMs, respRate, spo2, wristTemp,
    nightOf } — vitals may be null and are then hidden. */
 let SLEEP_DATA = null;
+/* v108: the spend and sleep feeds are sealed to this phone's inbox key —
+   same scheme as inbox.json (per-file AES-256-GCM key wrapped with
+   RSA-OAEP SHA-256) — because the repo is public. Legacy plaintext
+   feeds pass through untouched; a sealed feed with no key on this
+   device (or one that fails to open) yields null and the empty state. */
+async function decryptFeedJson(data) {
+  if (!data || data.enc !== true || !data.ek || !data.iv || !data.ct) return data;
+  const priv = await inboxLoadKey();
+  if (!priv) return null;
+  try {
+    const aesRaw = await crypto.subtle.decrypt({ name: "RSA-OAEP" }, priv, b64ToBuf(data.ek));
+    const aesKey = await crypto.subtle.importKey("raw", aesRaw, { name: "AES-GCM" }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(b64ToBuf(data.iv)) }, aesKey, b64ToBuf(data.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  } catch (e) { return null; }
+}
 async function loadSleepData() {
   try {
     const res = await fetch("sleep.json?ts=" + Date.now(), { cache: "no-store" });
     if (!res.ok) return;
-    const d = await res.json();
+    const d = await decryptFeedJson(await res.json());
     if (d && typeof d.score === "number") {
       SLEEP_DATA = d;
       renderToday();
@@ -2694,8 +2710,10 @@ function spendSummary() {
 }
 async function loadSpendFeed() {
   try {
-    const res = await fetch("spend.json", { cache: "no-store" });
-    if (res.ok) { SPEND_DATA = await res.json(); renderMoney(); renderToday(); }
+    const res = await fetch("spend.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const d = await decryptFeedJson(await res.json());
+    if (d) { SPEND_DATA = d; renderMoney(); renderToday(); }
   } catch (e) { /* no feed yet — the card shows its empty state */ }
 }
 
