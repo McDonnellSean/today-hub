@@ -1,1 +1,7 @@
-{"nightOf":null,"note":"No sleep recorded yet. Milo publishes last night's real Apple Health sleep session here each morning.","score":null}
+{
+  "v": 1,
+  "enc": true,
+  "ek": "RXzoRiwnQjc7vcAkDfDy6rGfPJNDClwbRYMkUGxKcvD92O+oWapOKpA50IpOoRhBgQfgPtx2c24mhike2T3Khy0Mj2reEFyfySzdw7LEF1PDJ0VOjO2r/P8vbM8GjSC4JKOtry8iRjjb2qbjhw3LIKQRA/L7+t2TpVhmZY6xYzWThSG2WxzmH13AfFTs74qrFElT7ktqBShTPaUCZD1jCFMSZoGf1XqZN3XSBPdlG4kgX36eRpg/+mCXLE2Fd/Xl25LRtuCl8jZt+4xUDyPgpZNAzWEd9GRgz4YXaIvo2s4dnXfcwEvr2iNvyFLjyt+1MrnXYpR/DaCF/fJCtrrT2Q==",
+  "iv": "enKP2bKRV4jd/7zl",
+  "ct": "x2RCqSHnel5xDwNhQho5Vohefq6hwwzPRGbhXDjS4mZeAEw99u+lE1gv5fLXJM1mvKYunnMJ8GEeSNrhCJZqjAkqGHW0M8461fV/Vludd3J0VN8r+Wp35K9SiTkm33ERNPtoDnffsRHRAclkQjD5qIWWTNDI+aSJjlfK/zLWYJYmkrnzPauqFFQGLLNymfyYLSmMVdEHah/Ies9z"
+}

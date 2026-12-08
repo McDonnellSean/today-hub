@@ -1,5 +1,7 @@
 {
-  "updatedAt": null,
-  "periodStart": "2026-12-07",
-  "transactions": []
+  "v": 1,
+  "enc": true,
+  "ek": "ZLIAnrFcpRvUgKGRV3s+i8HhSW7tV58YSWD0fOutyhKWgsF512+jp7ObYJZu1zwdPNW4YDf8hliJ/eRTs4IiNbl01UDY8XajAhDHuuPn2R/AsD+L2PWdEfcn9CuaDXf669dsopJRSphDFn2S+cgfilNmE3xDrwBDZdvijYM3didmAGDgV5/xuY0PmxDqIoMhbAkqHcDaodInpEWKXO6PgOu3KDtSoiL3UfXIuMSpgFGWFOOfNyTADU0rrIxtK2xF1zhUGqubxgBR/o+REGh2fZq6cXm0msUo38BiHq91jygY5/CyXveUde8nYD6PQ8D36o8r4/710cqFA6/ogcSrKQ==",
+  "iv": "BGHXKlTtH58382xm",
+  "ct": "4v9RA2e+8S06gPmqDfJeJHgyLZrGzum7kfF7pw5KOnpCz1gmeIOy4+6FH7U+bTVJCRdC2zmeaiGIcWKDsdHu4W7aNi4d8bZYTDXIsGvEfKgHKTPuMiJ3Vq9xHKxc"
 }
