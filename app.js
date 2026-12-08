@@ -617,6 +617,30 @@ function activePlanMeal(slot) {
   }
   return active;
 }
+const collapsibleOpeners = {}; // v116: bodyId -> open() for the generic collapsibles (filled in at wiring time)
+
+/* v116: deep links into Health — land on the exact section, opened,
+   scrolled into view. Used by the command-center Workout / Cardio
+   cards and by Hour by Hour gym / cardio rows (same pattern as the
+   meal rows' jump to a recipe). */
+function openHealthSection(section) {
+  if (section === "workout") {
+    if (!workoutOpen) {
+      workoutOpen = true;
+      try { localStorage.setItem("todayHub.workoutOpen", "1"); } catch (e) { /* ignore */ }
+      applyWorkoutOpen();
+    }
+  } else if (section === "cardio") {
+    if (typeof collapsibleOpeners !== "undefined" && collapsibleOpeners.cardioBody) collapsibleOpeners.cardioBody();
+  } else return;
+  gotoTab("health");
+  renderHealth();
+  setTimeout(() => {
+    const card = document.getElementById(section === "workout" ? "workoutCard" : "cardioCard");
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 60);
+}
+
 function openMealRecipe(slot) {
   const active = activePlanMeal(slot);
   if (!active) return;
@@ -697,6 +721,10 @@ function renderToday() {
     // v100: meal rows show the actual planned meal, not "Meal 1 of 3".
     const mealSlot = item.type === "meal" ? MEAL_SLOT_BY_TITLE[item.title] : null;
     const planMeal = mealSlot ? activePlanMeal(mealSlot) : null;
+    // v116: gym rows deep-link to the workout section and cardio rows
+    // to the cardio section, same tap-through pattern as the meals.
+    const healthSection = item.type === "gym" ? "workout"
+      : (item.type === "cardio" || /^(cardio|run|running)\b/i.test(item.title || "") ? "cardio" : null);
     if (planMeal) body.appendChild(el("div", "tl-detail", planMeal.title));
     else if (item.detail) body.appendChild(el("div", "tl-detail", item.detail));
     if (item.live) {
@@ -712,18 +740,30 @@ function renderToday() {
         body.classList.add("meal-link");
         body.title = "See the recipe";
         body.addEventListener("click", () => openMealRecipe(mealSlot));
+      } else if (item.locked && healthSection) {
+        // v116: locked gym rows jump to their Health section.
+        body.classList.add("health-link");
+        body.title = healthSection === "workout" ? "Open workout" : "Open cardio";
+        body.addEventListener("click", () => openHealthSection(healthSection));
       }
       if (!item.locked) {
         // Locked foundational items (meals + Work) get check-off only:
         // no edit prompt and no delete control at all.
-        body.title = "Tap to edit";
-        body.addEventListener("click", () => {
-          if (item.type === "tonight") {
-            openTextEditor("Tonight's plan", state.life.tonightPlan || "", (v) => {
-              state.life.tonightPlan = v; save(); renderToday();
-            });
-          } else editTimelineItem(item);
-        });
+        if (healthSection) {
+          // v116: a cardio row Sean added himself also tap-throughs.
+          body.classList.add("health-link");
+          body.title = healthSection === "workout" ? "Open workout" : "Open cardio";
+          body.addEventListener("click", () => openHealthSection(healthSection));
+        } else {
+          body.title = "Tap to edit";
+          body.addEventListener("click", () => {
+            if (item.type === "tonight") {
+              openTextEditor("Tonight's plan", state.life.tonightPlan || "", (v) => {
+                state.life.tonightPlan = v; save(); renderToday();
+              });
+            } else editTimelineItem(item);
+          });
+        }
         const del = el("button", "del-btn", "×");
         del.setAttribute("aria-label", "Delete");
         del.addEventListener("click", () => {
@@ -922,7 +962,7 @@ function renderTodayHero(day, tlItems) {
     return d >= weekStart && d <= new Date();
   }).length;
 
-  const sp = spendSummary(); // v103: same feed-driven numbers as the Money tab
+  const sp = moneyScoreSummary(); // v116: Day Score judges Money by the MONTH — full marks while he's under the monthly amount
   const spLeft = Math.max(0, sp.remaining);
 
   const systems = [
@@ -933,8 +973,8 @@ function renderTodayHero(day, tlItems) {
       val: cardioCount ? cardioCount + " session" + (cardioCount === 1 ? "" : "s") + " this week" : "None this week", tab: "health" },
     { key: "sleep", label: "SLEEP", pct: SLEEP_DATA ? SLEEP_DATA.score : null,
       val: SLEEP_DATA ? "Score " + SLEEP_DATA.score + " · " + fmtDur(SLEEP_DATA.asleepMin) + " asleep" : "No data yet", tab: "health" },
-    { key: "money", label: "MONEY", pct: sp.budget > 0 ? Math.round(spLeft / sp.budget * 100) : 100,
-      val: "$" + spLeft + " of $" + sp.budget + " left", tab: "money" },
+    { key: "money", label: "MONEY", pct: sp.pct,
+      val: "$" + Math.round(spLeft) + " of $" + Math.round(sp.budget) + " left" + (sp.monthly ? " this month" : ""), tab: "money" },
   ];
   const scored = systems.filter((s) => typeof s.pct === "number");
   const score = scored.length ? Math.round(scored.reduce((a, s) => a + s.pct, 0) / scored.length) : 0;
@@ -1033,7 +1073,11 @@ function renderTodayHero(day, tlItems) {
       // v28: Recovery card is back to its pre-sleep-score behaviour
       // (just jumps to Health). The Sleep Score lives in its ring now;
       // only tapping the ring opens the sleep breakdown.
-      if (s.tab) gotoTab(s.tab);
+      // v116: Workout and Cardio deep-link to their exact Health
+      // section, opened and scrolled into view.
+      if (s.key === "workout") openHealthSection("workout");
+      else if (s.key === "cardio") openHealthSection("cardio");
+      else if (s.tab) gotoTab(s.tab);
       else scrollToId("timeline");
     });
     grid.appendChild(card);
@@ -1254,18 +1298,52 @@ function dayBlocks(date) {
    back to just that day. weekFromKey holds the range's other end. */
 let weekSelKey = null;
 let weekFromKey = null;
+let weekOffset = 0; // v116: real week navigation — whole weeks from the current one
 function renderWeek() {
   const now = new Date();
   const monday = new Date(now);
-  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7)); // back to Monday
+  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7) + weekOffset * 7); // back to Monday, then shift by the nav offset
   const wrap = document.getElementById("weekList");
   wrap.innerHTML = "";
   const days = [];
   for (let i = 0; i < 7; i++) { const d = new Date(monday); d.setDate(monday.getDate() + i); days.push(d); }
-  if (!weekSelKey || !days.some((d) => dateKey(d) === weekSelKey)) { weekSelKey = todayKey(); weekFromKey = null; }
+  if (!weekSelKey || !days.some((d) => dateKey(d) === weekSelKey)) { weekSelKey = weekOffset === 0 ? todayKey() : dateKey(days[0]); weekFromKey = null; }
   if (weekFromKey && !days.some((d) => dateKey(d) === weekFromKey)) weekFromKey = null;
   const lo = weekFromKey ? (weekFromKey < weekSelKey ? weekFromKey : weekSelKey) : weekSelKey;
   const hi = weekFromKey ? (weekFromKey < weekSelKey ? weekSelKey : weekFromKey) : weekSelKey;
+
+  // v116: week navigation — Prev / Next whole weeks, a Today jump-back
+  // whenever you're off the current week, and the visible range.
+  const nav = el("div", "week-nav");
+  const prevBtn = el("button", "week-nav-btn", "‹ Prev");
+  prevBtn.type = "button";
+  prevBtn.setAttribute("aria-label", "Previous week");
+  prevBtn.addEventListener("click", () => { weekOffset--; weekSelKey = null; weekFromKey = null; renderWeek(); });
+  nav.appendChild(prevBtn);
+  const navLabel = el("div", "week-nav-label");
+  const weekTitle = weekOffset === 0 ? "This week"
+    : weekOffset === -1 ? "Last week"
+    : weekOffset === 1 ? "Next week"
+    : "Week of " + days[0].toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  navLabel.appendChild(el("div", "week-nav-title", weekTitle));
+  navLabel.appendChild(el("div", "week-nav-sub",
+    days[0].toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " – " +
+    days[6].toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })));
+  nav.appendChild(navLabel);
+  const navRight = el("div", "week-nav-right");
+  if (weekOffset !== 0) {
+    const todayBtn = el("button", "week-nav-btn", "Today");
+    todayBtn.type = "button";
+    todayBtn.addEventListener("click", () => { weekOffset = 0; weekSelKey = null; weekFromKey = null; renderWeek(); });
+    navRight.appendChild(todayBtn);
+  }
+  const nextBtn = el("button", "week-nav-btn", "Next ›");
+  nextBtn.type = "button";
+  nextBtn.setAttribute("aria-label", "Next week");
+  nextBtn.addEventListener("click", () => { weekOffset++; weekSelKey = null; weekFromKey = null; renderWeek(); });
+  navRight.appendChild(nextBtn);
+  nav.appendChild(navRight);
+  wrap.appendChild(nav);
 
   const strip = el("div", "week-strip");
   days.forEach((d) => {
@@ -2833,6 +2911,27 @@ function spendSummary() {
   const spent = txns.reduce((a, t) => a + (Number(t.amount) || 0), 0);
   return { budget, spent, remaining: budget - spent, txns };
 }
+/* v116: the Day Score's Money view (Sean's rule): judged against the
+   MONTH's spending, and it's a perfect 100 for as long as he's at or
+   under the monthly amount — spending some of the budget is not a
+   partial score. Over the amount, it falls in proportion to the
+   overage (10% over → ~91). Uses the feed's monthly aggregates (the
+   same numbers as the Monthly report); before the first aggregate
+   lands it applies the same rule to the current period. */
+function moneyScoreSummary() {
+  const now = new Date();
+  const key = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  const months = (SPEND_DATA && Array.isArray(SPEND_DATA.months)) ? SPEND_DATA.months : [];
+  const m = months.find((x) => x.month === key);
+  if (m && Number(m.budget) > 0) {
+    const budget = Number(m.budget) || 0, spent = Number(m.spent) || 0;
+    return { budget, spent, remaining: budget - spent, monthly: true,
+      pct: spent <= budget ? 100 : Math.round(budget / spent * 100) };
+  }
+  const sp = spendSummary();
+  return { budget: sp.budget, spent: sp.spent, remaining: sp.remaining, monthly: false,
+    pct: sp.budget <= 0 ? 100 : (sp.spent <= sp.budget ? 100 : Math.round(sp.budget / sp.spent * 100)) };
+}
 async function loadSpendFeed() {
   try {
     const res = await fetch("spend.json?ts=" + Date.now(), { cache: "no-store" });
@@ -3875,6 +3974,9 @@ applyWorkoutOpen();
    too — same pattern, collapsed by default, persisted per device. */
 function wireCollapsible(toggleId, bodyId, storeKey) {
   let open = localStorage.getItem(storeKey) === "1";
+  collapsibleOpeners[bodyId] = () => { // v116: programmatic open for deep links
+    if (!open) { open = true; try { localStorage.setItem(storeKey, "1"); } catch (e) { /* ignore */ } apply(); }
+  };
   const apply = () => {
     const body = document.getElementById(bodyId);
     const btn = document.getElementById(toggleId);
