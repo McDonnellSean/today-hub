@@ -2682,10 +2682,6 @@ function updateAllocUI() {
 function renderMoney() {
   document.getElementById("moneyPeriod").value = state.money.period || "";
   document.getElementById("moneyIncome").value = state.money.income || "";
-  document.getElementById("moneyPayday").value = state.money.payday || "";
-  document.getElementById("moneyBudgetStatus").value = state.money.budgetStatus || "";
-  document.getElementById("hayleyTotal").textContent = "$" + state.money.hayleyTotal;
-  document.getElementById("italyTotal").textContent = "$" + state.money.italyTotal;
   // v57: allocation inputs (renderMoney is never called mid-typing)
   document.getElementById("allocHayley").value = state.money.alloc.hayley;
   document.getElementById("allocItaly").value = state.money.alloc.italy;
@@ -3277,12 +3273,10 @@ document.getElementById("newsFilterBtn").addEventListener("click", () => {
    row opens this editor, and the command-center Connection system
    still reads it. */
 
-[["moneyPeriod", "period"], ["moneyIncome", "income"], ["moneyPayday", "payday"], ["moneyBudgetStatus", "budgetStatus"]]
+[["moneyPeriod", "period"], ["moneyIncome", "income"]]
   .forEach(([id, key]) => {
     document.getElementById(id).addEventListener("input", (e) => { state.money[key] = e.target.value; save(); });
   });
-document.getElementById("hayleyAdd").addEventListener("click", () => { state.money.hayleyTotal += 50; save(); renderMoney(); });
-document.getElementById("italyAdd").addEventListener("click", () => { state.money.italyTotal += 50; save(); renderMoney(); });
 /* v57: allocation + investments + spending listeners */
 [["moneyIncome"]].forEach(([id]) => {
   document.getElementById(id).addEventListener("input", () => updateAllocUI());

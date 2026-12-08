@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=101">
+<link rel="stylesheet" href="style.css?v=102">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -221,19 +221,17 @@
   <!-- ============ MONEY ============ -->
   <section class="tab-page" id="page-money" hidden>
     <h2>Money</h2>
-    <p class="muted-note">Planned only — your own numbers, stored on this device. No bank data.</p>
+    <p class="muted-note">Your own numbers, stored on this device. No bank data.</p>
 
     <div class="card stack-form money-panel mp-period">
-      <h3>This pay period</h3>
-      <label>Pay period <input type="text" id="moneyPeriod" placeholder="e.g. Dec 1 – Dec 14"></label>
-      <label>Planned income ($) <input type="number" id="moneyIncome" inputmode="decimal" min="0" step="1"></label>
-      <label>Next payday <input type="text" id="moneyPayday" placeholder="e.g. Fri Dec 12"></label>
-      <label>Bi-weekly budget tab status <input type="text" id="moneyBudgetStatus" placeholder="e.g. Tab built / waiting on net pay"></label>
+      <h3>Payday</h3>
+      <label>Payday <input type="text" id="moneyPeriod" placeholder="e.g. Fri Dec 12"></label>
+      <label>Pay this period ($) <input type="number" id="moneyIncome" inputmode="decimal" min="0" step="1"></label>
     </div>
 
     <div class="card money-panel mp-alloc">
       <h3>Payday allocation</h3>
-      <p class="muted-note">Your rules, run on this period's planned income. Tap any amount to change it.</p>
+      <p class="muted-note">Your rules, run on this period's pay. Tap any amount to change it.</p>
       <div class="alloc-bar" id="allocBar">
         <span class="alloc-seg seg-hayley"></span><span class="alloc-seg seg-italy"></span><span class="alloc-seg seg-chase"></span><span class="alloc-seg seg-lafcu"></span><span class="alloc-seg seg-voo"></span><span class="alloc-seg seg-hysa"></span>
       </div>
@@ -293,20 +291,6 @@
       </div>
     </div>
 
-    <div class="card money-panel mp-funds">
-      <h3>Sinking funds</h3>
-      <div class="fund-row">
-        <div><b>Hayley visit fund</b><br><span class="muted-note">$50 per pay period</span></div>
-        <div class="fund-total" id="hayleyTotal">$0</div>
-        <button class="small-btn money-add" id="hayleyAdd">+ $50</button>
-      </div>
-      <div class="fund-row">
-        <div><b>Italy trip fund</b><br><span class="muted-note">$50 per pay period · early Q1 2027</span></div>
-        <div class="fund-total" id="italyTotal">$0</div>
-        <button class="small-btn money-add" id="italyAdd">+ $50</button>
-      </div>
-      <p class="muted-note">Tap +$50 on payday when the transfer is planned. Totals save on this device.</p>
-    </div>
   </section>
 
   <!-- ============ NEWS ============ -->
@@ -465,8 +449,8 @@
   </div>
 </div>
 
-<script src="app.js?v=101"></script>
-<script async src="meal-images.js?v=101"></script>
+<script src="app.js?v=102"></script>
+<script async src="meal-images.js?v=102"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
