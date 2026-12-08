@@ -283,6 +283,7 @@ function defaultState() {
     proteinLog: {},   // v50: { "YYYY-MM-DD": { Breakfast: 40, Lunch: 55, ... } }
     planChecks: {},   // v51: { "YYYY-MM-DD": { snack, dessert, dinnerOption } }
     workoutNote: "",
+    lastBackupAt: null, // v110: ISO time of the last manual backup export
     workoutSets: {},    // v64: { "YYYY-MM-DD": { exerciseId: [true, false, ...] } }
     workoutWeights: {}, // v64: { exerciseId: "135 lb" } — carried forward week to week
     workoutLog: {},     // v96: { "YYYY-MM-DD": { exerciseId: [{w, r} | null, ...] } } — per-set weight + reps
@@ -3665,6 +3666,32 @@ function dataStatus(msg) {
   const ds = document.getElementById("dataStatus");
   if (ds) ds.textContent = msg || "";
 }
+// v110: the card lives as one slim collapsed row at the bottom of
+// Today (same pattern as Top reminders); the header chip shows when
+// the last off-phone backup was exported.
+function renderDataCard() {
+  const chip = document.getElementById("dataBackupState");
+  if (!chip) return;
+  if (state.lastBackupAt) {
+    const d = new Date(state.lastBackupAt);
+    chip.textContent = "Backup " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  } else {
+    chip.textContent = "No backup yet";
+  }
+}
+function markBackupDone() {
+  state.lastBackupAt = new Date().toISOString();
+  save();
+  renderDataCard();
+}
+document.getElementById("dataToggle").addEventListener("click", () => {
+  const card = document.getElementById("dataCard");
+  const body = document.getElementById("dataBody");
+  const open = body.hidden;
+  body.hidden = !open;
+  card.classList.toggle("is-collapsed", !open);
+  document.getElementById("dataToggle").setAttribute("aria-expanded", open ? "true" : "false");
+});
 async function exportBackup() {
   const payload = JSON.stringify({
     app: "today-hub", kind: "backup", v: 1,
@@ -3678,6 +3705,7 @@ async function exportBackup() {
     const file = new File([payload], name, { type: "application/json" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file] });
+      markBackupDone();
       dataStatus("Backup shared — keep the file somewhere safe.");
       return;
     }
@@ -3690,6 +3718,7 @@ async function exportBackup() {
       a.href = url; a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
+      markBackupDone();
       dataStatus("Backup downloaded — keep the file somewhere safe.");
     } catch (e2) {
       dataStatus("Export didn't work on this device — tell Milo and he'll find another way.");
@@ -3739,6 +3768,7 @@ document.getElementById("dataRestoreCancel").addEventListener("click", () => {
   document.getElementById("dataRestoreBox").hidden = true;
   dataStatus("");
 });
+renderDataCard();
 document.getElementById("inboxCopyBtn").addEventListener("click", async (e) => {
   const ta = document.getElementById("inboxPubKey");
   try { await navigator.clipboard.writeText(ta.value); }
