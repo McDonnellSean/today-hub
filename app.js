@@ -1981,11 +1981,11 @@ function renderSleepPreview() {
     left.appendChild(ring);
     const txt = el("span", "sleep-score-txt");
     txt.appendChild(el("span", "sleep-score-label", "SLEEP SCORE"));
-    txt.appendChild(el("span", "sleep-score-sub", "No data yet — wear your Watch tonight"));
+    txt.appendChild(el("span", "sleep-score-sub", "No data yet — your Watch hasn't reported a night"));
     left.appendChild(txt);
     card.appendChild(left);
     host.appendChild(card);
-    host.appendChild(el("p", "muted-note", "Your score updates each morning after you wake up — Milo pulls last night from Apple Health and it lands here."));
+    host.appendChild(el("p", "muted-note", "If you wore your Watch last night, sleep tracking is probably off: on your iPhone check that a Sleep Schedule is set (Health → Sleep), \u201CTrack Sleep with Apple Watch\u201D is on, and Sleep Focus was active overnight. Once a night registers, your score lands here each morning."));
     return;
   }
 
@@ -2104,6 +2104,12 @@ function renderPlanExtras() {
   const head = el("p", "plan-targets",
     "Coach targets · " + (t.protein || 170) + "g protein · ~" + (t.carbs || "") + "g carbs · ~" + (t.fat || "") + "g fat · ~" + (t.fiber || "") + "g fiber · ~" + (t.calories || "") + " kcal");
   host.appendChild(head);
+  // v112: plan freshness — the rotation date, so a stale plan is visible.
+  if (PLAN_DATA.updatedAt) {
+    const upd = new Date(PLAN_DATA.updatedAt + (PLAN_DATA.updatedAt.length === 10 ? "T12:00:00" : ""));
+    if (!isNaN(upd)) host.appendChild(el("p", "muted-note",
+      "Plan rotated " + upd.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) + " — a fresh set of defaults lands every Sunday."));
+  }
 
   // v54: Weekly grocery run — a collapsible panel that fits the
   // meals card. Collapsed it is one tidy bar (title, totals, store
@@ -2411,6 +2417,7 @@ function runRow(r) {
   const d = new Date(r.date + "T12:00:00");
   li.appendChild(el("span", "run-date", isNaN(d) ? r.date : d.toLocaleDateString("en-US", { month: "short", day: "numeric" })));
   li.appendChild(el("span", "run-detail", r.detail));
+  if (r.pace) li.appendChild(el("span", "run-score", r.pace));
   if (r.score) li.appendChild(el("span", "run-score", r.score + "/10"));
   if (r.note) li.appendChild(el("span", "run-note", r.note));
   return li;
@@ -2474,6 +2481,7 @@ function openRunSheet(session) {
      prescribed session (a friend's run, pickup soccer), he logs
      that against this day instead. */
   document.getElementById("runActual").value = entry ? (entry.detail || session.title) : session.title;
+  document.getElementById("runPace").value = entry && entry.pace ? entry.pace : "";
   document.getElementById("runNote").value = entry && entry.note ? entry.note : "";
   paintScoreChips();
   sheet.hidden = false;
@@ -2494,11 +2502,12 @@ function closeRunSheet() {
     if (!runEditSession) return;
     const s = runEditSession;
     const note = document.getElementById("runNote").value.trim();
+    const pace = document.getElementById("runPace").value.trim();
     const actual = document.getElementById("runActual").value.trim() || s.title;
     state.runLog = state.runLog || [];
     const entry = state.runLog.find((r) => r.sessionKey === s.key);
-    if (entry) { entry.score = runEditScore || null; entry.note = note; entry.detail = actual; }
-    else state.runLog.push({ id: uid(), date: s.date || todayKey(), detail: actual, score: runEditScore || null, note, sessionKey: s.key });
+    if (entry) { entry.score = runEditScore || null; entry.note = note; entry.detail = actual; entry.pace = pace; }
+    else state.runLog.push({ id: uid(), date: s.date || todayKey(), detail: actual, score: runEditScore || null, note, pace, sessionKey: s.key });
     save(); closeRunSheet(); renderHealth();
   });
 })();
@@ -2514,12 +2523,12 @@ function renderWorkoutWeek() {
     block.appendChild(el("div", "wo-day-title", label + " — " + s.name));
     s.exercises.forEach((ex) => {
       block.appendChild(el("div", "wo-day-ex",
-        ex.name + " · " + ex.sets + " × " + ex.reps + (ex.ss ? " (SS)" : "")));
+        ex.name + " · " + ex.sets + " × " + ex.reps));
     });
     wk.appendChild(block);
   });
   wk.appendChild(el("p", "wo-progress",
-    "Double progression: top the rep range on every set → +5 lb upper / +10 lb lower next session. Conditioning: 2 × 10-min rower or stair-climber finishers per week."));
+    "Double progression: top the rep range on every set → +5 lb upper / +10 lb lower next session. Straight sets only — no supersets. Cardio is separate: outdoor sessions live in the Cardio card (3×/week)."));
 }
 
 function renderHealth() {
