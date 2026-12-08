@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=108">
+<link rel="stylesheet" href="style.css?v=109">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -87,6 +87,24 @@
       <h3 class="games-head">Games today <button type="button" class="small-btn" id="gamesRefresh">↻ Refresh</button></h3>
       <ul class="check-list" id="gamesList"></ul>
       <p class="muted-note" id="gamesStatus"></p>
+    </div>
+
+    <div class="card today-card data-card" id="dataCard">
+      <h3>Your data</h3>
+      <p class="muted-note">Everything in Today Hub lives on this phone — workout history, practice plans, money totals, and the key that decrypts your reminders and feeds. Export a backup now and then and keep the file somewhere safe (Files, iCloud, or send it to Milo). It's the only way back if this phone's data is ever cleared.</p>
+      <div class="data-actions">
+        <button type="button" class="small-btn" id="dataExportBtn">Export backup</button>
+        <button type="button" class="small-btn" id="dataImportBtn">Restore…</button>
+        <input type="file" id="dataImportFile" accept="application/json,.json" hidden>
+      </div>
+      <div id="dataRestoreBox" hidden>
+        <p class="muted-note" id="dataRestoreText"></p>
+        <div class="data-actions">
+          <button type="button" class="small-btn" id="dataRestoreConfirm">Restore this backup</button>
+          <button type="button" class="small-btn" id="dataRestoreCancel">Cancel</button>
+        </div>
+      </div>
+      <p class="muted-note" id="dataStatus"></p>
     </div>
 
   </section>
@@ -436,8 +454,8 @@
   </div>
 </div>
 
-<script src="app.js?v=108"></script>
-<script async src="meal-images.js?v=108"></script>
+<script src="app.js?v=109"></script>
+<script async src="meal-images.js?v=109"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
