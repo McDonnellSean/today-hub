@@ -2137,3 +2137,10 @@ li.ev-swipe {
 }
 #page-money .report-past-month { font-size: 13px; font-weight: 700; }
 #page-money .report-past-status { font-size: 12.5px; font-weight: 600; text-align: right; }
+
+/* ===== v115: progression flag ===== */
+.wo-prog {
+  display: inline-block; margin-top: 5px; padding: 4px 10px; border-radius: 99px;
+  background: rgba(21,150,92,.13); color: #0d7a47;
+  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
