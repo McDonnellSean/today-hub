@@ -64,7 +64,7 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 .big-line { font-size: 16px; font-weight: 600; line-height: 1.4; }
 .pill {
   display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px;
-  border-radius: 999px; background: #e3ecff; color: #2456a6; vertical-align: middle;
+  border-radius: 999px; background: #e3ecff; color: #2f6bff; vertical-align: middle;
 }
 
 /* Check-off lists (reminders, meals, ideas) */
@@ -146,9 +146,9 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
   animation: dsPulse 2s ease-out infinite;
 }
 @keyframes dsPulse {
-  0% { box-shadow: 0 0 0 0 rgba(90, 92, 240, .45); }
-  70% { box-shadow: 0 0 0 8px rgba(90, 92, 240, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(90, 92, 240, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(47, 107, 255, .45); }
+  70% { box-shadow: 0 0 0 8px rgba(47, 107, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(47, 107, 255, 0); }
 }
 .ds-progress { display: flex; align-items: center; gap: 10px; margin-top: 11px; }
 .ds-bar {
@@ -156,7 +156,7 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 }
 .ds-fill {
   display: block; height: 100%; width: 0; border-radius: 999px;
-  background: linear-gradient(90deg, #2f6bff, #5a5cf0, #8b3dff);
+  background: #2f6bff;
   transition: width .6s ease;
 }
 .ds-count { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
@@ -168,11 +168,11 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 .timeline::before {
   content: ""; position: absolute; left: 16px; top: 12px; bottom: 12px; width: 3px;
   border-radius: 4px;
-  background: linear-gradient(180deg, #2f6bff 0%, #5a5cf0 45%, #8b3dff 100%);
-  box-shadow: 0 0 14px rgba(90, 92, 240, .35);
+  background: #2f6bff;
+  box-shadow: 0 0 14px rgba(47, 107, 255, .35);
 }
 .tl-item {
-  --accent: #2f6bff; --accent-glow: rgba(90, 92, 240, .35);
+  --accent: #2f6bff; --accent-glow: rgba(47, 107, 255, .35);
   position: relative;
   display: flex; gap: 12px; align-items: flex-start;
   background: linear-gradient(165deg, #ffffff 0%, #f7faff 55%, #f7faff 100%);
@@ -194,13 +194,13 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 /* Current: the hero card — gradient border + signature glow */
 .tl-item.state-current {
   border: 1.5px solid transparent;
-  background: linear-gradient(#ffffff, #fcfbff) padding-box, linear-gradient(135deg, #2f6bff, #8b3dff) border-box;
-  box-shadow: 0 18px 40px -12px rgba(90, 92, 240, .45), 0 0 0 4px rgba(90, 92, 240, .08);
+  background: linear-gradient(#ffffff, #f7faff) padding-box, #2f6bff border-box;
+  box-shadow: 0 18px 40px -12px rgba(47, 107, 255, .45), 0 0 0 4px rgba(47, 107, 255, .08);
   transform: scale(1.02); z-index: 2;
 }
 .tl-item.state-current .tl-node {
-  background: linear-gradient(135deg, #2f6bff, #8b3dff);
-  box-shadow: 0 0 0 3px rgba(90, 92, 240, .25), 0 2px 8px rgba(90, 92, 240, .5);
+  background: #2f6bff;
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, .25), 0 2px 8px rgba(47, 107, 255, .5);
   animation: dsPulse 2s ease-out infinite;
 }
 .tl-item input[type="checkbox"] { width: 24px; height: 24px; accent-color: #2f6bff; margin-top: 1px; flex: 0 0 auto; }
@@ -213,7 +213,7 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 }
 .now-chip {
   display: inline-flex; align-items: center; gap: 5px;
-  background: linear-gradient(90deg, #2f6bff, #8b3dff); color: #ffffff;
+  background: #2f6bff; color: #ffffff;
   font-size: 10.5px; font-weight: 800; letter-spacing: .09em;
   border-radius: 999px; padding: 3px 9px;
 }
@@ -279,21 +279,21 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 /* v39: range days get a soft blue wash; the endpoints keep the
    selected white cell on top of it. Plus a one-line hint under the
    strip so the range gesture is discoverable. */
-#page-week .ws-day.is-inrange { background: rgba(36, 86, 166, .09); }
+#page-week .ws-day.is-inrange { background: rgba(47, 107, 255, .09); }
 #page-week .week-hint { text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); margin: -4px 0 12px; }
 #page-week .ws-day.is-past .ws-dow, #page-week .ws-day.is-past .ws-num { opacity: .45; }
-#page-week .ws-day.is-today .ws-num { color: #2456a6; box-shadow: inset 0 0 0 1.5px #2456a6; opacity: 1; }
+#page-week .ws-day.is-today .ws-num { color: #2f6bff; box-shadow: inset 0 0 0 1.5px #2f6bff; opacity: 1; }
 #page-week .ws-day.is-selected {
   background: rgba(255, 255, 255, .9); border-color: #dbe4f5;
   box-shadow: 0 6px 16px -10px rgba(28,36,52,.25);
 }
-#page-week .ws-day.is-selected.is-today .ws-num { background: #2456a6; color: #fff; box-shadow: none; }
+#page-week .ws-day.is-selected.is-today .ws-num { background: #2f6bff; color: #fff; box-shadow: none; }
 #page-week .week-panel {
   border: 1px solid var(--card-border); border-radius: 16px;
   padding: 13px 15px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
   background:
-    radial-gradient(220px 90px at 84% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 10% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 84% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
   animation: heroExpand .3s cubic-bezier(.2,.7,.3,1) both;
 }
@@ -302,7 +302,7 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 #page-week .week-day-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 #page-week .today-chip {
   font-size: 9.5px; font-weight: 800; letter-spacing: .1em;
-  color: #2456a6; background: #e3ecff; border-radius: 999px; padding: 2px 7px;
+  color: #2f6bff; background: #e3ecff; border-radius: 999px; padding: 2px 7px;
 }
 /* v37: the plan as a ledger — a fixed muted time column with the block
    name beside it, one block per line. No dots, no colour: the type
@@ -340,8 +340,8 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 /* Upcoming events card gets the same layered gradient, anchors shifted. */
 #page-week .week-events-card {
   background:
-    radial-gradient(220px 90px at 94% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 6% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 94% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 
@@ -413,8 +413,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    until Sean approves copying this style over. */
 #page-today > h2 {
   font-size: 26px; letter-spacing: -.01em; margin: 16px 0 10px;
-  background: linear-gradient(92deg, #1c2434 20%, #2f6bff 55%, #5a5cf0 85%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  color: var(--text);
 }
 /* Command-center hero: progress ring + at-a-glance stats */
 .today-hero {
@@ -427,8 +426,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 .today-hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(220px 90px at 88% -10%, rgba(90,92,240,.20), transparent 70%),
-              radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.16), transparent 70%);
+  background: radial-gradient(220px 90px at 88% -10%, rgba(47,107,255,.20), transparent 70%),
+              radial-gradient(200px 90px at 8% 115%, rgba(47,107,255,.13), transparent 70%);
 }
 .hero-ring {
   --p: 0;
@@ -475,11 +474,11 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .focus-card > h3::before { background: var(--amber); box-shadow: 0 0 10px rgba(245,166,35,.7); }
 #page-today .focus-card .check-list input[type="checkbox"] { width: 22px; height: 22px; accent-color: #2f6bff; }
 #page-today .focus-card .add-row button {
-  background: linear-gradient(135deg, #2f6bff, #5a5cf0); border: none;
+  background: #2f6bff; border: none;
   box-shadow: 0 6px 14px -6px rgba(47,107,255,.7);
 }
 /* Games = match center */
-#page-today .games-card { background: linear-gradient(165deg, #ffffff 55%, #fff3f3 100%); }
+#page-today .games-card { background: linear-gradient(165deg, #ffffff 55%, #f7faff 100%); }
 #page-today .games-card > h3::before { background: var(--coral); box-shadow: 0 0 10px rgba(255,90,95,.7); }
 #page-today .games-card .live-game {
   background: rgba(255,255,255,.75); border: 1px solid #f3d9d9; border-radius: 14px;
@@ -490,14 +489,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: linear-gradient(135deg, #e11d48, #f5a623); color: #fff; border: none;
   box-shadow: 0 4px 10px -4px rgba(255,90,95,.8); letter-spacing: .06em;
 }
-/* Tonight = cinematic gradient hero */
-#page-today .tonight-card {
-  background: linear-gradient(135deg, #2456a6 0%, #5a5cf0 48%, #b45309 115%);
-  border: none; color: #fff;
-  box-shadow: 0 18px 34px -14px rgba(109,40,217,.55);
-}
-#page-today .tonight-card::before { background: linear-gradient(90deg, #f5a623, #e11d48, #5a5cf0); opacity: 1; }
-#page-today .tonight-card > h3 { color: #fff; }
+
 #page-today .tonight-card > h3::before { background: #f5a623; box-shadow: 0 0 12px rgba(245,166,35,.9); }
 #page-today .tonight-card .tonight-plan { font-size: 19px; font-weight: 800; line-height: 1.35; text-shadow: 0 1px 10px rgba(0,0,0,.18); }
 #page-today .tonight-card .muted-note { color: rgba(255,255,255,.78); }
@@ -516,7 +508,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .hero-chips { margin-top: 7px; }
 #page-today .hero-chip { cursor: pointer; font: inherit; transition: transform .15s ease, box-shadow .15s ease; }
 #page-today .hero-chip:active { transform: scale(.95); box-shadow: 0 0 0 3px rgba(37,99,235,.18); }
-#page-today .tl-item.tl-flash { box-shadow: 0 0 0 3px rgba(90,92,240,.5), 0 10px 24px -10px rgba(90,92,240,.55); }
+#page-today .tl-item.tl-flash { box-shadow: 0 0 0 3px rgba(47,107,255,.5), 0 10px 24px -10px rgba(47,107,255,.55); }
 /* Collapsed reminders: one slim bar until tapped open */
 #page-today .reminders-toggle {
   display: flex; align-items: center; gap: 9px; width: 100%;
@@ -526,7 +518,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .reminders-toggle .rt-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 #page-today .reminders-toggle .rt-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px rgba(245,166,35,.7); }
 #page-today .reminders-toggle .rt-count {
-  font-size: 11.5px; font-weight: 800; color: #2456a6; background: #e3ecff;
+  font-size: 11.5px; font-weight: 800; color: #2f6bff; background: #e3ecff;
   border-radius: 999px; padding: 3px 9px;
 }
 #page-today .reminders-toggle .rt-chev { margin-left: auto; color: var(--muted); font-size: 15px; transition: transform .2s ease; }
@@ -577,7 +569,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .big-ring b { font-size: 22px; }
 #page-today .systems-hero .big-ring::after,
 #page-today .systems-hero .sleep-big-ring::after { inset: 5px; }
-#page-today .big-ring small { color: #2456a6; }
+#page-today .big-ring small { color: #2f6bff; }
 /* v30: systems are no longer boxed cards — Sean wanted a cleaner,
    more futuristic minimal read-out. Each system is now a flat row
    separated by a hairline: small-caps label + neutral % on the top
@@ -685,32 +677,32 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    look related but not identical. */
 #page-today .today-card {
   background:
-    radial-gradient(220px 90px at 88% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 88% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-today .focus-card {
   background:
-    radial-gradient(220px 90px at 92% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 4% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 92% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 4% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(140deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-today .games-card {
   background:
-    radial-gradient(220px 90px at 78% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 18% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 78% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 18% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(125deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-today .tonight-card {
   background:
-    radial-gradient(220px 90px at 98% -5%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at -2% 110%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 98% -5%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at -2% 110%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(150deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-today .add-card {
   background:
-    radial-gradient(220px 90px at 82% -15%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 12% 120%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 82% -15%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 12% 120%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(130deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 
@@ -739,7 +731,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .ds-sub::before { content: "·"; margin-right: 8px; opacity: .6; }
 #page-today .ds-chip {
   flex: 0 0 auto; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
-  color: #2456a6; background: rgba(227,236,255,.75); border-radius: 999px; padding: 2px 8px;
+  color: #2f6bff; background: rgba(227,236,255,.75); border-radius: 999px; padding: 2px 8px;
 }
 #page-today .ds-track {
   height: 3px; border-radius: 999px; background: rgba(233,237,245,.9);
@@ -787,7 +779,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: #ffffff; color: var(--text); border: 1px solid #dde1e9;
 }
 .edit-save {
-  background: linear-gradient(135deg, #2f6bff, #5a5cf0); color: #fff; border: none;
+  background: #2f6bff; color: #fff; border: none;
   box-shadow: 0 8px 16px -8px rgba(37, 99, 235, .6);
 }
 
@@ -800,8 +792,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   border: 1px solid var(--card-border); border-radius: 16px; padding: 14px 16px;
   margin-bottom: 12px;
   background:
-    radial-gradient(220px 90px at 88% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 88% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
   box-shadow: 0 10px 24px -18px rgba(20,26,43,.35);
 }
@@ -857,8 +849,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   position: fixed; inset: 0; z-index: 90;
   display: flex; align-items: center; justify-content: center;
   background:
-    radial-gradient(320px 170px at 85% -5%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(300px 170px at 10% 105%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(320px 170px at 85% -5%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(300px 170px at 10% 105%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(150deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
   opacity: 0; transition: opacity .6s ease;
   -webkit-tap-highlight-color: transparent;
@@ -904,20 +896,20 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    v40 design (classes built by buildEventRow, shared with Week). */
 #page-coaching .coach-practice {
   background:
-    radial-gradient(220px 90px at 84% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 10% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 84% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-coaching .coach-events {
   background:
-    radial-gradient(220px 90px at 94% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 6% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 94% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-coaching .coach-drills {
   background:
-    radial-gradient(220px 90px at 76% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 18% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 76% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 18% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-coaching select, #page-coaching textarea { background: rgba(255,255,255,.85); }
@@ -970,7 +962,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   border: 1px solid rgba(36,56,110,.16); background: rgba(255,255,255,.7);
   font-size: 14px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums;
 }
-#page-coaching .sess-dur.is-on { background: #2456a6; border-color: #2456a6; color: #fff; }
+#page-coaching .sess-dur.is-on { background: #2f6bff; border-color: #2f6bff; color: #fff; }
 #page-coaching .sess-add-btn { align-self: flex-start; }
 
 /* ===== v46: drill collections — expandable library ===== */
@@ -983,7 +975,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-coaching .dc-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
 #page-coaching .dc-themechip {
   font-size: 9.5px; font-weight: 800; letter-spacing: .1em;
-  color: #2456a6; background: #e3ecff; border-radius: 999px; padding: 2px 7px;
+  color: #2f6bff; background: #e3ecff; border-radius: 999px; padding: 2px 7px;
 }
 #page-coaching .dc-right { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
 #page-coaching .dc-count { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -994,7 +986,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-coaching .dc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0; }
 #page-coaching .dc-title { font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--text); }
 #page-coaching .dc-creator { font-size: 12px; color: var(--muted); }
-#page-coaching .dc-watch { font-size: 12.5px; font-weight: 700; color: #2456a6; text-decoration: none; white-space: nowrap; }
+#page-coaching .dc-watch { font-size: 12.5px; font-weight: 700; color: #2f6bff; text-decoration: none; white-space: nowrap; }
 #page-coaching .dc-add {
   flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: none;
   background: #2456a6; color: #fff; font-size: 17px; line-height: 1; cursor: pointer;
@@ -1005,8 +997,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 /* ===== v47: trainings list + past sessions (Coaching) ===== */
 #page-coaching .coach-past {
   background:
-    radial-gradient(220px 90px at 18% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 88% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 18% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 88% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(158deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-coaching .plan-row {
@@ -1037,8 +1029,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-coaching .sess-dur::after { content: " min"; font-size: 10px; font-weight: 600; opacity: .75; }
 #page-coaching .sess-dur.is-on {
-  background: linear-gradient(120deg, #2456a6, #5a5cf0);
-  color: #fff; box-shadow: 0 4px 14px -4px rgba(90,92,240,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  background: #2f6bff;
+  color: #fff; box-shadow: 0 4px 14px -4px rgba(47,107,255,.55), inset 0 1px 0 rgba(255,255,255,.35);
 }
 /* Glass fields */
 #page-coaching .coach-practice input[type="text"],
@@ -1060,9 +1052,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 /* Gradient add button */
 #page-coaching .sess-add-btn {
   align-self: stretch; border-radius: 99px; padding: 10px 0;
-  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border: none;
+  background: #2f6bff; color: #fff; border: none;
   font-size: 14px; font-weight: 700; letter-spacing: .02em;
-  box-shadow: 0 8px 20px -8px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 8px 20px -8px rgba(47,107,255,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 /* Block duration as a glass pill; progress bar gets the gradient */
 /* v85: pill shrunk to fit its text and inset from the block's edge —
@@ -1076,7 +1068,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-coaching .sess-range { margin-top: 3px; padding-left: 2px; }
 #page-coaching .sess-bar { height: 6px; background: rgba(36,56,110,.08); }
-#page-coaching #sessBarFill { background: linear-gradient(90deg, #2456a6, #5a5cf0); }
+#page-coaching #sessBarFill { background: #2f6bff; }
 #page-coaching #sessBarFill.is-full { background: linear-gradient(90deg, #15965c, #15965c); box-shadow: 0 0 8px rgba(21,150,92,.5); }
 #page-coaching #sessBarFill.is-over { background: #e11d48; box-shadow: none; }
 
@@ -1087,20 +1079,20 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    card — the Health sleep section's proper pass. */
 #page-health .hp-meals {
   background:
-    radial-gradient(220px 90px at 84% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 10% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 84% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-health .hp-workout {
   background:
-    radial-gradient(220px 90px at 94% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 6% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 94% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-health .hp-run {
   background:
-    radial-gradient(220px 90px at 76% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 18% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 76% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 18% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-health .hp-sleep {
@@ -1126,9 +1118,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-health .health-btn {
   align-self: stretch; border-radius: 99px; padding: 10px 0;
-  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border: none;
+  background: #2f6bff; color: #fff; border: none;
   font-size: 14px; font-weight: 700; letter-spacing: .02em;
-  box-shadow: 0 8px 20px -8px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 8px 20px -8px rgba(47,107,255,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 /* Run log as a ledger: quiet date column, detail beside it */
 #page-health #runLog, #page-health #sleepLog { list-style: none; margin: 0; padding: 0; }
@@ -1202,7 +1194,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-health .menu-name.done { color: var(--muted); text-decoration: line-through; }
 #page-health .menu-detail { font-size: 12px; color: var(--muted); line-height: 1.4; }
 #page-health .menu-macros {
-  font-size: 11px; font-weight: 700; letter-spacing: .02em; color: #2456a6;
+  font-size: 11px; font-weight: 700; letter-spacing: .02em; color: #2f6bff;
   font-variant-numeric: tabular-nums;
 }
 #page-health .plan-targets {
@@ -1255,9 +1247,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-health .meal-protein-chip {
   position: absolute; left: 10px; bottom: 10px;
   font-size: 11px; font-weight: 750;
-  color: #fff; background: linear-gradient(120deg, #2f6bff, #5a5cf0);
+  color: #fff; background: #2f6bff;
   padding: 4px 9px; border-radius: 999px;
-  box-shadow: 0 6px 14px -6px rgba(90,92,240,.7);
+  box-shadow: 0 6px 14px -6px rgba(47,107,255,.7);
 }
 #page-health .meal-check {
   position: absolute; right: 10px; top: 10px;
@@ -1287,8 +1279,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   font-size: 12.5px; font-weight: 700; color: #2f6bff;
 }
 #page-health .meal-act.on {
-  background: linear-gradient(120deg, #2f6bff, #5a5cf0); color: #fff; border-color: transparent;
-  box-shadow: 0 8px 16px -10px rgba(90,92,240,.8);
+  background: #2f6bff; color: #fff; border-color: transparent;
+  box-shadow: 0 8px 16px -10px rgba(47,107,255,.8);
 }
 #page-health .meal-recipe {
   margin-top: 11px; padding: 11px 12px; border-radius: 13px;
@@ -1311,9 +1303,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-health .swap-macros { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 #page-health .swap-use {
   flex: none; padding: 6px 13px; border: none; border-radius: 999px; cursor: pointer;
-  background: linear-gradient(120deg, #2f6bff, #5a5cf0); color: #fff;
+  background: #2f6bff; color: #fff;
   font-size: 12px; font-weight: 750;
-  box-shadow: 0 6px 12px -8px rgba(90,92,240,.8);
+  box-shadow: 0 6px 12px -8px rgba(47,107,255,.8);
 }
 #page-health .groc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 16px 0 8px; }
 #page-health .groc-title { font-size: 13px; font-weight: 750; letter-spacing: .02em; }
@@ -1374,14 +1366,14 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    colour only in the gradient +$50 pills. */
 #page-money .mp-period {
   background:
-    radial-gradient(220px 90px at 16% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 90% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 16% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 90% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(152deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-money .mp-funds {
   background:
-    radial-gradient(220px 90px at 88% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 88% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(134deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 /* Glass fields, echoing the Coaching builder and Health panels */
@@ -1414,9 +1406,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-money .money-add {
   border-radius: 99px; padding: 8px 16px;
-  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border: none;
+  background: #2f6bff; color: #fff; border: none;
   font-weight: 700; letter-spacing: .02em; white-space: nowrap;
-  box-shadow: 0 8px 20px -8px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 8px 20px -8px rgba(47,107,255,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 
 /* ===== v57: allocation, investments, spending (Money) =====
@@ -1425,20 +1417,20 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    and a spending-money tracker with quick-add chips. */
 #page-money .mp-alloc {
   background:
-    radial-gradient(220px 90px at 80% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 12% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 80% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 12% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(144deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-money .mp-invest {
   background:
-    radial-gradient(220px 90px at 24% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 92% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 24% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 92% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(130deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-money .mp-spend {
   background:
-    radial-gradient(220px 90px at 92% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 6% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 92% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(156deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 /* Allocation: stacked bar + ledger rows with glass amount inputs */
@@ -1521,38 +1513,38 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    source. Colour only in the topic chip. */
 #page-news .np-top {
   background:
-    radial-gradient(220px 90px at 84% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 10% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 84% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(140deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .np-sec-0 {
   background:
-    radial-gradient(220px 90px at 16% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 90% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 16% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 90% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(152deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .np-sec-1 {
   background:
-    radial-gradient(220px 90px at 92% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 92% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(132deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .np-sec-2 {
   background:
-    radial-gradient(220px 90px at 28% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 84% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 28% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 84% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(146deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .np-sec-3 {
   background:
-    radial-gradient(220px 90px at 74% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 14% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 74% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 14% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(136deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .np-sec-4 {
   background:
-    radial-gradient(220px 90px at 40% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 78% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 40% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 78% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(158deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .story-row {
@@ -1563,7 +1555,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-news .story-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
 #page-news .story-topic {
   font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-  color: #2456a6; background: rgba(255,255,255,.65);
+  color: #2f6bff; background: rgba(255,255,255,.65);
   border: 1px solid rgba(255,255,255,.8); border-radius: 99px; padding: 2px 8px;
 }
 #page-news .story-time { font-size: 11.5px; color: var(--muted); font-weight: 600; }
@@ -1587,8 +1579,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   font-size: 13.5px; font-weight: 700; color: var(--muted);
 }
 #page-news .news-seg button.is-on {
-  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff;
-  box-shadow: 0 6px 16px -6px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  background: #2f6bff; color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(47,107,255,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 #page-news .news-chips {
   display: flex; gap: 7px; margin-top: 10px;
@@ -1602,8 +1594,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   font-size: 12.5px; font-weight: 650; color: #3c465c; white-space: nowrap;
 }
 #page-news .news-chip.is-on {
-  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border-color: transparent;
-  box-shadow: 0 6px 16px -6px rgba(90,92,240,.55);
+  background: #2f6bff; color: #fff; border-color: transparent;
+  box-shadow: 0 6px 16px -6px rgba(47,107,255,.55);
 }
 /* Topic chip picks up its per-topic accent */
 #page-news .story-topic { color: var(--tc, #2456a6); }
@@ -1612,7 +1604,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   display: block; text-decoration: none; color: inherit;
   margin: 2px -4px 6px; padding: 14px 14px 12px; border-radius: 18px;
   background:
-    radial-gradient(200px 90px at 85% -10%, rgba(90,92,240,.28), transparent 70%),
+    radial-gradient(200px 90px at 85% -10%, rgba(47,107,255,.28), transparent 70%),
     linear-gradient(150deg, rgba(255,255,255,.85), rgba(233,240,255,.55));
   border: 1px solid rgba(255,255,255,.85);
   box-shadow: 0 14px 30px -18px rgba(60,50,160,.45), inset 0 1px 0 rgba(255,255,255,.8);
@@ -1623,21 +1615,21 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-news .top-idx {
   flex: 0 0 auto; font-size: 19px; font-weight: 800; line-height: 1.2;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(140deg, #2456a6, #5a5cf0);
+  background: #2f6bff;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 #page-news .top-body { flex: 1; min-width: 0; }
 /* Section header with count pill */
 #page-news .news-sec-head { display: flex; align-items: center; justify-content: space-between; }
 #page-news .news-sec-count {
-  font-size: 11.5px; font-weight: 800; color: #2456a6;
+  font-size: 11.5px; font-weight: 800; color: #2f6bff;
   background: rgba(255,255,255,.65); border: 1px solid rgba(255,255,255,.8);
   border-radius: 99px; padding: 2px 9px; font-variant-numeric: tabular-nums;
 }
 #page-news .np-feed {
   background:
-    radial-gradient(220px 90px at 60% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 20% 115%, rgba(21,150,92,.16), transparent 70%),
+    radial-gradient(220px 90px at 60% -10%, rgba(47,107,255,.20), transparent 70%),
+    radial-gradient(200px 90px at 20% 115%, rgba(47,107,255,.13), transparent 70%),
     linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 
@@ -1671,8 +1663,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   font-size: 12.5px; font-weight: 650; color: #3c465c; white-space: nowrap;
 }
 #page-news .news-chip.is-on {
-  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border-color: transparent;
-  box-shadow: 0 6px 16px -6px rgba(90,92,240,.55);
+  background: #2f6bff; color: #fff; border-color: transparent;
+  box-shadow: 0 6px 16px -6px rgba(47,107,255,.55);
 }
 
 /* ===== v61: News filter panel actions (multi-select) ===== */
@@ -1687,9 +1679,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-news .nfp-done {
   border: none; cursor: pointer; padding: 8px 18px; border-radius: 99px;
-  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff;
+  background: #2f6bff; color: #fff;
   font-size: 13px; font-weight: 700; letter-spacing: .02em;
-  box-shadow: 0 8px 20px -8px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 8px 20px -8px rgba(47,107,255,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 
 /* ===== v63: collapsible Today's meals card (Health) ===== */
@@ -1698,7 +1690,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-health .collapse-btn {
   margin-left: auto; flex: 0 0 auto; cursor: pointer;
   background: none; border: none; box-shadow: none; padding: 4px 6px;
-  color: #2456a6; font-size: 16px; font-weight: 800; line-height: 1;
+  color: #2f6bff; font-size: 16px; font-weight: 800; line-height: 1;
 }
 #page-health .wo-head { display: flex; align-items: center; gap: 8px; }
 
@@ -1712,35 +1704,35 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-health .wo-name { font-size: 14.5px; font-weight: 650; color: var(--text); }
 #page-health .wo-ss {
   margin-left: 6px; padding: 1px 6px; border-radius: 99px; vertical-align: 2px;
-  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff;
+  background: #2f6bff; color: #fff;
   font-size: 9.5px; font-weight: 800; letter-spacing: .06em;
 }
 #page-health .wo-meta { font-size: 12px; color: var(--muted); margin-top: 1px; }
 #page-health .wo-weight {
   flex: 0 0 auto; cursor: pointer; padding: 5px 10px; border-radius: 99px;
   background: rgba(255,255,255,.65); border: 1px solid rgba(255,255,255,.9);
-  color: #2456a6; font-size: 12.5px; font-weight: 700;
+  color: #2f6bff; font-size: 12.5px; font-weight: 700;
 }
 #page-health .wo-weight.is-empty { color: var(--muted); font-weight: 600; }
 #page-health .wo-pips { display: flex; gap: 5px; flex: 0 0 auto; }
 #page-health .wo-pip {
   width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
   background: rgba(255,255,255,.55); border: 1.5px solid rgba(36,86,166,.35);
-  color: #2456a6; font-size: 11.5px; font-weight: 800; line-height: 1; padding: 0;
+  color: #2f6bff; font-size: 11.5px; font-weight: 800; line-height: 1; padding: 0;
 }
 #page-health .wo-pip.is-done {
-  background: linear-gradient(135deg, #2456a6, #5a5cf0); border-color: transparent; color: #fff;
-  box-shadow: 0 4px 10px -4px rgba(90,92,240,.7);
+  background: #2f6bff; border-color: transparent; color: #fff;
+  box-shadow: 0 4px 10px -4px rgba(47,107,255,.7);
 }
 #page-health .wo-progress { font-size: 12px; color: var(--muted); margin-top: 8px; }
 #page-health .wo-week-toggle {
   margin-top: 10px; cursor: pointer; padding: 7px 14px; border-radius: 99px;
   background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.9);
-  color: #2456a6; font-size: 12.5px; font-weight: 700;
+  color: #2f6bff; font-size: 12.5px; font-weight: 700;
 }
 #page-health .wo-day { padding: 9px 0 3px; border-bottom: 1px solid rgba(36,56,110,.08); }
 #page-health .wo-day:last-of-type { border-bottom: none; }
-#page-health .wo-day-title { font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #2456a6; margin-bottom: 3px; }
+#page-health .wo-day-title { font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #2f6bff; margin-bottom: 3px; }
 #page-health .wo-day-ex { font-size: 13px; color: var(--text); padding: 1.5px 0; }
 
 /* ===== v68: minimal + Add composer (Today, Hour by Hour header) ===== */
@@ -1795,9 +1787,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-today .tl-add-submit {
   cursor: pointer; padding: 11px; border: none; border-radius: 99px;
-  background: linear-gradient(90deg, #2f6bff, #8b3dff); color: #fff;
+  background: #2f6bff; color: #fff;
   font-size: 13.5px; font-weight: 750; letter-spacing: .02em;
-  box-shadow: 0 10px 22px -10px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 10px 22px -10px rgba(47,107,255,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 
 /* ===== v81: coaching plan blocks — swipe-to-delete + tap-to-edit ===== */
@@ -1831,8 +1823,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #blockSheet .sess-dur::after { content: " min"; font-size: 10px; font-weight: 600; opacity: .75; }
 #blockSheet .sess-dur.is-on {
-  background: linear-gradient(120deg, #2f6bff, #8b3dff); border-color: transparent; color: #fff;
-  box-shadow: 0 6px 14px -6px rgba(90,92,240,.55);
+  background: #2f6bff; border-color: transparent; color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(47,107,255,.55);
 }
 
 /* ===== v82: in-app events — add / edit / swipe-delete ===== */
@@ -1881,9 +1873,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-week .ev-add-panel .tl-add-submit {
   cursor: pointer; padding: 11px; border: none; border-radius: 99px;
-  background: linear-gradient(90deg, #2f6bff, #8b3dff); color: #fff;
+  background: #2f6bff; color: #fff;
   font-size: 13.5px; font-weight: 750; letter-spacing: .02em;
-  box-shadow: 0 10px 22px -10px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 10px 22px -10px rgba(47,107,255,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 /* Event rows are swipe rows now (both tabs): the shared .swipe-row
    panel styling applies; kill the old flat ledger row chrome. */
@@ -1908,7 +1900,7 @@ li.ev-swipe {
 #page-coaching .dx-prog-val.is-full { color: #15965c; }
 #page-coaching .dx-prog-val.is-over { color: #e11d48; }
 #page-coaching .dx-prog-bar { height: 6px; margin-top: 6px; border-radius: 99px; background: rgba(36,56,110,.08); overflow: hidden; }
-#page-coaching .dx-prog-fill { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2456a6, #5a5cf0); transition: width .3s ease; }
+#page-coaching .dx-prog-fill { display: block; height: 100%; border-radius: 99px; background: #2f6bff; transition: width .3s ease; }
 #page-coaching .dx-prog-fill.is-full { background: linear-gradient(90deg, #15965c, #15965c); box-shadow: 0 0 8px rgba(21,150,92,.5); }
 #page-coaching .dx-prog-fill.is-over { background: #e11d48; }
 /* Search — same glass field language as the rest of the app. */
@@ -1952,7 +1944,7 @@ li.ev-swipe {
 #page-coaching .dx-themechip {
   position: absolute; top: 8px; right: 8px; padding: 2px 6px; border-radius: 99px;
   font-size: 8.5px; font-weight: 800; letter-spacing: .1em; color: #fff;
-  background: linear-gradient(90deg, #2f6bff, #8b3dff);
+  background: #2f6bff;
 }
 /* Drill cards. */
 #page-coaching .dx-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
@@ -1977,12 +1969,12 @@ li.ev-swipe {
   color: var(--acc); padding: 1px 6px; border-radius: 99px;
   border: 1px solid var(--acc); opacity: .85;
 }
-#page-coaching .dx-watch { font-size: 12.5px; font-weight: 700; color: #2456a6; text-decoration: none; white-space: nowrap; }
+#page-coaching .dx-watch { font-size: 12.5px; font-weight: 700; color: #2f6bff; text-decoration: none; white-space: nowrap; }
 #page-coaching .dx-add {
   flex: 0 0 auto; cursor: pointer; border: none; border-radius: 99px; padding: 8px 13px;
-  background: linear-gradient(90deg, #2f6bff, #8b3dff); color: #fff;
+  background: #2f6bff; color: #fff;
   font: inherit; font-size: 12.5px; font-weight: 750;
-  box-shadow: 0 8px 18px -8px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 8px 18px -8px rgba(47,107,255,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 #page-coaching .dx-add.is-in {
   background: rgba(21,150,92,.1); color: #15965c;
@@ -1993,7 +1985,7 @@ li.ev-swipe {
 #page-coaching .dx-newchip {
   padding: 2px 6px; border-radius: 99px;
   font-size: 8.5px; font-weight: 800; letter-spacing: .1em; color: #fff;
-  background: linear-gradient(90deg, #2f6bff, #8b3dff);
+  background: #2f6bff;
 }
 #page-coaching .dx-card-new { font-size: 11px; font-weight: 750; color: #5a5cf0; }
 
@@ -2003,8 +1995,8 @@ li.ev-swipe {
    tinted pill: light gradient wash, blue text, hairline border. */
 #page-coaching .sess-finish {
   cursor: pointer; border-radius: 99px; padding: 6px 12px;
-  background: linear-gradient(135deg, rgba(47,107,255,.13), rgba(139,61,255,.13));
-  border: 1px solid rgba(90,92,240,.38); color: #2f6bff; box-shadow: none;
+  background: rgba(47,107,255,.13);
+  border: 1px solid rgba(47,107,255,.38); color: #2f6bff; box-shadow: none;
   font: inherit; font-size: 12.5px; font-weight: 750; letter-spacing: .02em;
 }
 /* Viewer sheet blocks mirror the builder's time column. */
@@ -2030,7 +2022,7 @@ li.ev-swipe {
 #page-coaching .collapse-btn {
   margin-left: auto; flex: 0 0 auto; cursor: pointer;
   background: none; border: none; box-shadow: none; padding: 4px 6px;
-  color: #2456a6; font-size: 16px; font-weight: 800; line-height: 1;
+  color: #2f6bff; font-size: 16px; font-weight: 800; line-height: 1;
 }
 /* Plan rows ride the shared swipe-content card; drop the old
    ledger-row border/padding from .plan-row in this context. */
@@ -2047,13 +2039,13 @@ li.ev-swipe {
   font-variant-numeric: tabular-nums;
 }
 #page-health .wo-setchip.is-done {
-  background: linear-gradient(135deg, rgba(47,107,255,.16), rgba(139,61,255,.16));
-  border-color: rgba(90,92,240,.45); color: #2456a6;
+  background: rgba(47,107,255,.16);
+  border-color: rgba(47,107,255,.45); color: #2f6bff;
 }
 
 /* ===== v97: coached cardio plan ===== */
 #page-health .cp-head { margin: 2px 0 6px; }
-#page-health .cp-week { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #2456a6; }
+#page-health .cp-week { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #2f6bff; }
 #page-health .cp-note { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin: 0 0 4px; }
 #page-health .cp-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 #page-health .cp-main { flex: 1; min-width: 0; }
@@ -2062,13 +2054,13 @@ li.ev-swipe {
 #page-health .cp-done { font-size: 12px; font-weight: 800; color: #15965c; white-space: nowrap; padding-top: 2px; }
 #page-health .cp-log {
   cursor: pointer; border-radius: 99px; padding: 5px 12px; flex: none;
-  border: 1px solid rgba(90,92,240,.45);
-  background: linear-gradient(135deg, rgba(47,107,255,.13), rgba(139,61,255,.13));
+  border: 1px solid rgba(47,107,255,.45);
+  background: rgba(47,107,255,.13);
   color: #2f6bff; font: inherit; font-size: 12.5px; font-weight: 700; white-space: nowrap;
 }
 #page-health .run-row { flex-wrap: wrap; }
 #page-health .run-score {
-  font-size: 11.5px; font-weight: 800; color: #2456a6;
+  font-size: 11.5px; font-weight: 800; color: #2f6bff;
   background: rgba(47,107,255,.12); border-radius: 99px; padding: 2px 8px; white-space: nowrap;
 }
 #page-health .run-note { flex-basis: 100%; font-size: 12px; color: var(--muted); line-height: 1.4; }
@@ -2078,13 +2070,13 @@ li.ev-swipe {
   border: 1px solid rgba(36,56,110,.2); background: rgba(255,255,255,.7);
   color: var(--ink); font: inherit; font-size: 14px; font-weight: 700;
 }
-.score-chip.is-sel { background: linear-gradient(135deg, #2f6bff, #8b3dff); border-color: transparent; color: #fff; }
+.score-chip.is-sel { background: #2f6bff; border-color: transparent; color: #fff; }
 
 /* ===== v98: compact cardio rows, info sheet, grouped history ===== */
 #page-health .cp-head { display: flex; align-items: center; gap: 8px; }
 #page-health .cp-info {
   cursor: pointer; flex: none; width: 21px; height: 21px; border-radius: 50%;
-  border: 1.5px solid rgba(90,92,240,.55); background: rgba(255,255,255,.7);
+  border: 1.5px solid rgba(47,107,255,.55); background: rgba(255,255,255,.7);
   color: #2f6bff; font: italic 700 12.5px Georgia, serif; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center; padding: 0;
 }
@@ -2114,11 +2106,11 @@ li.ev-swipe {
   background: rgba(36,56,110,.07); border-radius: 99px; padding: 2.5px 8px;
   font-variant-numeric: tabular-nums;
 }
-#page-health .cp-pill-pace { color: #2456a6; background: rgba(47,107,255,.12); }
+#page-health .cp-pill-pace { color: #2f6bff; background: rgba(47,107,255,.12); }
 
 /* ===== v100: timeline meal rows link to their recipe ===== */
 #page-today .tl-body.meal-link { cursor: pointer; }
-#page-today .tl-body.meal-link .tl-detail { color: #2456a6; font-weight: 600; }
+#page-today .tl-body.meal-link .tl-detail { color: #2f6bff; font-weight: 600; }
 #page-today .tl-body.meal-link .tl-detail::after { content: " ›"; color: var(--muted); font-weight: 700; }
 
 /* ===== v101: live news sections ===== */
