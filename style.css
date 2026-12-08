@@ -8,11 +8,11 @@
   --muted: #5f6b7f;
   --gold: #b45309;        /* amber, dark enough to read as text on white */
   --amber: #f5a623;       /* bright amber accent (borders, highlights) */
-  --green: #22b573;
-  --blue: #3b82f6;
-  --orange: #f97316;
-  --coral: #ff5a5f;
-  --violet: #8b5cf6;
+  --green: #15965c;
+  --blue: #2f6bff;
+  --orange: #f5a623;
+  --coral: #e11d48;
+  --violet: #5a5cf0;
   --divider: #eceef3;
   --field-bg: #f7f8fa;
   --shadow: 0 1px 3px rgba(28, 36, 52, .05), 0 6px 18px rgba(28, 36, 52, .04);
@@ -112,7 +112,7 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
   margin: 6px 0; padding: 10px 12px; font-size: 15px; touch-action: pan-y;
   border: 1px solid var(--card-border); border-radius: 14px;
   /* v23: fully opaque (v22's 90-94% alpha let the red pill bleed through) */
-  background: linear-gradient(135deg, #ffffff 0%, #f7faff 55%, #f7f3ff 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f7faff 55%, #f0f6ff 100%);
   box-shadow: 0 2px 8px -4px rgba(30, 41, 82, .14);
   will-change: transform;
 }
@@ -133,7 +133,7 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 
 /* Now / Next strip */
 .day-strip {
-  background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 60%, #f7f3ff 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 60%, #f0f6ff 100%);
   border: 1px solid var(--card-border); border-radius: 16px;
   padding: 13px 15px 12px; margin-bottom: 16px; box-shadow: var(--shadow);
 }
@@ -172,11 +172,11 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
   box-shadow: 0 0 14px rgba(90, 92, 240, .35);
 }
 .tl-item {
-  --accent: #3f6df6; --accent-glow: rgba(90, 92, 240, .35);
+  --accent: #2f6bff; --accent-glow: rgba(90, 92, 240, .35);
   position: relative;
   display: flex; gap: 12px; align-items: flex-start;
-  background: linear-gradient(165deg, #ffffff 0%, #f8faff 55%, #faf8ff 100%);
-  border: 1px solid #e3e9f5;
+  background: linear-gradient(165deg, #ffffff 0%, #f7faff 55%, #f7faff 100%);
+  border: 1px solid #dbe4f5;
   border-radius: 18px; padding: 12px 14px; min-height: 48px;
   box-shadow: 0 1px 2px rgba(30, 41, 82, .05), 0 10px 24px -14px rgba(30, 41, 82, .18);
 }
@@ -203,7 +203,7 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
   box-shadow: 0 0 0 3px rgba(90, 92, 240, .25), 0 2px 8px rgba(90, 92, 240, .5);
   animation: dsPulse 2s ease-out infinite;
 }
-.tl-item input[type="checkbox"] { width: 24px; height: 24px; accent-color: #3f6df6; margin-top: 1px; flex: 0 0 auto; }
+.tl-item input[type="checkbox"] { width: 24px; height: 24px; accent-color: #2f6bff; margin-top: 1px; flex: 0 0 auto; }
 .tl-body { flex: 1; min-width: 0; cursor: pointer; }
 .tl-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; }
 .tl-time {
@@ -284,7 +284,7 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 #page-week .ws-day.is-past .ws-dow, #page-week .ws-day.is-past .ws-num { opacity: .45; }
 #page-week .ws-day.is-today .ws-num { color: #2456a6; box-shadow: inset 0 0 0 1.5px #2456a6; opacity: 1; }
 #page-week .ws-day.is-selected {
-  background: rgba(255, 255, 255, .9); border-color: #dfe6f2;
+  background: rgba(255, 255, 255, .9); border-color: #dbe4f5;
   box-shadow: 0 6px 16px -10px rgba(28,36,52,.25);
 }
 #page-week .ws-day.is-selected.is-today .ws-num { background: #2456a6; color: #fff; box-shadow: none; }
@@ -292,9 +292,9 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
   border: 1px solid var(--card-border); border-radius: 16px;
   padding: 13px 15px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
   background:
-    radial-gradient(220px 90px at 84% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 10% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 84% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
   animation: heroExpand .3s cubic-bezier(.2,.7,.3,1) both;
 }
 #page-week .week-day-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 15px; margin-bottom: 6px; }
@@ -340,9 +340,9 @@ h3 { font-size: 15.5px; margin-bottom: 8px; }
 /* Upcoming events card gets the same layered gradient, anchors shifted. */
 #page-week .week-events-card {
   background:
-    radial-gradient(220px 90px at 94% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 6% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 94% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 
 /* Forms */
@@ -363,7 +363,7 @@ input[type="date"]:focus, select:focus, textarea:focus {
   flex: 0 0 auto;
 }
 .primary-btn {
-  background: #ffc926; color: #241a00; border: none; border-radius: 10px;
+  background: #f5a623; color: #241a00; border: none; border-radius: 10px;
   padding: 11px 16px; font-size: 15px; font-weight: 800; cursor: pointer; width: 100%;
 }
 .stack-form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
@@ -405,7 +405,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   font-size: 12.5px; font-weight: 700; padding: 13px 2px 11px; cursor: pointer;
   border-top: 3px solid transparent;
 }
-.tab-btn.is-active { color: #2563eb; border-top-color: #2563eb; }
+.tab-btn.is-active { color: #2f6bff; border-top-color: #2f6bff; }
 
 /* ===== v7: Futuristic Today tab ONLY =====
    Everything below is scoped to #page-today (plus the Today heading/hero)
@@ -413,35 +413,35 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    until Sean approves copying this style over. */
 #page-today > h2 {
   font-size: 26px; letter-spacing: -.01em; margin: 16px 0 10px;
-  background: linear-gradient(92deg, #1c2434 20%, #2563eb 55%, #8b5cf6 85%);
+  background: linear-gradient(92deg, #1c2434 20%, #2f6bff 55%, #5a5cf0 85%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 /* Command-center hero: progress ring + at-a-glance stats */
 .today-hero {
   position: relative; overflow: hidden;
   display: flex; align-items: center; gap: 16px;
-  background: linear-gradient(135deg, #ffffff 0%, #eef5ff 52%, #f6f1ff 82%, #fff7ea 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #eef5ff 52%, #f6f1ff 82%, #f0f6ff 100%);
   border: 1px solid #dbe4f5; border-radius: 20px;
   padding: 16px 17px; margin-bottom: 14px;
-  box-shadow: 0 10px 30px -12px rgba(59,130,246,.35), 0 2px 8px rgba(28,36,52,.05);
+  box-shadow: 0 10px 30px -12px rgba(47,107,255,.35), 0 2px 8px rgba(28,36,52,.05);
 }
 .today-hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(220px 90px at 88% -10%, rgba(139,92,246,.20), transparent 70%),
-              radial-gradient(200px 90px at 8% 115%, rgba(34,181,115,.16), transparent 70%);
+  background: radial-gradient(220px 90px at 88% -10%, rgba(90,92,240,.20), transparent 70%),
+              radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.16), transparent 70%);
 }
 .hero-ring {
   --p: 0;
   flex: 0 0 auto; width: 76px; height: 76px; border-radius: 50%;
-  background: conic-gradient(from -90deg, #f5a623 calc(var(--p)*1%), #2563eb calc(var(--p)*1% + 12%), #e7ecf5 calc(var(--p)*1% + 12%));
+  background: conic-gradient(from -90deg, #f5a623 calc(var(--p)*1%), #2f6bff calc(var(--p)*1% + 12%), #e7ecf5 calc(var(--p)*1% + 12%));
   display: grid; place-items: center; position: relative;
-  box-shadow: 0 0 0 1px #dbe4f5, 0 0 18px rgba(59,130,246,.22);
+  box-shadow: 0 0 0 1px #dbe4f5, 0 0 18px rgba(47,107,255,.22);
 }
 .hero-ring::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
 .hero-ring b { position: relative; z-index: 1; font-size: 17px; letter-spacing: -.02em; }
 .hero-ring small { position: relative; z-index: 1; display: block; text-align: center; font-size: 8.5px; font-weight: 800; letter-spacing: .12em; color: var(--muted); margin-top: -14px; }
 .hero-main { flex: 1; min-width: 0; position: relative; }
-.hero-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #2563eb; margin-bottom: 3px; }
+.hero-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #2f6bff; margin-bottom: 3px; }
 .hero-now { font-size: 16.5px; font-weight: 800; line-height: 1.3; }
 .hero-next { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 2px; line-height: 1.35; }
 .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; position: relative; }
@@ -450,13 +450,13 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: rgba(255,255,255,.9); border: 1px solid #dbe4f5; color: #33415e;
   border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums;
 }
-.hero-chip b { color: #2563eb; }
+.hero-chip b { color: #2f6bff; }
 .hero-chip.chip-meal b { color: #b45309; } .hero-chip.chip-game b { color: #e11d48; } .hero-chip.chip-done b { color: #15965c; }
 
 /* Futuristic cards on Today only */
 #page-today .today-card {
   position: relative; overflow: hidden; border-radius: 20px;
-  border: 1px solid #dfe6f2;
+  border: 1px solid #dbe4f5;
   box-shadow: 0 10px 26px -14px rgba(28,36,52,.25), 0 2px 8px rgba(28,36,52,.04);
 }
 #page-today .today-card::before {
@@ -469,14 +469,14 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-today .today-card > h3::before {
   content: ""; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto;
-  background: var(--blue); box-shadow: 0 0 10px rgba(59,130,246,.65);
+  background: var(--blue); box-shadow: 0 0 10px rgba(47,107,255,.65);
 }
-#page-today .focus-card { background: linear-gradient(160deg, #ffffff 55%, #f2f7ff 100%); }
+#page-today .focus-card { background: linear-gradient(160deg, #ffffff 55%, #f7faff 100%); }
 #page-today .focus-card > h3::before { background: var(--amber); box-shadow: 0 0 10px rgba(245,166,35,.7); }
-#page-today .focus-card .check-list input[type="checkbox"] { width: 22px; height: 22px; accent-color: #2563eb; }
+#page-today .focus-card .check-list input[type="checkbox"] { width: 22px; height: 22px; accent-color: #2f6bff; }
 #page-today .focus-card .add-row button {
-  background: linear-gradient(135deg, #2563eb, #7c5cf6); border: none;
-  box-shadow: 0 6px 14px -6px rgba(59,130,246,.7);
+  background: linear-gradient(135deg, #2f6bff, #5a5cf0); border: none;
+  box-shadow: 0 6px 14px -6px rgba(47,107,255,.7);
 }
 /* Games = match center */
 #page-today .games-card { background: linear-gradient(165deg, #ffffff 55%, #fff3f3 100%); }
@@ -487,23 +487,23 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-today .games-card .live-game .team-logo { width: 32px; height: 32px; }
 #page-today .games-card .live-game .pill {
-  background: linear-gradient(135deg, #ff5a5f, #f97316); color: #fff; border: none;
+  background: linear-gradient(135deg, #e11d48, #f5a623); color: #fff; border: none;
   box-shadow: 0 4px 10px -4px rgba(255,90,95,.8); letter-spacing: .06em;
 }
 /* Tonight = cinematic gradient hero */
 #page-today .tonight-card {
-  background: linear-gradient(135deg, #312e81 0%, #6d28d9 48%, #b45309 115%);
+  background: linear-gradient(135deg, #2456a6 0%, #5a5cf0 48%, #b45309 115%);
   border: none; color: #fff;
   box-shadow: 0 18px 34px -14px rgba(109,40,217,.55);
 }
-#page-today .tonight-card::before { background: linear-gradient(90deg, #f5a623, #ff5a5f, #8b5cf6); opacity: 1; }
+#page-today .tonight-card::before { background: linear-gradient(90deg, #f5a623, #e11d48, #5a5cf0); opacity: 1; }
 #page-today .tonight-card > h3 { color: #fff; }
 #page-today .tonight-card > h3::before { background: #f5a623; box-shadow: 0 0 12px rgba(245,166,35,.9); }
 #page-today .tonight-card .tonight-plan { font-size: 19px; font-weight: 800; line-height: 1.35; text-shadow: 0 1px 10px rgba(0,0,0,.18); }
 #page-today .tonight-card .muted-note { color: rgba(255,255,255,.78); }
 /* Add-to-timeline expander */
 #page-today .add-card { background: linear-gradient(160deg, #ffffff 60%, #f2fbf6 100%); border-style: dashed; }
-#page-today .add-card .primary-btn { background: linear-gradient(135deg, #ffc926, #22b573); color: #10231a; box-shadow: 0 8px 16px -8px rgba(34,181,115,.7); }
+#page-today .add-card .primary-btn { background: linear-gradient(135deg, #f5a623, #15965c); color: #10231a; box-shadow: 0 8px 16px -8px rgba(21,150,92,.7); }
 @media (prefers-reduced-motion: reduce) { .hero-ring { box-shadow: 0 0 0 1px #dbe4f5; } }
 
 /* ===== v8: Today space-savers + interactive hero (Today tab only) ===== */
@@ -537,44 +537,10 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .day-strip { padding: 9px 13px 8px; margin-bottom: 12px; }
 #page-today .tl-head { margin: 10px 0 6px; }
 
-/* ===== v10: Protocol command center — dark Bond/billionaire panel (Today only) ===== */
-#page-today .today-hero.protocol {
-  background: linear-gradient(150deg, #0a0f1c 0%, #101a2e 55%, #0d1526 100%);
-  border: 1px solid border-color: #2a3450; color: #eef2fb;
-  box-shadow: 0 22px 40px -18px rgba(10,15,28,.65), inset 0 1px 0 rgba(255,255,255,.06);
-  padding: 15px 16px;
-}
-#page-today .today-hero.protocol::before {
-  background: radial-gradient(240px 110px at 92% -10%, rgba(212,175,55,.22), transparent 70%),
-              radial-gradient(220px 100px at 4% 115%, rgba(45,212,191,.16), transparent 70%);
-}
-#page-today .p-ring {
-  width: 84px; height: 84px; cursor: pointer; font: inherit;
-  background: conic-gradient(from -90deg, #2dd4bf calc(var(--p)*1%), #d4af37 calc(var(--p)*1% + 10%), #22304d calc(var(--p)*1% + 10%));
-  box-shadow: 0 0 0 1px #2a3450, 0 0 22px rgba(45,212,191,.28);
-}
-#page-today .p-ring::after { inset: 8px; background: #0c1424; }
-#page-today .p-ring b { color: #fff; font-size: 24px; }
-#page-today .p-ring small { color: #d4af37; font-size: 8px; margin-top: -16px; letter-spacing: .16em; }
-#page-today .p-kicker { color: #d4af37; display: flex; align-items: center; gap: 7px; }
-#page-today .p-live { width: 7px; height: 7px; border-radius: 50%; background: #2dd4bf; box-shadow: 0 0 8px rgba(45,212,191,.9); animation: dsPulse 2s ease-out infinite; }
-#page-today .p-now { color: #fff; font-size: 16px; }
-#page-today .p-next { color: #9fb0cc; }
-.p-systems { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-.p-system { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; padding: 8px 11px 9px; cursor: pointer; font: inherit; text-align: left; width: 100%; }
-.p-system:active { transform: scale(.99); background: rgba(255,255,255,.08); }
-.p-sys-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.p-sys-label { font-size: 10.5px; font-weight: 800; letter-spacing: .15em; color: #c8d3e8; }
-.p-sys-val { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: #2dd4bf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.p-bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 6px; }
-.p-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2dd4bf, #d4af37); transition: width .6s ease; }
-.p-fill.sys-nutrition { background: linear-gradient(90deg, #f5a623, #2dd4bf); }
-.p-fill.sys-connection { background: linear-gradient(90deg, #8b5cf6, #ff5a5f); }
-
 /* ===== v11: Bright expandable Protocol (Today only) — compact bar ⇄ full panel ===== */
 #page-today .today-hero.systems-hero {
   display: block; padding: 10px 13px; margin-bottom: 10px;
-  background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-today .today-hero.systems-hero.is-open { padding-bottom: 14px; }
 .hero-compact {
@@ -667,7 +633,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 
 /* ===== v13: Day Score ring follows a red -> yellow -> green gradient (Today only) ===== */
 #page-today .systems-hero .hero-ring {
-  background: conic-gradient(from -90deg, var(--score-c, #22b573) calc(var(--p) * 1%), #e7ecf5 calc(var(--p) * 1%));
+  background: conic-gradient(from -90deg, var(--score-c, #15965c) calc(var(--p) * 1%), #e7ecf5 calc(var(--p) * 1%));
 }
 
 /* ===== v33: Sleep Score ring is a night-theme purple gradient =====
@@ -678,9 +644,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    Applies to the stacked ring on Today and the ring in Health, so
    they match. The Day Score ring is untouched. */
 #page-today .systems-hero .sleep-big-ring {
-  background: conic-gradient(from -90deg, var(--sleep-from, #c4b0f0) 0%, var(--sleep-c, #6d28d9) calc(var(--p) * 1%), #e9e4f7 calc(var(--p) * 1%));
+  background: conic-gradient(from -90deg, var(--sleep-from, #b18cff) 0%, var(--sleep-c, #5a5cf0) calc(var(--p) * 1%), #e3ecff calc(var(--p) * 1%));
 }
-#page-today .sleep-big-ring small { color: #5b3aa8; }
+#page-today .sleep-big-ring small { color: #5a5cf0; }
 
 /* ===== v14: Hide the mini ring while expanded (Today only) ===== */
 #page-today .systems-hero.is-open .mini-ring { display: none; }
@@ -689,7 +655,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    Sean likes the hero's full-card wash, so every Today card gets the same
    gradient background and the old 3px top strip goes away. */
 #page-today .today-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-today .today-card::before { display: none; }
 
@@ -699,7 +665,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    the standard card border/shadow, and a solid border on the Add card. */
 #page-today .tonight-card {
   color: var(--text);
-  border: 1px solid #dfe6f2;
+  border: 1px solid #dbe4f5;
   box-shadow: 0 10px 26px -14px rgba(28,36,52,.25), 0 2px 8px rgba(28,36,52,.04);
 }
 #page-today .tonight-card > h3 { color: var(--text); }
@@ -719,33 +685,33 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    look related but not identical. */
 #page-today .today-card {
   background:
-    radial-gradient(220px 90px at 88% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 8% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 88% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-today .focus-card {
   background:
-    radial-gradient(220px 90px at 92% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 4% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(140deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 92% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 4% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(140deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-today .games-card {
   background:
-    radial-gradient(220px 90px at 78% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 18% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(125deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 78% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 18% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(125deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-today .tonight-card {
   background:
-    radial-gradient(220px 90px at 98% -5%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at -2% 110%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(150deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 98% -5%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at -2% 110%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(150deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-today .add-card {
   background:
-    radial-gradient(220px 90px at 82% -15%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 12% 120%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(130deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 82% -15%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 12% 120%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(130deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 
 /* ===== v19: Minimal Now strip (Today only) =====
@@ -800,7 +766,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 .edit-sheet {
   width: 100%; max-width: 540px; margin: 0 12px calc(12px + env(safe-area-inset-bottom));
   border-radius: 20px; padding: 18px;
-  background: linear-gradient(150deg, #ffffff 0%, #f2f7ff 55%, #eefaf3 85%, #fff7ea 100%);
+  background: linear-gradient(150deg, #ffffff 0%, #f7faff 55%, #eefaf3 85%, #f0f6ff 100%);
   border: 1px solid var(--card-border);
   box-shadow: 0 24px 48px -16px rgba(20, 26, 43, .35);
   transform: translateY(24px); transition: transform .28s cubic-bezier(.32,.72,0,1);
@@ -821,7 +787,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: #ffffff; color: var(--text); border: 1px solid #dde1e9;
 }
 .edit-save {
-  background: linear-gradient(135deg, #2563eb, #7c5cf6); color: #fff; border: none;
+  background: linear-gradient(135deg, #2f6bff, #5a5cf0); color: #fff; border: none;
   box-shadow: 0 8px 16px -8px rgba(37, 99, 235, .6);
 }
 
@@ -834,9 +800,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   border: 1px solid var(--card-border); border-radius: 16px; padding: 14px 16px;
   margin-bottom: 12px;
   background:
-    radial-gradient(220px 90px at 88% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 8% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 88% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
   box-shadow: 0 10px 24px -18px rgba(20,26,43,.35);
 }
 .sleep-score-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
@@ -845,7 +811,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   display: grid; place-items: center;
   /* v33: night-purple gradient (see the v33 block above) — this later
      definition wins over that block, so it carries the gradient too. */
-  background: conic-gradient(from -90deg, var(--sleep-from, #c4b0f0) 0%, var(--sleep-c, #6d28d9) calc(var(--p) * 1%), #e9e4f7 calc(var(--p) * 1%));
+  background: conic-gradient(from -90deg, var(--sleep-from, #b18cff) 0%, var(--sleep-c, #5a5cf0) calc(var(--p) * 1%), #e3ecff calc(var(--p) * 1%));
 }
 .sleep-ring-in {
   width: 48px; height: 48px; border-radius: 50%; background: #fff;
@@ -863,16 +829,16 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 .sleep-detail { margin: 2px 0 14px; }
 .stage-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #eef1f6; }
 .stage-seg { display: block; height: 100%; }
-.stage-seg.st-deep { background: #4338ca; }
-.stage-seg.st-rem { background: #8b5cf6; }
-.stage-seg.st-core { background: #3b82f6; }
+.stage-seg.st-deep { background: #2456a6; }
+.stage-seg.st-rem { background: #5a5cf0; }
+.stage-seg.st-core { background: #2f6bff; }
 .stage-seg.st-awake { background: #f5a623; }
 .stage-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 2px 12px; font-size: 12.5px; font-weight: 600; }
 .stage-key { display: inline-flex; align-items: center; gap: 6px; }
 .stage-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.stage-dot.st-deep { background: #4338ca; }
-.stage-dot.st-rem { background: #8b5cf6; }
-.stage-dot.st-core { background: #3b82f6; }
+.stage-dot.st-deep { background: #2456a6; }
+.stage-dot.st-rem { background: #5a5cf0; }
+.stage-dot.st-core { background: #2f6bff; }
 .stage-dot.st-awake { background: #f5a623; }
 .sleep-rows { border-top: 1px solid #edf0f5; }
 .sleep-row {
@@ -891,9 +857,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   position: fixed; inset: 0; z-index: 90;
   display: flex; align-items: center; justify-content: center;
   background:
-    radial-gradient(320px 170px at 85% -5%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(300px 170px at 10% 105%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(150deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(320px 170px at 85% -5%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(300px 170px at 10% 105%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(150deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
   opacity: 0; transition: opacity .6s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -938,21 +904,21 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    v40 design (classes built by buildEventRow, shared with Week). */
 #page-coaching .coach-practice {
   background:
-    radial-gradient(220px 90px at 84% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 10% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 84% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-coaching .coach-events {
   background:
-    radial-gradient(220px 90px at 94% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 6% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 94% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-coaching .coach-drills {
   background:
-    radial-gradient(220px 90px at 76% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 18% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 76% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 18% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-coaching select, #page-coaching textarea { background: rgba(255,255,255,.85); }
 #page-coaching #coachingEvents { list-style: none; margin: 0; padding: 0; }
@@ -1039,9 +1005,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 /* ===== v47: trainings list + past sessions (Coaching) ===== */
 #page-coaching .coach-past {
   background:
-    radial-gradient(220px 90px at 18% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 88% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(158deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 18% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 88% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(158deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-coaching .plan-row {
   display: flex; align-items: center; gap: 13px;
@@ -1071,8 +1037,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-coaching .sess-dur::after { content: " min"; font-size: 10px; font-weight: 600; opacity: .75; }
 #page-coaching .sess-dur.is-on {
-  background: linear-gradient(120deg, #2456a6, #6a4fd0);
-  color: #fff; box-shadow: 0 4px 14px -4px rgba(70,80,200,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  background: linear-gradient(120deg, #2456a6, #5a5cf0);
+  color: #fff; box-shadow: 0 4px 14px -4px rgba(90,92,240,.55), inset 0 1px 0 rgba(255,255,255,.35);
 }
 /* Glass fields */
 #page-coaching .coach-practice input[type="text"],
@@ -1094,9 +1060,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 /* Gradient add button */
 #page-coaching .sess-add-btn {
   align-self: stretch; border-radius: 99px; padding: 10px 0;
-  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff; border: none;
+  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border: none;
   font-size: 14px; font-weight: 700; letter-spacing: .02em;
-  box-shadow: 0 8px 20px -8px rgba(70,80,200,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 8px 20px -8px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 /* Block duration as a glass pill; progress bar gets the gradient */
 /* v85: pill shrunk to fit its text and inset from the block's edge —
@@ -1110,8 +1076,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-coaching .sess-range { margin-top: 3px; padding-left: 2px; }
 #page-coaching .sess-bar { height: 6px; background: rgba(36,56,110,.08); }
-#page-coaching #sessBarFill { background: linear-gradient(90deg, #2456a6, #6a4fd0); }
-#page-coaching #sessBarFill.is-full { background: linear-gradient(90deg, #15965c, #2fbf71); box-shadow: 0 0 8px rgba(34,181,115,.5); }
+#page-coaching #sessBarFill { background: linear-gradient(90deg, #2456a6, #5a5cf0); }
+#page-coaching #sessBarFill.is-full { background: linear-gradient(90deg, #15965c, #15965c); box-shadow: 0 0 8px rgba(21,150,92,.5); }
 #page-coaching #sessBarFill.is-over { background: #e11d48; box-shadow: none; }
 
 /* ===== v49: Health tab in the Today/Week/Coaching style =====
@@ -1121,27 +1087,27 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    card — the Health sleep section's proper pass. */
 #page-health .hp-meals {
   background:
-    radial-gradient(220px 90px at 84% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 10% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 84% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(138deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-health .hp-workout {
   background:
-    radial-gradient(220px 90px at 94% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 6% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 94% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(128deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-health .hp-run {
   background:
-    radial-gradient(220px 90px at 76% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 18% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 76% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 18% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-health .hp-sleep {
   background:
     radial-gradient(240px 100px at 88% -10%, rgba(91,58,168,.22), transparent 70%),
-    radial-gradient(200px 90px at 8% 115%, rgba(34,181,115,.14), transparent 70%),
-    linear-gradient(142deg, #ffffff 0%, #f2f4ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.14), transparent 70%),
+    linear-gradient(142deg, #ffffff 0%, #f2f4ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 /* Glass fields + gradient buttons, echoing the Coaching builder */
 #page-health .health-panel input[type="text"],
@@ -1160,9 +1126,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-health .health-btn {
   align-self: stretch; border-radius: 99px; padding: 10px 0;
-  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff; border: none;
+  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border: none;
   font-size: 14px; font-weight: 700; letter-spacing: .02em;
-  box-shadow: 0 8px 20px -8px rgba(70,80,200,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 8px 20px -8px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 /* Run log as a ledger: quiet date column, detail beside it */
 #page-health #runLog, #page-health #sleepLog { list-style: none; margin: 0; padding: 0; }
@@ -1289,9 +1255,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-health .meal-protein-chip {
   position: absolute; left: 10px; bottom: 10px;
   font-size: 11px; font-weight: 750;
-  color: #fff; background: linear-gradient(120deg, #2f7cf6, #7c5cf0);
+  color: #fff; background: linear-gradient(120deg, #2f6bff, #5a5cf0);
   padding: 4px 9px; border-radius: 999px;
-  box-shadow: 0 6px 14px -6px rgba(80,90,220,.7);
+  box-shadow: 0 6px 14px -6px rgba(90,92,240,.7);
 }
 #page-health .meal-check {
   position: absolute; right: 10px; top: 10px;
@@ -1304,7 +1270,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   box-shadow: 0 6px 14px -6px rgba(28,36,52,.55);
 }
 #page-health .meal-card.is-done .meal-check {
-  background: linear-gradient(135deg, #2fbf71, #22b573);
+  background: linear-gradient(135deg, #15965c, #15965c);
   border-color: #fff;
 }
 #page-health .meal-card.is-done .meal-photo img { filter: saturate(.75); }
@@ -1318,17 +1284,17 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   flex: 1; padding: 8px 0; border-radius: 999px; cursor: pointer;
   border: 1px solid rgba(36,56,110,.16);
   background: rgba(255,255,255,.65);
-  font-size: 12.5px; font-weight: 700; color: #2456c8;
+  font-size: 12.5px; font-weight: 700; color: #2f6bff;
 }
 #page-health .meal-act.on {
-  background: linear-gradient(120deg, #2f7cf6, #7c5cf0); color: #fff; border-color: transparent;
-  box-shadow: 0 8px 16px -10px rgba(80,90,220,.8);
+  background: linear-gradient(120deg, #2f6bff, #5a5cf0); color: #fff; border-color: transparent;
+  box-shadow: 0 8px 16px -10px rgba(90,92,240,.8);
 }
 #page-health .meal-recipe {
   margin-top: 11px; padding: 11px 12px; border-radius: 13px;
   background: rgba(240,246,255,.75); border: 1px solid rgba(36,56,110,.08);
 }
-#page-health .meal-recipe-label { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .13em; color: #7c5cf0; margin: 6px 0 2px; }
+#page-health .meal-recipe-label { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .13em; color: #5a5cf0; margin: 6px 0 2px; }
 #page-health .meal-recipe-label:first-child { margin-top: 0; }
 #page-health .meal-recipe-text { margin: 0; font-size: 12.5px; line-height: 1.55; color: #33405a; }
 #page-health .meal-swaps { margin-top: 11px; }
@@ -1345,17 +1311,17 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-health .swap-macros { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 #page-health .swap-use {
   flex: none; padding: 6px 13px; border: none; border-radius: 999px; cursor: pointer;
-  background: linear-gradient(120deg, #2f7cf6, #7c5cf0); color: #fff;
+  background: linear-gradient(120deg, #2f6bff, #5a5cf0); color: #fff;
   font-size: 12px; font-weight: 750;
-  box-shadow: 0 6px 12px -8px rgba(80,90,220,.8);
+  box-shadow: 0 6px 12px -8px rgba(90,92,240,.8);
 }
 #page-health .groc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 16px 0 8px; }
 #page-health .groc-title { font-size: 13px; font-weight: 750; letter-spacing: .02em; }
 #page-health .groc-total-chip {
-  font-size: 11px; font-weight: 700; color: #2456c8;
+  font-size: 11px; font-weight: 700; color: #2f6bff;
   background: rgba(47,124,246,.12); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
 }
-#page-health .groc-store { margin: 10px 0 3px; font-size: 9.5px; font-weight: 800; letter-spacing: .13em; color: #7c5cf0; }
+#page-health .groc-store { margin: 10px 0 3px; font-size: 9.5px; font-weight: 800; letter-spacing: .13em; color: #5a5cf0; }
 #page-health .groc-store:first-child { margin-top: 0; }
 
 /* ===== v54: Weekly grocery run panel (Health) ===== */
@@ -1381,7 +1347,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-health .groc-store-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 5px; }
 #page-health .groc-store-name { font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; color: #5b6b84; }
-#page-health .groc-store-sub { font-size: 11.5px; font-weight: 750; color: #2456c8; font-variant-numeric: tabular-nums; }
+#page-health .groc-store-sub { font-size: 11.5px; font-weight: 750; color: #2f6bff; font-variant-numeric: tabular-nums; }
 #page-health .groc-item-row {
   width: 100%; display: flex; align-items: center; gap: 9px;
   padding: 6px 2px; background: none; border: none; border-bottom: 1px solid rgba(36,56,110,.06);
@@ -1393,7 +1359,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   border: 1.5px solid rgba(36,56,110,.3); color: #fff;
   font-size: 11px; font-weight: 800; line-height: 17px; text-align: center;
 }
-#page-health .groc-item-row.is-done .groc-check { background: linear-gradient(135deg, #2fbf71, #22b573); border-color: transparent; }
+#page-health .groc-item-row.is-done .groc-check { background: linear-gradient(135deg, #15965c, #15965c); border-color: transparent; }
 #page-health .groc-item-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 0; }
 #page-health .groc-item-name { font-size: 13px; font-weight: 600; color: #1c2434; }
 #page-health .groc-item-row.is-done .groc-item-name { color: var(--muted); text-decoration: line-through; }
@@ -1408,15 +1374,15 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    colour only in the gradient +$50 pills. */
 #page-money .mp-period {
   background:
-    radial-gradient(220px 90px at 16% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 90% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(152deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 16% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 90% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(152deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-money .mp-funds {
   background:
-    radial-gradient(220px 90px at 88% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 8% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(134deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 88% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(134deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 /* Glass fields, echoing the Coaching builder and Health panels */
 #page-money .money-panel input[type="text"],
@@ -1448,9 +1414,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-money .money-add {
   border-radius: 99px; padding: 8px 16px;
-  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff; border: none;
+  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border: none;
   font-weight: 700; letter-spacing: .02em; white-space: nowrap;
-  box-shadow: 0 8px 20px -8px rgba(70,80,200,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 8px 20px -8px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 
 /* ===== v57: allocation, investments, spending (Money) =====
@@ -1459,21 +1425,21 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    and a spending-money tracker with quick-add chips. */
 #page-money .mp-alloc {
   background:
-    radial-gradient(220px 90px at 80% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 12% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(144deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 80% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 12% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(144deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-money .mp-invest {
   background:
-    radial-gradient(220px 90px at 24% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 92% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(130deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 24% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 92% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(130deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-money .mp-spend {
   background:
-    radial-gradient(220px 90px at 92% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 6% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(156deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 92% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 6% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(156deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 /* Allocation: stacked bar + ledger rows with glass amount inputs */
 #page-money .alloc-bar {
@@ -1481,24 +1447,24 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   background: rgba(36,56,110,.08); margin: 4px 0 8px;
 }
 #page-money .alloc-seg { display: block; height: 100%; transition: width .3s ease; }
-#page-money .seg-hayley { background: #8b5cf6; }
-#page-money .seg-italy { background: #22b573; }
-#page-money .seg-chase { background: #2456a6; }
-#page-money .seg-lafcu { background: #159a8c; }
-#page-money .seg-voo { background: #6a4fd0; }
-#page-money .seg-hysa { background: #8fd0b6; }
+#page-money .seg-hayley { background: #8b3dff; }
+#page-money .seg-italy { background: #b18cff; }
+#page-money .seg-chase { background: #2f6bff; }
+#page-money .seg-lafcu { background: #2456a6; }
+#page-money .seg-voo { background: #5a5cf0; }
+#page-money .seg-hysa { background: #9db9ff; }
 #page-money .alloc-row {
   display: flex; align-items: center; gap: 10px;
   padding: 7px 0; border-bottom: 1px solid rgba(36,56,110,.09);
 }
 #page-money .alloc-row:last-child { border-bottom: none; }
 #page-money .alloc-dot { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; }
-#page-money .dot-hayley { background: #8b5cf6; }
-#page-money .dot-italy { background: #22b573; }
-#page-money .dot-chase { background: #2456a6; }
-#page-money .dot-lafcu { background: #159a8c; }
-#page-money .dot-voo { background: #6a4fd0; }
-#page-money .dot-hysa { background: #8fd0b6; }
+#page-money .dot-hayley { background: #8b3dff; }
+#page-money .dot-italy { background: #b18cff; }
+#page-money .dot-chase { background: #2f6bff; }
+#page-money .dot-lafcu { background: #2456a6; }
+#page-money .dot-voo { background: #5a5cf0; }
+#page-money .dot-hysa { background: #9db9ff; }
 #page-money .alloc-name { flex: 1; font-size: 13.5px; font-weight: 550; }
 #page-money .alloc-amt { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #page-money .alloc-leftover .alloc-name,
@@ -1517,7 +1483,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 /* Spending money */
 #page-money .spend-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 #page-money .spend-remaining { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
-#page-money .spend-remaining.is-over { color: #d64545; }
+#page-money .spend-remaining.is-over { color: #e11d48; }
 #page-money .spend-budget {
   background: none; border: none; padding: 4px 0;
   color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
@@ -1528,11 +1494,11 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-money .spend-bar span {
   display: block; height: 100%; width: 0%; border-radius: 99px;
-  background: linear-gradient(90deg, #2fae72, #22b573);
+  background: linear-gradient(90deg, #15965c, #15965c);
   transition: width .3s ease;
 }
 #page-money .spend-bar span.is-warn { background: linear-gradient(90deg, #e3b008, #f2c418); }
-#page-money .spend-bar span.is-over { background: linear-gradient(90deg, #d64545, #e2604d); }
+#page-money .spend-bar span.is-over { background: linear-gradient(90deg, #e11d48, #e11d48); }
 #page-money .spend-chips { display: flex; gap: 8px; margin: 10px 0; }
 #page-money .spend-chip {
   flex: 1; padding: 9px 0; border-radius: 99px; cursor: pointer;
@@ -1555,39 +1521,39 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
    source. Colour only in the topic chip. */
 #page-news .np-top {
   background:
-    radial-gradient(220px 90px at 84% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 10% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(140deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 84% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 10% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(140deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .np-sec-0 {
   background:
-    radial-gradient(220px 90px at 16% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 90% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(152deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 16% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 90% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(152deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .np-sec-1 {
   background:
-    radial-gradient(220px 90px at 92% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 8% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(132deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 92% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 8% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(132deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .np-sec-2 {
   background:
-    radial-gradient(220px 90px at 28% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 84% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(146deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 28% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 84% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(146deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .np-sec-3 {
   background:
-    radial-gradient(220px 90px at 74% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 14% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(136deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 74% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 14% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(136deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .np-sec-4 {
   background:
-    radial-gradient(220px 90px at 40% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 78% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(158deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 40% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 78% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(158deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-news .story-row {
   display: block; text-decoration: none; color: inherit;
@@ -1621,8 +1587,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   font-size: 13.5px; font-weight: 700; color: var(--muted);
 }
 #page-news .news-seg button.is-on {
-  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff;
-  box-shadow: 0 6px 16px -6px rgba(70,80,200,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 #page-news .news-chips {
   display: flex; gap: 7px; margin-top: 10px;
@@ -1636,8 +1602,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   font-size: 12.5px; font-weight: 650; color: #3c465c; white-space: nowrap;
 }
 #page-news .news-chip.is-on {
-  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff; border-color: transparent;
-  box-shadow: 0 6px 16px -6px rgba(70,80,200,.55);
+  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border-color: transparent;
+  box-shadow: 0 6px 16px -6px rgba(90,92,240,.55);
 }
 /* Topic chip picks up its per-topic accent */
 #page-news .story-topic { color: var(--tc, #2456a6); }
@@ -1646,7 +1612,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   display: block; text-decoration: none; color: inherit;
   margin: 2px -4px 6px; padding: 14px 14px 12px; border-radius: 18px;
   background:
-    radial-gradient(200px 90px at 85% -10%, rgba(139,92,246,.28), transparent 70%),
+    radial-gradient(200px 90px at 85% -10%, rgba(90,92,240,.28), transparent 70%),
     linear-gradient(150deg, rgba(255,255,255,.85), rgba(233,240,255,.55));
   border: 1px solid rgba(255,255,255,.85);
   box-shadow: 0 14px 30px -18px rgba(60,50,160,.45), inset 0 1px 0 rgba(255,255,255,.8);
@@ -1657,7 +1623,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-news .top-idx {
   flex: 0 0 auto; font-size: 19px; font-weight: 800; line-height: 1.2;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(140deg, #2456a6, #6a4fd0);
+  background: linear-gradient(140deg, #2456a6, #5a5cf0);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 #page-news .top-body { flex: 1; min-width: 0; }
@@ -1670,9 +1636,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-news .np-feed {
   background:
-    radial-gradient(220px 90px at 60% -10%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(200px 90px at 20% 115%, rgba(34,181,115,.16), transparent 70%),
-    linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f7f3ff 85%, #fffaf0 100%);
+    radial-gradient(220px 90px at 60% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 20% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(148deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 
 /* ===== v60: News filter panel (replaces the scrolling pill row) ===== */
@@ -1705,8 +1671,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   font-size: 12.5px; font-weight: 650; color: #3c465c; white-space: nowrap;
 }
 #page-news .news-chip.is-on {
-  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff; border-color: transparent;
-  box-shadow: 0 6px 16px -6px rgba(70,80,200,.55);
+  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border-color: transparent;
+  box-shadow: 0 6px 16px -6px rgba(90,92,240,.55);
 }
 
 /* ===== v61: News filter panel actions (multi-select) ===== */
@@ -1721,9 +1687,9 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-news .nfp-done {
   border: none; cursor: pointer; padding: 8px 18px; border-radius: 99px;
-  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff;
+  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff;
   font-size: 13px; font-weight: 700; letter-spacing: .02em;
-  box-shadow: 0 8px 20px -8px rgba(70,80,200,.6), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 8px 20px -8px rgba(90,92,240,.6), inset 0 1px 0 rgba(255,255,255,.35);
 }
 
 /* ===== v63: collapsible Today's meals card (Health) ===== */
@@ -1746,7 +1712,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-health .wo-name { font-size: 14.5px; font-weight: 650; color: var(--text); }
 #page-health .wo-ss {
   margin-left: 6px; padding: 1px 6px; border-radius: 99px; vertical-align: 2px;
-  background: linear-gradient(120deg, #2456a6, #6a4fd0); color: #fff;
+  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff;
   font-size: 9.5px; font-weight: 800; letter-spacing: .06em;
 }
 #page-health .wo-meta { font-size: 12px; color: var(--muted); margin-top: 1px; }
@@ -1763,8 +1729,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   color: #2456a6; font-size: 11.5px; font-weight: 800; line-height: 1; padding: 0;
 }
 #page-health .wo-pip.is-done {
-  background: linear-gradient(135deg, #2456a6, #6a4fd0); border-color: transparent; color: #fff;
-  box-shadow: 0 4px 10px -4px rgba(70,80,200,.7);
+  background: linear-gradient(135deg, #2456a6, #5a5cf0); border-color: transparent; color: #fff;
+  box-shadow: 0 4px 10px -4px rgba(90,92,240,.7);
 }
 #page-health .wo-progress { font-size: 12px; color: var(--muted); margin-top: 8px; }
 #page-health .wo-week-toggle {
@@ -1797,8 +1763,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-today .tl-add-panel {
   margin: 2px 0 12px; padding: 14px;
   border-radius: 18px;
-  background: linear-gradient(165deg, #ffffff 0%, #f8faff 55%, #faf8ff 100%);
-  border: 1px solid #e3e9f5;
+  background: linear-gradient(165deg, #ffffff 0%, #f7faff 55%, #f7faff 100%);
+  border: 1px solid #dbe4f5;
   box-shadow: 0 1px 2px rgba(30, 41, 82, .05), 0 14px 30px -16px rgba(30, 41, 82, .25);
 }
 #page-today .tl-add-form { display: flex; flex-direction: column; gap: 11px; }
@@ -1824,8 +1790,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   text-transform: none; letter-spacing: normal; font-weight: 500;
 }
 #page-today .tl-add-form input:focus {
-  outline: none; border-color: rgba(59,110,246,.65);
-  box-shadow: 0 0 0 3px rgba(80,110,255,.18);
+  outline: none; border-color: rgba(47,107,255,.65);
+  box-shadow: 0 0 0 3px rgba(47,107,255,.18);
 }
 #page-today .tl-add-submit {
   cursor: pointer; padding: 11px; border: none; border-radius: 99px;
@@ -1846,7 +1812,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   /* v85: horizontal padding so the time pill and drill text sit
      inset from the block's edges instead of flush against them. */
   padding: 8px 10px; border-bottom: none; cursor: pointer;
-  background: linear-gradient(138deg, #fdfdff 0%, #f2f7ff 60%, #f8f5ff 100%);
+  background: linear-gradient(138deg, #fdfdff 0%, #f7faff 60%, #f7faff 100%);
   touch-action: pan-y; will-change: transform;
 }
 /* Block editor sheet fields (the sheet lives outside #page-coaching,
@@ -1890,8 +1856,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-week .ev-add-panel {
   margin: 10px 0 12px; padding: 14px;
   border-radius: 18px;
-  background: linear-gradient(165deg, #ffffff 0%, #f8faff 55%, #faf8ff 100%);
-  border: 1px solid #e3e9f5;
+  background: linear-gradient(165deg, #ffffff 0%, #f7faff 55%, #f7faff 100%);
+  border: 1px solid #dbe4f5;
   box-shadow: 0 1px 2px rgba(30, 41, 82, .05), 0 14px 30px -16px rgba(30, 41, 82, .25);
 }
 #page-week .ev-add-panel .tl-add-form { display: flex; flex-direction: column; gap: 11px; }
@@ -1910,8 +1876,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 #page-week .ev-add-panel input[type="date"] { -webkit-appearance: none; appearance: none; width: 158px; }
 #page-week .ev-add-panel input:focus {
-  outline: none; border-color: rgba(59,110,246,.65);
-  box-shadow: 0 0 0 3px rgba(80,110,255,.18);
+  outline: none; border-color: rgba(47,107,255,.65);
+  box-shadow: 0 0 0 3px rgba(47,107,255,.18);
 }
 #page-week .ev-add-panel .tl-add-submit {
   cursor: pointer; padding: 11px; border: none; border-radius: 99px;
@@ -1942,8 +1908,8 @@ li.ev-swipe {
 #page-coaching .dx-prog-val.is-full { color: #15965c; }
 #page-coaching .dx-prog-val.is-over { color: #e11d48; }
 #page-coaching .dx-prog-bar { height: 6px; margin-top: 6px; border-radius: 99px; background: rgba(36,56,110,.08); overflow: hidden; }
-#page-coaching .dx-prog-fill { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2456a6, #6a4fd0); transition: width .3s ease; }
-#page-coaching .dx-prog-fill.is-full { background: linear-gradient(90deg, #15965c, #2fbf71); box-shadow: 0 0 8px rgba(34,181,115,.5); }
+#page-coaching .dx-prog-fill { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2456a6, #5a5cf0); transition: width .3s ease; }
+#page-coaching .dx-prog-fill.is-full { background: linear-gradient(90deg, #15965c, #15965c); box-shadow: 0 0 8px rgba(21,150,92,.5); }
 #page-coaching .dx-prog-fill.is-over { background: #e11d48; }
 /* Search — same glass field language as the rest of the app. */
 #page-coaching .dx-search {
@@ -1953,8 +1919,8 @@ li.ev-swipe {
   -webkit-appearance: none; appearance: none;
 }
 #page-coaching .dx-search:focus {
-  outline: none; border-color: rgba(59,110,246,.65);
-  box-shadow: 0 0 0 3px rgba(80,110,255,.18);
+  outline: none; border-color: rgba(47,107,255,.65);
+  box-shadow: 0 0 0 3px rgba(47,107,255,.18);
 }
 /* The deck: snap-scroll rail of theme cards, each tinted by its
    theme accent; the active card rings in its accent. */
@@ -1970,7 +1936,7 @@ li.ev-swipe {
   display: flex; flex-direction: column; gap: 7px; padding: 12px;
   text-align: left; cursor: pointer; font: inherit; color: var(--text);
   border-radius: 16px; border: 1px solid rgba(36,56,110,.12);
-  background: linear-gradient(160deg, #ffffff 0%, #f7faff 60%, #f8f5ff 100%);
+  background: linear-gradient(160deg, #ffffff 0%, #f7faff 60%, #f7faff 100%);
   box-shadow: 0 2px 8px -4px rgba(30,41,82,.12);
 }
 #page-coaching .dx-card.is-active {
@@ -1994,7 +1960,7 @@ li.ev-swipe {
 #page-coaching .dx-drill {
   display: flex; align-items: center; gap: 10px; padding: 11px 12px;
   border-radius: 16px; border: 1px solid rgba(36,56,110,.1);
-  background: linear-gradient(135deg, #ffffff 0%, #f7faff 55%, #f7f3ff 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f7faff 55%, #f0f6ff 100%);
   box-shadow: 0 2px 8px -4px rgba(30,41,82,.12);
 }
 #page-coaching .dx-list.dx-anim .dx-drill { animation: dxIn .3s ease both; animation-delay: calc(var(--i, 0) * 16ms); }
@@ -2029,7 +1995,7 @@ li.ev-swipe {
   font-size: 8.5px; font-weight: 800; letter-spacing: .1em; color: #fff;
   background: linear-gradient(90deg, #2f6bff, #8b3dff);
 }
-#page-coaching .dx-card-new { font-size: 11px; font-weight: 750; color: #6a4fd0; }
+#page-coaching .dx-card-new { font-size: 11px; font-weight: 750; color: #5a5cf0; }
 
 /* ===== v89: finish session + past session viewer ===== */
 #page-coaching .sess-actions { display: flex; justify-content: flex-end; margin-top: 9px; }
@@ -2038,7 +2004,7 @@ li.ev-swipe {
 #page-coaching .sess-finish {
   cursor: pointer; border-radius: 99px; padding: 6px 12px;
   background: linear-gradient(135deg, rgba(47,107,255,.13), rgba(139,61,255,.13));
-  border: 1px solid rgba(90,92,240,.38); color: #2f5fd0; box-shadow: none;
+  border: 1px solid rgba(90,92,240,.38); color: #2f6bff; box-shadow: none;
   font: inherit; font-size: 12.5px; font-weight: 750; letter-spacing: .02em;
 }
 /* Viewer sheet blocks mirror the builder's time column. */
@@ -2093,12 +2059,12 @@ li.ev-swipe {
 #page-health .cp-main { flex: 1; min-width: 0; }
 #page-health .cp-title { font-size: 13.5px; font-weight: 700; }
 #page-health .cp-detail { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
-#page-health .cp-done { font-size: 12px; font-weight: 800; color: #0e7a3d; white-space: nowrap; padding-top: 2px; }
+#page-health .cp-done { font-size: 12px; font-weight: 800; color: #15965c; white-space: nowrap; padding-top: 2px; }
 #page-health .cp-log {
   cursor: pointer; border-radius: 99px; padding: 5px 12px; flex: none;
   border: 1px solid rgba(90,92,240,.45);
   background: linear-gradient(135deg, rgba(47,107,255,.13), rgba(139,61,255,.13));
-  color: #2f5fd0; font: inherit; font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  color: #2f6bff; font: inherit; font-size: 12.5px; font-weight: 700; white-space: nowrap;
 }
 #page-health .run-row { flex-wrap: wrap; }
 #page-health .run-score {
@@ -2119,7 +2085,7 @@ li.ev-swipe {
 #page-health .cp-info {
   cursor: pointer; flex: none; width: 21px; height: 21px; border-radius: 50%;
   border: 1.5px solid rgba(90,92,240,.55); background: rgba(255,255,255,.7);
-  color: #2f5fd0; font: italic 700 12.5px Georgia, serif; line-height: 1;
+  color: #2f6bff; font: italic 700 12.5px Georgia, serif; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center; padding: 0;
 }
 #page-health .cp-row { align-items: center; }
@@ -2127,7 +2093,7 @@ li.ev-swipe {
 #page-health .run-more-row { list-style: none; padding: 8px 0 2px; }
 #page-health .run-more-btn {
   cursor: pointer; border: none; background: none; padding: 2px 0;
-  color: #2f5fd0; font: inherit; font-size: 12.5px; font-weight: 700;
+  color: #2f6bff; font: inherit; font-size: 12.5px; font-weight: 700;
 }
 #page-health .run-group {
   list-style: none; font-size: 11px; font-weight: 800; letter-spacing: .05em;
@@ -2157,7 +2123,7 @@ li.ev-swipe {
 
 /* ===== v101: live news sections ===== */
 .news-live-tag {
-  font-size: 9.5px; font-weight: 800; letter-spacing: .08em; color: #1d9e57;
+  font-size: 9.5px; font-weight: 800; letter-spacing: .08em; color: #15965c;
   background: rgba(29,158,87,.13); border-radius: 99px; padding: 2.5px 7px; margin-left: 8px;
 }
 .story-topic:empty { display: none; }
