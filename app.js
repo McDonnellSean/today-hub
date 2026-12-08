@@ -200,8 +200,8 @@ const WORKOUT_ROUTINE = {
     { id: "inc-curl", name: "Incline dumbbell curl", sets: 2, reps: "8–12" },
   ]},
   5: { name: "Legs", exercises: [
-    { id: "squat", name: "Back squat, full depth", sets: 3, reps: "5–8" },
-    { id: "angled-press", name: "Angled leg press", sets: 3, reps: "8–12" },
+    { id: "squat", name: "Back squat, full depth", sets: 3, reps: "5–8", step: 10 },
+    { id: "angled-press", name: "Angled leg press", sets: 3, reps: "8–12", step: 10 },
     { id: "leg-ext-legs", name: "Leg extension", sets: 2, reps: "12–15" },
     { id: "ham-curl-legs", name: "Hamstring curl", sets: 3, reps: "10–15" },
     { id: "calf-legs", name: "Pendulum calf raise", sets: 4, reps: "10–15" },
@@ -217,7 +217,7 @@ const WORKOUT_ROUTINE = {
     { id: "pushdown-upper", name: "Tricep pushdown machine", sets: 3, reps: "10–15" },
   ]},
   0: { name: "Lower", exercises: [
-    { id: "rdl", name: "Romanian deadlift", sets: 3, reps: "6–10" },
+    { id: "rdl", name: "Romanian deadlift", sets: 3, reps: "6–10", step: 10 },
     { id: "split-squat", name: "DB Bulgarian split squat /leg", sets: 3, reps: "8–10" },
     { id: "hip-ext", name: "45° hip extension", sets: 3, reps: "10–15" },
     { id: "ham-curl-lower", name: "Hamstring curl", sets: 2, reps: "10–15" },
@@ -2224,6 +2224,26 @@ function lastLogFor(exId, beforeKey) {
   return null;
 }
 
+/* v115: double-progression flag (Sean's plan rule): when the most
+   recent prior session hit the TOP of the rep range on every set,
+   the exercise earns a weight jump — +5 lb, or +10 lb on the big
+   lower-body compounds (step field). Returns the base weight, the
+   step and the suggested next weight, or null. */
+function progressionFor(ex, beforeKey) {
+  const last = lastLogFor(ex.id, beforeKey);
+  if (!last) return null;
+  const m = String(ex.reps).match(/(\d+)\s*[–-]\s*(\d+)/);
+  if (!m) return null;
+  const top = Number(m[2]);
+  const logged = last.sets.slice(0, ex.sets);
+  if (logged.length < ex.sets || logged.some((s) => !s)) return null;
+  if (!logged.every((s) => Number(s.r) >= top)) return null;
+  const base = Math.max.apply(null, logged.map((s) => Number(s.w) || 0));
+  if (!(base > 0)) return null;
+  const step = ex.step || 5;
+  return { base, step, next: base + step, top, repsHit: logged.map((s) => s.r).join("/") };
+}
+
 /* v96: today's session with per-set logging — every set is a chip
    showing its logged weight × reps; tap a chip to log or edit it
    in the set editor sheet. (Replaces the v64 single-weight button
@@ -2250,6 +2270,13 @@ function renderWorkoutSession(dow) {
     if (last) {
       const bits = last.sets.filter(Boolean).map((s) => (s.w || "—") + "×" + (s.r || "—"));
       if (bits.length) main.appendChild(el("div", "wo-last", "Last time: " + bits.join(" · ")));
+    }
+    // v115: progression flag — hidden once today's sets are all logged.
+    const prog = progressionFor(ex, key);
+    const todayEntries = (logToday[ex.id] || []).filter(Boolean);
+    if (prog && todayEntries.length < ex.sets) {
+      main.appendChild(el("div", "wo-prog",
+        "↑ +" + prog.step + " lb — hit " + prog.repsHit + " at " + prog.base + " lb last time · try " + prog.next + " lb"));
     }
     row.appendChild(main);
     const chips = el("div", "wo-setchips");
@@ -2287,7 +2314,13 @@ function openSetEditor(ex, idx) {
   let w = cur ? (cur.w || "") : "", r = cur ? (cur.r || "") : "";
   if (!cur) {
     const last = lastLogFor(ex.id, key);
-    if (last && last.sets[idx]) { w = last.sets[idx].w || ""; r = last.sets[idx].r || ""; }
+    if (last && last.sets[idx]) {
+      w = last.sets[idx].w || ""; r = last.sets[idx].r || "";
+      // v115: a live progression flag bumps the prefilled weight by
+      // the step, so the suggested weight is already in the box.
+      const prog = progressionFor(ex, key);
+      if (prog && Number(w) > 0) w = String(Number(w) + prog.step);
+    }
     else if (idx > 0 && today[idx - 1]) { w = today[idx - 1].w || ""; }
     else if (state.workoutWeights && state.workoutWeights[ex.id]) {
       const m = String(state.workoutWeights[ex.id]).match(/[\d.]+/);
