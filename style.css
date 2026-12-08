@@ -1391,25 +1391,6 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   outline: none; border-color: rgba(36,86,166,.55); background: rgba(255,255,255,.85);
   box-shadow: 0 0 0 3px rgba(36,86,166,.14), inset 0 1px 3px rgba(28,36,52,.05);
 }
-/* Sinking funds as glass tiles on the gradient panel */
-#page-money .fund-row {
-  background: rgba(255,255,255,.55);
-  border: 1px solid rgba(255,255,255,.75);
-  border-radius: 16px;
-  box-shadow: inset 0 1px 3px rgba(28,36,52,.05), 0 10px 24px -18px rgba(28,36,52,.35);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  padding: 12px 14px; margin-bottom: 10px;
-}
-#page-money .fund-row:last-of-type { margin-bottom: 4px; }
-#page-money .fund-total {
-  color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap;
-}
-#page-money .money-add {
-  border-radius: 99px; padding: 8px 16px;
-  background: linear-gradient(120deg, #2456a6, #5a5cf0); color: #fff; border: none;
-  font-weight: 700; letter-spacing: .02em; white-space: nowrap;
-  box-shadow: 0 8px 20px -8px rgba(47,107,255,.6), inset 0 1px 0 rgba(255,255,255,.35);
-}
 
 /* ===== v57: allocation, investments, spending (Money) =====
    Sean's budget rules funneled in: fixed per-period allocations,
@@ -1420,12 +1401,6 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
     radial-gradient(220px 90px at 80% -10%, rgba(90,92,240,.20), transparent 70%),
     radial-gradient(200px 90px at 12% 115%, rgba(21,150,92,.16), transparent 70%),
     linear-gradient(144deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
-}
-#page-money .mp-invest {
-  background:
-    radial-gradient(220px 90px at 24% -10%, rgba(90,92,240,.20), transparent 70%),
-    radial-gradient(200px 90px at 92% 115%, rgba(21,150,92,.16), transparent 70%),
-    linear-gradient(130deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
 }
 #page-money .mp-spend {
   background:
@@ -1445,6 +1420,8 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-money .seg-lafcu { background: #2456a6; }
 #page-money .seg-voo { background: #5a5cf0; }
 #page-money .seg-hysa { background: #9db9ff; }
+#page-money .seg-roth { background: #7ea8ff; }
+#page-money .seg-left { background: #dbe4f5; }
 #page-money .alloc-row {
   display: flex; align-items: center; gap: 10px;
   padding: 7px 0; border-bottom: 1px solid rgba(36,56,110,.09);
@@ -1457,6 +1434,7 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 #page-money .dot-lafcu { background: #2456a6; }
 #page-money .dot-voo { background: #5a5cf0; }
 #page-money .dot-hysa { background: #9db9ff; }
+#page-money .dot-roth { background: #7ea8ff; }
 #page-money .alloc-name { flex: 1; font-size: 13.5px; font-weight: 550; }
 #page-money .alloc-amt { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #page-money .alloc-leftover .alloc-name,
@@ -1466,12 +1444,6 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
   width: 62px; text-align: right; padding: 5px 8px; font-size: 13.5px; font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-/* Investments header total */
-#page-money .invest-total {
-  display: flex; align-items: baseline; justify-content: space-between;
-  padding: 2px 2px 10px;
-}
-#page-money .invest-total-amt { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
 /* Spending money */
 #page-money .spend-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 #page-money .spend-remaining { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -2132,3 +2104,35 @@ li.ev-swipe {
 #spendTxns .spend-txn-amt { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #spendTxns .spend-txn-more { padding: 7px 0 0; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
 
+
+/* ===== v113: editable investments in allocation + monthly report ===== */
+#page-money .alloc-pct { color: var(--muted); font-weight: 600; font-size: 12px; }
+#page-money .alloc-left-row .alloc-name { font-weight: 800; }
+#page-money .alloc-left-row .alloc-amt { font-size: 15px; font-weight: 800; }
+#page-money #allocLeft.is-over { color: #e11d48; }
+#page-money .alloc-reset {
+  margin-top: 10px; background: none; border: none; padding: 2px 0;
+  color: #2f6bff; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+#page-money .mp-report {
+  background:
+    radial-gradient(220px 90px at 14% -10%, rgba(90,92,240,.20), transparent 70%),
+    radial-gradient(200px 90px at 88% 115%, rgba(21,150,92,.16), transparent 70%),
+    linear-gradient(150deg, #ffffff 0%, #f0f6ff 55%, #f0f6ff 85%, #f0f6ff 100%);
+}
+#page-money .report-month { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+#page-money .report-status { font-size: 13.5px; font-weight: 700; margin-bottom: 10px; }
+#page-money .report-status.is-under, #page-money .report-past-status.is-under { color: #15965c; }
+#page-money .report-status.is-over, #page-money .report-past-status.is-over { color: #e11d48; }
+#page-money .report-status.is-exact, #page-money .report-past-status.is-exact { color: #2f6bff; }
+#page-money .report-cat { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+#page-money .report-cat-name { flex: 0 0 92px; font-size: 13px; font-weight: 600; }
+#page-money .report-cat-bar { flex: 1; height: 7px; border-radius: 99px; background: rgba(36,56,110,.08); overflow: hidden; }
+#page-money .report-cat-fill { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2456a6, #5a5cf0); }
+#page-money .report-cat-amt { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#page-money .report-past {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding: 8px 0 2px; margin-top: 8px; border-top: 1px solid rgba(36,56,110,.09);
+}
+#page-money .report-past-month { font-size: 13px; font-weight: 700; }
+#page-money .report-past-status { font-size: 12.5px; font-weight: 600; text-align: right; }
