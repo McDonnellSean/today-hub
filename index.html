@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=110">
+<link rel="stylesheet" href="style.css?v=111">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -87,30 +87,6 @@
       <h3 class="games-head">Games today <button type="button" class="small-btn" id="gamesRefresh">↻ Refresh</button></h3>
       <ul class="check-list" id="gamesList"></ul>
       <p class="muted-note" id="gamesStatus"></p>
-    </div>
-
-    <div class="card today-card data-card is-collapsed" id="dataCard">
-      <button type="button" class="reminders-toggle" id="dataToggle" aria-expanded="false">
-        <span class="rt-title">Your data</span>
-        <span class="rt-count" id="dataBackupState">No backup yet</span>
-        <span class="rt-chev" aria-hidden="true">▸</span>
-      </button>
-      <div class="reminders-body" id="dataBody" hidden>
-        <p class="muted-note">The app keeps an automatic safety copy on this phone, so a glitch or a bad save can't wipe your history. An exported backup is the off-phone copy — the only way back if this phone is lost or its data is cleared. Keep the file somewhere safe (Files, iCloud, or send it to Milo); it contains your reminder key, so treat it like a password.</p>
-        <div class="data-actions">
-          <button type="button" class="small-btn" id="dataExportBtn">Export backup</button>
-          <button type="button" class="small-btn" id="dataImportBtn">Restore…</button>
-          <input type="file" id="dataImportFile" accept="application/json,.json" hidden>
-        </div>
-        <div id="dataRestoreBox" hidden>
-          <p class="muted-note" id="dataRestoreText"></p>
-          <div class="data-actions">
-            <button type="button" class="small-btn" id="dataRestoreConfirm">Restore this backup</button>
-            <button type="button" class="small-btn" id="dataRestoreCancel">Cancel</button>
-          </div>
-        </div>
-        <p class="muted-note" id="dataStatus"></p>
-      </div>
     </div>
 
   </section>
@@ -460,8 +436,8 @@
   </div>
 </div>
 
-<script src="app.js?v=110"></script>
-<script async src="meal-images.js?v=110"></script>
+<script src="app.js?v=111"></script>
+<script async src="meal-images.js?v=111"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
