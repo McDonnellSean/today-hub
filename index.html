@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=112">
+<link rel="stylesheet" href="style.css?v=113">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -231,9 +231,9 @@
 
     <div class="card money-panel mp-alloc">
       <h3>Payday allocation</h3>
-      <p class="muted-note">Your rules, run on this period's pay. Tap any amount to change it.</p>
+      <p class="muted-note">Your rules, run on this period's pay. Tap any amount to change it — investments start at 80/20 of the leftover until you set your own numbers.</p>
       <div class="alloc-bar" id="allocBar">
-        <span class="alloc-seg seg-hayley"></span><span class="alloc-seg seg-italy"></span><span class="alloc-seg seg-chase"></span><span class="alloc-seg seg-lafcu"></span><span class="alloc-seg seg-voo"></span><span class="alloc-seg seg-hysa"></span>
+        <span class="alloc-seg seg-hayley"></span><span class="alloc-seg seg-italy"></span><span class="alloc-seg seg-chase"></span><span class="alloc-seg seg-lafcu"></span><span class="alloc-seg seg-voo"></span><span class="alloc-seg seg-hysa"></span><span class="alloc-seg seg-roth"></span><span class="alloc-seg seg-left"></span>
       </div>
       <div class="alloc-rows">
         <div class="alloc-row"><span class="alloc-dot dot-hayley"></span><span class="alloc-name">Hayley fund</span><span class="alloc-input">$<input type="number" id="allocHayley" inputmode="decimal" min="0" step="1"></span></div>
@@ -241,30 +241,12 @@
         <div class="alloc-row"><span class="alloc-dot dot-chase"></span><span class="alloc-name">Chase checking</span><span class="alloc-input">$<input type="number" id="allocChase" inputmode="decimal" min="0" step="1"></span></div>
         <div class="alloc-row"><span class="alloc-dot dot-lafcu"></span><span class="alloc-name">LAFCU checking</span><span class="alloc-input">$<input type="number" id="allocLafcu" inputmode="decimal" min="0" step="1"></span></div>
         <div class="alloc-row alloc-leftover"><span class="alloc-name">Leftover to invest</span><span class="alloc-amt" id="allocLeftover">—</span></div>
-        <div class="alloc-row"><span class="alloc-dot dot-voo"></span><span class="alloc-name">VOO · 80%</span><span class="alloc-amt" id="allocVoo">—</span></div>
-        <div class="alloc-row"><span class="alloc-dot dot-hysa"></span><span class="alloc-name">HYSA · 20%</span><span class="alloc-amt" id="allocHysa">—</span></div>
+        <div class="alloc-row"><span class="alloc-dot dot-voo"></span><span class="alloc-name">VOO <span class="alloc-pct" id="allocVooPct"></span></span><span class="alloc-input">$<input type="number" id="allocVooIn" inputmode="decimal" min="0" step="1"></span></div>
+        <div class="alloc-row"><span class="alloc-dot dot-hysa"></span><span class="alloc-name">HYSA <span class="alloc-pct" id="allocHysaPct"></span></span><span class="alloc-input">$<input type="number" id="allocHysaIn" inputmode="decimal" min="0" step="1"></span></div>
+        <div class="alloc-row"><span class="alloc-dot dot-roth"></span><span class="alloc-name">Roth IRA <span class="alloc-pct" id="allocRothPct"></span></span><span class="alloc-input">$<input type="number" id="allocRothIn" inputmode="decimal" min="0" step="1"></span></div>
+        <div class="alloc-row alloc-left-row"><span class="alloc-name">Left from this pay</span><span class="alloc-amt" id="allocLeft">—</span></div>
       </div>
-    </div>
-
-    <div class="card money-panel mp-invest">
-      <h3>Investments</h3>
-      <div class="invest-total"><span class="muted-note">Total tracked</span><span class="invest-total-amt" id="investTotal">$0</span></div>
-      <div class="fund-row">
-        <div><b>VOO</b><br><span class="muted-note">Brokerage · 80% of leftover</span></div>
-        <div class="fund-total" id="vooTotal">$0</div>
-        <button class="small-btn money-add" id="vooAdd">+ period</button>
-      </div>
-      <div class="fund-row">
-        <div><b>HYSA</b><br><span class="muted-note">High-yield savings · 20% of leftover</span></div>
-        <div class="fund-total" id="hysaTotal">$0</div>
-        <button class="small-btn money-add" id="hysaAdd">+ period</button>
-      </div>
-      <div class="fund-row">
-        <div><b>Roth IRA</b><br><span class="muted-note">Maxed for 2026 · monthly from 2027</span></div>
-        <div class="fund-total" id="rothTotal">$0</div>
-        <button class="small-btn money-add" id="rothAdd">+ Add</button>
-      </div>
-      <p class="muted-note">On payday, tap + period to add this period's VOO / HYSA amounts to your totals.</p>
+      <button type="button" class="alloc-reset" id="allocResetInvest" hidden>Reset investments to 80/20</button>
     </div>
 
     <div class="card money-panel mp-spend">
@@ -276,6 +258,11 @@
       <div class="spend-bar"><span id="spendBarFill"></span></div>
       <p class="muted-note" id="spendMeta">From your LAFCU and Chase alert emails — nothing to enter.</p>
       <ul id="spendTxns"></ul>
+    </div>
+
+    <div class="card money-panel mp-report">
+      <h3>Monthly report</h3>
+      <div id="spendReport"></div>
     </div>
 
   </section>
@@ -439,8 +426,8 @@
   </div>
 </div>
 
-<script src="app.js?v=112"></script>
-<script async src="meal-images.js?v=112"></script>
+<script src="app.js?v=113"></script>
+<script async src="meal-images.js?v=113"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new

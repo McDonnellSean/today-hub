@@ -290,6 +290,7 @@ function defaultState() {
       period: "", income: "", payday: "", budgetStatus: "",
       hayleyTotal: 0, italyTotal: 0,
       alloc: { hayley: 50, italy: 50, chase: 150, lafcu: 150 }, // v57: per-period fixed allocations (Sean's budget rules)
+      allocInvest: { voo: null, hysa: null, roth: 0 }, // v113: editable investment amounts; null = fall back to the 80/20 default
       invest: { voo: 0, hysa: 0, roth: 0 },                     // v57: lifetime invested totals
       spending: { budget: 200, spent: 0, log: [] },             // v57: spending-money tracker for the period
     },
@@ -2733,11 +2734,27 @@ function renderHealth() {
 function moneyNum(v) { const n = parseFloat(v); return isFinite(n) ? n : 0; }
 function fmtMoney(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
 function allocCalc() {
+  // v113: investments are editable amounts living under the leftover.
+  // VOO/HYSA default to the 80/20 split until Sean types his own
+  // (null = default); Roth is a plain amount. "Left from this pay" is
+  // what's unallocated after EVERYTHING — funds, spending money and
+  // investments — and it is allowed to go negative so an
+  // over-committed period shows red instead of silently clamping.
   const income = moneyNum(state.money.income);
   const a = state.money.alloc;
+  const ai = state.money.allocInvest || (state.money.allocInvest = { voo: null, hysa: null, roth: 0 });
   const fixed = a.hayley + a.italy + a.chase + a.lafcu;
-  const leftover = Math.max(0, income - fixed);
-  return { income, fixed, leftover, voo: leftover * 0.8, hysa: leftover * 0.2 };
+  const leftoverRaw = income - fixed;
+  const leftover = Math.max(0, leftoverRaw);
+  const voo = ai.voo != null ? ai.voo : leftover * 0.8;
+  const hysa = ai.hysa != null ? ai.hysa : leftover * 0.2;
+  const roth = ai.roth || 0;
+  const invested = voo + hysa + roth;
+  const left = leftoverRaw - invested;
+  const pctOf = (n) => (leftover > 0 ? Math.round(n / leftover * 100) : 0);
+  return { income, fixed, leftover, leftoverRaw, voo, hysa, roth, invested, left,
+    vooPct: pctOf(voo), hysaPct: pctOf(hysa), rothPct: pctOf(roth),
+    custom: ai.voo != null || ai.hysa != null };
 }
 /* Updates only computed displays — never input values — so it is
    safe to call while Sean is typing in an allocation field. */
@@ -2746,17 +2763,20 @@ function updateAllocUI() {
   const bar = document.getElementById("allocBar");
   if (bar) {
     const segs = bar.children;
-    const parts = [state.money.alloc.hayley, state.money.alloc.italy, state.money.alloc.chase, state.money.alloc.lafcu, c.voo, c.hysa];
+    const parts = [state.money.alloc.hayley, state.money.alloc.italy, state.money.alloc.chase, state.money.alloc.lafcu, c.voo, c.hysa, c.roth, Math.max(0, c.left)];
     for (let i = 0; i < segs.length; i++) {
       segs[i].style.width = c.income > 0 ? (parts[i] / c.income * 100) + "%" : "0%";
     }
     bar.style.opacity = c.income > 0 ? "1" : ".25";
   }
   document.getElementById("allocLeftover").textContent = c.income > 0 ? fmtMoney(c.leftover) : "—";
-  document.getElementById("allocVoo").textContent = c.income > 0 ? fmtMoney(c.voo) : "—";
-  document.getElementById("allocHysa").textContent = c.income > 0 ? fmtMoney(c.hysa) : "—";
-  document.getElementById("vooAdd").textContent = c.voo > 0 ? "+ " + fmtMoney(c.voo) : "+ period";
-  document.getElementById("hysaAdd").textContent = c.hysa > 0 ? "+ " + fmtMoney(c.hysa) : "+ period";
+  document.getElementById("allocVooPct").textContent = c.income > 0 ? "· " + c.vooPct + "% of leftover" : "";
+  document.getElementById("allocHysaPct").textContent = c.income > 0 ? "· " + c.hysaPct + "% of leftover" : "";
+  document.getElementById("allocRothPct").textContent = c.income > 0 && c.roth > 0 ? "· " + c.rothPct + "% of leftover" : "";
+  const leftEl = document.getElementById("allocLeft");
+  leftEl.textContent = c.income > 0 ? fmtMoney(c.left) : "—";
+  leftEl.classList.toggle("is-over", c.left < 0);
+  document.getElementById("allocResetInvest").hidden = !c.custom;
 }
 /* v103: automatic spending. Milo reads Sean's LAFCU + Chase alert
    emails (they land in his second Gmail), tallies the outflows, and
@@ -2788,13 +2808,13 @@ function renderMoney() {
   document.getElementById("allocItaly").value = state.money.alloc.italy;
   document.getElementById("allocChase").value = state.money.alloc.chase;
   document.getElementById("allocLafcu").value = state.money.alloc.lafcu;
+  // v113: investment inputs show the effective amounts (typed value,
+  // or the 80/20 default when unset). renderMoney never runs mid-typing.
+  const cc = allocCalc();
+  document.getElementById("allocVooIn").value = Math.round(cc.voo) || "";
+  document.getElementById("allocHysaIn").value = Math.round(cc.hysa) || "";
+  document.getElementById("allocRothIn").value = cc.roth || "";
   updateAllocUI();
-  // v57: investments
-  const inv = state.money.invest;
-  document.getElementById("vooTotal").textContent = fmtMoney(inv.voo);
-  document.getElementById("hysaTotal").textContent = fmtMoney(inv.hysa);
-  document.getElementById("rothTotal").textContent = fmtMoney(inv.roth);
-  document.getElementById("investTotal").textContent = fmtMoney(inv.voo + inv.hysa + inv.roth);
   // v103: spending money is automatic. The budget is what he puts
   // toward his two checking accounts (Chase + LAFCU allocations);
   // spent is summed from the bank-alert feed Milo publishes.
@@ -2827,7 +2847,7 @@ function renderMoney() {
       left.appendChild(el("span", "spend-txn-merchant", t.merchant || "Transaction"));
       const d = new Date(String(t.date) + "T12:00:00");
       const when = isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-      left.appendChild(el("span", "spend-txn-sub", (t.source || "") + (when ? " · " + when : "")));
+      left.appendChild(el("span", "spend-txn-sub", (t.source || "") + (when ? " · " + when : "") + (t.category ? " · " + t.category : "")));
       li.appendChild(left);
       li.appendChild(el("span", "spend-txn-amt", "−" + fmtMoney(Number(t.amount) || 0)));
       tList.appendChild(li);
@@ -2837,6 +2857,63 @@ function renderMoney() {
       tList.appendChild(more);
     }
   }
+  renderSpendReport();
+}
+
+/* v113: monthly spending report — the feed publishes per-month
+   aggregates (budget, spent, byCategory) alongside the current
+   period's transactions; this renders the current month's category
+   split with its under / over / on-budget verdict, then compact
+   one-line verdicts for past months. */
+function renderSpendReport() {
+  const host = document.getElementById("spendReport");
+  if (!host) return;
+  host.innerHTML = "";
+  const months = (SPEND_DATA && Array.isArray(SPEND_DATA.months)) ? SPEND_DATA.months : [];
+  if (!months.length) {
+    host.appendChild(el("p", "muted-note", "Your first report builds itself as transactions come in — every charge gets a category, and each month closes with where the money went and whether you came in under, over, or right on budget."));
+    return;
+  }
+  const d0 = new Date();
+  const nowKey = d0.getFullYear() + "-" + String(d0.getMonth() + 1).padStart(2, "0");
+  const sorted = months.slice().sort((a, b) => String(b.month).localeCompare(String(a.month)));
+  const cur = sorted.find((m) => m.month === nowKey) || sorted[0];
+  const monthName = (key) => { const d = new Date(key + "-02T12:00:00"); return isNaN(d) ? key : d.toLocaleDateString("en-US", { month: "long", year: "numeric" }); };
+  const statusFor = (m) => {
+    const spent = Number(m.spent) || 0, budget = Number(m.budget) || 0;
+    if (!(budget > 0)) return { txt: fmtMoney(spent) + " spent", cls: "" };
+    const diff = budget - spent;
+    if (Math.abs(diff) < 0.005) return { txt: "Right on budget · " + fmtMoney(spent) + " of " + fmtMoney(budget), cls: "is-exact" };
+    if (diff > 0) return { txt: fmtMoney(diff) + " under budget · " + fmtMoney(spent) + " of " + fmtMoney(budget), cls: "is-under" };
+    return { txt: fmtMoney(-diff) + " over budget · " + fmtMoney(spent) + " of " + fmtMoney(budget), cls: "is-over" };
+  };
+  host.appendChild(el("div", "report-month", monthName(cur.month)));
+  const st = statusFor(cur);
+  host.appendChild(el("div", "report-status " + st.cls, st.txt));
+  const cats = Object.entries(cur.byCategory || {}).filter(([, v]) => Number(v) > 0).sort((a, b) => Number(b[1]) - Number(a[1]));
+  if (cats.length && Number(cur.spent) > 0) {
+    cats.forEach(([name, amtRaw]) => {
+      const amt = Number(amtRaw) || 0;
+      const row = el("div", "report-cat");
+      row.appendChild(el("span", "report-cat-name", name));
+      const bar = el("span", "report-cat-bar");
+      const fill = el("span", "report-cat-fill");
+      fill.style.width = Math.max(2, Math.round(amt / Number(cur.spent) * 100)) + "%";
+      bar.appendChild(fill);
+      row.appendChild(bar);
+      row.appendChild(el("span", "report-cat-amt", fmtMoney(amt) + " · " + Math.round(amt / Number(cur.spent) * 100) + "%"));
+      host.appendChild(row);
+    });
+  } else {
+    host.appendChild(el("p", "muted-note", "No spending recorded yet this month."));
+  }
+  sorted.filter((m) => m.month !== cur.month).slice(0, 5).forEach((m) => {
+    const s = statusFor(m);
+    const row = el("div", "report-past");
+    row.appendChild(el("span", "report-past-month", monthName(m.month)));
+    row.appendChild(el("span", "report-past-status " + s.cls, s.txt));
+    host.appendChild(row);
+  });
 }
 
 /* ---------- NEWS (v58, replaces the Life tab) ----------
@@ -3420,19 +3497,20 @@ document.getElementById("newsFilterBtn").addEventListener("click", () => {
       save(); updateAllocUI();
     });
   });
-document.getElementById("vooAdd").addEventListener("click", () => {
-  const c = allocCalc(); if (c.voo <= 0) return;
-  state.money.invest.voo += Math.round(c.voo); save(); renderMoney();
-});
-document.getElementById("hysaAdd").addEventListener("click", () => {
-  const c = allocCalc(); if (c.hysa <= 0) return;
-  state.money.invest.hysa += Math.round(c.hysa); save(); renderMoney();
-});
-document.getElementById("rothAdd").addEventListener("click", () => {
-  openTextEditor("Add to Roth IRA total ($)", "", (v) => {
-    const n = moneyNum(String(v).replace(/[^0-9.]/g, ""));
-    if (n > 0) { state.money.invest.roth += n; save(); renderMoney(); }
+/* v113: investment amounts are typed directly in the allocation
+   card. Clearing VOO/HYSA returns that row to the 80/20 default. */
+[["allocVooIn", "voo"], ["allocHysaIn", "hysa"], ["allocRothIn", "roth"]]
+  .forEach(([id, key]) => {
+    document.getElementById(id).addEventListener("input", (e) => {
+      const ai = state.money.allocInvest || (state.money.allocInvest = { voo: null, hysa: null, roth: 0 });
+      const raw = e.target.value.trim();
+      ai[key] = raw === "" ? (key === "roth" ? 0 : null) : moneyNum(raw);
+      save(); updateAllocUI();
+    });
   });
+document.getElementById("allocResetInvest").addEventListener("click", () => {
+  state.money.allocInvest = { voo: null, hysa: null, roth: state.money.allocInvest ? (state.money.allocInvest.roth || 0) : 0 };
+  save(); renderMoney();
 });
 /* v103: the manual spending controls (chips, custom form, undo,
    reset, budget editor) are gone — the card is feed-driven now. */
