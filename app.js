@@ -2770,6 +2770,15 @@ function updateAllocUI() {
     bar.style.opacity = c.income > 0 ? "1" : ".25";
   }
   document.getElementById("allocLeftover").textContent = c.income > 0 ? fmtMoney(c.leftover) : "—";
+  // v114: every row names its share so the bar can be read by number,
+  // not just by color. Fixed rows are % of pay; investments stay
+  // % of leftover (set below), per Sean's original ask.
+  const pctPay = (n) => (c.income > 0 ? "· " + Math.round(n / c.income * 100) + "% of pay" : "");
+  document.getElementById("allocHayleyPct").textContent = pctPay(state.money.alloc.hayley);
+  document.getElementById("allocItalyPct").textContent = pctPay(state.money.alloc.italy);
+  document.getElementById("allocChasePct").textContent = pctPay(state.money.alloc.chase);
+  document.getElementById("allocLafcuPct").textContent = pctPay(state.money.alloc.lafcu);
+  document.getElementById("allocLeftPct").textContent = c.income > 0 && c.left > 0 ? pctPay(c.left) : "";
   document.getElementById("allocVooPct").textContent = c.income > 0 ? "· " + c.vooPct + "% of leftover" : "";
   document.getElementById("allocHysaPct").textContent = c.income > 0 ? "· " + c.hysaPct + "% of leftover" : "";
   document.getElementById("allocRothPct").textContent = c.income > 0 && c.roth > 0 ? "· " + c.rothPct + "% of leftover" : "";

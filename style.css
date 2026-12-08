@@ -1410,31 +1410,32 @@ footer { padding: 18px 0 8px; color: var(--muted); font-size: 12.5px; text-align
 }
 /* Allocation: stacked bar + ledger rows with glass amount inputs */
 #page-money .alloc-bar {
-  display: flex; height: 10px; border-radius: 99px; overflow: hidden;
-  background: rgba(36,56,110,.08); margin: 4px 0 8px;
+  display: flex; gap: 2px; height: 16px; margin: 4px 0 8px;
+  background: none;
 }
-#page-money .alloc-seg { display: block; height: 100%; transition: width .3s ease; }
-#page-money .seg-hayley { background: #8b3dff; }
-#page-money .seg-italy { background: #b18cff; }
-#page-money .seg-chase { background: #2f6bff; }
-#page-money .seg-lafcu { background: #2456a6; }
+#page-money .alloc-seg { display: block; height: 100%; border-radius: 5px; transition: width .3s ease; }
+#page-money .seg-hayley { background: #cc79a7; }
+#page-money .seg-italy { background: #009e73; }
+#page-money .seg-chase { background: #0072b2; }
+#page-money .seg-lafcu { background: #56b4e9; }
 #page-money .seg-voo { background: #5a5cf0; }
-#page-money .seg-hysa { background: #9db9ff; }
-#page-money .seg-roth { background: #7ea8ff; }
-#page-money .seg-left { background: #dbe4f5; }
+#page-money .seg-hysa { background: #e69f00; }
+#page-money .seg-roth { background: #d55e00; }
+#page-money .seg-left { background: #c3cedf; }
 #page-money .alloc-row {
   display: flex; align-items: center; gap: 10px;
   padding: 7px 0; border-bottom: 1px solid rgba(36,56,110,.09);
 }
 #page-money .alloc-row:last-child { border-bottom: none; }
 #page-money .alloc-dot { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; }
-#page-money .dot-hayley { background: #8b3dff; }
-#page-money .dot-italy { background: #b18cff; }
-#page-money .dot-chase { background: #2f6bff; }
-#page-money .dot-lafcu { background: #2456a6; }
+#page-money .dot-hayley { background: #cc79a7; }
+#page-money .dot-italy { background: #009e73; }
+#page-money .dot-chase { background: #0072b2; }
+#page-money .dot-lafcu { background: #56b4e9; }
 #page-money .dot-voo { background: #5a5cf0; }
-#page-money .dot-hysa { background: #9db9ff; }
-#page-money .dot-roth { background: #7ea8ff; }
+#page-money .dot-hysa { background: #e69f00; }
+#page-money .dot-roth { background: #d55e00; }
+#page-money .dot-left { background: #c3cedf; }
 #page-money .alloc-name { flex: 1; font-size: 13.5px; font-weight: 550; }
 #page-money .alloc-amt { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #page-money .alloc-leftover .alloc-name,

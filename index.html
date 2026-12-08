@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=113">
+<link rel="stylesheet" href="style.css?v=114">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -236,15 +236,15 @@
         <span class="alloc-seg seg-hayley"></span><span class="alloc-seg seg-italy"></span><span class="alloc-seg seg-chase"></span><span class="alloc-seg seg-lafcu"></span><span class="alloc-seg seg-voo"></span><span class="alloc-seg seg-hysa"></span><span class="alloc-seg seg-roth"></span><span class="alloc-seg seg-left"></span>
       </div>
       <div class="alloc-rows">
-        <div class="alloc-row"><span class="alloc-dot dot-hayley"></span><span class="alloc-name">Hayley fund</span><span class="alloc-input">$<input type="number" id="allocHayley" inputmode="decimal" min="0" step="1"></span></div>
-        <div class="alloc-row"><span class="alloc-dot dot-italy"></span><span class="alloc-name">Italy fund</span><span class="alloc-input">$<input type="number" id="allocItaly" inputmode="decimal" min="0" step="1"></span></div>
-        <div class="alloc-row"><span class="alloc-dot dot-chase"></span><span class="alloc-name">Chase checking</span><span class="alloc-input">$<input type="number" id="allocChase" inputmode="decimal" min="0" step="1"></span></div>
-        <div class="alloc-row"><span class="alloc-dot dot-lafcu"></span><span class="alloc-name">LAFCU checking</span><span class="alloc-input">$<input type="number" id="allocLafcu" inputmode="decimal" min="0" step="1"></span></div>
+        <div class="alloc-row"><span class="alloc-dot dot-hayley"></span><span class="alloc-name">Hayley fund <span class="alloc-pct" id="allocHayleyPct"></span></span><span class="alloc-input">$<input type="number" id="allocHayley" inputmode="decimal" min="0" step="1"></span></div>
+        <div class="alloc-row"><span class="alloc-dot dot-italy"></span><span class="alloc-name">Italy fund <span class="alloc-pct" id="allocItalyPct"></span></span><span class="alloc-input">$<input type="number" id="allocItaly" inputmode="decimal" min="0" step="1"></span></div>
+        <div class="alloc-row"><span class="alloc-dot dot-chase"></span><span class="alloc-name">Chase checking <span class="alloc-pct" id="allocChasePct"></span></span><span class="alloc-input">$<input type="number" id="allocChase" inputmode="decimal" min="0" step="1"></span></div>
+        <div class="alloc-row"><span class="alloc-dot dot-lafcu"></span><span class="alloc-name">LAFCU checking <span class="alloc-pct" id="allocLafcuPct"></span></span><span class="alloc-input">$<input type="number" id="allocLafcu" inputmode="decimal" min="0" step="1"></span></div>
         <div class="alloc-row alloc-leftover"><span class="alloc-name">Leftover to invest</span><span class="alloc-amt" id="allocLeftover">—</span></div>
         <div class="alloc-row"><span class="alloc-dot dot-voo"></span><span class="alloc-name">VOO <span class="alloc-pct" id="allocVooPct"></span></span><span class="alloc-input">$<input type="number" id="allocVooIn" inputmode="decimal" min="0" step="1"></span></div>
         <div class="alloc-row"><span class="alloc-dot dot-hysa"></span><span class="alloc-name">HYSA <span class="alloc-pct" id="allocHysaPct"></span></span><span class="alloc-input">$<input type="number" id="allocHysaIn" inputmode="decimal" min="0" step="1"></span></div>
         <div class="alloc-row"><span class="alloc-dot dot-roth"></span><span class="alloc-name">Roth IRA <span class="alloc-pct" id="allocRothPct"></span></span><span class="alloc-input">$<input type="number" id="allocRothIn" inputmode="decimal" min="0" step="1"></span></div>
-        <div class="alloc-row alloc-left-row"><span class="alloc-name">Left from this pay</span><span class="alloc-amt" id="allocLeft">—</span></div>
+        <div class="alloc-row alloc-left-row"><span class="alloc-dot dot-left"></span><span class="alloc-name">Left from this pay <span class="alloc-pct" id="allocLeftPct"></span></span><span class="alloc-amt" id="allocLeft">—</span></div>
       </div>
       <button type="button" class="alloc-reset" id="allocResetInvest" hidden>Reset investments to 80/20</button>
     </div>
@@ -426,8 +426,8 @@
   </div>
 </div>
 
-<script src="app.js?v=113"></script>
-<script async src="meal-images.js?v=113"></script>
+<script src="app.js?v=114"></script>
+<script async src="meal-images.js?v=114"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
