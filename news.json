@@ -1,54 +1,54 @@
 {
- "updatedAt": "2026-12-10T08:15:16-08:00",
- "edition": "Thursday morning",
+ "updatedAt": "2026-12-10T16:56:24-08:00",
+ "edition": "Thursday afternoon",
  "top": [
   {
-   "topic": "Real Madrid",
-   "title": "Mbappe double helps Real Madrid beat Arsenal and seal last-16 place",
-   "source": "Reuters",
-   "url": "https://www.reuters.com/sports/soccer/mbappe-double-helps-real-madrid-beat-arsenal-seal-last-16-place-2026-12-09/",
-   "publishedAt": "2026-12-09",
-   "blurb": "Mbappe scored twice in a 4-2 win at Arsenal as Real made it six wins from six and sealed a last-16 place."
+   "topic": "Premier League",
+   "title": "Damning Premier League Verdict Arrives on Referee Officiating in Manchester City’s Arsenal Draw",
+   "source": "OneFootball",
+   "url": "https://onefootball.com.br/en/news/damning-premier-league-verdict-arrives-on-referee-officiating-in-manchester-citys-arsenal-draw-43936077",
+   "publishedAt": "2026-12-10T16:30:04+00:00",
+   "blurb": "The KMI Panel ruled Timber's equaliser vs City should have been disallowed and City should have had a late penalty."
   },
   {
-   "topic": "Los Angeles Lakers",
-   "title": "Is Luka Doncic playing tonight? Latest update on Lakers' superstar",
-   "source": "USA Today",
-   "url": "https://www.usatoday.com/story/sports/nba/lakers/2026/12/10/luka-doncic-injury-report-status-lakers-jazz/93170916007/",
+   "topic": "Stock market & investing",
+   "title": "The S&P 500 Sinks 2.9%, and the Dow Drops 1,500 in a Wipeout on Wall Street as Inflation Stays High",
+   "source": "DTN Progressive Farmer",
+   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/10/sp-500-sinks-2-9-dow-drops-1-500",
    "publishedAt": "2026-12-10",
-   "blurb": "Doncic is out Thursday vs. Utah with a right calf contusion; Austin Reaves is available for the 18-5 Lakers."
+   "blurb": "The S&P 500 fell 2.9% and the Dow dropped 1,586 points Thursday after the Fed hike and 3.7% inflation print."
   },
   {
-   "topic": "Business & the economy",
-   "title": "Fed unanimously raises rates by a quarter-point",
+   "topic": "World news",
+   "title": "Israel's new leader offers Trump openings on Gaza, Iran diplomacy",
    "source": "Reuters",
-   "url": "https://www.reuters.com/business/view-fed-unanimously-raises-rates-by-quarter-point-2026-12-09/",
-   "publishedAt": "2026-12-09",
-   "blurb": "The Fed raised rates to 4.00%-4.25% unanimously and signaled at least another half-point of hikes in 2027."
+   "url": "https://www.reuters.com/world/middle-east/israels-new-leader-offers-trump-openings-gaza-iran-diplomacy-2026-12-10/",
+   "publishedAt": "2026-12-10",
+   "blurb": "Gadi Eisenkot became prime minister Thursday, winning approval for a fragile minority government ousting Netanyahu."
   },
   {
    "topic": "US politics",
-   "title": "A divided US Congress lurches toward a weekend government shutdown",
+   "title": "US House backs resolution seeking to end Iran war",
    "source": "Reuters",
-   "url": "https://www.reuters.com/legal/government/divided-us-congress-lurches-toward-weekend-government-shutdown-2026-12-10/",
+   "url": "https://www.reuters.com/world/us/us-house-backs-resolution-seeking-end-iran-war-2026-12-10/",
+   "publishedAt": "2026-12-10T22:45:55+00:00",
+   "blurb": "The House narrowly backed a resolution to stop the Iran war unless hostilities are authorized by Congress."
+  },
+  {
+   "topic": "Video games & Nintendo",
+   "title": "The Game Awards 2026 Full Winners List",
+   "source": "Polygon",
+   "url": "https://www.polygon.com/the-game-awards-2026-all-winners/",
    "publishedAt": "2026-12-10",
-   "blurb": "The House passed funding through March 19, but the Senate blocked its own megabill ahead of Friday's deadline."
+   "blurb": "Early Game Awards winners Thursday included Orbitals for Best Debut Indie and Star Wars Galactic Racer for Sports/Racing."
   },
   {
    "topic": "Apple & iPhone",
-   "title": "iOS 27.3 Launches Next Week: Here's What's New",
-   "source": "MacRumors",
-   "url": "https://www.macrumors.com/2026/12/09/ios-27-3-whats-new/",
-   "publishedAt": "2026-12-09T16:21:00-08:00",
-   "blurb": "iOS 27.3 is expected as soon as Dec. 14, with Siri AI in-app actions, a new Health app and Safari vertical tabs."
-  },
-  {
-   "topic": "AI news",
-   "title": "Wall St futures drop as Nvidia warning, hawkish Fed sap sentiment",
-   "source": "Reuters",
-   "url": "https://www.reuters.com/business/wall-st-futures-drop-nvidia-warning-hawkish-fed-sap-sentiment-2026-12-10/",
-   "publishedAt": "2026-12-10",
-   "blurb": "Nvidia's delayed 10-Q cut Jensen Huang's salary to $1 and flagged investigations and AI data-center funding risks."
+   "title": "HomeView adds ChatGPT, Claude, Gemini apps with new update",
+   "source": "9to5Mac",
+   "url": "https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/",
+   "publishedAt": "2026-12-10T18:44:27+00:00",
+   "blurb": "HomeView 27.3 adds third-party AI chatbots via a paired iPhone on iOS 27.3, plus a Soundscapes app."
   }
  ],
  "sections": [
@@ -56,44 +56,20 @@
    "title": "Sports",
    "stories": [
     {
-     "topic": "Real Madrid",
-     "title": "Mbappe double helps Real Madrid beat Arsenal and seal last-16 place",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/sports/soccer/mbappe-double-helps-real-madrid-beat-arsenal-seal-last-16-place-2026-12-09/",
-     "publishedAt": "2026-12-09",
-     "blurb": "Mbappe scored twice in a 4-2 win at Arsenal as Real made it six wins from six and sealed a last-16 place."
+     "topic": "Premier League",
+     "title": "Damning Premier League Verdict Arrives on Referee Officiating in Manchester City’s Arsenal Draw",
+     "source": "OneFootball",
+     "url": "https://onefootball.com.br/en/news/damning-premier-league-verdict-arrives-on-referee-officiating-in-manchester-citys-arsenal-draw-43936077",
+     "publishedAt": "2026-12-10T16:30:04+00:00",
+     "blurb": "The KMI Panel ruled Timber's equaliser vs City should have been disallowed and City should have had a late penalty."
     },
     {
-     "topic": "Arsenal",
-     "title": "Arteta convinced Arsenal can compete with Real despite Champions League loss",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/sports/soccer/arteta-convinced-arsenal-can-compete-with-real-despite-champions-league-loss-2026-12-10/",
+     "topic": "World soccer & transfer news",
+     "title": "FC Dallas Signs Mexican Youth International Da’vian Kimbrough via Transfer from Sacramento Republic FC",
+     "source": "FC Dallas",
+     "url": "https://www.fcdallas.com/news/fc-dallas-signs-mexican-youth-international-da-vian-kimbrough-via-transfer-from-sacramento-republic-fc",
      "publishedAt": "2026-12-10",
-     "blurb": "Arsenal fell to ninth and are winless in six after the 4-2 defeat, but Arteta insisted they can compete with Real."
-    },
-    {
-     "topic": "Los Angeles Lakers",
-     "title": "Is Luka Doncic playing tonight? Latest update on Lakers' superstar",
-     "source": "USA Today",
-     "url": "https://www.usatoday.com/story/sports/nba/lakers/2026/12/10/luka-doncic-injury-report-status-lakers-jazz/93170916007/",
-     "publishedAt": "2026-12-10",
-     "blurb": "Doncic is out Thursday vs. Utah with a right calf contusion; Austin Reaves is available for the 18-5 Lakers."
-    },
-    {
-     "topic": "FC Barcelona",
-     "title": "Fermin hits ten goals",
-     "source": "FC Barcelona",
-     "url": "https://www.fcbarcelona.com/en/football/first-team/news/4621023/fermin-hits-ten-goals",
-     "publishedAt": "2026-12-09",
-     "blurb": "Fermin Lopez reached 10 goals in 19 games this season with his strike in the 2-1 win over Manchester City."
-    },
-    {
-     "topic": "UEFA Champions League",
-     "title": "UEFA Champions League 2026-27: League phase schedule, scores, how to watch live",
-     "source": "NBC Sports",
-     "url": "https://www.nbcsports.com/soccer/news/uefa-champions-league-2026-27-league-phase-schedule-scores-how-to-watch-live",
-     "publishedAt": "2026-12-09",
-     "blurb": "Wednesday: Porto stunned Liverpool 2-1 at Anfield and Dortmund beat Inter 2-1 with a 95th-minute winner."
+     "blurb": "FC Dallas signed the 16-year-old forward through 2029/30, with a club option for 2030/31."
     }
    ]
   },
@@ -102,19 +78,27 @@
    "stories": [
     {
      "topic": "Culver City news",
-     "title": "Culver City man charged after antisemitic threats and large weapons cache found",
-     "source": "The Golden Coast Journal",
-     "url": "https://www.goldencoastjournal.com/article/culver-city-man-charged-after-antisemitic-threats-and-large-weapons-cache-found-c4d3cc",
-     "publishedAt": "2026-12-09T18:08:00-08:00",
-     "blurb": "A 57-year-old faces 23 counts including a felony hate crime; prosecutors say about 18,000 rounds were recovered."
+     "title": "Bird Scooters leave Culver City following ownership transfer",
+     "source": "Culver Crescent",
+     "url": "https://www.culvercrescent.com/bird-scooters-leave-culver-city-following-ownership-transfer/",
+     "publishedAt": "2026-12-10T22:51:30+00:00",
+     "blurb": "Bird pulled out of Culver City and LA after Bolt's purchase, leaving the city with no permitted micromobility rental brand."
+    },
+    {
+     "topic": "California news",
+     "title": "Newsom's former chief of staff sentenced to prison, reports say",
+     "source": "Desert Sun",
+     "url": "https://www.desertsun.com/story/news/crime_courts/2026/12/10/ex-newsom-chief-of-staff-sentenced-in-campaign-fund-scheme/93178381007/",
+     "publishedAt": "2026-12-10",
+     "blurb": "Dana Williamson was sentenced Thursday to two years in prison and ordered to pay $729,523 in restitution."
     },
     {
      "topic": "LA food & restaurants",
-     "title": "Burger Lounge Files Chapter 11 After Closing Eight California Restaurants",
-     "source": "NewsChunks",
-     "url": "https://newschunks.com/state/california/san-diego/burger-lounge-files-chapter-11-after-closing-eight-california-restaurants/",
-     "publishedAt": "2026-12-10T14:19:29+00:00",
-     "blurb": "Burger Lounge filed Chapter 11 after closing eight California sites, including Santa Monica; Culver City closed earlier."
+     "title": "S Bar Brentwood Reopens: New Menu, Cocktails & Look",
+     "source": "Haute Living",
+     "url": "https://hauteliving.com/2026/12/s-bar-brentwood-reopening-sbe-sam-nazarian/805598/",
+     "publishedAt": "2026-12-10",
+     "blurb": "S Bar Brentwood reopens to the public Friday, Dec. 11 after a refresh, with a new menu and cocktail list."
     }
    ]
   },
@@ -122,44 +106,36 @@
    "title": "World & Money",
    "stories": [
     {
-     "topic": "Business & the economy",
-     "title": "Fed unanimously raises rates by a quarter-point",
+     "topic": "Stock market & investing",
+     "title": "The S&P 500 Sinks 2.9%, and the Dow Drops 1,500 in a Wipeout on Wall Street as Inflation Stays High",
+     "source": "DTN Progressive Farmer",
+     "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/10/sp-500-sinks-2-9-dow-drops-1-500",
+     "publishedAt": "2026-12-10",
+     "blurb": "The S&P 500 fell 2.9% and the Dow dropped 1,586 points Thursday after the Fed hike and 3.7% inflation print."
+    },
+    {
+     "topic": "World news",
+     "title": "Israel's new leader offers Trump openings on Gaza, Iran diplomacy",
      "source": "Reuters",
-     "url": "https://www.reuters.com/business/view-fed-unanimously-raises-rates-by-quarter-point-2026-12-09/",
-     "publishedAt": "2026-12-09",
-     "blurb": "The Fed raised rates to 4.00%-4.25% unanimously and signaled at least another half-point of hikes in 2027."
+     "url": "https://www.reuters.com/world/middle-east/israels-new-leader-offers-trump-openings-gaza-iran-diplomacy-2026-12-10/",
+     "publishedAt": "2026-12-10",
+     "blurb": "Gadi Eisenkot became prime minister Thursday, winning approval for a fragile minority government ousting Netanyahu."
     },
     {
      "topic": "US politics",
-     "title": "A divided US Congress lurches toward a weekend government shutdown",
+     "title": "US House backs resolution seeking to end Iran war",
      "source": "Reuters",
-     "url": "https://www.reuters.com/legal/government/divided-us-congress-lurches-toward-weekend-government-shutdown-2026-12-10/",
-     "publishedAt": "2026-12-10",
-     "blurb": "The House passed funding through March 19, but the Senate blocked its own megabill ahead of Friday's deadline."
+     "url": "https://www.reuters.com/world/us/us-house-backs-resolution-seeking-end-iran-war-2026-12-10/",
+     "publishedAt": "2026-12-10T22:45:55+00:00",
+     "blurb": "The House narrowly backed a resolution to stop the Iran war unless hostilities are authorized by Congress."
     },
     {
-     "topic": "US politics",
-     "title": "US House passes ban on government officials buying stocks",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/legal/government/us-house-passes-ban-government-officials-buying-stocks-2026-12-10/",
-     "publishedAt": "2026-12-10",
-     "blurb": "The House voted 296-126 to ban lawmakers, presidents, vice presidents and justices from buying stocks."
-    },
-    {
-     "topic": "Stock market & investing",
-     "title": "5 Things Investors Need to Know About Thursday's Markets",
-     "source": "Investopedia",
-     "url": "https://www.investopedia.com/5-things-to-know-stock-market-december-10-2026-12360138",
-     "publishedAt": "2026-12-10",
-     "blurb": "November CPI rose 3.7% year over year and dipped 0.1% on the month, in line with expectations."
-    },
-    {
-     "topic": "Stock market & investing",
-     "title": "Broadcom forecasts first-quarter revenue above estimates on AI demand",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/business/broadcom-forecasts-first-quarter-revenue-above-estimates-ai-demand-2026-12-09/",
-     "publishedAt": "2026-12-09",
-     "blurb": "Broadcom forecast about $38.7 billion in first-quarter revenue, above the $37.21 billion analysts expected."
+     "topic": "US national news",
+     "title": "FBI data breach exposed personal information of 100,000 people, lawmaker says",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says/",
+     "publishedAt": "2026-12-10T13:09:00-08:00",
+     "blurb": "A September FBI breach stole security-clearance files for at least 100,000 people, Rep. Jamie Raskin said Thursday."
     }
    ]
   },
@@ -168,50 +144,33 @@
    "stories": [
     {
      "topic": "Apple & iPhone",
-     "title": "iOS 27.3 Launches Next Week: Here's What's New",
-     "source": "MacRumors",
-     "url": "https://www.macrumors.com/2026/12/09/ios-27-3-whats-new/",
-     "publishedAt": "2026-12-09T16:21:00-08:00",
-     "blurb": "iOS 27.3 is expected as soon as Dec. 14, with Siri AI in-app actions, a new Health app and Safari vertical tabs."
+     "title": "HomeView adds ChatGPT, Claude, Gemini apps with new update",
+     "source": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/",
+     "publishedAt": "2026-12-10T18:44:27+00:00",
+     "blurb": "HomeView 27.3 adds third-party AI chatbots via a paired iPhone on iOS 27.3, plus a Soundscapes app."
     },
     {
      "topic": "AI news",
-     "title": "Wall St futures drop as Nvidia warning, hawkish Fed sap sentiment",
+     "title": "TRADING DAY Stocks sink, dollar in the pink",
      "source": "Reuters",
-     "url": "https://www.reuters.com/business/wall-st-futures-drop-nvidia-warning-hawkish-fed-sap-sentiment-2026-12-10/",
+     "url": "https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-10/",
      "publishedAt": "2026-12-10",
-     "blurb": "Nvidia's delayed 10-Q cut Jensen Huang's salary to $1 and flagged investigations and AI data-center funding risks."
+     "blurb": "Reuters reported DeepSeek is seeking a roughly $250 billion valuation in a Shanghai IPO planned for early February."
     },
     {
      "topic": "Video games & Nintendo",
-     "title": "Star Fox Switch 2 Studio Reportedly Working On \"At Least Three Unannounced Games\"",
-     "source": "Nintendo Life",
-     "url": "https://www.nintendolife.com/news/2026/12/star-fox-switch-2-studio-reportedly-working-on-at-least-three-unannounced-games",
-     "publishedAt": "2026-12-10T04:55:00+00:00",
-     "blurb": "Velan Studios is reportedly working on a fantasy ARPG, a third-person shooter and a racing game."
-    },
-    {
-     "topic": "Video games & Nintendo",
-     "title": "The Game Awards 2026 Nominees: Full List and How to Watch",
-     "source": "iGameMag",
-     "url": "https://igamemag.com/the-game-awards-2026/",
+     "title": "The Game Awards 2026 Full Winners List",
+     "source": "Polygon",
+     "url": "https://www.polygon.com/the-game-awards-2026-all-winners/",
      "publishedAt": "2026-12-10",
-     "blurb": "The Game Awards are tonight at LA's Peacock Theater; GTA VI leads with eight nominations, Zelda is up for GOTY."
+     "blurb": "Early Game Awards winners Thursday included Orbitals for Best Debut Indie and Star Wars Galactic Racer for Sports/Racing."
     }
    ]
   },
   {
    "title": "Culture",
-   "stories": [
-    {
-     "topic": "Health & nutrition science",
-     "title": "The Hormone Fix with Davinia Taylor",
-     "source": "Channel 4",
-     "url": "https://www.channel4.com/press/press-pack/hormone-fix-davinia-taylor",
-     "publishedAt": "2026-12-10",
-     "blurb": "A new Channel 4 series investigates how stress, sleep, nutrition and phones affect hormones and recovery."
-    }
-   ]
+   "stories": []
   }
  ]
 }
