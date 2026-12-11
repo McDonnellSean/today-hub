@@ -1,54 +1,46 @@
 {
- "updatedAt": "2026-12-10T16:56:24-08:00",
- "edition": "Thursday afternoon",
+ "updatedAt": "2026-12-11T08:16:08-08:00",
+ "edition": "Friday morning",
  "top": [
   {
-   "topic": "Premier League",
-   "title": "Damning Premier League Verdict Arrives on Referee Officiating in Manchester City’s Arsenal Draw",
-   "source": "OneFootball",
-   "url": "https://onefootball.com.br/en/news/damning-premier-league-verdict-arrives-on-referee-officiating-in-manchester-citys-arsenal-draw-43936077",
-   "publishedAt": "2026-12-10T16:30:04+00:00",
-   "blurb": "The KMI Panel ruled Timber's equaliser vs City should have been disallowed and City should have had a late penalty."
+   "topic": "Los Angeles Lakers",
+   "title": "Lakers blow 99.9% chance of victory in embarrassing loss to Jazz",
+   "source": "New York Post",
+   "url": "https://nypost.com/2026/12/11/sports/lakers-blow-99-9-chance-of-victory-in-embarrassing-loss-to-jazz/",
+   "publishedAt": "2026-12-11",
+   "blurb": "Without Luka Doncic, LA blew a five-point lead in the final 10 seconds and lost 120-119 to Utah on Keyonte George's buzzer-beater."
   },
   {
    "topic": "Stock market & investing",
-   "title": "The S&P 500 Sinks 2.9%, and the Dow Drops 1,500 in a Wipeout on Wall Street as Inflation Stays High",
-   "source": "DTN Progressive Farmer",
-   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/10/sp-500-sinks-2-9-dow-drops-1-500",
-   "publishedAt": "2026-12-10",
-   "blurb": "The S&P 500 fell 2.9% and the Dow dropped 1,586 points Thursday after the Fed hike and 3.7% inflation print."
+   "title": "US stock futures inch lower after AI, rate-hike bets drive selloff",
+   "source": "Reuters",
+   "url": "https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/",
+   "publishedAt": "2026-12-11",
+   "blurb": "Futures slipped Friday after all three major indexes fell about 3% Thursday on AI financing worries and higher-rate prospects."
   },
   {
    "topic": "World news",
-   "title": "Israel's new leader offers Trump openings on Gaza, Iran diplomacy",
+   "title": "Israel's Eisenkot vows to boost military, meets Netanyahu on first day in power",
    "source": "Reuters",
-   "url": "https://www.reuters.com/world/middle-east/israels-new-leader-offers-trump-openings-gaza-iran-diplomacy-2026-12-10/",
-   "publishedAt": "2026-12-10",
-   "blurb": "Gadi Eisenkot became prime minister Thursday, winning approval for a fragile minority government ousting Netanyahu."
-  },
-  {
-   "topic": "US politics",
-   "title": "US House backs resolution seeking to end Iran war",
-   "source": "Reuters",
-   "url": "https://www.reuters.com/world/us/us-house-backs-resolution-seeking-end-iran-war-2026-12-10/",
-   "publishedAt": "2026-12-10T22:45:55+00:00",
-   "blurb": "The House narrowly backed a resolution to stop the Iran war unless hostilities are authorized by Congress."
+   "url": "https://www.reuters.com/world/israels-eisenkot-vows-boost-military-meets-netanyahu-first-day-power-2026-12-11/",
+   "publishedAt": "2026-12-11",
+   "blurb": "New PM Gadi Eisenkot held a handover meeting with Netanyahu and pledged to expand Israel's military and reservist ranks."
   },
   {
    "topic": "Video games & Nintendo",
-   "title": "The Game Awards 2026 Full Winners List",
-   "source": "Polygon",
-   "url": "https://www.polygon.com/the-game-awards-2026-all-winners/",
-   "publishedAt": "2026-12-10",
-   "blurb": "Early Game Awards winners Thursday included Orbitals for Best Debut Indie and Star Wars Galactic Racer for Sports/Racing."
+   "title": "The Game Awards 2026 winners announced",
+   "source": "Nintendo Everything",
+   "url": "https://nintendoeverything.com/the-game-awards-2026-winners-announced",
+   "publishedAt": "2026-12-11T04:07:27+00:00",
+   "blurb": "GTA VI won Game of the Year; Zelda: Ocarina of Time took Best Art Direction and Pokemon Pokopia won Family and Sim/Strategy."
   },
   {
-   "topic": "Apple & iPhone",
-   "title": "HomeView adds ChatGPT, Claude, Gemini apps with new update",
-   "source": "9to5Mac",
-   "url": "https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/",
-   "publishedAt": "2026-12-10T18:44:27+00:00",
-   "blurb": "HomeView 27.3 adds third-party AI chatbots via a paired iPhone on iOS 27.3, plus a Soundscapes app."
+   "topic": "Santa Monica news",
+   "title": "Federal Agencies Challenge Santa Monica Airport Closure Deal",
+   "source": "Santa Monica Daily Press",
+   "url": "https://www.smdp.com/federal-agencies-advocate-to-modify-or-cancel-santa-monicas-authority-to-close-santa-monica-airport/",
+   "publishedAt": "2026-12-11T11:00:00+00:00",
+   "blurb": "Two federal agencies asked the Justice Department to reopen or vacate the 2017 settlement allowing the airport to close after 2028."
   }
  ],
  "sections": [
@@ -56,20 +48,28 @@
    "title": "Sports",
    "stories": [
     {
-     "topic": "Premier League",
-     "title": "Damning Premier League Verdict Arrives on Referee Officiating in Manchester City’s Arsenal Draw",
-     "source": "OneFootball",
-     "url": "https://onefootball.com.br/en/news/damning-premier-league-verdict-arrives-on-referee-officiating-in-manchester-citys-arsenal-draw-43936077",
-     "publishedAt": "2026-12-10T16:30:04+00:00",
-     "blurb": "The KMI Panel ruled Timber's equaliser vs City should have been disallowed and City should have had a late penalty."
+     "topic": "Los Angeles Lakers",
+     "title": "Lakers blow 99.9% chance of victory in embarrassing loss to Jazz",
+     "source": "New York Post",
+     "url": "https://nypost.com/2026/12/11/sports/lakers-blow-99-9-chance-of-victory-in-embarrassing-loss-to-jazz/",
+     "publishedAt": "2026-12-11",
+     "blurb": "Without Luka Doncic, LA blew a five-point lead in the final 10 seconds and lost 120-119 to Utah on Keyonte George's buzzer-beater."
     },
     {
-     "topic": "World soccer & transfer news",
-     "title": "FC Dallas Signs Mexican Youth International Da’vian Kimbrough via Transfer from Sacramento Republic FC",
-     "source": "FC Dallas",
-     "url": "https://www.fcdallas.com/news/fc-dallas-signs-mexican-youth-international-da-vian-kimbrough-via-transfer-from-sacramento-republic-fc",
+     "topic": "FC Barcelona",
+     "title": "Barcelona rule out January defender move as Flick nears new deal",
+     "source": "LiveScore",
+     "url": "https://www.livescore.com/en/news/football/team/barcelona/daily/friday-barcelona-daily-news-20261211/",
+     "publishedAt": "2026-12-11",
+     "blurb": "Joan Laporta ruled out a January centre-back signing despite defensive injuries, with Hansi Flick reportedly set for a deal to 2031."
+    },
+    {
+     "topic": "Los Angeles Dodgers",
+     "title": "Tyler Glasnow Shares Update on Workout Changes Aimed at Staying Healthy",
+     "source": "Dodgers Nation",
+     "url": "https://dodgersnation.com/tyler-glasnow-shares-update-on-workout-changes-aimed-at-staying-healthy/2026/12/10/",
      "publishedAt": "2026-12-10",
-     "blurb": "FC Dallas signed the 16-year-old forward through 2029/30, with a club option for 2030/31."
+     "blurb": "Glasnow said he has moved away from heavy squats and deadlifts toward functional training after recurring back injuries."
     }
    ]
   },
@@ -77,28 +77,36 @@
    "title": "Local",
    "stories": [
     {
-     "topic": "Culver City news",
-     "title": "Bird Scooters leave Culver City following ownership transfer",
-     "source": "Culver Crescent",
-     "url": "https://www.culvercrescent.com/bird-scooters-leave-culver-city-following-ownership-transfer/",
-     "publishedAt": "2026-12-10T22:51:30+00:00",
-     "blurb": "Bird pulled out of Culver City and LA after Bolt's purchase, leaving the city with no permitted micromobility rental brand."
+     "topic": "Santa Monica news",
+     "title": "Federal Agencies Challenge Santa Monica Airport Closure Deal",
+     "source": "Santa Monica Daily Press",
+     "url": "https://www.smdp.com/federal-agencies-advocate-to-modify-or-cancel-santa-monicas-authority-to-close-santa-monica-airport/",
+     "publishedAt": "2026-12-11T11:00:00+00:00",
+     "blurb": "Two federal agencies asked the Justice Department to reopen or vacate the 2017 settlement allowing the airport to close after 2028."
     },
     {
-     "topic": "California news",
-     "title": "Newsom's former chief of staff sentenced to prison, reports say",
-     "source": "Desert Sun",
-     "url": "https://www.desertsun.com/story/news/crime_courts/2026/12/10/ex-newsom-chief-of-staff-sentenced-in-campaign-fund-scheme/93178381007/",
+     "topic": "Santa Monica news",
+     "title": "Dozens of California city workers take job buyouts as they refuse return-to-office mandate",
+     "source": "New York Post",
+     "url": "https://nypost.com/2026/12/10/us-news/santa-monica-city-workers-take-buyouts-over-office-mandate/",
      "publishedAt": "2026-12-10",
-     "blurb": "Dana Williamson was sentenced Thursday to two years in prison and ordered to pay $729,523 in restitution."
+     "blurb": "89 Santa Monica employees, about 3.5% of the workforce, took a voluntary exit program ahead of a three-day in-office mandate."
     },
     {
      "topic": "LA food & restaurants",
-     "title": "S Bar Brentwood Reopens: New Menu, Cocktails & Look",
-     "source": "Haute Living",
-     "url": "https://hauteliving.com/2026/12/s-bar-brentwood-reopening-sbe-sam-nazarian/805598/",
-     "publishedAt": "2026-12-10",
-     "blurb": "S Bar Brentwood reopens to the public Friday, Dec. 11 after a refresh, with a new menu and cocktail list."
+     "title": "Culver City Welcomes Heisei, a New 1990s-Inspired Japanese Restaurant",
+     "source": "Just SoCal",
+     "url": "https://justsocal.com/article/culver-city-welcomes-heisei-a-new-1990s-inspired-japanese-restaurant-bvkbd",
+     "publishedAt": "2026-12-11T15:42:24+00:00",
+     "blurb": "Chef Chris Ono's 35-seat Heisei opens Friday on Washington Boulevard, serving casual Japanese comfort food."
+    },
+    {
+     "topic": "Los Angeles news",
+     "title": "Santa Ana Winds Pick Up and Temps Drop Across Southland",
+     "source": "MyNewsLA",
+     "url": "https://mynewsla.com/weather/2026/12/11/santa-ana-winds-to-strengthen-across-southern-california/",
+     "publishedAt": "2026-12-11T14:40:00+00:00",
+     "blurb": "Gusty Santa Ana winds peak Saturday night into Sunday, with widespread 35-45 mph winds and cooler, dry weather."
     }
    ]
   },
@@ -107,35 +115,35 @@
    "stories": [
     {
      "topic": "Stock market & investing",
-     "title": "The S&P 500 Sinks 2.9%, and the Dow Drops 1,500 in a Wipeout on Wall Street as Inflation Stays High",
-     "source": "DTN Progressive Farmer",
-     "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/10/sp-500-sinks-2-9-dow-drops-1-500",
-     "publishedAt": "2026-12-10",
-     "blurb": "The S&P 500 fell 2.9% and the Dow dropped 1,586 points Thursday after the Fed hike and 3.7% inflation print."
+     "title": "US stock futures inch lower after AI, rate-hike bets drive selloff",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/",
+     "publishedAt": "2026-12-11",
+     "blurb": "Futures slipped Friday after all three major indexes fell about 3% Thursday on AI financing worries and higher-rate prospects."
     },
     {
      "topic": "World news",
-     "title": "Israel's new leader offers Trump openings on Gaza, Iran diplomacy",
+     "title": "Israel's Eisenkot vows to boost military, meets Netanyahu on first day in power",
      "source": "Reuters",
-     "url": "https://www.reuters.com/world/middle-east/israels-new-leader-offers-trump-openings-gaza-iran-diplomacy-2026-12-10/",
-     "publishedAt": "2026-12-10",
-     "blurb": "Gadi Eisenkot became prime minister Thursday, winning approval for a fragile minority government ousting Netanyahu."
+     "url": "https://www.reuters.com/world/israels-eisenkot-vows-boost-military-meets-netanyahu-first-day-power-2026-12-11/",
+     "publishedAt": "2026-12-11",
+     "blurb": "New PM Gadi Eisenkot held a handover meeting with Netanyahu and pledged to expand Israel's military and reservist ranks."
     },
     {
      "topic": "US politics",
-     "title": "US House backs resolution seeking to end Iran war",
+     "title": "Oil falls after US House vote to curb Iran war, Netanyahu ouster",
      "source": "Reuters",
-     "url": "https://www.reuters.com/world/us/us-house-backs-resolution-seeking-end-iran-war-2026-12-10/",
-     "publishedAt": "2026-12-10T22:45:55+00:00",
-     "blurb": "The House narrowly backed a resolution to stop the Iran war unless hostilities are authorized by Congress."
+     "url": "https://www.reuters.com/world/middle-east/oil-falls-after-us-house-vote-curb-iran-war-netanyahu-ouster-2026-12-11/",
+     "publishedAt": "2026-12-11",
+     "blurb": "Oil fell after the House narrowly backed curbing the Iran war and Eisenkot replaced Netanyahu as Israel's prime minister."
     },
     {
-     "topic": "US national news",
-     "title": "FBI data breach exposed personal information of 100,000 people, lawmaker says",
-     "source": "TechCrunch",
-     "url": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says/",
-     "publishedAt": "2026-12-10T13:09:00-08:00",
-     "blurb": "A September FBI breach stole security-clearance files for at least 100,000 people, Rep. Jamie Raskin said Thursday."
+     "topic": "Personal finance",
+     "title": "Mortgage Calculator: What It Takes To Buy a $430K Home at a 7.23% Rate",
+     "source": "Realtor.com",
+     "url": "https://www.realtor.com/advice/finance/mortgage-payment-calculator-afford-december-10/",
+     "publishedAt": "2026-12-10",
+     "blurb": "The average 30-year mortgage rose to 7.23% for the week ending Dec. 10, up from 7.21% and 6.22% a year ago."
     }
    ]
   },
@@ -143,34 +151,59 @@
    "title": "Tech & Work",
    "stories": [
     {
-     "topic": "Apple & iPhone",
-     "title": "HomeView adds ChatGPT, Claude, Gemini apps with new update",
-     "source": "9to5Mac",
-     "url": "https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/",
-     "publishedAt": "2026-12-10T18:44:27+00:00",
-     "blurb": "HomeView 27.3 adds third-party AI chatbots via a paired iPhone on iOS 27.3, plus a Soundscapes app."
+     "topic": "Video games & Nintendo",
+     "title": "The Game Awards 2026 winners announced",
+     "source": "Nintendo Everything",
+     "url": "https://nintendoeverything.com/the-game-awards-2026-winners-announced",
+     "publishedAt": "2026-12-11T04:07:27+00:00",
+     "blurb": "GTA VI won Game of the Year; Zelda: Ocarina of Time took Best Art Direction and Pokemon Pokopia won Family and Sim/Strategy."
     },
     {
      "topic": "AI news",
-     "title": "TRADING DAY Stocks sink, dollar in the pink",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-10/",
+     "title": "Anthropic opens Claude Duet to more than 150 countries",
+     "source": "The Rundown AI",
+     "url": "https://www.therundown.ai/news/claude-duet-global-rollout",
      "publishedAt": "2026-12-10",
-     "blurb": "Reuters reported DeepSeek is seeking a roughly $250 billion valuation in a Shanghai IPO planned for early February."
+     "blurb": "Anthropic ended Claude Duet's research preview, opening its proactive agent to paid subscribers with no waitlist."
     },
     {
-     "topic": "Video games & Nintendo",
-     "title": "The Game Awards 2026 Full Winners List",
-     "source": "Polygon",
-     "url": "https://www.polygon.com/the-game-awards-2026-all-winners/",
+     "topic": "Gadgets & apps",
+     "title": "Google's Intelligent Eyewear is now available for sale, starting at $395",
+     "source": "Neowin",
+     "url": "https://www.neowin.net/news/googles-intelligent-eyewear-is-now-available-for-sale-starting-at-395/",
+     "publishedAt": "2026-12-10T13:32:00-05:00",
+     "blurb": "Google and Samsung's Gemini smart glasses went on sale through Warby Parker and Gentle Monster, with iPhone support."
+    },
+    {
+     "topic": "Tech industry",
+     "title": "Nvidia filing calms investor fears over restatement, but worries linger",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/business/nvidia-filing-calms-investor-fears-over-restatement-worries-linger-2026-12-10/",
      "publishedAt": "2026-12-10",
-     "blurb": "Early Game Awards winners Thursday included Orbitals for Best Debut Indie and Star Wars Galactic Racer for Sports/Racing."
+     "blurb": "Nvidia's delayed filing showed no restatements, though federal probes and AI financing worries still cloud its outlook."
     }
    ]
   },
   {
    "title": "Culture",
-   "stories": []
+   "stories": [
+    {
+     "topic": "Movies & TV",
+     "title": "James Cameron signs deal with Skydance to make two 'event-scale' movies",
+     "source": "Polygon",
+     "url": "https://www.polygon.com/james-cameron-signs-deal-with-skydance-to-make-two/",
+     "publishedAt": "2026-12-11T04:55:00-05:00",
+     "blurb": "Cameron signed an exclusive film and TV deal with Skydance to direct two event-scale theatrical tentpoles."
+    },
+    {
+     "topic": "Music",
+     "title": "8 New Albums From Page McConnell, Noah Kahan, Andy Frasco & Others",
+     "source": "JamBase",
+     "url": "https://www.jambase.com/article/new-albums-page-mcconnell-noah-kahan-andy-frasco",
+     "publishedAt": "2026-12-11T04:50:00-08:00",
+     "blurb": "Friday releases include Noah Kahan's Live From The Great Divide and the Ozzy Osbourne/Black Sabbath farewell live album."
+    }
+   ]
   }
  ]
 }
