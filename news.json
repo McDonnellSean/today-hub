@@ -1,46 +1,46 @@
 {
- "updatedAt": "2026-12-11T08:16:08-08:00",
- "edition": "Friday morning",
+ "updatedAt": "2026-12-11T16:57:09-08:00",
+ "edition": "Friday afternoon",
  "top": [
   {
-   "topic": "Los Angeles Lakers",
-   "title": "Lakers blow 99.9% chance of victory in embarrassing loss to Jazz",
-   "source": "New York Post",
-   "url": "https://nypost.com/2026/12/11/sports/lakers-blow-99-9-chance-of-victory-in-embarrassing-loss-to-jazz/",
+   "topic": "Arsenal",
+   "title": "Arteta gives injury update on Saka and Zubimendi",
+   "source": "Arsenal.com",
+   "url": "https://www.arsenal.com/news/arteta-gives-injury-update-on-saka-and-zubimendi-abGAj3b0CMad",
    "publishedAt": "2026-12-11",
-   "blurb": "Without Luka Doncic, LA blew a five-point lead in the final 10 seconds and lost 120-119 to Utah on Keyonte George's buzzer-beater."
+   "blurb": "Saka is a week or 10 days from team training; Zubimendi is available again for Sunday against Bournemouth."
   },
   {
-   "topic": "Stock market & investing",
-   "title": "US stock futures inch lower after AI, rate-hike bets drive selloff",
-   "source": "Reuters",
-   "url": "https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/",
+   "topic": "Los Angeles Lakers",
+   "title": "Lakers' Luka Doncic sitting out against Jazz came with clear benefit",
+   "source": "New York Post",
+   "url": "https://nypost.com/2026/12/11/sports/lakers-luka-doncic-sitting-out-against-jazz-came-with-benefit/",
    "publishedAt": "2026-12-11",
-   "blurb": "Futures slipped Friday after all three major indexes fell about 3% Thursday on AI financing worries and higher-rate prospects."
+   "blurb": "Redick said Doncic is improving daily from his calf contusion, with LA next playing Monday against New Orleans."
   },
   {
    "topic": "World news",
-   "title": "Israel's Eisenkot vows to boost military, meets Netanyahu on first day in power",
+   "title": "Trump says Russia's Putin has agreed to a holiday ceasefire",
    "source": "Reuters",
-   "url": "https://www.reuters.com/world/israels-eisenkot-vows-boost-military-meets-netanyahu-first-day-power-2026-12-11/",
+   "url": "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/",
+   "publishedAt": "2026-12-11T17:13:01+00:00",
+   "blurb": "Trump said Putin agreed to Ukraine ceasefires Dec. 31-Jan. 2 and Jan. 6-8 after a productive conversation."
+  },
+  {
+   "topic": "Stock market & investing",
+   "title": "Markets News, Dec. 11, 2026: S&P 500, Nasdaq Rise as Nvidia and Broadcom Lead Chip Stock Rebound; Airline Shares Soar as Oil Prices Sink",
+   "source": "Investopedia",
+   "url": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12112026-12366899",
    "publishedAt": "2026-12-11",
-   "blurb": "New PM Gadi Eisenkot held a handover meeting with Netanyahu and pledged to expand Israel's military and reservist ranks."
+   "blurb": "Nasdaq rose 1.1% and the S&P 500 0.3% Friday as chips rebounded and oil plunged, though both fell over 3% on the week."
   },
   {
-   "topic": "Video games & Nintendo",
-   "title": "The Game Awards 2026 winners announced",
-   "source": "Nintendo Everything",
-   "url": "https://nintendoeverything.com/the-game-awards-2026-winners-announced",
-   "publishedAt": "2026-12-11T04:07:27+00:00",
-   "blurb": "GTA VI won Game of the Year; Zelda: Ocarina of Time took Best Art Direction and Pokemon Pokopia won Family and Sim/Strategy."
-  },
-  {
-   "topic": "Santa Monica news",
-   "title": "Federal Agencies Challenge Santa Monica Airport Closure Deal",
-   "source": "Santa Monica Daily Press",
-   "url": "https://www.smdp.com/federal-agencies-advocate-to-modify-or-cancel-santa-monicas-authority-to-close-santa-monica-airport/",
-   "publishedAt": "2026-12-11T11:00:00+00:00",
-   "blurb": "Two federal agencies asked the Justice Department to reopen or vacate the 2017 settlement allowing the airport to close after 2028."
+   "topic": "AI news",
+   "title": "OpenAI Launches GPT-6.3 Astra as New ChatGPT Flagship",
+   "source": "MacRumors",
+   "url": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/",
+   "publishedAt": "2026-12-11T12:57:00-08:00",
+   "blurb": "GPT-6.3 Astra is rolling out in ChatGPT and Codex for paid tiers, with API pricing unchanged from GPT-6.2."
   }
  ],
  "sections": [
@@ -48,28 +48,36 @@
    "title": "Sports",
    "stories": [
     {
-     "topic": "Los Angeles Lakers",
-     "title": "Lakers blow 99.9% chance of victory in embarrassing loss to Jazz",
-     "source": "New York Post",
-     "url": "https://nypost.com/2026/12/11/sports/lakers-blow-99-9-chance-of-victory-in-embarrassing-loss-to-jazz/",
+     "topic": "Arsenal",
+     "title": "Arteta gives injury update on Saka and Zubimendi",
+     "source": "Arsenal.com",
+     "url": "https://www.arsenal.com/news/arteta-gives-injury-update-on-saka-and-zubimendi-abGAj3b0CMad",
      "publishedAt": "2026-12-11",
-     "blurb": "Without Luka Doncic, LA blew a five-point lead in the final 10 seconds and lost 120-119 to Utah on Keyonte George's buzzer-beater."
+     "blurb": "Saka is a week or 10 days from team training; Zubimendi is available again for Sunday against Bournemouth."
     },
     {
-     "topic": "FC Barcelona",
-     "title": "Barcelona rule out January defender move as Flick nears new deal",
-     "source": "LiveScore",
-     "url": "https://www.livescore.com/en/news/football/team/barcelona/daily/friday-barcelona-daily-news-20261211/",
+     "topic": "Los Angeles Lakers",
+     "title": "Lakers' Luka Doncic sitting out against Jazz came with clear benefit",
+     "source": "New York Post",
+     "url": "https://nypost.com/2026/12/11/sports/lakers-luka-doncic-sitting-out-against-jazz-came-with-benefit/",
      "publishedAt": "2026-12-11",
-     "blurb": "Joan Laporta ruled out a January centre-back signing despite defensive injuries, with Hansi Flick reportedly set for a deal to 2031."
+     "blurb": "Redick said Doncic is improving daily from his calf contusion, with LA next playing Monday against New Orleans."
     },
     {
      "topic": "Los Angeles Dodgers",
-     "title": "Tyler Glasnow Shares Update on Workout Changes Aimed at Staying Healthy",
-     "source": "Dodgers Nation",
-     "url": "https://dodgersnation.com/tyler-glasnow-shares-update-on-workout-changes-aimed-at-staying-healthy/2026/12/10/",
-     "publishedAt": "2026-12-10",
-     "blurb": "Glasnow said he has moved away from heavy squats and deadlifts toward functional training after recurring back injuries."
+     "title": "Dodgers Notes: LA Signs Pitcher, Free Agent Joins Mets, Tarik Skubal Decision Explained",
+     "source": "Sports Illustrated",
+     "url": "https://www.si.com/mlb/dodgers/onsi/dodgers-notes-la-signs-pitcher-free-agent-joins-mets-tarik-skubal-decision-explained",
+     "publishedAt": "2026-12-11",
+     "blurb": "Scott Boras said timing kept Skubal from re-signing with LA, while the Dodgers added a former Giants prospect."
+    },
+    {
+     "topic": "Fitness & training science",
+     "title": "Resistance training with tirzepatide may preserve lean mass",
+     "source": "Healio",
+     "url": "https://www.healio.com/news/endocrinology/20261204/resistance-training-may-preserve-lean-mass-for-older-adults-using-tirzepatide",
+     "publishedAt": "2026-12-11",
+     "blurb": "In a 40-week trial, resistance training cut lean-mass loss on tirzepatide and improved strength versus drug alone."
     }
    ]
   },
@@ -77,36 +85,28 @@
    "title": "Local",
    "stories": [
     {
-     "topic": "Santa Monica news",
-     "title": "Federal Agencies Challenge Santa Monica Airport Closure Deal",
-     "source": "Santa Monica Daily Press",
-     "url": "https://www.smdp.com/federal-agencies-advocate-to-modify-or-cancel-santa-monicas-authority-to-close-santa-monica-airport/",
-     "publishedAt": "2026-12-11T11:00:00+00:00",
-     "blurb": "Two federal agencies asked the Justice Department to reopen or vacate the 2017 settlement allowing the airport to close after 2028."
+     "topic": "Los Angeles news",
+     "title": "Alarming rise in deadly diseases discovered near affluent LA enclave rocked by historic disaster: study",
+     "source": "New York Post",
+     "url": "https://nypost.com/2026/12/11/us-news/rare-la-cancer-cluster-emerges-years-after-toxic-gas-blowout-study/",
+     "publishedAt": "2026-12-11",
+     "blurb": "UCLA found excess leukemia and lymphoma cases near Aliso Canyon after the blowout; findings are preliminary."
     },
     {
-     "topic": "Santa Monica news",
-     "title": "Dozens of California city workers take job buyouts as they refuse return-to-office mandate",
-     "source": "New York Post",
-     "url": "https://nypost.com/2026/12/10/us-news/santa-monica-city-workers-take-buyouts-over-office-mandate/",
-     "publishedAt": "2026-12-10",
-     "blurb": "89 Santa Monica employees, about 3.5% of the workforce, took a voluntary exit program ahead of a three-day in-office mandate."
+     "topic": "California news",
+     "title": "Newsom executive order prepares California for tougher AI safety rules",
+     "source": "StateScoop",
+     "url": "https://statescoop.com/newsom-executive-order-prepares-california-for-tougher-ai-safety-rules/",
+     "publishedAt": "2026-12-11T19:14:09Z",
+     "blurb": "Newsom directed agencies to prepare emergency AI shutdown procedures and limits on self-improving systems."
     },
     {
      "topic": "LA food & restaurants",
-     "title": "Culver City Welcomes Heisei, a New 1990s-Inspired Japanese Restaurant",
-     "source": "Just SoCal",
-     "url": "https://justsocal.com/article/culver-city-welcomes-heisei-a-new-1990s-inspired-japanese-restaurant-bvkbd",
-     "publishedAt": "2026-12-11T15:42:24+00:00",
-     "blurb": "Chef Chris Ono's 35-seat Heisei opens Friday on Washington Boulevard, serving casual Japanese comfort food."
-    },
-    {
-     "topic": "Los Angeles news",
-     "title": "Santa Ana Winds Pick Up and Temps Drop Across Southland",
-     "source": "MyNewsLA",
-     "url": "https://mynewsla.com/weather/2026/12/11/santa-ana-winds-to-strengthen-across-southern-california/",
-     "publishedAt": "2026-12-11T14:40:00+00:00",
-     "blurb": "Gusty Santa Ana winds peak Saturday night into Sunday, with widespread 35-45 mph winds and cooler, dry weather."
+     "title": "LA's school-themed neighborhood bar to close after 14-year run",
+     "source": "Manhattan Daily",
+     "url": "https://manhattandaily.com/las-school-themed-neighborhood-bar-to-close-after-14-year-run/",
+     "publishedAt": "2026-12-11T23:21:06+00:00",
+     "blurb": "Culver City gastropub Public School 310 will serve its final day on Sunday, December 20, after 14 years."
     }
    ]
   },
@@ -114,36 +114,52 @@
    "title": "World & Money",
    "stories": [
     {
-     "topic": "Stock market & investing",
-     "title": "US stock futures inch lower after AI, rate-hike bets drive selloff",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/",
-     "publishedAt": "2026-12-11",
-     "blurb": "Futures slipped Friday after all three major indexes fell about 3% Thursday on AI financing worries and higher-rate prospects."
-    },
-    {
      "topic": "World news",
-     "title": "Israel's Eisenkot vows to boost military, meets Netanyahu on first day in power",
+     "title": "Trump says Russia's Putin has agreed to a holiday ceasefire",
      "source": "Reuters",
-     "url": "https://www.reuters.com/world/israels-eisenkot-vows-boost-military-meets-netanyahu-first-day-power-2026-12-11/",
-     "publishedAt": "2026-12-11",
-     "blurb": "New PM Gadi Eisenkot held a handover meeting with Netanyahu and pledged to expand Israel's military and reservist ranks."
+     "url": "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/",
+     "publishedAt": "2026-12-11T17:13:01+00:00",
+     "blurb": "Trump said Putin agreed to Ukraine ceasefires Dec. 31-Jan. 2 and Jan. 6-8 after a productive conversation."
     },
     {
      "topic": "US politics",
-     "title": "Oil falls after US House vote to curb Iran war, Netanyahu ouster",
+     "title": "Supreme Court to weigh Trump bid to keep allies as top federal prosecutors",
      "source": "Reuters",
-     "url": "https://www.reuters.com/world/middle-east/oil-falls-after-us-house-vote-curb-iran-war-netanyahu-ouster-2026-12-11/",
+     "url": "https://www.reuters.com/world/supreme-court-weigh-trump-bid-keep-allies-top-federal-prosecutors-2026-12-11/",
      "publishedAt": "2026-12-11",
-     "blurb": "Oil fell after the House narrowly backed curbing the Iran war and Eisenkot replaced Netanyahu as Israel's prime minister."
+     "blurb": "The court will hear appeals over acting US attorneys installed in New York and Nevada, ruling by end of June."
     },
     {
-     "topic": "Personal finance",
-     "title": "Mortgage Calculator: What It Takes To Buy a $430K Home at a 7.23% Rate",
-     "source": "Realtor.com",
-     "url": "https://www.realtor.com/advice/finance/mortgage-payment-calculator-afford-december-10/",
-     "publishedAt": "2026-12-10",
-     "blurb": "The average 30-year mortgage rose to 7.23% for the week ending Dec. 10, up from 7.21% and 6.22% a year ago."
+     "topic": "US national news",
+     "title": "Supreme Court maintains Trump decision to end Venezuelan deportation protections, for now",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/legal/government/supreme-court-maintains-trump-decision-end-venezuelan-deportation-protections-2026-12-11/",
+     "publishedAt": "2026-12-11",
+     "blurb": "The court temporarily kept in place the end of humanitarian deportation protections for 600,000 Venezuelans."
+    },
+    {
+     "topic": "US politics",
+     "title": "'Lock the clock' effort to make daylight saving time permanent slows passage of US government funding bill",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/us/lock-clock-effort-make-daylight-saving-time-permanent-slows-passage-us-2026-12-11/",
+     "publishedAt": "2026-12-11",
+     "blurb": "A push for permanent daylight saving time delayed Congress's vote to extend funding past a midnight deadline."
+    },
+    {
+     "topic": "Stock market & investing",
+     "title": "Markets News, Dec. 11, 2026: S&P 500, Nasdaq Rise as Nvidia and Broadcom Lead Chip Stock Rebound; Airline Shares Soar as Oil Prices Sink",
+     "source": "Investopedia",
+     "url": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12112026-12366899",
+     "publishedAt": "2026-12-11",
+     "blurb": "Nasdaq rose 1.1% and the S&P 500 0.3% Friday as chips rebounded and oil plunged, though both fell over 3% on the week."
+    },
+    {
+     "topic": "Business & the economy",
+     "title": "White House to proceed with hearing for Fed's Cook despite lawyer's objections",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/legal/government/white-house-proceed-with-hearing-feds-cook-despite-lawyers-objections-2026-12-11/",
+     "publishedAt": "2026-12-11",
+     "blurb": "The White House will hold its Dec. 14 hearing into Fed Governor Lisa Cook's alleged mortgage misstatements."
     }
    ]
   },
@@ -151,36 +167,36 @@
    "title": "Tech & Work",
    "stories": [
     {
-     "topic": "Video games & Nintendo",
-     "title": "The Game Awards 2026 winners announced",
-     "source": "Nintendo Everything",
-     "url": "https://nintendoeverything.com/the-game-awards-2026-winners-announced",
-     "publishedAt": "2026-12-11T04:07:27+00:00",
-     "blurb": "GTA VI won Game of the Year; Zelda: Ocarina of Time took Best Art Direction and Pokemon Pokopia won Family and Sim/Strategy."
-    },
-    {
      "topic": "AI news",
-     "title": "Anthropic opens Claude Duet to more than 150 countries",
-     "source": "The Rundown AI",
-     "url": "https://www.therundown.ai/news/claude-duet-global-rollout",
-     "publishedAt": "2026-12-10",
-     "blurb": "Anthropic ended Claude Duet's research preview, opening its proactive agent to paid subscribers with no waitlist."
+     "title": "OpenAI Launches GPT-6.3 Astra as New ChatGPT Flagship",
+     "source": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/",
+     "publishedAt": "2026-12-11T12:57:00-08:00",
+     "blurb": "GPT-6.3 Astra is rolling out in ChatGPT and Codex for paid tiers, with API pricing unchanged from GPT-6.2."
     },
     {
-     "topic": "Gadgets & apps",
-     "title": "Google's Intelligent Eyewear is now available for sale, starting at $395",
-     "source": "Neowin",
-     "url": "https://www.neowin.net/news/googles-intelligent-eyewear-is-now-available-for-sale-starting-at-395/",
-     "publishedAt": "2026-12-10T13:32:00-05:00",
-     "blurb": "Google and Samsung's Gemini smart glasses went on sale through Warby Parker and Gentle Monster, with iPhone support."
+     "topic": "Apple & iPhone",
+     "title": "Apple HomeView gets ChatGPT, Claude and Gemini",
+     "source": "The Apple Post",
+     "url": "https://www.theapplepost.com/2026/12/11/74804/apple-homeview-gains-chatgpt-claude-and-gemini-support-with-new-update/",
+     "publishedAt": "2026-12-11",
+     "blurb": "HomeView 27.3 adds third-party AI assistants alongside Siri, requiring a paired iPhone on iOS 27.3."
     },
     {
-     "topic": "Tech industry",
-     "title": "Nvidia filing calms investor fears over restatement, but worries linger",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/business/nvidia-filing-calms-investor-fears-over-restatement-worries-linger-2026-12-10/",
-     "publishedAt": "2026-12-10",
-     "blurb": "Nvidia's delayed filing showed no restatements, though federal probes and AI financing worries still cloud its outlook."
+     "topic": "Video games & Nintendo",
+     "title": "FromSoftware's The Duskbloods launch date announced at The Game Awards 2026, coming exclusively for Nintendo Switch 2 on March 18, 2027",
+     "source": "Nintendo",
+     "url": "https://www.nintendo.com/us/whatsnew/fromsoftwares-the-duskbloods-launch-date-announced-at-the-game-awards-2026-coming-exclusively-for-nintendo-switch-2-on-march-18-2027/",
+     "publishedAt": "2026-12-11",
+     "blurb": "FromSoftware's Switch 2 exclusive launches March 18, 2027, with collector's editions and a limited-edition system."
+    },
+    {
+     "topic": "Web development & programming",
+     "title": "ESLint v10.17.0 released",
+     "source": "ESLint",
+     "url": "https://eslint.org/blog/2026/12/eslint-v10.17.0-released/",
+     "publishedAt": "2026-12-11",
+     "blurb": "ESLint 10.17 adds --fix skipping suppressed rules and performance work in scope analysis and token indexing."
     }
    ]
   },
@@ -189,19 +205,19 @@
    "stories": [
     {
      "topic": "Movies & TV",
-     "title": "James Cameron signs deal with Skydance to make two 'event-scale' movies",
-     "source": "Polygon",
-     "url": "https://www.polygon.com/james-cameron-signs-deal-with-skydance-to-make-two/",
-     "publishedAt": "2026-12-11T04:55:00-05:00",
-     "blurb": "Cameron signed an exclusive film and TV deal with Skydance to direct two event-scale theatrical tentpoles."
+     "title": "8 Best New Movies and Shows to Stream This Week (Dec. 11-13)",
+     "source": "TheWrap",
+     "url": "https://www.thewrap.com/creative-content/what-to-watch/best-new-movies-shows-streaming-this-weekend-dec-11-13/",
+     "publishedAt": "2026-12-11",
+     "blurb": "Weekend premieres include Only Murders in the Building season 6 and Netflix's JonBenet Ramsey limited series."
     },
     {
      "topic": "Music",
-     "title": "8 New Albums From Page McConnell, Noah Kahan, Andy Frasco & Others",
-     "source": "JamBase",
-     "url": "https://www.jambase.com/article/new-albums-page-mcconnell-noah-kahan-andy-frasco",
-     "publishedAt": "2026-12-11T04:50:00-08:00",
-     "blurb": "Friday releases include Noah Kahan's Live From The Great Divide and the Ozzy Osbourne/Black Sabbath farewell live album."
+     "title": "New Music Friday: Post Malone, Noah Kahan & More",
+     "source": "On Air Austin",
+     "url": "https://www.onairaustin.com/blog/new-music-friday-post-malone-noah-kahan-twenty-one-pilots-december-11-2026",
+     "publishedAt": "2026-12-11",
+     "blurb": "Friday releases include Noah Kahan's Live from The Great Divide and Post Malone's Stoney 10th-anniversary edition."
     }
    ]
   }
