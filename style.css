@@ -2138,6 +2138,30 @@ li.ev-swipe {
 #page-money .report-past-month { font-size: 13px; font-weight: 700; }
 #page-money .report-past-status { font-size: 12.5px; font-weight: 600; text-align: right; }
 
+/* ===== v118: monthly report drill-down — tap a category to see the
+   purchases behind it; rows mirror the Spending money txn rows ===== */
+#page-money .report-cat.is-tappable, #page-money .report-past.is-tappable {
+  width: 100%; background: none; border: none; font: inherit; color: inherit;
+  text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+#page-money .report-past.is-tappable { border-top: 1px solid rgba(36,56,110,.09); }
+#page-money .report-cat-chev {
+  flex: 0 0 auto; font-size: 15px; font-weight: 700; line-height: 1;
+  color: var(--muted); transition: transform .18s ease;
+}
+#page-money .report-cat.is-open .report-cat-chev,
+#page-money .report-past.is-open .report-cat-chev { display: inline-block; transform: rotate(90deg); }
+#page-money .report-cat-txns { list-style: none; margin: 0 0 4px; padding: 0 0 2px 14px; }
+#page-money .report-txn {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 6px 0; border-top: 1px solid rgba(36,56,110,.07);
+}
+#page-money .report-txn-main { display: flex; flex-direction: column; min-width: 0; }
+#page-money .report-txn-merchant { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#page-money .report-txn-sub { font-size: 11.5px; color: var(--muted); }
+#page-money .report-txn-amt { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#page-money .report-past-detail { padding: 4px 0 2px; }
+
 /* ===== v115: progression flag ===== */
 .wo-prog {
   display: inline-block; margin-top: 5px; padding: 4px 10px; border-radius: 99px;

@@ -3029,7 +3029,17 @@ function renderMoney() {
    aggregates (budget, spent, byCategory) alongside the current
    period's transactions; this renders the current month's category
    split with its under / over / on-budget verdict, then compact
-   one-line verdicts for past months. */
+   one-line verdicts for past months.
+   v118: each month entry also carries its transactions, so a
+   category row taps open to show exactly what he bought in it
+   (merchant, bank, date, amount to the cent); past months tap
+   open to their category rows with the same drill-down. Feeds
+   without per-month transactions render exactly as before. */
+let reportOpenCat = null;   // "YYYY-MM|Category" — one category open at a time
+let reportOpenMonth = null; // past month key expanded to its categories
+function fmtMoneyCents(n) {
+  return "$" + (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
 function renderSpendReport() {
   const host = document.getElementById("spendReport");
   if (!host) return;
@@ -3052,32 +3062,86 @@ function renderSpendReport() {
     if (diff > 0) return { txt: fmtMoney(diff) + " under budget · " + fmtMoney(spent) + " of " + fmtMoney(budget), cls: "is-under" };
     return { txt: fmtMoney(-diff) + " over budget · " + fmtMoney(spent) + " of " + fmtMoney(budget), cls: "is-over" };
   };
-  host.appendChild(el("div", "report-month", monthName(cur.month)));
-  const st = statusFor(cur);
-  host.appendChild(el("div", "report-status " + st.cls, st.txt));
-  const cats = Object.entries(cur.byCategory || {}).filter(([, v]) => Number(v) > 0).sort((a, b) => Number(b[1]) - Number(a[1]));
-  if (cats.length && Number(cur.spent) > 0) {
+  // Category rows for one month; tappable when the feed carries that
+  // month's transactions, expanding to the purchases behind the total.
+  const catRows = (m) => {
+    const wrap = el("div", "report-cats");
+    const cats = Object.entries(m.byCategory || {}).filter(([, v]) => Number(v) > 0).sort((a, b) => Number(b[1]) - Number(a[1]));
+    if (!cats.length || !(Number(m.spent) > 0)) {
+      wrap.appendChild(el("p", "muted-note", "No spending recorded yet this month."));
+      return wrap;
+    }
+    const txns = Array.isArray(m.transactions) ? m.transactions : null;
     cats.forEach(([name, amtRaw]) => {
       const amt = Number(amtRaw) || 0;
-      const row = el("div", "report-cat");
+      const catTxns = txns ? txns.filter((t) => t.category === name)
+        .sort((a, b) => String(b.date).localeCompare(String(a.date))) : [];
+      const tappable = catTxns.length > 0;
+      const open = tappable && reportOpenCat === m.month + "|" + name;
+      const row = el(tappable ? "button" : "div", "report-cat" + (tappable ? " is-tappable" : "") + (open ? " is-open" : ""));
+      if (tappable) {
+        row.type = "button";
+        row.setAttribute("aria-expanded", open ? "true" : "false");
+        row.addEventListener("click", () => {
+          reportOpenCat = open ? null : m.month + "|" + name;
+          renderSpendReport();
+        });
+      }
       row.appendChild(el("span", "report-cat-name", name));
       const bar = el("span", "report-cat-bar");
       const fill = el("span", "report-cat-fill");
-      fill.style.width = Math.max(2, Math.round(amt / Number(cur.spent) * 100)) + "%";
+      fill.style.width = Math.max(2, Math.round(amt / Number(m.spent) * 100)) + "%";
       bar.appendChild(fill);
       row.appendChild(bar);
-      row.appendChild(el("span", "report-cat-amt", fmtMoney(amt) + " · " + Math.round(amt / Number(cur.spent) * 100) + "%"));
-      host.appendChild(row);
+      row.appendChild(el("span", "report-cat-amt", fmtMoney(amt) + " · " + Math.round(amt / Number(m.spent) * 100) + "%"));
+      if (tappable) row.appendChild(el("span", "report-cat-chev", "›"));
+      wrap.appendChild(row);
+      if (open) {
+        const list = el("ul", "report-cat-txns");
+        catTxns.forEach((t) => {
+          const li = el("li", "report-txn");
+          const left = el("span", "report-txn-main");
+          left.appendChild(el("span", "report-txn-merchant", t.merchant || "Transaction"));
+          const d = new Date(String(t.date) + "T12:00:00");
+          const when = isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+          left.appendChild(el("span", "report-txn-sub", (t.source || "") + (when ? " · " + when : "")));
+          li.appendChild(left);
+          li.appendChild(el("span", "report-txn-amt", "−" + fmtMoneyCents(t.amount)));
+          list.appendChild(li);
+        });
+        wrap.appendChild(list);
+      }
     });
-  } else {
-    host.appendChild(el("p", "muted-note", "No spending recorded yet this month."));
-  }
+    return wrap;
+  };
+  host.appendChild(el("div", "report-month", monthName(cur.month)));
+  const st = statusFor(cur);
+  host.appendChild(el("div", "report-status " + st.cls, st.txt));
+  host.appendChild(catRows(cur));
   sorted.filter((m) => m.month !== cur.month).slice(0, 5).forEach((m) => {
     const s = statusFor(m);
-    const row = el("div", "report-past");
-    row.appendChild(el("span", "report-past-month", monthName(m.month)));
+    const tappable = Array.isArray(m.transactions) && m.transactions.length > 0;
+    const open = tappable && reportOpenMonth === m.month;
+    const row = el(tappable ? "button" : "div", "report-past" + (tappable ? " is-tappable" : "") + (open ? " is-open" : ""));
+    if (tappable) {
+      row.type = "button";
+      row.setAttribute("aria-expanded", open ? "true" : "false");
+      row.addEventListener("click", () => {
+        reportOpenMonth = open ? null : m.month;
+        if (!open && reportOpenCat && !reportOpenCat.startsWith(m.month + "|")) reportOpenCat = null;
+        renderSpendReport();
+      });
+    }
+    const nameWrap = el("span", "report-past-month", monthName(m.month));
+    if (tappable) nameWrap.appendChild(el("span", "report-cat-chev", " ›"));
+    row.appendChild(nameWrap);
     row.appendChild(el("span", "report-past-status " + s.cls, s.txt));
     host.appendChild(row);
+    if (open) {
+      const detail = el("div", "report-past-detail");
+      detail.appendChild(catRows(m));
+      host.appendChild(detail);
+    }
   });
 }
 
