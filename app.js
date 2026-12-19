@@ -3825,18 +3825,23 @@ async function doAppRefresh() {
 // every minute. Guarded so the interval never stacks, and a tick is
 // skipped while Sean is typing in a Today-tab form (don't steal focus).
 let todayTick = null;
+function refreshTodayIfIdle() {
+  if (document.hidden) return;
+  const page = document.getElementById("page-today");
+  if (!page || page.hidden) return;
+  const active = document.activeElement;
+  const typing = active && page.contains(active)
+    && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT")
+    && active.type !== "checkbox";
+  if (typing) return;
+  renderToday();
+}
 function startTodayClock() {
   if (todayTick) return;
-  todayTick = setInterval(() => {
-    const page = document.getElementById("page-today");
-    if (!page || page.hidden) return;
-    const active = document.activeElement;
-    const typing = active && page.contains(active)
-      && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT")
-      && active.type !== "checkbox";
-    if (typing) return;
-    renderToday();
-  }, 60 * 1000);
+  todayTick = setInterval(refreshTodayIfIdle, 60 * 1000);
+  // v119: when the app comes back from the background (iOS pauses timers),
+  // repaint right away so the now/next line and the date aren't stale.
+  document.addEventListener("visibilitychange", refreshTodayIfIdle);
 }
 
 
@@ -4016,7 +4021,7 @@ renderAll();
 maybeShowGreeting();
 renderInboxBox(false);
 checkInbox();
-setInterval(checkInbox, 45000);
+setInterval(() => { if (!document.hidden) checkInbox(); }, 45000); // v119: no polling while in the background
 document.addEventListener("visibilitychange", () => { if (!document.hidden) checkInbox(); });
 window.addEventListener("focus", checkInbox);
 refreshLiveGames(true);
