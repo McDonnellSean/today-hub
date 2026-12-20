@@ -1,54 +1,54 @@
 {
- "updatedAt": "2026-12-19T16:59:58-08:00",
- "edition": "Saturday evening",
+ "updatedAt": "2026-12-20T05:48:31-08:00",
+ "edition": "Sunday morning",
  "top": [
   {
-   "topic": "World news",
-   "title": "UN to appoint caretaker leader after failing to pick new secretary-general",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/19/un-to-appoint-caretaker-leader-after-failing-to-pick-new-secretary-general",
-   "publishedAt": "2026-12-19",
-   "blurb": "First deadlock since 1961: with Guterres leaving Dec. 31, an interim chief will run the UN while the search drags on."
-  },
-  {
    "topic": "US politics",
-   "title": "Trump says he'll meet next year with Kim Jong Un while threatening to pull troops from South Korea",
-   "source": "AP via WHEC",
-   "url": "https://www.whec.com/ap-top-news/trump-says-hell-meet-next-year-with-kim-jong-un-while-threatening-to-pull-troops-from-south-korea/",
-   "publishedAt": "2026-12-19",
-   "blurb": "Puts 28,500 US troops on the bargaining table with Seoul and revives the prospect of a first Trump-Kim summit since 2019."
+   "title": "US Senate blocks defense policy bill; approves FISA renewal",
+   "source": "Reuters via StreetInsider",
+   "url": "https://www.streetinsider.com/Reuters/US+Senate+blocks+defense+policy+bill%3B+approves+FISA+renewal/27497855.html",
+   "publishedAt": "2026-12-20",
+   "blurb": "The annual Pentagon policy bill stalls again while surveillance powers get renewed as Congress runs out of days this year."
   },
   {
-   "topic": "Stock market & investing",
-   "title": "How major US stock indexes fared Friday 12/18/2026",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212032624.html",
-   "publishedAt": "2026-12-18",
-   "blurb": "A strong close to the week: the Nasdaq gained 5.5% and the S&P 500 3.3%, clawing back much of December's slide."
+   "topic": "World news",
+   "title": "Pope welcomes Christmas ceasefires for Ukraine, urges 'just and lasting peace'",
+   "source": "Reuters via StreetInsider",
+   "url": "https://www.streetinsider.com/Reuters/Pope+welcomes+Christmas+ceasefires+for+Ukraine%2C+urges+%27just+and+lasting+peace%27/27497864.html",
+   "publishedAt": "2026-12-20",
+   "blurb": "Holiday truces are the closest thing to a pause in the war, and the Vatican wants them to become something lasting."
   },
   {
    "topic": "Los Angeles Lakers",
-   "title": "Luka Dončić out for Lakers vs. Nuggets with calf contusion",
-   "source": "SB Nation via Yahoo Sports",
-   "url": "https://sports.yahoo.com/nba/articles/luka-don-lakers-vs-nuggets-203234579.html",
+   "title": "Lakers 114-106 Nuggets (Dec 19, 2026) Game Recap",
+   "source": "ESPN",
+   "url": "https://www.espn.com/nba/recap/_/gameId/401910148",
    "publishedAt": "2026-12-19",
-   "blurb": "LA faces a full-strength Denver tonight without its star on the second night of a back-to-back."
+   "blurb": "A road win in Denver on a back-to-back stretches LA's winning streak to four games."
   },
   {
-   "topic": "Premier League",
-   "title": "Erling Haaland scores twice to beat Hull, Man City put pressure on leaders Arsenal",
-   "source": "ESPN",
-   "url": "https://www.espn.com/soccer/story/_/id/50827833/erling-haaland-man-city-hull-arsenal",
+   "topic": "World news",
+   "title": "Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent",
+   "source": "Reuters via StreetInsider",
+   "url": "https://www.streetinsider.com/Reuters/Netanyahu+calls+for+toppling+of+Eisenkot%27s+government%2C+as+Tel+Aviv+protests+again+turn+violent/27497825.html",
    "publishedAt": "2026-12-19",
-   "blurb": "City cut Arsenal's lead to three points, raising the stakes for the Gunners' Sunday home game against Manchester United."
+   "blurb": "Now in opposition, Netanyahu is openly pushing to bring down Israel's new government as street unrest escalates."
   },
   {
    "topic": "AI news",
-   "title": "Second Google engineer resigns publicly amid AI concerns",
-   "source": "AP via WSVN",
-   "url": "https://wsvn.com/news/us-world/google-engineer-resigns-ai-safety/",
-   "publishedAt": "2026-12-19",
-   "blurb": "Google's former interpretability lead says safety research isn't keeping pace, the second public exit over AI risks this month."
+   "title": "OpenAI faces harsher demands from lenders, FT reports",
+   "source": "Reuters via StreetInsider",
+   "url": "https://www.streetinsider.com/Reuters/OpenAI+faces+harsher+demands+from+lenders%2C+FT+reports/27497865.html",
+   "publishedAt": "2026-12-20",
+   "blurb": "Tougher borrowing terms add to signs that banks are growing wary of AI's huge spending ahead of an OpenAI IPO."
+  },
+  {
+   "topic": "Los Angeles news",
+   "title": "Christmas Week to Bring Rain, Wind and Snowstorms to SoCal",
+   "source": "Los Angeles Magazine",
+   "url": "https://lamag.com/weather/christmas-week-to-bring-rain-wind-and-snowstorms-to-socal/",
+   "publishedAt": "2026-12-18",
+   "blurb": "Expect heavy rain, gusts up to 65 mph and big surf into Tuesday, so plan holiday travel accordingly."
   }
  ],
  "sections": [
@@ -56,44 +56,36 @@
    "title": "Sports",
    "stories": [
     {
-     "topic": "Premier League",
-     "title": "Liverpool edge Tottenham Hotspur 2-1 thanks to Gakpo brace",
-     "source": "Al Jazeera",
-     "url": "https://www.aljazeera.com/sports/2026/12/19/liverpool-edge-tottenham-hotspur-2-1-thanks-to-gakpo-brace",
-     "publishedAt": "2026-12-19",
-     "blurb": "Liverpool climb to third, five points off Arsenal, while Spurs slip to 12th after back-to-back defeats."
-    },
-    {
      "topic": "Arsenal",
-     "title": "Arteta backs United to beat the drop ahead of Arsenal clash",
-     "source": "Reuters via Sunday Times (SA)",
-     "url": "https://www.sundaytimes.timeslive.co.za/sport/2026-12-19-arteta-backs-united-to-beat-the-drop-ahead-of-arsenal-clash/",
+     "title": "Soccer-Arsenal Women appoint former Man City boss Cushing as new coach",
+     "source": "Reuters via The Star",
+     "url": "https://www.thestar.com.my/sport/football/2026/12/19/soccer-arsenal-women-appoint-former-man-city-boss-cushing-as-new-coach",
      "publishedAt": "2026-12-19",
-     "blurb": "Arsenal host 19th-place Manchester United Sunday with a chance to restore a six-point lead before Christmas."
+     "blurb": "Arsenal land an experienced WSL title-winner to lead the women's side, a day before the men host Manchester United."
     },
     {
-     "topic": "Real Madrid",
-     "title": "Real Madrid beat semi-pro Avila to reach last 16",
-     "source": "BBC Sport via Yahoo Sports",
-     "url": "https://sports.yahoo.com/soccer/articles/real-madrid-beat-semi-pro-215534063.html",
-     "publishedAt": "2026-12-17",
-     "blurb": "A heavily rotated Madrid advanced in the Copa del Rey, resting Mbappé and Bellingham before Sunday's trip to Deportivo."
+     "topic": "Premier League",
+     "title": "Soccer-Hull being investigated by football regulator over stadium security disclosure",
+     "source": "Reuters via The Star",
+     "url": "https://www.thestar.com.my/sport/football/2026/12/19/soccer-hull-being-investigated-by-football-regulator-over-stadium-security-disclosure",
+     "publishedAt": "2026-12-19",
+     "blurb": "One of the first big tests for England's new independent regulator, aimed at a promoted Premier League club."
     },
     {
      "topic": "World soccer & transfer news",
-     "title": "Barcelona 3-0 Real Sociedad: Game Analysis",
-     "source": "ESPN",
-     "url": "https://www.espn.com/soccer/report/_/gameId/401882762",
+     "title": "Soccer-US lawmakers press FIFA for details on Netflix World Cup deal",
+     "source": "Reuters via The Star",
+     "url": "https://www.thestar.com.my/sport/football/2026/12/19/soccer-us-lawmakers-press-fifa-for-details-on-netflix-world-cup-deal",
      "publishedAt": "2026-12-19",
-     "blurb": "Ten-man Barça close 2026 with a 16th league win, piling pressure on Real Madrid ahead of their Sunday match."
+     "blurb": "Congress wants answers on whether future World Cups could end up behind a streaming paywall for US fans."
     },
     {
-     "topic": "Los Angeles Dodgers",
-     "title": "MLB lockout talks end year with no salary cap deal",
-     "source": "Deseret News (AP)",
-     "url": "https://www.deseret.com/sports/2026/12/18/mlb-lockout-talks-end-year-with-no-salary-cap-deal/",
-     "publishedAt": "2026-12-18",
-     "blurb": "The lockout carries into 2027 with the salary cap fight unresolved, freezing Dodgers roster moves for now."
+     "topic": "World soccer & transfer news",
+     "title": "Soccer-Festive cheer as Bayern back on the winning trail against Bremen",
+     "source": "Reuters via The Star",
+     "url": "https://www.thestar.com.my/sport/football/2026/12/19/soccer-festive-cheer-as-bayern-back-on-the-winning-trail-against-bremen",
+     "publishedAt": "2026-12-19",
+     "blurb": "Bayern end a rough patch with a win over Werder Bremen heading into the Bundesliga's winter break."
     }
    ]
   },
@@ -102,35 +94,19 @@
    "stories": [
     {
      "topic": "Los Angeles news",
-     "title": "Winter Storm to Bring Wind, Cold and Coastal Flooding",
-     "source": "MyNewsLA.com",
-     "url": "https://mynewsla.com/weather/2026/12/19/storm-to-bring-wind-cold-and-coastal-flooding/",
-     "publishedAt": "2026-12-19",
-     "blurb": "Expect strong winds, highs in the 40s–50s and king-tide coastal flooding Monday into Christmas week, but little rain."
-    },
-    {
-     "topic": "Los Angeles news",
-     "title": "LA Mayor Raman names 3 more top advisors",
-     "source": "NBC Los Angeles",
-     "url": "https://nbclosangeles.com/news/local/mayor-raman-names-3-top-advisors/3984774",
-     "publishedAt": "2026-12-19",
-     "blurb": "The new mayor keeps building her team, adding a civic affairs deputy, a strategy adviser and a communications chief."
-    },
-    {
-     "topic": "LA food & restaurants",
-     "title": "Your Los Angeles Restaurant Weekend Guide: December 18",
-     "source": "Eater LA via Yahoo",
-     "url": "https://www.yahoo.com/lifestyle/food-drink/articles/los-angeles-restaurant-weekend-guide-194311905.html",
+     "title": "Waymo says its robotaxis are much safer than LA drivers",
+     "source": "Reuters via The Star",
+     "url": "https://www.thestar.com.my/tech/tech-news/2026/12/18/waymo-says-its-robotaxis-are-much-safer-than-la-drivers",
      "publishedAt": "2026-12-18",
-     "blurb": "Holiday-season picks from Chinatown Christmas Chinese food to festive cocktails in Sherman Oaks."
+     "blurb": "Waymo is using LA crash data to argue for expanding driverless rides across the city."
     },
     {
      "topic": "LA events & things to do",
-     "title": "10 Things To Do For This Saturday in L.A. [12-19-2026]",
-     "source": "We Like L.A.",
-     "url": "https://www.welikela.com/10-things-to-do-for-this-saturday-in-l-a-12-19-2026/",
-     "publishedAt": "2026-12-19",
-     "blurb": "Ideas for tonight while the weather is still warm, before the cold front arrives Sunday night."
+     "title": "Things to do this weekend: The 67th L.A. County Holiday Celebration sparkles",
+     "source": "NBC Los Angeles",
+     "url": "https://www.nbclosangeles.com/the-scene/things-to-do-this-weekend-the-67th-l-a-county-holiday-celebration-sparkles/3983989/",
+     "publishedAt": "2026-12-17",
+     "blurb": "The free Dorothy Chandler Pavilion show is today, Dec. 20, and Las Posadas on Olvera Street runs nightly through Christmas Eve."
     }
    ]
   },
@@ -138,44 +114,52 @@
    "title": "World & Money",
    "stories": [
     {
-     "topic": "US politics",
-     "title": "Judge orders Trump administration to reinstate grants in blue state",
-     "source": "NBC News via Yahoo",
-     "url": "https://www.yahoo.com/news/politics/articles/judge-orders-trump-administration-reinstate-010941137.html",
-     "publishedAt": "2026-12-18",
-     "blurb": "Over $1.2 billion in University of California energy grants must be restored; the Energy Department is weighing an appeal."
+     "topic": "World news",
+     "title": "Hezbollah stages largest anti-government rally yet in Beirut",
+     "source": "Reuters via StreetInsider",
+     "url": "https://www.streetinsider.com/Reuters/Hezbollah+stages+largest+anti-government+rally+yet+in+Beirut/27497866.html",
+     "publishedAt": "2026-12-20",
+     "blurb": "Rising street pressure from Hezbollah deepens Lebanon's political standoff with its government."
+    },
+    {
+     "topic": "World news",
+     "title": "Exclusive-Parts of South Sudan could face famine as early as this month, sources say",
+     "source": "Reuters via StreetInsider",
+     "url": "https://www.streetinsider.com/Reuters/Exclusive-Parts+of+South+Sudan+could+face+famine+as+early+as+this+month%2C+sources+say/27497871.html",
+     "publishedAt": "2026-12-20",
+     "blurb": "Famine could arrive months sooner than hunger monitors had projected, raising pressure on aid donors."
     },
     {
      "topic": "US national news",
-     "title": "Huge sinkhole opens in Brooklyn after 130-year-old water main breaks; 4 buildings evacuated",
-     "source": "NBC New York",
-     "url": "https://www.nbcnewyork.com/brooklyn/huge-sinkhole-opens-up-in-brooklyn-after-water-main-break-transit-disrupted/6586302/",
-     "publishedAt": "2026-12-18",
-     "blurb": "An 1890-era pipe failure shows how aging city infrastructure can shut down streets and subway lines for days."
+     "title": "US Senate sends college sports overhaul to Trump",
+     "source": "Reuters via StreetInsider",
+     "url": "https://www.streetinsider.com/Reuters/US+Senate+sends+college+sports+overhaul+to+Trump/27497847.html",
+     "publishedAt": "2026-12-20",
+     "blurb": "Final passage puts a federal rewrite of college athlete pay and transfer rules on the president's desk."
+    },
+    {
+     "topic": "US politics",
+     "title": "Senate confirms Trump's CFPB choice Johnson and other nominees",
+     "source": "Reuters via StreetInsider",
+     "url": "https://www.streetinsider.com/Reuters/Senate+confirms+Trump%27s+CFPB+choice+Johnson+and+other+nominees/27497846.html",
+     "publishedAt": "2026-12-20",
+     "blurb": "The consumer finance watchdog gets a confirmed leader as the Senate clears nominees before the holidays."
     },
     {
      "topic": "Business & the economy",
-     "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-     "publishedAt": "2026-12-17",
-     "blurb": "Major central banks are tightening again as inflation forecasts rise, a shift that could keep borrowing costs high into 2027."
-    },
-    {
-     "topic": "Business & the economy",
-     "title": "Canada, US 'Almost There' on Tariff Deal, Carney Tells CBC",
-     "source": "Bloomberg",
-     "url": "https://www.bloomberg.com/news/articles/2026-12-18/canada-us-almost-there-on-tariff-deal-carney-tells-cbc",
-     "publishedAt": "2026-12-18",
-     "blurb": "A deal easing tariffs with the top US trading partner looks close, though talks may run into the new year."
+     "title": "China records first shipment of gallium to the US since 2023",
+     "source": "Reuters via StreetInsider",
+     "url": "https://www.streetinsider.com/Reuters/China+records+first+shipment+of+gallium+to+the+US+since+2023/27497858.html",
+     "publishedAt": "2026-12-20",
+     "blurb": "A small thaw on a chip-making metal China had cut off, a test of how durable the trade truce is."
     },
     {
      "topic": "Personal finance",
-     "title": "Mortgage Rates Lower This Week As We Look Ahead to 2027",
-     "source": "NerdWallet",
-     "url": "https://nerdwallet.com/mortgages/news/weekly-mortgage-rates-12-17-26",
-     "publishedAt": "2026-12-17",
-     "blurb": "Average 30-year rates fell to about 7% as home prices posted their biggest monthly drop in over four years."
+     "title": "Mortgage rates today, Dec. 18, 2026: Rates tick back up",
+     "source": "Fortune",
+     "url": "https://fortune.com/article/current-mortgage-rates-12-18-2026/",
+     "publishedAt": "2026-12-18",
+     "blurb": "The 30-year fixed average sits around 7.2%, slightly lower than a week ago but still high for buyers."
     }
    ]
   },
@@ -183,28 +167,36 @@
    "title": "Tech & Work",
    "stories": [
     {
-     "topic": "AI news",
-     "title": "Claude will now let you trigger tasks and write emails by voice",
-     "source": "TechCrunch",
-     "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
-     "publishedAt": "2026-12-17",
-     "blurb": "Anthropic's Quick Write beta brings voice dictation and live translation across desktop apps, pushing assistants beyond the chat box."
-    },
-    {
-     "topic": "AI news",
-     "title": "Suno's new Spin feature lets users remix AI music without writing prompts",
-     "source": "TechCrunch",
-     "url": "https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/",
-     "publishedAt": "2026-12-17",
-     "blurb": "Sliders for instruments, tempo and style replace text prompts, making AI music tools feel more like instruments."
+     "topic": "Tech industry",
+     "title": "Apple walks back release of AI tools that record public conversations",
+     "source": "Reuters via The Star",
+     "url": "https://www.thestar.com.my/tech/tech-news/2026/12/20/apple-walks-back-release-of-ai-tools-that-record-public-conversations",
+     "publishedAt": "2026-12-20",
+     "blurb": "Privacy and consent worries are slowing Apple's push into always-listening AI features."
     },
     {
      "topic": "Tech industry",
-     "title": "Mercor acknowledges customers paused projects after security incident",
-     "source": "TechCrunch",
-     "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
-     "publishedAt": "2026-12-17",
-     "blurb": "A breach at a key AI data supplier shows how security lapses ripple through model-training pipelines."
+     "title": "Taiwan to investigate companies named in new US tech blacklist",
+     "source": "Reuters via StreetInsider",
+     "url": "https://www.streetinsider.com/Reuters/Taiwan+to+investigate+companies+named+in+new+US+tech+blacklist/27497773.html",
+     "publishedAt": "2026-12-19",
+     "blurb": "Taiwan moves to show it is policing chip-supply-chain firms Washington says are aiding restricted buyers."
+    },
+    {
+     "topic": "Video games & Nintendo",
+     "title": "The Legend Of Zelda Movie Gets A Nintendo Direct Next Week, 22nd December",
+     "source": "Nintendo Life",
+     "url": "https://www.nintendolife.com/news/2026/12/the-legend-of-zelda-movie-gets-a-nintendo-direct-next-week-22nd-december",
+     "publishedAt": "2026-12-18",
+     "blurb": "Tune in Tuesday at 6am PT for a movie-only Direct ahead of the film's April 30 release; no game news expected."
+    },
+    {
+     "topic": "Video games & Nintendo",
+     "title": "007 First Light Sequel Is Now In Development At IO Interactive",
+     "source": "Nintendo Life",
+     "url": "https://www.nintendolife.com/news/2026/12/007-first-light-sequel-is-now-in-development-at-io-interactive",
+     "publishedAt": "2026-12-18",
+     "blurb": "The Hitman studio is committing to a longer James Bond game series."
     }
    ]
   },
@@ -213,19 +205,19 @@
    "stories": [
     {
      "topic": "Culture & entertainment",
-     "title": "Box Office: 'Avengers: Doomsday' Breaks Opening Day Record With $180 Million on Friday, Unseating 'Spider-Man: Brand New Day'",
-     "source": "Variety",
-     "url": "https://variety.com/2026/film/box-office/box-office-avengers-doomsday-breaks-opening-day-record-1236979886/",
+     "title": "China cancels premiere, early screenings of \"Dune: Part Three\" over reported Dalai Lama link",
+     "source": "Reuters via StreetInsider",
+     "url": "https://www.streetinsider.com/Reuters/China+cancels+premiere%2C+early+screenings+of+%22Dune%3A+Part+Three%22+over+reported+Dalai+Lama+link/27497739.html",
      "publishedAt": "2026-12-19",
-     "blurb": "Marvel is on track for an all-time opening weekend despite mixed reviews, a big lift for theaters' holiday season."
+     "blurb": "Losing early Chinese screenings could dent the blockbuster's global box office over the holidays."
     },
     {
      "topic": "Health & nutrition science",
-     "title": "Just three simple food swaps could make your meals healthier and up to 34% cheaper",
+     "title": "Scientists reveal the hidden cost of losing weight too quickly",
      "source": "ScienceDaily",
-     "url": "https://www.sciencedaily.com/releases/2026/12/261217201321.htm",
-     "publishedAt": "2026-12-19",
-     "blurb": "A UC Davis AI model found small ingredient swaps can boost nutrition and cut costs, though real-world tests are still needed."
+     "url": "https://www.sciencedaily.com/releases/2026/12/261216074037.htm",
+     "publishedAt": "2026-12-18",
+     "blurb": "Crash dieting burned roughly twice as much protein from muscle and organs as a moderate calorie cut in a small trial."
     }
    ]
   }
