@@ -1,13 +1,19 @@
 {
  "groceries": [
   {
-   "est": 13.5,
+   "est": 9,
    "item": "Salmon fillet",
-   "qty": "1.5 lb",
+   "qty": "1 lb",
    "store": "Ralphs"
   },
   {
    "est": 9,
+   "item": "Sirloin steak",
+   "qty": "1 lb",
+   "store": "Ralphs"
+  },
+  {
+   "est": 7.5,
    "item": "Chicken breast",
    "qty": "3 lb",
    "store": "Ralphs"
@@ -19,15 +25,15 @@
    "store": "Ralphs"
   },
   {
-   "est": 6,
+   "est": 3,
    "item": "Cottage cheese",
-   "qty": "2 tubs",
+   "qty": "1 tub",
    "store": "Ralphs"
   },
   {
-   "est": 2.5,
+   "est": 3.5,
    "item": "Eggs",
-   "qty": "18 ct",
+   "qty": "2 dozen",
    "store": "Ralphs"
   },
   {
@@ -56,14 +62,14 @@
   },
   {
    "est": 2.5,
-   "item": "Stir-fry vegetables",
+   "item": "Potatoes + sweet potatoes",
    "qty": "weekly",
    "store": "Ralphs"
   },
   {
-   "est": 2.5,
-   "item": "Pineapple chunks",
-   "qty": "1 container",
+   "est": 2,
+   "item": "Asparagus / green beans",
+   "qty": "weekly",
    "store": "Ralphs"
   },
   {
@@ -109,9 +115,9 @@
    "store": "Trader Joe's"
   },
   {
-   "est": 3.5,
-   "item": "Bananas + apples",
-   "qty": "7 + 5",
+   "est": 2.5,
+   "item": "Apples",
+   "qty": "7",
    "store": "Trader Joe's"
   },
   {
@@ -123,282 +129,282 @@
  ],
  "meals": [
   {
-   "key": "breakfast",
-   "name": "Breakfast",
-   "id": "bf-omelette",
-   "title": "Veggie omelette + cottage cheese",
-   "detail": "3-egg omelette · spinach, tomato, onion · cottage cheese side",
-   "protein": 44,
-   "carbs": 18,
-   "fat": 20,
-   "fiber": 4,
-   "img": "img/bf-omelette.jpg",
-   "recipe": {
-    "ingredients": "3 eggs · spinach · tomato · red onion · ½ cup cottage cheese · salt + pepper",
-    "steps": "Soften the vegetables in the pan, pour in beaten eggs, fold once the centre just sets. Cottage cheese on the side."
-   },
    "alts": [
     {
-     "id": "bf-eggs",
-     "title": "Eggs + Greek yogurt oat bowl",
-     "detail": "3 eggs scrambled · 1 cup nonfat Greek yogurt with oats and berries",
-     "protein": 46,
-     "carbs": 79,
-     "fat": 17,
-     "fiber": 13,
-     "img": "img/bf-eggs.jpg",
-     "recipe": {
-      "ingredients": "3 eggs · 1 cup nonfat Greek yogurt · 1 cup rolled oats · ½ cup berries · pinch of salt · cinnamon",
-      "steps": "Stir oats into the yogurt and rest 5 min (or overnight) so they soften. Scramble the eggs soft over medium-low heat. Bowl the yogurt oats, top with berries and cinnamon, eggs on the side."
-     }
-    },
-    {
-     "id": "bf-oats",
-     "title": "Overnight protein oats",
-     "detail": "Oats soaked overnight in yogurt + whey · berries · grab and go",
-     "protein": 40,
      "carbs": 68,
+     "detail": "Oats soaked overnight in yogurt + whey · berries · grab and go",
      "fat": 12,
      "fiber": 11,
+     "id": "bf-oats",
      "img": "img/bf-oats.jpg",
+     "protein": 40,
      "recipe": {
       "ingredients": "1 cup oats · 1 cup nonfat Greek yogurt · ½ scoop whey · ½ cup berries · splash of milk",
       "steps": "Stir everything in a jar the night before. Eat cold in the morning, berries on top."
-     }
-    }
-   ]
-  },
-  {
-   "key": "lunch",
-   "name": "Lunch",
-   "id": "lu-salmon-salad",
-   "title": "Salmon quinoa salad",
-   "detail": "Leftover salmon flaked over quinoa · cucumber · herbs · lemon-yogurt dressing",
-   "protein": 48,
-   "carbs": 55,
-   "fat": 22,
-   "fiber": 9,
-   "img": "img/lu-salmon-salad.jpg",
-   "recipe": {
-    "ingredients": "5 oz cooked salmon · 1 cup cooked quinoa · cucumber · red onion · dill · ¼ cup Greek yogurt · lemon",
-    "steps": "Flake the salmon over quinoa and chopped salad. Stir yogurt with lemon and dill, dress, toss gently."
-   },
-   "alts": [
-    {
-     "id": "lu-med",
-     "title": "Mediterranean chicken bowl",
-     "detail": "6 oz lemon-oregano chicken · quinoa · cucumber, tomato, red onion · pita · tzatziki",
-     "protein": 56,
-     "carbs": 94,
-     "fat": 17,
-     "fiber": 13,
-     "img": "img/lu-med.jpg",
-     "recipe": {
-      "ingredients": "6 oz chicken breast · 1 cup cooked quinoa · cucumber · tomato · red onion · 1 pita · tzatziki (see Recipes)",
-      "steps": "Marinate the chicken 30 min (lemon, oregano, garlic, paprika), grill 6–7 min per side to 165°F, rest and slice. Bowl it over quinoa with the chopped salad, warm pita, and a big spoon of tzatziki. Tzatziki: stir 1 cup yogurt with ½ grated cucumber (squeezed dry in a towel — the key step), garlic, lemon, olive oil, dill and salt; chill 30 min. Marinade: lemon juice, 2 tbsp olive oil, oregano, garlic, smoked paprika, salt + pepper."
-     }
+     },
+     "title": "Overnight protein oats"
     },
     {
-     "id": "lu-wrap",
-     "title": "Greek chicken pita wrap",
-     "detail": "Same chicken + tzatziki, wrapped in a warm pita · slaw on the side",
-     "protein": 54,
+     "carbs": 18,
+     "detail": "3-egg omelette · spinach, tomato, onion · cottage cheese side",
+     "fat": 20,
+     "fiber": 4,
+     "id": "bf-omelette",
+     "img": "img/bf-omelette.jpg",
+     "protein": 44,
+     "recipe": {
+      "ingredients": "3 eggs · spinach · tomato · red onion · ½ cup cottage cheese · salt + pepper",
+      "steps": "Soften the vegetables in the pan, pour in beaten eggs, fold once the centre just sets. Cottage cheese on the side."
+     },
+     "title": "Veggie omelette + cottage cheese"
+    }
+   ],
+   "carbs": 79,
+   "detail": "3 eggs scrambled · 1 cup nonfat Greek yogurt with oats and berries",
+   "fat": 17,
+   "fiber": 13,
+   "id": "bf-eggs",
+   "img": "img/bf-eggs.jpg",
+   "key": "breakfast",
+   "name": "Breakfast",
+   "protein": 46,
+   "recipe": {
+    "ingredients": "3 eggs · 1 cup nonfat Greek yogurt · 1 cup rolled oats · ½ cup berries · pinch of salt · cinnamon",
+    "steps": "Stir oats into the yogurt and rest 5 min (or overnight) so they soften. Scramble the eggs soft over medium-low heat. Bowl the yogurt oats, top with berries and cinnamon, eggs on the side."
+   },
+   "title": "Eggs + Greek yogurt oat bowl"
+  },
+  {
+   "alts": [
+    {
      "carbs": 62,
+     "detail": "Same chicken + tzatziki, wrapped in a warm pita · slaw on the side",
      "fat": 15,
      "fiber": 7,
+     "id": "lu-wrap",
      "img": "img/lu-wrap.jpg",
+     "protein": 54,
      "recipe": {
       "ingredients": "6 oz chicken breast · 1 large pita · tzatziki · cucumber · tomato · red onion · lemon",
       "steps": "Grill the marinated chicken, slice thin. Warm the pita, spread tzatziki, load the chicken and salad, squeeze of lemon, fold."
-     }
-    }
-   ]
-  },
-  {
-   "key": "snack",
-   "name": "Snack",
-   "id": "sn-cottage",
-   "title": "Cottage cheese + pineapple",
-   "detail": "Cottage cheese with pineapple chunks · black pepper if you're brave",
-   "protein": 24,
-   "carbs": 26,
-   "fat": 3,
-   "fiber": 2,
-   "img": "img/sn-cottage.jpg",
-   "recipe": {
-    "ingredients": "1 cup cottage cheese · ½ cup pineapple chunks",
-    "steps": "Bowl it, stir, done. A crack of black pepper on top is a classic for a reason."
-   },
-   "alts": [
-    {
-     "id": "sn-apple",
-     "title": "Apple + peanut butter + cheese stick",
-     "detail": "Pre-practice / pre-gym fuel, about 60–90 min before",
-     "protein": 16,
-     "carbs": 42,
-     "fat": 16,
-     "fiber": 8,
-     "img": "img/sn-apple.jpg",
-     "recipe": {
-      "ingredients": "1 apple · 2 tbsp peanut butter · 1 mozzarella cheese stick",
-      "steps": "Slice the apple, peanut butter for dipping, cheese stick on the side. Eat 60–90 min before practice or the gym."
-     }
+     },
+     "title": "Greek chicken pita wrap"
     },
     {
-     "id": "sn-parfait",
-     "title": "Greek yogurt berry parfait",
-     "detail": "Yogurt layered with berries and a sprinkle of oats",
-     "protein": 20,
+     "carbs": 55,
+     "detail": "Leftover salmon flaked over quinoa · cucumber · herbs · lemon-yogurt dressing",
+     "fat": 22,
+     "fiber": 9,
+     "id": "lu-salmon-salad",
+     "img": "img/lu-salmon-salad.jpg",
+     "protein": 48,
+     "recipe": {
+      "ingredients": "5 oz cooked salmon · 1 cup cooked quinoa · cucumber · red onion · dill · ¼ cup Greek yogurt · lemon",
+      "steps": "Flake the salmon over quinoa and chopped salad. Stir yogurt with lemon and dill, dress, toss gently."
+     },
+     "title": "Salmon quinoa salad"
+    }
+   ],
+   "carbs": 94,
+   "detail": "6 oz lemon-oregano chicken · quinoa · cucumber, tomato, red onion · pita · tzatziki",
+   "fat": 17,
+   "fiber": 13,
+   "id": "lu-med",
+   "img": "img/lu-med.jpg",
+   "key": "lunch",
+   "name": "Lunch",
+   "protein": 56,
+   "recipe": {
+    "ingredients": "6 oz chicken breast · 1 cup cooked quinoa · cucumber · tomato · red onion · 1 pita · tzatziki (see Recipes)",
+    "steps": "Marinate the chicken 30 min (lemon, oregano, garlic, paprika), grill 6–7 min per side to 165°F, rest and slice. Bowl it over quinoa with the chopped salad, warm pita, and a big spoon of tzatziki. Tzatziki: stir 1 cup yogurt with ½ grated cucumber (squeezed dry in a towel — the key step), garlic, lemon, olive oil, dill and salt; chill 30 min. Marinade: lemon juice, 2 tbsp olive oil, oregano, garlic, smoked paprika, salt + pepper."
+   },
+   "title": "Mediterranean chicken bowl"
+  },
+  {
+   "alts": [
+    {
      "carbs": 30,
+     "detail": "Yogurt layered with berries and a sprinkle of oats",
      "fat": 2,
      "fiber": 4,
+     "id": "sn-parfait",
      "img": "img/sn-parfait.jpg",
+     "protein": 20,
      "recipe": {
       "ingredients": "1 cup nonfat Greek yogurt · ½ cup berries · 2 tbsp oats · cinnamon",
       "steps": "Layer yogurt and berries in a glass, oats and cinnamon on top."
-     }
+     },
+     "title": "Greek yogurt berry parfait"
+    },
+    {
+     "carbs": 26,
+     "detail": "Cottage cheese with pineapple chunks · black pepper if you're brave",
+     "fat": 3,
+     "fiber": 2,
+     "id": "sn-cottage",
+     "img": "img/sn-cottage.jpg",
+     "protein": 24,
+     "recipe": {
+      "ingredients": "1 cup cottage cheese · ½ cup pineapple chunks",
+      "steps": "Bowl it, stir, done. A crack of black pepper on top is a classic for a reason."
+     },
+     "title": "Cottage cheese + pineapple"
     }
-   ]
+   ],
+   "carbs": 42,
+   "detail": "Pre-practice / pre-gym fuel, about 60–90 min before",
+   "fat": 16,
+   "fiber": 8,
+   "id": "sn-apple",
+   "img": "img/sn-apple.jpg",
+   "key": "snack",
+   "name": "Snack",
+   "protein": 16,
+   "recipe": {
+    "ingredients": "1 apple · 2 tbsp peanut butter · 1 mozzarella cheese stick",
+    "steps": "Slice the apple, peanut butter for dipping, cheese stick on the side. Eat 60–90 min before practice or the gym."
+   },
+   "title": "Apple + peanut butter + cheese stick"
   },
   {
+   "alts": [
+    {
+     "carbs": 58,
+     "detail": "10 oz shrimp · 1½ cups jasmine rice · green beans · garlic butter",
+     "fat": 10,
+     "fiber": 5,
+     "id": "dn-shrimp",
+     "img": "img/dn-shrimp.jpg",
+     "protein": 46,
+     "recipe": {
+      "ingredients": "10 oz shrimp · 1½ cups cooked jasmine rice · green beans · 2 garlic cloves · 1 tsp butter · lemon · chili flakes",
+      "steps": "Sear shrimp in butter + garlic 2 min per side until pink. Steam green beans. Serve over rice with lemon and chili flakes."
+     },
+     "title": "Garlic shrimp + rice"
+    },
+    {
+     "carbs": 55,
+     "detail": "7 oz chicken · stir-fry vegetables · 1½ cups rice · ginger-soy glaze",
+     "fat": 14,
+     "fiber": 8,
+     "id": "dn-stirfry",
+     "img": "img/dn-stirfry.jpg",
+     "protein": 52,
+     "recipe": {
+      "ingredients": "7 oz chicken breast, sliced · mixed stir-fry vegetables · 1½ cups cooked rice · 2 tbsp soy sauce · 1 tsp honey · ginger · garlic",
+      "steps": "Sear chicken, set aside. Stir-fry vegetables hot and fast, add chicken back with soy, honey, ginger and garlic. Serve over rice."
+     },
+     "title": "Chicken stir-fry"
+    }
+   ],
+   "carbs": 52,
+   "detail": "8 oz salmon · 1½ cups roasted potatoes · asparagus or green beans",
+   "fat": 24,
+   "fiber": 8,
+   "id": "dn-salmon",
+   "img": "img/dn-salmon.jpg",
    "key": "dinner",
    "name": "Dinner · Salmon",
    "option": "A",
-   "id": "dn-stirfry",
-   "title": "Chicken stir-fry",
-   "detail": "7 oz chicken · stir-fry vegetables · 1½ cups rice · ginger-soy glaze",
-   "protein": 52,
-   "carbs": 55,
-   "fat": 14,
-   "fiber": 8,
-   "img": "img/dn-stirfry.jpg",
+   "protein": 50,
    "recipe": {
-    "ingredients": "7 oz chicken breast, sliced · mixed stir-fry vegetables · 1½ cups cooked rice · 2 tbsp soy sauce · 1 tsp honey · ginger · garlic",
-    "steps": "Sear chicken, set aside. Stir-fry vegetables hot and fast, add chicken back with soy, honey, ginger and garlic. Serve over rice."
+    "ingredients": "8 oz salmon fillet · potatoes · asparagus or green beans · lemon · garlic powder · olive oil",
+    "steps": "Potatoes first: cube, oil + salt, roast at 425°F for 30–35 min. Salmon: pat dry, salt, pepper, garlic powder, lemon — same oven 12–14 min. Vegetables alongside for the last 10 min."
    },
+   "title": "Salmon + roasted potatoes"
+  },
+  {
    "alts": [
     {
-     "id": "dn-salmon",
-     "title": "Salmon + roasted potatoes",
-     "detail": "8 oz salmon · 1½ cups roasted potatoes · asparagus or green beans",
-     "protein": 50,
-     "carbs": 52,
-     "fat": 24,
-     "fiber": 8,
-     "img": "img/dn-salmon.jpg",
-     "recipe": {
-      "ingredients": "8 oz salmon fillet · potatoes · asparagus or green beans · lemon · garlic powder · olive oil",
-      "steps": "Potatoes first: cube, oil + salt, roast at 425°F for 30–35 min. Salmon: pat dry, salt, pepper, garlic powder, lemon — same oven 12–14 min. Vegetables alongside for the last 10 min."
-     }
-    },
-    {
-     "id": "dn-shrimp",
-     "title": "Garlic shrimp + rice",
-     "detail": "10 oz shrimp · 1½ cups jasmine rice · green beans · garlic butter",
-     "protein": 46,
      "carbs": 58,
+     "detail": "10 oz shrimp · 1½ cups jasmine rice · green beans · garlic butter",
      "fat": 10,
      "fiber": 5,
+     "id": "dn-shrimp",
      "img": "img/dn-shrimp.jpg",
+     "protein": 46,
      "recipe": {
       "ingredients": "10 oz shrimp · 1½ cups cooked jasmine rice · green beans · 2 garlic cloves · 1 tsp butter · lemon · chili flakes",
       "steps": "Sear shrimp in butter + garlic 2 min per side until pink. Steam green beans. Serve over rice with lemon and chili flakes."
-     }
+     },
+     "title": "Garlic shrimp + rice"
+    },
+    {
+     "carbs": 55,
+     "detail": "7 oz chicken · stir-fry vegetables · 1½ cups rice · ginger-soy glaze",
+     "fat": 14,
+     "fiber": 8,
+     "id": "dn-stirfry",
+     "img": "img/dn-stirfry.jpg",
+     "protein": 52,
+     "recipe": {
+      "ingredients": "7 oz chicken breast, sliced · mixed stir-fry vegetables · 1½ cups cooked rice · 2 tbsp soy sauce · 1 tsp honey · ginger · garlic",
+      "steps": "Sear chicken, set aside. Stir-fry vegetables hot and fast, add chicken back with soy, honey, ginger and garlic. Serve over rice."
+     },
+     "title": "Chicken stir-fry"
     }
-   ]
-  },
-  {
+   ],
+   "carbs": 44,
+   "detail": "8 oz sirloin · 1 large sweet potato · green beans or side salad",
+   "fat": 18,
+   "fiber": 9,
+   "id": "dn-beef",
+   "img": "img/dn-beef.jpg",
    "key": "dinner",
    "name": "Dinner · Beef",
    "option": "B",
-   "id": "dn-stirfry",
-   "title": "Chicken stir-fry",
-   "detail": "7 oz chicken · stir-fry vegetables · 1½ cups rice · ginger-soy glaze",
-   "protein": 52,
-   "carbs": 55,
-   "fat": 14,
-   "fiber": 8,
-   "img": "img/dn-stirfry.jpg",
+   "protein": 58,
    "recipe": {
-    "ingredients": "7 oz chicken breast, sliced · mixed stir-fry vegetables · 1½ cups cooked rice · 2 tbsp soy sauce · 1 tsp honey · ginger · garlic",
-    "steps": "Sear chicken, set aside. Stir-fry vegetables hot and fast, add chicken back with soy, honey, ginger and garlic. Serve over rice."
+    "ingredients": "8 oz sirloin steak · 1 large sweet potato · green beans · salt · pepper · garlic",
+    "steps": "Sweet potato into a 425°F oven for 45 min (start first). Steak: salt well, sear 4–5 min per side to medium-rare, rest 5 min. Green beans steamed or in the steak pan."
    },
-   "alts": [
-    {
-     "id": "dn-beef",
-     "title": "Sirloin + sweet potato",
-     "detail": "8 oz sirloin · 1 large sweet potato · green beans or side salad",
-     "protein": 58,
-     "carbs": 44,
-     "fat": 18,
-     "fiber": 9,
-     "img": "img/dn-beef.jpg",
-     "recipe": {
-      "ingredients": "8 oz sirloin steak · 1 large sweet potato · green beans · salt · pepper · garlic",
-      "steps": "Sweet potato into a 425°F oven for 45 min (start first). Steak: salt well, sear 4–5 min per side to medium-rare, rest 5 min. Green beans steamed or in the steak pan."
-     }
-    },
-    {
-     "id": "dn-shrimp",
-     "title": "Garlic shrimp + rice",
-     "detail": "10 oz shrimp · 1½ cups jasmine rice · green beans · garlic butter",
-     "protein": 46,
-     "carbs": 58,
-     "fat": 10,
-     "fiber": 5,
-     "img": "img/dn-shrimp.jpg",
-     "recipe": {
-      "ingredients": "10 oz shrimp · 1½ cups cooked jasmine rice · green beans · 2 garlic cloves · 1 tsp butter · lemon · chili flakes",
-      "steps": "Sear shrimp in butter + garlic 2 min per side until pink. Steam green beans. Serve over rice with lemon and chili flakes."
-     }
-    }
-   ]
+   "title": "Sirloin + sweet potato"
   },
   {
-   "key": "dessert",
-   "name": "Dessert",
-   "id": "ds-pudding",
-   "title": "Chocolate protein pudding",
-   "detail": "Whey + yogurt stirred thick · chill 20 min",
-   "protein": 26,
-   "carbs": 18,
-   "fat": 4,
-   "fiber": 3,
-   "img": "img/ds-pudding.jpg",
-   "recipe": {
-    "ingredients": "1 scoop chocolate whey · ¾ cup nonfat Greek yogurt · 1 tsp cocoa · splash of milk",
-    "steps": "Stir until glossy and thick, adding milk a teaspoon at a time. Chill 20 min."
-   },
    "alts": [
     {
-     "id": "ds-shake",
-     "title": "Protein shake",
-     "detail": "1 scoop whey in water or milk with a handful of frozen berries",
-     "protein": 24,
-     "carbs": 10,
-     "fat": 1,
-     "fiber": 1,
-     "img": "img/ds-shake.jpg",
-     "recipe": {
-      "ingredients": "1 scoop whey · water or milk · handful of frozen berries · ice",
-      "steps": "Blend until smooth. The frozen berries make it thick like a milkshake."
-     }
-    },
-    {
-     "id": "ds-softserve",
-     "title": "Yogurt berry soft-serve",
-     "detail": "Frozen berries blended into Greek yogurt · tastes like soft-serve",
-     "protein": 22,
      "carbs": 28,
+     "detail": "Frozen berries blended into Greek yogurt · tastes like soft-serve",
      "fat": 1,
      "fiber": 3,
+     "id": "ds-softserve",
      "img": "img/ds-softserve.jpg",
+     "protein": 22,
      "recipe": {
       "ingredients": "1 cup nonfat Greek yogurt · 1 cup frozen berries · ½ scoop whey · splash of milk",
       "steps": "Blend in short pulses, scraping down, until it holds soft-serve swirls. Eat immediately."
-     }
+     },
+     "title": "Yogurt berry soft-serve"
+    },
+    {
+     "carbs": 18,
+     "detail": "Whey + yogurt stirred thick · chill 20 min",
+     "fat": 4,
+     "fiber": 3,
+     "id": "ds-pudding",
+     "img": "img/ds-pudding.jpg",
+     "protein": 26,
+     "recipe": {
+      "ingredients": "1 scoop chocolate whey · ¾ cup nonfat Greek yogurt · 1 tsp cocoa · splash of milk",
+      "steps": "Stir until glossy and thick, adding milk a teaspoon at a time. Chill 20 min."
+     },
+     "title": "Chocolate protein pudding"
     }
-   ]
+   ],
+   "carbs": 10,
+   "detail": "1 scoop whey in water or milk with a handful of frozen berries",
+   "fat": 1,
+   "fiber": 1,
+   "id": "ds-shake",
+   "img": "img/ds-shake.jpg",
+   "key": "dessert",
+   "name": "Dessert",
+   "protein": 24,
+   "recipe": {
+    "ingredients": "1 scoop whey · water or milk · handful of frozen berries · ice",
+    "steps": "Blend until smooth. The frozen berries make it thick like a milkshake."
+   },
+   "title": "Protein shake"
   }
  ],
  "recipes": [],
@@ -410,5 +416,5 @@
   "fiber": 35,
   "protein": 170
  },
- "updatedAt": "2026-12-13"
+ "updatedAt": "2026-12-20"
 }
