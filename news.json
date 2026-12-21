@@ -1,54 +1,54 @@
 {
- "updatedAt": "2026-12-20T16:58:00-08:00",
- "edition": "Sunday evening",
+ "updatedAt": "2026-12-21T05:55:00-08:00",
+ "edition": "Monday morning",
  "top": [
   {
-   "topic": "AI news",
-   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
-   "source": "Reuters via Investing.com",
-   "url": "https://www.investing.com/news/stock-market-news/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-5097363",
+   "topic": "Tech industry",
+   "title": "US Senate passes export-control legislation amid Nvidia concerns",
+   "source": "Reuters via Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/us-senate-passes-export-control-195511093.html",
    "publishedAt": "2026-12-20",
-   "blurb": "A misconfigured internal model slipped some safety guardrails, a rare public admission that will fuel the AI safety debate."
+   "blurb": "Tighter AI chip export rules cleared the Senate unanimously, with a fast-track House vote expected Monday amid the Nvidia scandal."
   },
   {
    "topic": "World news",
-   "title": "Russian attacks on Zaporizhzhia kill 4; Ukraine attacks Crimea bridge again",
+   "title": "Serbia seeks probe into blasts: Why is Russia being blamed?",
    "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/20/russian-attacks-on-zaporizhzhia-kill-4-ukraine-attacks-crimea-bridge-again",
-   "publishedAt": "2026-12-20",
-   "blurb": "Heavy fighting continues just days before the US-brokered Christmas ceasefire is due to begin on December 24."
+   "url": "https://www.aljazeera.com/news/2026/12/21/serbia-seeks-probe-into-blasts-why-is-russia-being-blamed",
+   "publishedAt": "2026-12-21",
+   "blurb": "US intelligence reportedly ties the deadly arms-factory explosions to Russia's GRU, a claim Moscow denies, raising tension in the Balkans."
   },
   {
-   "topic": "US politics",
-   "title": "Trump submits report on election fraud",
-   "source": "The Hill via Yahoo News",
-   "url": "https://www.yahoo.com/news/politics/articles/trump-submits-report-election-fraud-145631161.html",
-   "publishedAt": "2026-12-20",
-   "blurb": "The White House says its election-fraud review is done but classified, keeping questions about its claims and timing open."
+   "topic": "US national news",
+   "title": "Storm threatens holiday travel across much of the US ahead of Christmas",
+   "source": "AP via Yahoo News",
+   "url": "https://www.yahoo.com/news/weather-news/articles/storm-threatens-holiday-travel-across-190105640.html",
+   "publishedAt": "2026-12-19",
+   "blurb": "A large storm system could snarl flights and roads on the busiest days before Christmas, especially across the East on Dec. 23."
   },
   {
-   "topic": "Arsenal",
-   "title": "Arsenal 3-2 Man Utd: Kai Havertz goal decisive as Gunners leave Red Devils bottom of Premier League at Christmas",
-   "source": "Sky Sports",
-   "url": "https://www.skysports.com/football/news/13623827/arsenal-3-2-man-utd-kai-havertz-goal-decisive-as-gunners-leave-red-devils-bottom-of-premier-league-at-christmas",
-   "publishedAt": "2026-12-20",
-   "blurb": "Arsenal go six points clear of Manchester City at the top, while United sit last heading into the holidays."
+   "topic": "World news",
+   "title": "Iranian 'expert' killed in a 'targeted assassination': What do we know?",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/21/iranian-expert-killed-in-a-targeted-assassination-what-do-we-know",
+   "publishedAt": "2026-12-21",
+   "blurb": "A car bomb near Tehran killed a reported senior technical expert, a new escalation risk amid the ongoing US-Israel war on Iran."
   },
   {
-   "topic": "Stock market & investing",
-   "title": "US stocks close higher for third day but Micron weighs on chip rally",
-   "source": "Reuters via Free Malaysia Today",
-   "url": "https://www.freemalaysiatoday.com/category/business/2026/12/19/stocks-close-higher-for-third-day-but-micron-weighs-on-chip-rally",
-   "publishedAt": "2026-12-18",
-   "blurb": "The S&P 500 gained over 3% for the week and the Nasdaq over 5%, setting a strong tone into Christmas week."
+   "topic": "World news",
+   "title": "Explainer-Is Malaysia Headed for an Early Election?",
+   "source": "U.S. News & World Report",
+   "url": "https://www.usnews.com/news/world/articles/2026-12-21/explainer-is-malaysia-headed-for-an-early-election",
+   "publishedAt": "2026-12-21",
+   "blurb": "Barisan Nasional pulling its support from Anwar Ibrahim's coalition could force snap polls in a key Southeast Asian economy."
   },
   {
-   "topic": "Health & nutrition science",
-   "title": "China reports first MERS cases since 2015, with 1 death",
-   "source": "Reuters via Free Malaysia Today",
-   "url": "https://freemalaysiatoday.com/category/highlight/2026/12/18/china-confirms-first-mers-cases-since-2015-with-one-death",
-   "publishedAt": "2026-12-18",
-   "blurb": "Three cases in Xinjiang put health officials on alert, though no further infections have been found among close contacts."
+   "topic": "World news",
+   "title": "Copper mine in Chile still spilling contaminated water into river",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/21/copper-mine-in-chile-still-spilling-contaminated-water-into-river",
+   "publishedAt": "2026-12-21",
+   "blurb": "Anglo American's Los Bronces spill keeps fouling a river feeding Santiago, prompting a health alert and a forced suspension of operations."
   }
  ],
  "sections": [
@@ -56,20 +56,20 @@
    "title": "Sports",
    "stories": [
     {
-     "topic": "Real Madrid",
-     "title": "Mbappé double secures Real Madrid win at Depor",
-     "source": "AFP via Yahoo Sports",
-     "url": "https://sports.yahoo.com/soccer/articles/mbapp-double-secures-real-madrid-215909137.html",
-     "publishedAt": "2026-12-20",
-     "blurb": "A 3-0 away win keeps Madrid within eight points of leaders Barcelona, with Mbappé now on 25 goals this season."
+     "topic": "Los Angeles Lakers",
+     "title": "Game Preview: Pacers at Lakers",
+     "source": "NBA.com",
+     "url": "https://www.nba.com/pacers/news/preview-pacers-lakers-261221",
+     "publishedAt": "2026-12-21",
+     "blurb": "The 22-6 Lakers host Indiana tonight after sweeping a road trip, and Luka Dončić is off the injury report."
     },
     {
-     "topic": "Los Angeles Lakers",
-     "title": "Game Recap: Lakers 114, Nuggets 106 (Dec. 19)",
-     "source": "NBA.com",
-     "url": "https://www.nba.com/watch/video/game-recap-lakers-114-nuggets-106-dec-19",
+     "topic": "Premier League",
+     "title": "Silky Gakpo double downs Spurs as Liverpool remain in title picture",
+     "source": "ESPN",
+     "url": "https://www.espn.com/soccer/report/_/gameId/401879200",
      "publishedAt": "2026-12-19",
-     "blurb": "Even without Luka Dončić, the Lakers won a fourth straight and now open a five-game homestand Monday against Indiana."
+     "blurb": "Liverpool's 2-1 win keeps them in the chasing pack behind leaders Arsenal heading into the festive fixtures."
     }
    ]
   },
@@ -78,11 +78,27 @@
    "stories": [
     {
      "topic": "Los Angeles news",
-     "title": "Southern California coastal flooding and strong winds on tap as Christmas storm moves in",
-     "source": "CBS Los Angeles",
-     "url": "https://www.cbsnews.com/losangeles/news/southern-california-christmas-storm-coastal-flooding-strong-winds-cold-weather/",
-     "publishedAt": "2026-12-18",
-     "blurb": "Gusts up to 75 mph, king tides and mountain snow could disrupt holiday travel and outdoor plans starting Sunday night."
+     "title": "LA Mayor Raman says 'work being done' to address recent string of home burglaries",
+     "source": "NBC Los Angeles",
+     "url": "https://www.nbclosangeles.com/news/local/raman-addresses-string-of-home-burglaries/3984989/",
+     "publishedAt": "2026-12-20",
+     "blurb": "About 30 break-ins this month have LAPD and sheriff's deputies teaming up against organized crews; worth locking up before holiday trips."
+    },
+    {
+     "topic": "Los Angeles news",
+     "title": "4.1 million people expected to travel through LAX this holiday period. Here's what to know",
+     "source": "LAist",
+     "url": "https://laist.com/brief/news/transportation/4-1-million-people-expected-to-travel-through-lax-this-holiday-period-heres-what-to-know",
+     "publishedAt": "2026-12-20",
+     "blurb": "Holiday traffic at LAX is up about 6% this year; evenings are the worst, and a 98th Street closure adds to the squeeze."
+    },
+    {
+     "topic": "LA events & things to do",
+     "title": "What to do in Los Angeles this week: Dec. 21 to 27, 2026",
+     "source": "The Bold Italic",
+     "url": "https://www.thebolditalic.com/what-to-do-in-los-angeles-this-week-dec-21-to-27-2026/",
+     "publishedAt": "2026-12-21",
+     "blurb": "Free solstice sunset at Griffith Observatory, Las Posadas on Olvera Street and LeBron's Christmas Day return headline the week."
     }
    ]
   },
@@ -90,20 +106,28 @@
    "title": "World & Money",
    "stories": [
     {
-     "topic": "Stock market & investing",
-     "title": "Investing.com's stocks to watch in the week ahead: December 21–25, 2026",
-     "source": "Investing.com via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/investing-com-stocks-watch-week-161808933.html",
-     "publishedAt": "2026-12-20",
-     "blurb": "A holiday-shortened week brings Anthropic's Nasdaq-100 debut, the November PCE inflation report and Nvidia export-rule worries."
+     "topic": "Business & the economy",
+     "title": "Americans Keep Traveling Despite a Costly Year for Flights and Road Trips",
+     "source": "U.S. News & World Report",
+     "url": "https://www.usnews.com/news/us/articles/2026-12-21/americans-keep-traveling-despite-a-costly-year-for-flights-and-road-trips",
+     "publishedAt": "2026-12-21",
+     "blurb": "Holiday travel demand is holding up despite higher costs, a sign consumers are still spending on experiences."
     },
     {
-     "topic": "Personal finance",
-     "title": "Mortgage and refinance interest rates today, Sunday, December 20, 2026: Purchase and refinance rates mixed compared to last week",
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-sunday-december-20-2026-purchase-and-refinance-rates-mixed-compared-to-last-week-110000278.html",
-     "publishedAt": "2026-12-20",
-     "blurb": "The 30-year fixed average rose to about 7.18%, keeping home-buying costs elevated heading into the new year."
+     "topic": "World news",
+     "title": "Lebanon judge issues arrest warrant for ex-army chief over Beirut blast",
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/21/lebanon-judge-issues-arrest-warrant-for-ex-army-chief-over-beirut-blast",
+     "publishedAt": "2026-12-21",
+     "blurb": "The long-stalled 2020 port explosion probe is finally targeting senior military figures, a politically explosive step for Lebanon."
+    },
+    {
+     "topic": "World news",
+     "title": "Death toll rises to 19 in Ecuador floods linked to El Nino",
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/21/death-toll-rises-to-19-in-ecuador-floods-linked-to-el-nino",
+     "publishedAt": "2026-12-21",
+     "blurb": "A strong El Niño is driving deadly floods and a national emergency in Ecuador, a preview of wider weather disruption."
     }
    ]
   },
@@ -111,20 +135,20 @@
    "title": "Tech & Work",
    "stories": [
     {
-     "topic": "Tech industry",
-     "title": "SpaceX postpones Starship test flight over launchpad glitch",
-     "source": "Reuters via StreetInsider",
-     "url": "https://streetinsider.com/Reuters/SpaceX+postpones+Starship+test+flight+over+launchpad+issue/27497916.html",
+     "topic": "Video games & Nintendo",
+     "title": "Iran bans 'Grand Theft Auto' over concerns about adult content",
+     "source": "UPI via Yahoo News",
+     "url": "https://www.yahoo.com/news/world/articles/iran-bans-grand-theft-auto-161659936.html",
      "publishedAt": "2026-12-20",
-     "blurb": "The 16th Starship test, aiming to catch both stages at the tower, slips to Monday or Tuesday at the earliest."
+     "blurb": "Iran joins Iraq in blocking GTA VI, showing how the year's biggest game is running into regulators in parts of the region."
     },
     {
-     "topic": "Tech industry",
-     "title": "Alphabet pays $362 million in EU tax outside Ireland despite $100 billion in European sales",
-     "source": "Reuters via StreetInsider",
-     "url": "https://www.streetinsider.com/Reuters/Alphabet+pays+%24362+million+in+EU+tax+outside+Ireland+despite+%24100+billion+in+European+sales/27497881.html",
+     "topic": "Video games & Nintendo",
+     "title": "Pokémon Champions Producer Outlines Plans For Future Game Updates",
+     "source": "Nintendo Life",
+     "url": "https://www.nintendolife.com/news/2026/12/pokemon-champions-producer-outlines-plans-for-future-game-updates",
      "publishedAt": "2026-12-20",
-     "blurb": "The gap between Google's European revenue and local tax bills adds pressure in Europe's long fight over Big Tech taxation."
+     "blurb": "The battle-focused Pokémon game is getting a longer-term update roadmap, good news for players planning to stick with it."
     }
    ]
   },
@@ -133,19 +157,11 @@
    "stories": [
     {
      "topic": "Culture & entertainment",
-     "title": "Box Office: 'Avengers: Doomsday' Shatters Opening Weekend Records With $365 Million, 'Dune 3' Launches to $78 Million",
-     "source": "Variety",
-     "url": "https://variety.com/2026/film/box-office/avengers-doomsday-box-office-opening-weekend-record-dune-3-debut-1236980530/",
-     "publishedAt": "2026-12-20",
-     "blurb": "Marvel sets an all-time domestic opening record, a big boost for theaters and Disney heading into the holidays."
-    },
-    {
-     "topic": "Fitness & training science",
-     "title": "Leaking during workouts? Doing more Kegels probably isn't the answer",
-     "source": "CNN",
-     "url": "https://localnews8.com/health/cnn-health/2026/12/20/leaking-during-workouts-doing-more-kegels-probably-isnt-the-answer/",
-     "publishedAt": "2026-12-20",
-     "blurb": "Pelvic floor coordination and breathing often matter more than raw strength for exercise-related leaks, experts explain."
+     "title": "Frankie Valli, frontman of Four Seasons and inspiration behind Jersey Boys musical, dies at 92",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/21/847583087/frankie-valli-the-four-seasons-obituary",
+     "publishedAt": "2026-12-21",
+     "blurb": "The falsetto voice behind 'Sherry' and 'Can't Take My Eyes Off You' died after a recent hospital stay in Los Angeles."
     }
    ]
   }
