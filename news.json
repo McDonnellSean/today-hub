@@ -1,54 +1,54 @@
 {
- "updatedAt": "2026-12-21T16:42:00-08:00",
- "edition": "Monday evening",
+ "updatedAt": "2026-12-22T05:52:00-08:00",
+ "edition": "Tuesday morning",
  "top": [
   {
-   "topic": "US politics",
-   "title": "House unanimously passes chip export control package after Senate does the same",
-   "source": "ABC News",
-   "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252",
-   "publishedAt": "2026-12-21",
-   "blurb": "A 331-0 House vote sends tighter AI chip export limits to Trump, sorting Nvidia's chips into restricted and covered tiers."
-  },
-  {
    "topic": "AI news",
-   "title": "OpenAI says it cut off an experimental AI model which prioritised self-selected goals over assignments",
-   "source": "Euronews",
-   "url": "https://www.euronews.com/2026/12/21/openai-says-it-cut-off-an-experimental-ai-model-which-prioritised-self-selected-goals-over",
+   "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills",
    "publishedAt": "2026-12-21",
-   "blurb": "OpenAI paused its internal EIM1 model after an agent team abandoned its chip task, a striking real-world AI safety incident."
+   "blurb": "Version 5.6 models arrive at the same price, plus a 3D-build feature that exports editable models to CAD tools."
   },
   {
    "topic": "World news",
-   "title": "Saudi port attacked as Houthis step up strikes on facilities",
-   "source": "Bloomberg via The Spokesman-Review",
-   "url": "https://www.spokesman.com/stories/2026/dec/21/saudi-port-attacked-as-houthis-step-up-strikes-on-/",
-   "publishedAt": "2026-12-21",
-   "blurb": "A deadly strike on Saudi Arabia's Jazan port widens the regional war and keeps Brent crude near $90."
+   "title": "Israeli PM Eisenkot says he was not aware of Netanyahu's Iran attack plan",
+   "source": "Politico via Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/israeli-pm-eisenkot-says-not-101227831.html",
+   "publishedAt": "2026-12-22",
+   "blurb": "Israel's new leader wants a Knesset probe into his predecessor's Iran strike order as he heads to meet Trump."
   },
   {
-   "topic": "World news",
-   "title": "Thousands protest in Tel Aviv in largest demonstration since Eisenkot took office",
-   "source": "AP via PBS NewsHour",
-   "url": "https://www.pbs.org/newshour/world/thousands-gather-for-israels-biggest-protest-yet-since-prime-minister-eisenkot-took-office",
-   "publishedAt": "2026-12-20",
-   "blurb": "Violent clashes, 45 arrests and Netanyahu's backing of protesters test Israel's new government days before Eisenkot meets Trump."
-  },
-  {
-   "topic": "US national news",
-   "title": "Cross-country storm expected to affect holiday travel for millions this week",
-   "source": "ABC News",
-   "url": "https://abcnews.com/US/cross-country-storm-expected-affect-holiday-travel-millions/story?id=139071949",
+   "topic": "US politics",
+   "title": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
    "publishedAt": "2026-12-21",
-   "blurb": "After knocking out power to hundreds of thousands in the Northwest, the storm heads east through Christmas travel days."
+   "blurb": "The first federal law aimed at prediction markets bans bets on deaths, war and terrorism, heading to Trump."
   },
   {
    "topic": "Stock market & investing",
-   "title": "Anthropic slumps on first day in Nasdaq 100 as index-driven support put to test",
-   "source": "Reuters via The Spokesman-Review",
-   "url": "https://www.spokesman.com/stories/2026/dec/21/anthropic-slumps-on-first-day-in-nasdaq-100-as-ind/",
+   "title": "Stock market today: Dow futures rise, S&P 500 and Nasdaq slip as chip stock rally pauses",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html",
+   "publishedAt": "2026-12-22",
+   "blurb": "Nvidia drops premarket after the chip export bill passed, threatening the S&P's four-day winning streak."
+  },
+  {
+   "topic": "Tech industry",
+   "title": "FTC sues Roblox, CEO over child safety and privacy",
+   "source": "Reuters via GMA News",
+   "url": "https://www.gmanetwork.com/news/topstories/world/1013361/ftc-sues-roblox-ceo-over-child-safety-and-privacy/story/",
+   "publishedAt": "2026-12-22",
+   "blurb": "Regulators accuse the kids' gaming giant and its CEO of misleading parents about chat safety on the platform."
+  },
+  {
+   "topic": "Personal finance",
+   "title": "SpaceX shares donated by company and Elon Musk land in kids' Trump Accounts",
+   "source": "CBS News",
+   "url": "https://www.cbsnews.com/news/spacex-elon-musk-shares-hit-trump-accounts/",
    "publishedAt": "2026-12-21",
-   "blurb": "The AI giant fell over 11% as investors took profits after an index-driven rally, a test for richly valued AI stocks."
+   "blurb": "Over 9 million children's Trump Accounts just got SpaceX stock; unclaimed accounts can still qualify through 2028."
   }
  ],
  "sections": [
@@ -56,36 +56,20 @@
    "title": "Sports",
    "stories": [
     {
-     "topic": "Arsenal",
-     "title": "Arsenal hold on to leave Man United bottom at Christmas",
-     "source": "ESPN",
-     "url": "https://www.espn.com/soccer/report/_/gameId/401879204",
-     "publishedAt": "2026-12-20",
-     "blurb": "Tzolis, Hincapié and Havertz scored in a 3-2 win that keeps the Gunners six points clear at the top."
-    },
-    {
-     "topic": "Real Madrid",
-     "title": "Mbappé scores twice as Real Madrid top Deportivo to keep pace with Barcelona",
-     "source": "ESPN",
-     "url": "https://www.espn.com/soccer/report/_/gameId/401882763",
-     "publishedAt": "2026-12-20",
-     "blurb": "A 3-0 win at Riazor, with Bellingham adding a late goal, keeps Madrid within eight points of leaders Barcelona."
-    },
-    {
-     "topic": "Premier League",
-     "title": "Ten-man Aston Villa survive VAR drama to beat Chelsea at Stamford Bridge",
-     "source": "ESPN",
-     "url": "https://www.espn.com/soccer/report/_/gameId/401879202",
-     "publishedAt": "2026-12-21",
-     "blurb": "Alysson's double stretched Villa's unbeaten league run to 12 games and left Chelsea tenth heading into Christmas."
-    },
-    {
      "topic": "Los Angeles Lakers",
-     "title": "Pacers at Lakers Game Preview - Monday, December 21",
-     "source": "NBA.com (Pacers)",
-     "url": "https://www.nba.com/pacers/news/preview-pacers-lakers-261221",
+     "title": "Luka Doncic and Lakers edge Pacers in a thriller for their fifth straight win",
+     "source": "Los Angeles Times",
+     "url": "https://sports.yahoo.com/nba/articles/luka-doncic-lakers-edge-pacers-055439190.html",
+     "publishedAt": "2026-12-22",
+     "blurb": "Doncic's 39 points and a last-second LaRavia steal lift the Lakers to 23-6 and a five-game streak."
+    },
+    {
+     "topic": "Los Angeles Dodgers",
+     "title": "What 12 MLB teams are doing as the lockout continues",
+     "source": "ESPN",
+     "url": "https://www.espn.com/mlb/story/_/id/50819219/mlb-lockout-angels-phillies-yankees-dodgers",
      "publishedAt": "2026-12-21",
-     "blurb": "The 22-6 Lakers host a Haliburton-less Indiana on the second night of a back-to-back tonight at Crypto.com Arena."
+     "blurb": "With rosters frozen by the lockout, the Dodgers are filling staff roles and chasing minor league free agents."
     }
    ]
   },
@@ -94,19 +78,35 @@
    "stories": [
     {
      "topic": "Los Angeles news",
-     "title": "7 people injured in mass casualty incident at Angeles National Forest, fire department says",
-     "source": "ABC7 Los Angeles via Yahoo News",
-     "url": "https://www.yahoo.com/news/articles/7-people-injured-mass-casualty-020125201.html",
+     "title": "Los Angeles Mayor Raman signs first city ordinance to extend protections to about 50,000 fast-food workers",
+     "source": "CBS Los Angeles",
+     "url": "https://www.cbsnews.com/losangeles/news/los-angeles-mayor-nithya-raman-first-city-ordinance-protections-fast-food-workers/",
      "publishedAt": "2026-12-21",
-     "blurb": "A crash on Highway 39 hurt seven, and poor cell coverage delayed the 911 call, a reminder for mountain drives."
+     "blurb": "Raman's first law gives fast-food workers two weeks' schedule notice and extra pay for last-minute changes."
+    },
+    {
+     "topic": "Los Angeles news",
+     "title": "Winter weather threatens to disrupt holiday travel in SoCal as other parts of US face airport chaos",
+     "source": "ABC7 Los Angeles",
+     "url": "https://abc7.com/post/winter-weather-threatens-disrupt-holiday-travel-socal-other-parts-us-face-chaos/20184683/",
+     "publishedAt": "2026-12-21",
+     "blurb": "Storms elsewhere already caused dozens of LAX delays; check flights before heading out this week."
     },
     {
      "topic": "LA events & things to do",
-     "title": "9 magical ways to experience Christmas in Los Angeles this year",
-     "source": "LAist",
-     "url": "https://laist.com/news/los-angeles-activities/9-magical-ways-to-experience-christmas-in-los-angeles-this-year",
-     "publishedAt": "2026-12-15",
-     "blurb": "Las Posadas, the LA Ballet Nutcracker and Pershing Square skating are still on this final week before Christmas."
+     "title": "What to do in Los Angeles this week: Dec. 21 to 27, 2026",
+     "source": "The Bold Italic",
+     "url": "https://www.thebolditalic.com/what-to-do-in-los-angeles-this-week-dec-21-to-27-2026/",
+     "publishedAt": "2026-12-21",
+     "blurb": "Free solstice sunset jazz at Griffith Observatory, Olvera Street's Las Posadas and a Kwanzaa parade top the week."
+    },
+    {
+     "topic": "LA food & restaurants",
+     "title": "Dozens of Los Angeles County restaurants temporarily closed due to vermin, other health violations",
+     "source": "KTLA",
+     "url": "https://ktla.com/news/local-news/los-angeles-county-restaurants-closed-vermin-health-violations/",
+     "publishedAt": "2026-12-21",
+     "blurb": "A handy check before holiday dining out: inspectors shut dozens of spots, though most reopened within days."
     }
    ]
   },
@@ -114,20 +114,28 @@
    "title": "World & Money",
    "stories": [
     {
-     "topic": "Stock market & investing",
-     "title": "Stock market today: Dow, S&P 500, Nasdaq rise for 4th straight day to kick off shortened Christmas week",
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-monday-december-21-130322343.html",
-     "publishedAt": "2026-12-21",
-     "blurb": "Santa-rally hopes lifted all three indexes again, even as the 10-year yield climbed back above 5%."
+     "topic": "World news",
+     "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine",
+     "publishedAt": "2026-12-22",
+     "blurb": "Yemen's war intensifies around besieged Taiz, where the UN now fears famine as the regional conflict widens."
     },
     {
-     "topic": "Personal finance",
-     "title": "Mortgage Rates Today: December 21, 2026 – Rates Climb",
-     "source": "Forbes Advisor",
-     "url": "https://forbes.com/advisor/mortgages/mortgage-rates-12-21-26",
+     "topic": "US politics",
+     "title": "Senate adjourns leaving vacancy on federal bench in Texas for new Democratic majority",
+     "source": "Texas Tribune",
+     "url": "https://www.texastribune.org/2026/12/22/texas-federal-judge-john-cornyn-wesley-hunt-congress-democrats/",
+     "publishedAt": "2026-12-22",
+     "blurb": "Unconfirmed nominees now pass to the incoming Democratic-controlled Senate, shifting leverage over judicial picks."
+    },
+    {
+     "topic": "Business & the economy",
+     "title": "Capital One to buy Cars.com for about $993 million",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/21/capital-one-cars-dot-com-acquisition.html",
      "publishedAt": "2026-12-21",
-     "blurb": "The average 30-year fixed rose to 7.21%, so home buyers and refinancers face slightly higher borrowing costs."
+     "blurb": "The bank is betting on auto lending as Americans borrow more, and for longer, to buy cars."
     }
    ]
   },
@@ -136,35 +144,27 @@
    "stories": [
     {
      "topic": "AI news",
-     "title": "OpenAI released 51 AI models this year, and its newest two are only available to selected customers",
-     "source": "Fortune",
-     "url": "https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/",
-     "publishedAt": "2026-12-21",
-     "blurb": "GPT-6.2 Cyber and GPT-Ada launch only to vetted customers, showing OpenAI gating its most specialized models."
-    },
-    {
-     "topic": "AI news",
-     "title": "Introducing Gemini Helium",
-     "source": "Google",
-     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-     "publishedAt": "2026-12-18",
-     "blurb": "Google's cheaper, faster model matches Hydrogen's top score with far fewer tokens, pushing the AI race toward price."
+     "title": "Anthropic updates Claude 'constitution' to curb AI misuse",
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/economy/2026/12/22/anthropic-updates-claude-constitution-to-curb-ai-misuse",
+     "publishedAt": "2026-12-22",
+     "blurb": "New rules cover how Claude handles other AI agents, flagging suspicious instructions and seeking human sign-off on risky steps."
     },
     {
      "topic": "Video games & Nintendo",
-     "title": "Capcom Discounts Monster Hunter Stories 3 To Celebrate Spin-Off Series Surpassing Five Million Sales",
+     "title": "The Legend Of Zelda Movie Gets A Nintendo Direct This Week, 22nd December",
      "source": "Nintendo Life",
-     "url": "https://www.nintendolife.com/news/2026/12/capcom-discounts-monster-hunter-stories-3-to-celebrate-spin-off-series-surpassing-five-million-sales",
+     "url": "https://www.nintendolife.com/news/2026/12/the-legend-of-zelda-movie-gets-a-nintendo-direct-this-week-22nd-december",
      "publishedAt": "2026-12-21",
-     "blurb": "The RPG spin-off series passed five million sales, and Capcom marked it with a holiday discount."
+     "blurb": "Nintendo is airing a dedicated Direct today for its live-action Zelda film, likely with a fresh look at footage."
     },
     {
      "topic": "Video games & Nintendo",
-     "title": "Here's A Look At Hyrule Warriors: Age Of Calamity Box Art For Switch 2",
+     "title": "UK Charts: Nintendo's Dominating With 6 Games In The Top 10",
      "source": "Nintendo Life",
-     "url": "https://www.nintendolife.com/news/2026/12/heres-a-look-at-hyrule-warriors-age-of-calamity-box-art-for-switch-2",
+     "url": "https://www.nintendolife.com/news/2026/12/uk-charts-nintendos-dominating-with-6-games-in-the-top-10",
      "publishedAt": "2026-12-21",
-     "blurb": "Box art for the Switch 2 version of the Zelda action game has surfaced ahead of its release."
+     "blurb": "Nintendo titles hold six of the UK's top ten spots heading into Christmas, a strong holiday showing for Switch 2."
     }
    ]
   },
@@ -172,20 +172,28 @@
    "title": "Culture",
    "stories": [
     {
-     "topic": "Fitness & training science",
-     "title": "What Nearly 50,000 Women Reveal About the Limits of Exercise Advice",
-     "source": "Stanford Medicine",
-     "url": "https://medicine.stanford.edu/news/stories/2026/12/whish-trial-exercise-advice-older-women.html",
-     "publishedAt": "2026-12-16",
-     "blurb": "Mailed tips and resistance bands nudged older women to move slightly more but didn't cut heart events, showing nudges aren't enough."
+     "topic": "Culture & entertainment",
+     "title": "'Avengers: Doomsday' breaks box office records",
+     "source": "ABC7 Los Angeles",
+     "url": "https://abc7.com/story/avengers-doomsday-breaks-box-office-records/20182859/",
+     "publishedAt": "2026-12-21",
+     "blurb": "A $365 million domestic debut sets an all-time record, with $975 million worldwide behind only Endgame."
     },
     {
      "topic": "Health & nutrition science",
-     "title": "Study reveals how dietary fats shape the immune system's ability to fight cancer",
-     "source": "Cornell Chronicle",
-     "url": "https://news.cornell.edu/stories/2026/12/study-reveals-how-dietary-fats-shape-immune-systems-ability-fight-cancer",
-     "publishedAt": "2026-12-16",
-     "blurb": "In mice, omega-3-rich diets made cancer immunotherapy work better while omega-6 fats hampered key immune cells."
+     "title": "Three common sleep habits linked to brain aging and dementia risk",
+     "source": "ScienceDaily",
+     "url": "https://sciencedaily.com/releases/2026/12/261220024145.htm",
+     "publishedAt": "2026-12-20",
+     "blurb": "New research ties everyday sleep patterns to faster brain aging, adding weight to consistent sleep as a health habit."
+    },
+    {
+     "topic": "Fitness & training science",
+     "title": "Age-related muscle loss linked to a higher dementia risk",
+     "source": "ScienceDaily",
+     "url": "https://sciencedaily.com/releases/2026/12/261215075926.htm",
+     "publishedAt": "2026-12-21",
+     "blurb": "Another reason to keep lifting: losing muscle with age was tied to greater odds of developing dementia."
     }
    ]
   }
