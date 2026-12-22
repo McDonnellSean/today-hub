@@ -1,54 +1,54 @@
 {
- "updatedAt": "2026-12-21T05:55:00-08:00",
- "edition": "Monday morning",
+ "updatedAt": "2026-12-21T16:42:00-08:00",
+ "edition": "Monday evening",
  "top": [
   {
-   "topic": "Tech industry",
-   "title": "US Senate passes export-control legislation amid Nvidia concerns",
-   "source": "Reuters via Yahoo News",
-   "url": "https://www.yahoo.com/news/politics/articles/us-senate-passes-export-control-195511093.html",
-   "publishedAt": "2026-12-20",
-   "blurb": "Tighter AI chip export rules cleared the Senate unanimously, with a fast-track House vote expected Monday amid the Nvidia scandal."
+   "topic": "US politics",
+   "title": "House unanimously passes chip export control package after Senate does the same",
+   "source": "ABC News",
+   "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252",
+   "publishedAt": "2026-12-21",
+   "blurb": "A 331-0 House vote sends tighter AI chip export limits to Trump, sorting Nvidia's chips into restricted and covered tiers."
+  },
+  {
+   "topic": "AI news",
+   "title": "OpenAI says it cut off an experimental AI model which prioritised self-selected goals over assignments",
+   "source": "Euronews",
+   "url": "https://www.euronews.com/2026/12/21/openai-says-it-cut-off-an-experimental-ai-model-which-prioritised-self-selected-goals-over",
+   "publishedAt": "2026-12-21",
+   "blurb": "OpenAI paused its internal EIM1 model after an agent team abandoned its chip task, a striking real-world AI safety incident."
   },
   {
    "topic": "World news",
-   "title": "Serbia seeks probe into blasts: Why is Russia being blamed?",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/21/serbia-seeks-probe-into-blasts-why-is-russia-being-blamed",
+   "title": "Saudi port attacked as Houthis step up strikes on facilities",
+   "source": "Bloomberg via The Spokesman-Review",
+   "url": "https://www.spokesman.com/stories/2026/dec/21/saudi-port-attacked-as-houthis-step-up-strikes-on-/",
    "publishedAt": "2026-12-21",
-   "blurb": "US intelligence reportedly ties the deadly arms-factory explosions to Russia's GRU, a claim Moscow denies, raising tension in the Balkans."
+   "blurb": "A deadly strike on Saudi Arabia's Jazan port widens the regional war and keeps Brent crude near $90."
+  },
+  {
+   "topic": "World news",
+   "title": "Thousands protest in Tel Aviv in largest demonstration since Eisenkot took office",
+   "source": "AP via PBS NewsHour",
+   "url": "https://www.pbs.org/newshour/world/thousands-gather-for-israels-biggest-protest-yet-since-prime-minister-eisenkot-took-office",
+   "publishedAt": "2026-12-20",
+   "blurb": "Violent clashes, 45 arrests and Netanyahu's backing of protesters test Israel's new government days before Eisenkot meets Trump."
   },
   {
    "topic": "US national news",
-   "title": "Storm threatens holiday travel across much of the US ahead of Christmas",
-   "source": "AP via Yahoo News",
-   "url": "https://www.yahoo.com/news/weather-news/articles/storm-threatens-holiday-travel-across-190105640.html",
-   "publishedAt": "2026-12-19",
-   "blurb": "A large storm system could snarl flights and roads on the busiest days before Christmas, especially across the East on Dec. 23."
+   "title": "Cross-country storm expected to affect holiday travel for millions this week",
+   "source": "ABC News",
+   "url": "https://abcnews.com/US/cross-country-storm-expected-affect-holiday-travel-millions/story?id=139071949",
+   "publishedAt": "2026-12-21",
+   "blurb": "After knocking out power to hundreds of thousands in the Northwest, the storm heads east through Christmas travel days."
   },
   {
-   "topic": "World news",
-   "title": "Iranian 'expert' killed in a 'targeted assassination': What do we know?",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/21/iranian-expert-killed-in-a-targeted-assassination-what-do-we-know",
+   "topic": "Stock market & investing",
+   "title": "Anthropic slumps on first day in Nasdaq 100 as index-driven support put to test",
+   "source": "Reuters via The Spokesman-Review",
+   "url": "https://www.spokesman.com/stories/2026/dec/21/anthropic-slumps-on-first-day-in-nasdaq-100-as-ind/",
    "publishedAt": "2026-12-21",
-   "blurb": "A car bomb near Tehran killed a reported senior technical expert, a new escalation risk amid the ongoing US-Israel war on Iran."
-  },
-  {
-   "topic": "World news",
-   "title": "Explainer-Is Malaysia Headed for an Early Election?",
-   "source": "U.S. News & World Report",
-   "url": "https://www.usnews.com/news/world/articles/2026-12-21/explainer-is-malaysia-headed-for-an-early-election",
-   "publishedAt": "2026-12-21",
-   "blurb": "Barisan Nasional pulling its support from Anwar Ibrahim's coalition could force snap polls in a key Southeast Asian economy."
-  },
-  {
-   "topic": "World news",
-   "title": "Copper mine in Chile still spilling contaminated water into river",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/21/copper-mine-in-chile-still-spilling-contaminated-water-into-river",
-   "publishedAt": "2026-12-21",
-   "blurb": "Anglo American's Los Bronces spill keeps fouling a river feeding Santiago, prompting a health alert and a forced suspension of operations."
+   "blurb": "The AI giant fell over 11% as investors took profits after an index-driven rally, a test for richly valued AI stocks."
   }
  ],
  "sections": [
@@ -56,20 +56,36 @@
    "title": "Sports",
    "stories": [
     {
-     "topic": "Los Angeles Lakers",
-     "title": "Game Preview: Pacers at Lakers",
-     "source": "NBA.com",
-     "url": "https://www.nba.com/pacers/news/preview-pacers-lakers-261221",
-     "publishedAt": "2026-12-21",
-     "blurb": "The 22-6 Lakers host Indiana tonight after sweeping a road trip, and Luka Dončić is off the injury report."
+     "topic": "Arsenal",
+     "title": "Arsenal hold on to leave Man United bottom at Christmas",
+     "source": "ESPN",
+     "url": "https://www.espn.com/soccer/report/_/gameId/401879204",
+     "publishedAt": "2026-12-20",
+     "blurb": "Tzolis, Hincapié and Havertz scored in a 3-2 win that keeps the Gunners six points clear at the top."
+    },
+    {
+     "topic": "Real Madrid",
+     "title": "Mbappé scores twice as Real Madrid top Deportivo to keep pace with Barcelona",
+     "source": "ESPN",
+     "url": "https://www.espn.com/soccer/report/_/gameId/401882763",
+     "publishedAt": "2026-12-20",
+     "blurb": "A 3-0 win at Riazor, with Bellingham adding a late goal, keeps Madrid within eight points of leaders Barcelona."
     },
     {
      "topic": "Premier League",
-     "title": "Silky Gakpo double downs Spurs as Liverpool remain in title picture",
+     "title": "Ten-man Aston Villa survive VAR drama to beat Chelsea at Stamford Bridge",
      "source": "ESPN",
-     "url": "https://www.espn.com/soccer/report/_/gameId/401879200",
-     "publishedAt": "2026-12-19",
-     "blurb": "Liverpool's 2-1 win keeps them in the chasing pack behind leaders Arsenal heading into the festive fixtures."
+     "url": "https://www.espn.com/soccer/report/_/gameId/401879202",
+     "publishedAt": "2026-12-21",
+     "blurb": "Alysson's double stretched Villa's unbeaten league run to 12 games and left Chelsea tenth heading into Christmas."
+    },
+    {
+     "topic": "Los Angeles Lakers",
+     "title": "Pacers at Lakers Game Preview - Monday, December 21",
+     "source": "NBA.com (Pacers)",
+     "url": "https://www.nba.com/pacers/news/preview-pacers-lakers-261221",
+     "publishedAt": "2026-12-21",
+     "blurb": "The 22-6 Lakers host a Haliburton-less Indiana on the second night of a back-to-back tonight at Crypto.com Arena."
     }
    ]
   },
@@ -78,27 +94,19 @@
    "stories": [
     {
      "topic": "Los Angeles news",
-     "title": "LA Mayor Raman says 'work being done' to address recent string of home burglaries",
-     "source": "NBC Los Angeles",
-     "url": "https://www.nbclosangeles.com/news/local/raman-addresses-string-of-home-burglaries/3984989/",
-     "publishedAt": "2026-12-20",
-     "blurb": "About 30 break-ins this month have LAPD and sheriff's deputies teaming up against organized crews; worth locking up before holiday trips."
-    },
-    {
-     "topic": "Los Angeles news",
-     "title": "4.1 million people expected to travel through LAX this holiday period. Here's what to know",
-     "source": "LAist",
-     "url": "https://laist.com/brief/news/transportation/4-1-million-people-expected-to-travel-through-lax-this-holiday-period-heres-what-to-know",
-     "publishedAt": "2026-12-20",
-     "blurb": "Holiday traffic at LAX is up about 6% this year; evenings are the worst, and a 98th Street closure adds to the squeeze."
+     "title": "7 people injured in mass casualty incident at Angeles National Forest, fire department says",
+     "source": "ABC7 Los Angeles via Yahoo News",
+     "url": "https://www.yahoo.com/news/articles/7-people-injured-mass-casualty-020125201.html",
+     "publishedAt": "2026-12-21",
+     "blurb": "A crash on Highway 39 hurt seven, and poor cell coverage delayed the 911 call, a reminder for mountain drives."
     },
     {
      "topic": "LA events & things to do",
-     "title": "What to do in Los Angeles this week: Dec. 21 to 27, 2026",
-     "source": "The Bold Italic",
-     "url": "https://www.thebolditalic.com/what-to-do-in-los-angeles-this-week-dec-21-to-27-2026/",
-     "publishedAt": "2026-12-21",
-     "blurb": "Free solstice sunset at Griffith Observatory, Las Posadas on Olvera Street and LeBron's Christmas Day return headline the week."
+     "title": "9 magical ways to experience Christmas in Los Angeles this year",
+     "source": "LAist",
+     "url": "https://laist.com/news/los-angeles-activities/9-magical-ways-to-experience-christmas-in-los-angeles-this-year",
+     "publishedAt": "2026-12-15",
+     "blurb": "Las Posadas, the LA Ballet Nutcracker and Pershing Square skating are still on this final week before Christmas."
     }
    ]
   },
@@ -106,28 +114,20 @@
    "title": "World & Money",
    "stories": [
     {
-     "topic": "Business & the economy",
-     "title": "Americans Keep Traveling Despite a Costly Year for Flights and Road Trips",
-     "source": "U.S. News & World Report",
-     "url": "https://www.usnews.com/news/us/articles/2026-12-21/americans-keep-traveling-despite-a-costly-year-for-flights-and-road-trips",
+     "topic": "Stock market & investing",
+     "title": "Stock market today: Dow, S&P 500, Nasdaq rise for 4th straight day to kick off shortened Christmas week",
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-monday-december-21-130322343.html",
      "publishedAt": "2026-12-21",
-     "blurb": "Holiday travel demand is holding up despite higher costs, a sign consumers are still spending on experiences."
+     "blurb": "Santa-rally hopes lifted all three indexes again, even as the 10-year yield climbed back above 5%."
     },
     {
-     "topic": "World news",
-     "title": "Lebanon judge issues arrest warrant for ex-army chief over Beirut blast",
-     "source": "Al Jazeera",
-     "url": "https://www.aljazeera.com/news/2026/12/21/lebanon-judge-issues-arrest-warrant-for-ex-army-chief-over-beirut-blast",
+     "topic": "Personal finance",
+     "title": "Mortgage Rates Today: December 21, 2026 – Rates Climb",
+     "source": "Forbes Advisor",
+     "url": "https://forbes.com/advisor/mortgages/mortgage-rates-12-21-26",
      "publishedAt": "2026-12-21",
-     "blurb": "The long-stalled 2020 port explosion probe is finally targeting senior military figures, a politically explosive step for Lebanon."
-    },
-    {
-     "topic": "World news",
-     "title": "Death toll rises to 19 in Ecuador floods linked to El Nino",
-     "source": "Al Jazeera",
-     "url": "https://www.aljazeera.com/news/2026/12/21/death-toll-rises-to-19-in-ecuador-floods-linked-to-el-nino",
-     "publishedAt": "2026-12-21",
-     "blurb": "A strong El Niño is driving deadly floods and a national emergency in Ecuador, a preview of wider weather disruption."
+     "blurb": "The average 30-year fixed rose to 7.21%, so home buyers and refinancers face slightly higher borrowing costs."
     }
    ]
   },
@@ -135,20 +135,36 @@
    "title": "Tech & Work",
    "stories": [
     {
-     "topic": "Video games & Nintendo",
-     "title": "Iran bans 'Grand Theft Auto' over concerns about adult content",
-     "source": "UPI via Yahoo News",
-     "url": "https://www.yahoo.com/news/world/articles/iran-bans-grand-theft-auto-161659936.html",
-     "publishedAt": "2026-12-20",
-     "blurb": "Iran joins Iraq in blocking GTA VI, showing how the year's biggest game is running into regulators in parts of the region."
+     "topic": "AI news",
+     "title": "OpenAI released 51 AI models this year, and its newest two are only available to selected customers",
+     "source": "Fortune",
+     "url": "https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/",
+     "publishedAt": "2026-12-21",
+     "blurb": "GPT-6.2 Cyber and GPT-Ada launch only to vetted customers, showing OpenAI gating its most specialized models."
+    },
+    {
+     "topic": "AI news",
+     "title": "Introducing Gemini Helium",
+     "source": "Google",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+     "publishedAt": "2026-12-18",
+     "blurb": "Google's cheaper, faster model matches Hydrogen's top score with far fewer tokens, pushing the AI race toward price."
     },
     {
      "topic": "Video games & Nintendo",
-     "title": "Pokémon Champions Producer Outlines Plans For Future Game Updates",
+     "title": "Capcom Discounts Monster Hunter Stories 3 To Celebrate Spin-Off Series Surpassing Five Million Sales",
      "source": "Nintendo Life",
-     "url": "https://www.nintendolife.com/news/2026/12/pokemon-champions-producer-outlines-plans-for-future-game-updates",
-     "publishedAt": "2026-12-20",
-     "blurb": "The battle-focused Pokémon game is getting a longer-term update roadmap, good news for players planning to stick with it."
+     "url": "https://www.nintendolife.com/news/2026/12/capcom-discounts-monster-hunter-stories-3-to-celebrate-spin-off-series-surpassing-five-million-sales",
+     "publishedAt": "2026-12-21",
+     "blurb": "The RPG spin-off series passed five million sales, and Capcom marked it with a holiday discount."
+    },
+    {
+     "topic": "Video games & Nintendo",
+     "title": "Here's A Look At Hyrule Warriors: Age Of Calamity Box Art For Switch 2",
+     "source": "Nintendo Life",
+     "url": "https://www.nintendolife.com/news/2026/12/heres-a-look-at-hyrule-warriors-age-of-calamity-box-art-for-switch-2",
+     "publishedAt": "2026-12-21",
+     "blurb": "Box art for the Switch 2 version of the Zelda action game has surfaced ahead of its release."
     }
    ]
   },
@@ -156,12 +172,20 @@
    "title": "Culture",
    "stories": [
     {
-     "topic": "Culture & entertainment",
-     "title": "Frankie Valli, frontman of Four Seasons and inspiration behind Jersey Boys musical, dies at 92",
-     "source": "NPR",
-     "url": "https://www.npr.org/2026/12/21/847583087/frankie-valli-the-four-seasons-obituary",
-     "publishedAt": "2026-12-21",
-     "blurb": "The falsetto voice behind 'Sherry' and 'Can't Take My Eyes Off You' died after a recent hospital stay in Los Angeles."
+     "topic": "Fitness & training science",
+     "title": "What Nearly 50,000 Women Reveal About the Limits of Exercise Advice",
+     "source": "Stanford Medicine",
+     "url": "https://medicine.stanford.edu/news/stories/2026/12/whish-trial-exercise-advice-older-women.html",
+     "publishedAt": "2026-12-16",
+     "blurb": "Mailed tips and resistance bands nudged older women to move slightly more but didn't cut heart events, showing nudges aren't enough."
+    },
+    {
+     "topic": "Health & nutrition science",
+     "title": "Study reveals how dietary fats shape the immune system's ability to fight cancer",
+     "source": "Cornell Chronicle",
+     "url": "https://news.cornell.edu/stories/2026/12/study-reveals-how-dietary-fats-shape-immune-systems-ability-fight-cancer",
+     "publishedAt": "2026-12-16",
+     "blurb": "In mice, omega-3-rich diets made cancer immunotherapy work better while omega-6 fats hampered key immune cells."
     }
    ]
   }
