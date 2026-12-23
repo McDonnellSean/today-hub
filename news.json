@@ -1,54 +1,54 @@
 {
- "updatedAt": "2026-12-22T05:52:00-08:00",
- "edition": "Tuesday morning",
+ "updatedAt": "2026-12-22T16:53:00-08:00",
+ "edition": "Tuesday evening",
  "top": [
   {
-   "topic": "AI news",
-   "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills",
-   "publishedAt": "2026-12-21",
-   "blurb": "Version 5.6 models arrive at the same price, plus a 3D-build feature that exports editable models to CAD tools."
-  },
-  {
    "topic": "World news",
-   "title": "Israeli PM Eisenkot says he was not aware of Netanyahu's Iran attack plan",
-   "source": "Politico via Yahoo News",
-   "url": "https://www.yahoo.com/news/politics/articles/israeli-pm-eisenkot-says-not-101227831.html",
+   "title": "Trump and Israel's Eisenkot meet to discuss Iran, Gaza and Syria in their first face-to-face talks",
+   "source": "AP via CTV News",
+   "url": "https://www.ctvnews.ca/world/article/trump-and-israels-eisenkot-meet-to-discuss-iran-gaza-and-syria-in-their-first-face-to-face-talks/",
    "publishedAt": "2026-12-22",
-   "blurb": "Israel's new leader wants a Knesset probe into his predecessor's Iran strike order as he heads to meet Trump."
-  },
-  {
-   "topic": "US politics",
-   "title": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
-   "publishedAt": "2026-12-21",
-   "blurb": "The first federal law aimed at prediction markets bans bets on deaths, war and terrorism, heading to Trump."
+   "blurb": "Israel's new prime minister sits down with Trump for the first time, with the Iran war at the top of the agenda."
   },
   {
    "topic": "Stock market & investing",
-   "title": "Stock market today: Dow futures rise, S&P 500 and Nasdaq slip as chip stock rally pauses",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html",
+   "title": "Tech stocks fall and help break Wall Street's 4-day winning streak",
+   "source": "AP via BNN Bloomberg",
+   "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/tech-stocks-fall-and-help-break-wall-streets-4-day-winning-streak/",
    "publishedAt": "2026-12-22",
-   "blurb": "Nvidia drops premarket after the chip export bill passed, threatening the S&P's four-day winning streak."
+   "blurb": "Chip stocks dragged the Nasdaq down 1.1% after Congress approved tighter limits on advanced chip sales to China."
+  },
+  {
+   "topic": "AI news",
+   "title": "China threatens countermeasures after Congress passes AI chip export bill",
+   "source": "Quartz",
+   "url": "https://qz.com/china-countermeasures-ai-chip-export-bill-congress-122226",
+   "publishedAt": "2026-12-22",
+   "blurb": "Beijing warns of retaliation if Trump signs the chip export bill, raising the stakes for AI hardware supply chains."
   },
   {
    "topic": "Tech industry",
-   "title": "FTC sues Roblox, CEO over child safety and privacy",
-   "source": "Reuters via GMA News",
-   "url": "https://www.gmanetwork.com/news/topstories/world/1013361/ftc-sues-roblox-ceo-over-child-safety-and-privacy/story/",
+   "title": "Double catch: historic milestone for SpaceX's revolutionary Starship launcher",
+   "source": "Spaceflight Now",
+   "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
    "publishedAt": "2026-12-22",
-   "blurb": "Regulators accuse the kids' gaming giant and its CEO of misleading parents about chat safety on the platform."
+   "blurb": "SpaceX caught both Starship stages for the first time, a major step toward fully reusable orbital rockets."
   },
   {
-   "topic": "Personal finance",
-   "title": "SpaceX shares donated by company and Elon Musk land in kids' Trump Accounts",
-   "source": "CBS News",
-   "url": "https://www.cbsnews.com/news/spacex-elon-musk-shares-hit-trump-accounts/",
+   "topic": "US politics",
+   "title": "Colorado's Rep. Lauren Boebert resigns from Congress early",
+   "source": "Colorado Newsline",
+   "url": "https://coloradonewsline.com/2026/12/21/lauren-boebert-resigns-from-congress-early/",
    "publishedAt": "2026-12-21",
-   "blurb": "Over 9 million children's Trump Accounts just got SpaceX stock; unclaimed accounts can still qualify through 2028."
+   "blurb": "Boebert, who lost reelection in November, quit the House about two weeks before her term was due to end."
+  },
+  {
+   "topic": "World news",
+   "title": "UN Security Council recommends Catherine Pollard as interim chief",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/22/un-security-council-recommends-catherine-pollard-as-interim-chief",
+   "publishedAt": "2026-12-22",
+   "blurb": "After 11 failed votes on Guterres's successor, the UN turns to a caretaker leader starting January 1."
   }
  ],
  "sections": [
@@ -56,20 +56,20 @@
    "title": "Sports",
    "stories": [
     {
-     "topic": "Los Angeles Lakers",
-     "title": "Luka Doncic and Lakers edge Pacers in a thriller for their fifth straight win",
-     "source": "Los Angeles Times",
-     "url": "https://sports.yahoo.com/nba/articles/luka-doncic-lakers-edge-pacers-055439190.html",
-     "publishedAt": "2026-12-22",
-     "blurb": "Doncic's 39 points and a last-second LaRavia steal lift the Lakers to 23-6 and a five-game streak."
+     "topic": "Arsenal",
+     "title": "Arsenal 3-2 Man Utd: Kai Havertz goal decisive as Gunners leave Red Devils bottom of Premier League at Christmas",
+     "source": "Sky Sports",
+     "url": "https://www.skysports.com/football/arsenal-vs-manchester-united/report/559594",
+     "publishedAt": "2026-12-20",
+     "blurb": "Arsenal go into Christmas six points clear at the top, while United sit last in the table."
     },
     {
-     "topic": "Los Angeles Dodgers",
-     "title": "What 12 MLB teams are doing as the lockout continues",
+     "topic": "Real Madrid",
+     "title": "Mbappé scores twice as Real Madrid top Deportivo to keep pace with Barcelona",
      "source": "ESPN",
-     "url": "https://www.espn.com/mlb/story/_/id/50819219/mlb-lockout-angels-phillies-yankees-dodgers",
-     "publishedAt": "2026-12-21",
-     "blurb": "With rosters frozen by the lockout, the Dodgers are filling staff roles and chasing minor league free agents."
+     "url": "https://www.espn.com/soccer/report/_/gameId/401882763",
+     "publishedAt": "2026-12-20",
+     "blurb": "A birthday brace keeps Madrid second in LaLiga, eight points behind Barcelona heading into the winter break."
     }
    ]
   },
@@ -78,35 +78,35 @@
    "stories": [
     {
      "topic": "Los Angeles news",
-     "title": "Los Angeles Mayor Raman signs first city ordinance to extend protections to about 50,000 fast-food workers",
-     "source": "CBS Los Angeles",
-     "url": "https://www.cbsnews.com/losangeles/news/los-angeles-mayor-nithya-raman-first-city-ordinance-protections-fast-food-workers/",
-     "publishedAt": "2026-12-21",
-     "blurb": "Raman's first law gives fast-food workers two weeks' schedule notice and extra pay for last-minute changes."
+     "title": "Southern California to see wind, cold, coastal flooding risk for Christmas week",
+     "source": "ABC7 Los Angeles",
+     "url": "https://abc7.com/post/los-angeles-weather-temperatures-southern-california/58983/",
+     "publishedAt": "2026-12-22",
+     "blurb": "Damaging winds, unusual cold and coastal flooding could complicate holiday plans across the region this week."
     },
     {
      "topic": "Los Angeles news",
-     "title": "Winter weather threatens to disrupt holiday travel in SoCal as other parts of US face airport chaos",
+     "title": "Metro bus and light rail train collide in Exposition Park, leaving 3 passengers injured",
      "source": "ABC7 Los Angeles",
-     "url": "https://abc7.com/post/winter-weather-threatens-disrupt-holiday-travel-socal-other-parts-us-face-chaos/20184683/",
-     "publishedAt": "2026-12-21",
-     "blurb": "Storms elsewhere already caused dozens of LAX delays; check flights before heading out this week."
+     "url": "https://abc7.com/post/metro-bus-light-rail-train-collide-exposition-park-leaving-3-passengers-injured/20188136/",
+     "publishedAt": "2026-12-22",
+     "blurb": "The crash briefly suspended part of the E Line, so expect delays if you ride it near USC."
     },
     {
-     "topic": "LA events & things to do",
-     "title": "What to do in Los Angeles this week: Dec. 21 to 27, 2026",
-     "source": "The Bold Italic",
-     "url": "https://www.thebolditalic.com/what-to-do-in-los-angeles-this-week-dec-21-to-27-2026/",
+     "topic": "Los Angeles news",
+     "title": "USC misled students on education school rankings, jury rules",
+     "source": "CBS Los Angeles",
+     "url": "https://www.cbsnews.com/losangeles/news/usc-misled-students-on-education-school-rankings-jury-rules/",
      "publishedAt": "2026-12-21",
-     "blurb": "Free solstice sunset jazz at Griffith Observatory, Olvera Street's Las Posadas and a Kwanzaa parade top the week."
+     "blurb": "A federal jury ordered USC to pay over $25 million to Rossier students; the university plans to appeal."
     },
     {
-     "topic": "LA food & restaurants",
-     "title": "Dozens of Los Angeles County restaurants temporarily closed due to vermin, other health violations",
-     "source": "KTLA",
-     "url": "https://ktla.com/news/local-news/los-angeles-county-restaurants-closed-vermin-health-violations/",
+     "topic": "Los Angeles news",
+     "title": "Former LA Mayor Karen Bass has a new job as a co-chair of consulting firm",
+     "source": "NBC Los Angeles",
+     "url": "https://www.nbclosangeles.com/news/local/karen-bass-actum-llc-consulting/3985187/",
      "publishedAt": "2026-12-21",
-     "blurb": "A handy check before holiday dining out: inspectors shut dozens of spots, though most reopened within days."
+     "blurb": "A week after leaving City Hall, Bass joins lobbying and consulting firm Actum as co-chair."
     }
    ]
   },
@@ -115,27 +115,35 @@
    "stories": [
     {
      "topic": "World news",
-     "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
-     "source": "Al Jazeera",
-     "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine",
+     "title": "Ukraine war latest: Zaporizhzhia attacks intensify as Zelensky calls Trump for more air defense",
+     "source": "The Kyiv Independent",
+     "url": "https://kyivindependent.com/ukraine-war-latest-zaporizhzhia-attacks-intensify-as-zelensky-calls-trump-for-more-air-defense/",
      "publishedAt": "2026-12-22",
-     "blurb": "Yemen's war intensifies around besieged Taiz, where the UN now fears famine as the regional conflict widens."
-    },
-    {
-     "topic": "US politics",
-     "title": "Senate adjourns leaving vacancy on federal bench in Texas for new Democratic majority",
-     "source": "Texas Tribune",
-     "url": "https://www.texastribune.org/2026/12/22/texas-federal-judge-john-cornyn-wesley-hunt-congress-democrats/",
-     "publishedAt": "2026-12-22",
-     "blurb": "Unconfirmed nominees now pass to the incoming Democratic-controlled Senate, shifting leverage over judicial picks."
+     "blurb": "Fighting around Zaporizhzhia escalates as Kyiv presses Washington for air defenses ahead of a hoped-for holiday truce."
     },
     {
      "topic": "Business & the economy",
-     "title": "Capital One to buy Cars.com for about $993 million",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/21/capital-one-cars-dot-com-acquisition.html",
+     "title": "DoorDash's Instacart deal will undergo more review by the Justice Department",
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/article/doordashs-instacart-deal-will-undergo-more-review-by-the-justice-department-192429113.html",
+     "publishedAt": "2026-12-22",
+     "blurb": "A deeper antitrust probe could push the $17 billion grocery-delivery merger's close into 2028."
+    },
+    {
+     "topic": "Stock market & investing",
+     "title": "Anthropic shares plunge 11% after stock joins Nasdaq 100 index",
+     "source": "New York Post via AOL",
+     "url": "https://www.aol.com/articles/anthropic-shares-plunge-11-stock-200010000.html",
      "publishedAt": "2026-12-21",
-     "blurb": "The bank is betting on auto lending as Americans borrow more, and for longer, to buy cars."
+     "blurb": "Profit-taking hit the newly public AI company in its first session as an index member, ending a six-day rally."
+    },
+    {
+     "topic": "Personal finance",
+     "title": "Mortgage Rates Today, Tuesday, December 22: Even Higher",
+     "source": "NerdWallet",
+     "url": "https://nerdwallet.com/mortgages/news/mortgage-rates-today-tuesday-december-22-2026",
+     "publishedAt": "2026-12-22",
+     "blurb": "The average 30-year fixed rate climbed to 7.18%, making home purchases pricier heading into 2027."
     }
    ]
   },
@@ -143,28 +151,20 @@
    "title": "Tech & Work",
    "stories": [
     {
-     "topic": "AI news",
-     "title": "Anthropic updates Claude 'constitution' to curb AI misuse",
-     "source": "Al Jazeera",
-     "url": "https://www.aljazeera.com/economy/2026/12/22/anthropic-updates-claude-constitution-to-curb-ai-misuse",
+     "topic": "Tech industry",
+     "title": "S&P cuts Nvidia credit rating, slaps negative outlook amid governance concerns",
+     "source": "Investing.com via Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html",
      "publishedAt": "2026-12-22",
-     "blurb": "New rules cover how Claude handles other AI agents, flagging suspicious instructions and seeking human sign-off on risky steps."
+     "blurb": "A rare downgrade for the AI chip leader, tied to internal-control weaknesses and export-compliance probes."
     },
     {
      "topic": "Video games & Nintendo",
-     "title": "The Legend Of Zelda Movie Gets A Nintendo Direct This Week, 22nd December",
-     "source": "Nintendo Life",
-     "url": "https://www.nintendolife.com/news/2026/12/the-legend-of-zelda-movie-gets-a-nintendo-direct-this-week-22nd-december",
-     "publishedAt": "2026-12-21",
-     "blurb": "Nintendo is airing a dedicated Direct today for its live-action Zelda film, likely with a fresh look at footage."
-    },
-    {
-     "topic": "Video games & Nintendo",
-     "title": "UK Charts: Nintendo's Dominating With 6 Games In The Top 10",
-     "source": "Nintendo Life",
-     "url": "https://www.nintendolife.com/news/2026/12/uk-charts-nintendos-dominating-with-6-games-in-the-top-10",
-     "publishedAt": "2026-12-21",
-     "blurb": "Nintendo titles hold six of the UK's top ten spots heading into Christmas, a strong holiday showing for Switch 2."
+     "title": "'Legend of Zelda' movie brings games to live action in first footage",
+     "source": "USA Today via Yahoo",
+     "url": "https://www.yahoo.com/entertainment/movies/trailers/articles/legend-zelda-movie-brings-games-151518560.html",
+     "publishedAt": "2026-12-22",
+     "blurb": "Nintendo's Zelda Direct finally showed the live-action film, with nods to Breath of the Wild and Ocarina of Time."
     }
    ]
   },
@@ -172,28 +172,20 @@
    "title": "Culture",
    "stories": [
     {
-     "topic": "Culture & entertainment",
-     "title": "'Avengers: Doomsday' breaks box office records",
-     "source": "ABC7 Los Angeles",
-     "url": "https://abc7.com/story/avengers-doomsday-breaks-box-office-records/20182859/",
-     "publishedAt": "2026-12-21",
-     "blurb": "A $365 million domestic debut sets an all-time record, with $975 million worldwide behind only Endgame."
-    },
-    {
      "topic": "Health & nutrition science",
-     "title": "Three common sleep habits linked to brain aging and dementia risk",
-     "source": "ScienceDaily",
-     "url": "https://sciencedaily.com/releases/2026/12/261220024145.htm",
-     "publishedAt": "2026-12-20",
-     "blurb": "New research ties everyday sleep patterns to faster brain aging, adding weight to consistent sleep as a health habit."
+     "title": "Pregnancy Revs Up Metabolism, But 'Eating for Two' Isn't Needed, Study Finds",
+     "source": "U.S. News & World Report",
+     "url": "https://www.usnews.com/news/health-news/articles/2026-12-22/pregnancy-revs-up-metabolism-but-eating-for-two-isnt-needed-study-finds",
+     "publishedAt": "2026-12-22",
+     "blurb": "New metabolic research suggests pregnant women need only modest extra calories, not double portions."
     },
     {
      "topic": "Fitness & training science",
-     "title": "Age-related muscle loss linked to a higher dementia risk",
-     "source": "ScienceDaily",
-     "url": "https://sciencedaily.com/releases/2026/12/261215075926.htm",
-     "publishedAt": "2026-12-21",
-     "blurb": "Another reason to keep lifting: losing muscle with age was tied to greater odds of developing dementia."
+     "title": "Holiday Fitness Trackers Might Increase Stress, Guilt Instead Of Boosting Fitness Goals",
+     "source": "U.S. News & World Report",
+     "url": "https://www.usnews.com/news/health-news/articles/2026-12-22/holiday-fitness-trackers-might-increase-stress-guilt-instead-of-boosting-fitness-goals",
+     "publishedAt": "2026-12-22",
+     "blurb": "Worth knowing before gifting a wearable: constant tracking can backfire for some people's motivation."
     }
    ]
   }
