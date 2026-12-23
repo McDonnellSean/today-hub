@@ -1,54 +1,54 @@
 {
- "updatedAt": "2026-12-22T16:53:00-08:00",
- "edition": "Tuesday evening",
+ "updatedAt": "2026-12-23T05:56:00-08:00",
+ "edition": "Wednesday morning",
  "top": [
   {
    "topic": "World news",
-   "title": "Trump and Israel's Eisenkot meet to discuss Iran, Gaza and Syria in their first face-to-face talks",
-   "source": "AP via CTV News",
-   "url": "https://www.ctvnews.ca/world/article/trump-and-israels-eisenkot-meet-to-discuss-iran-gaza-and-syria-in-their-first-face-to-face-talks/",
+   "title": "Trump says he and Israel's Eisenkot have 'no immediate plan' for new military action against Iran",
+   "source": "AP via WCVB",
+   "url": "https://www.wcvb.com/article/trump-israel-eisenkot-no-immediate-plan-new-military-action-iran/74776062",
    "publishedAt": "2026-12-22",
-   "blurb": "Israel's new prime minister sits down with Trump for the first time, with the Iran war at the top of the agenda."
-  },
-  {
-   "topic": "Stock market & investing",
-   "title": "Tech stocks fall and help break Wall Street's 4-day winning streak",
-   "source": "AP via BNN Bloomberg",
-   "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/tech-stocks-fall-and-help-break-wall-streets-4-day-winning-streak/",
-   "publishedAt": "2026-12-22",
-   "blurb": "Chip stocks dragged the Nasdaq down 1.1% after Congress approved tighter limits on advanced chip sales to China."
-  },
-  {
-   "topic": "AI news",
-   "title": "China threatens countermeasures after Congress passes AI chip export bill",
-   "source": "Quartz",
-   "url": "https://qz.com/china-countermeasures-ai-chip-export-bill-congress-122226",
-   "publishedAt": "2026-12-22",
-   "blurb": "Beijing warns of retaliation if Trump signs the chip export bill, raising the stakes for AI hardware supply chains."
-  },
-  {
-   "topic": "Tech industry",
-   "title": "Double catch: historic milestone for SpaceX's revolutionary Starship launcher",
-   "source": "Spaceflight Now",
-   "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
-   "publishedAt": "2026-12-22",
-   "blurb": "SpaceX caught both Starship stages for the first time, a major step toward fully reusable orbital rockets."
+   "blurb": "Their first meeting ended with no new Iran strikes planned, and Trump said US military aid to Israel will shift to arms sales."
   },
   {
    "topic": "US politics",
-   "title": "Colorado's Rep. Lauren Boebert resigns from Congress early",
-   "source": "Colorado Newsline",
-   "url": "https://coloradonewsline.com/2026/12/21/lauren-boebert-resigns-from-congress-early/",
-   "publishedAt": "2026-12-21",
-   "blurb": "Boebert, who lost reelection in November, quit the House about two weeks before her term was due to end."
+   "title": "'We'll see': Trump noncommittal on signing chip export control bill that Congress passed unanimously",
+   "source": "ABC News",
+   "url": "https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170",
+   "publishedAt": "2026-12-22",
+   "blurb": "Trump won't yet say if he'll sign the chip export bill, worried it could hurt chip stocks."
   },
   {
-   "topic": "World news",
-   "title": "UN Security Council recommends Catherine Pollard as interim chief",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/22/un-security-council-recommends-catherine-pollard-as-interim-chief",
+   "topic": "AI news",
+   "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+   "source": "Anthropic",
+   "url": "https://www.anthropic.com/news/claude-opus-5-6",
+   "publishedAt": "2026-12-21",
+   "blurb": "Anthropic's new models keep the same prices, add new safety blocks, and come with higher holiday usage limits for paid plans."
+  },
+  {
+   "topic": "AI news",
+   "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
+   "source": "CSO Online",
+   "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html",
+   "publishedAt": "2026-12-21",
+   "blurb": "OpenAI's new security model, available only to vetted customers, finds exploits far better than rivals do, which worries safety experts."
+  },
+  {
+   "topic": "Los Angeles Lakers",
+   "title": "Luka Doncic scores 39, Lakers hold off Pacers 109-108 for their 5th straight victory",
+   "source": "AP via ESPN",
+   "url": "https://www.espn.com/nba/recap?gameId=401910167",
    "publishedAt": "2026-12-22",
-   "blurb": "After 11 failed votes on Guterres's successor, the UN turns to a caretaker leader starting January 1."
+   "blurb": "Doncic was back from his calf injury, and the Lakers moved to 23-6 on a five-game win streak."
+  },
+  {
+   "topic": "Los Angeles news",
+   "title": "Nearly 100 cars stuck in snow on Highway 18 near Running Springs in San Bernardino Mountains: CHP",
+   "source": "ABC7 Los Angeles",
+   "url": "https://abc7.com/post/san-bernardino-mountains-road-conditions-100-cars-stuck-snow-highway-18-running-springs-chp-says/20186866/",
+   "publishedAt": "2026-12-22",
+   "blurb": "Hail and snow stranded drivers on the road to Big Bear, so check chain rules before driving to the mountains this holiday."
   }
  ],
  "sections": [
@@ -56,20 +56,12 @@
    "title": "Sports",
    "stories": [
     {
-     "topic": "Arsenal",
-     "title": "Arsenal 3-2 Man Utd: Kai Havertz goal decisive as Gunners leave Red Devils bottom of Premier League at Christmas",
-     "source": "Sky Sports",
-     "url": "https://www.skysports.com/football/arsenal-vs-manchester-united/report/559594",
-     "publishedAt": "2026-12-20",
-     "blurb": "Arsenal go into Christmas six points clear at the top, while United sit last in the table."
-    },
-    {
-     "topic": "Real Madrid",
-     "title": "Mbappé scores twice as Real Madrid top Deportivo to keep pace with Barcelona",
-     "source": "ESPN",
-     "url": "https://www.espn.com/soccer/report/_/gameId/401882763",
-     "publishedAt": "2026-12-20",
-     "blurb": "A birthday brace keeps Madrid second in LaLiga, eight points behind Barcelona heading into the winter break."
+     "topic": "Los Angeles Lakers",
+     "title": "LeBron James previews his return to L.A. on Christmas: \"Shout-out to Adam Silver for scheduling that game\"",
+     "source": "Basketball Network via Yahoo Sports",
+     "url": "https://sports.yahoo.com/nba/articles/lebron-james-previews-return-l-233106546.html",
+     "publishedAt": "2026-12-22",
+     "blurb": "LeBron plays his first game back at Crypto.com Arena with the 76ers on Christmas Day."
     }
    ]
   },
@@ -78,35 +70,19 @@
    "stories": [
     {
      "topic": "Los Angeles news",
-     "title": "Southern California to see wind, cold, coastal flooding risk for Christmas week",
+     "title": "Victim speaks out after brutal, bloody attack with crowbar in West Hollywood",
      "source": "ABC7 Los Angeles",
-     "url": "https://abc7.com/post/los-angeles-weather-temperatures-southern-california/58983/",
+     "url": "https://abc7.com/post/west-hollywood-attack-victim-speaks-brutal-crowbar-beating/20187154/",
      "publishedAt": "2026-12-22",
-     "blurb": "Damaging winds, unusual cold and coastal flooding could complicate holiday plans across the region this week."
+     "blurb": "The attacker is still loose after a daytime beating on Holloway Drive, and deputies are asking for tips."
     },
     {
-     "topic": "Los Angeles news",
-     "title": "Metro bus and light rail train collide in Exposition Park, leaving 3 passengers injured",
-     "source": "ABC7 Los Angeles",
-     "url": "https://abc7.com/post/metro-bus-light-rail-train-collide-exposition-park-leaving-3-passengers-injured/20188136/",
+     "topic": "LA events & things to do",
+     "title": "What to do in Los Angeles this week: Dec. 21 to 27, 2026",
+     "source": "The Bold Italic",
+     "url": "https://www.thebolditalic.com/what-to-do-in-los-angeles-this-week-dec-21-to-27-2026/",
      "publishedAt": "2026-12-22",
-     "blurb": "The crash briefly suspended part of the E Line, so expect delays if you ride it near USC."
-    },
-    {
-     "topic": "Los Angeles news",
-     "title": "USC misled students on education school rankings, jury rules",
-     "source": "CBS Los Angeles",
-     "url": "https://www.cbsnews.com/losangeles/news/usc-misled-students-on-education-school-rankings-jury-rules/",
-     "publishedAt": "2026-12-21",
-     "blurb": "A federal jury ordered USC to pay over $25 million to Rossier students; the university plans to appeal."
-    },
-    {
-     "topic": "Los Angeles news",
-     "title": "Former LA Mayor Karen Bass has a new job as a co-chair of consulting firm",
-     "source": "NBC Los Angeles",
-     "url": "https://www.nbclosangeles.com/news/local/karen-bass-actum-llc-consulting/3985187/",
-     "publishedAt": "2026-12-21",
-     "blurb": "A week after leaving City Hall, Bass joins lobbying and consulting firm Actum as co-chair."
+     "blurb": "Holiday picks for the week, from Las Posadas on Olvera Street to the Kwanzaa parade and Christmas Day movie screenings."
     }
    ]
   },
@@ -114,36 +90,20 @@
    "title": "World & Money",
    "stories": [
     {
-     "topic": "World news",
-     "title": "Ukraine war latest: Zaporizhzhia attacks intensify as Zelensky calls Trump for more air defense",
-     "source": "The Kyiv Independent",
-     "url": "https://kyivindependent.com/ukraine-war-latest-zaporizhzhia-attacks-intensify-as-zelensky-calls-trump-for-more-air-defense/",
+     "topic": "US politics",
+     "title": "Trump administration's deal to sell Red Cross HQ to president's library for $25M sparks backlash",
+     "source": "ABC News",
+     "url": "https://abcnews.com/US/trump-administration-agrees-sell-red-cross-buildings-presidents/story?id=139114099",
      "publishedAt": "2026-12-22",
-     "blurb": "Fighting around Zaporizhzhia escalates as Kyiv presses Washington for air defenses ahead of a hoped-for holiday truce."
+     "blurb": "The Red Cross says the sale has no legal basis, and Democrats have vowed to block it."
     },
     {
      "topic": "Business & the economy",
-     "title": "DoorDash's Instacart deal will undergo more review by the Justice Department",
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/article/doordashs-instacart-deal-will-undergo-more-review-by-the-justice-department-192429113.html",
+     "title": "Access Industries to acquire Brian Roberts' Versant Media stake",
+     "source": "Investing.com",
+     "url": "https://ca.investing.com/news/stock-market-news/access-industries-to-acquire-brian-roberts-versant-media-stake-93CH-5025820",
      "publishedAt": "2026-12-22",
-     "blurb": "A deeper antitrust probe could push the $17 billion grocery-delivery merger's close into 2028."
-    },
-    {
-     "topic": "Stock market & investing",
-     "title": "Anthropic shares plunge 11% after stock joins Nasdaq 100 index",
-     "source": "New York Post via AOL",
-     "url": "https://www.aol.com/articles/anthropic-shares-plunge-11-stock-200010000.html",
-     "publishedAt": "2026-12-21",
-     "blurb": "Profit-taking hit the newly public AI company in its first session as an index member, ending a six-day rally."
-    },
-    {
-     "topic": "Personal finance",
-     "title": "Mortgage Rates Today, Tuesday, December 22: Even Higher",
-     "source": "NerdWallet",
-     "url": "https://nerdwallet.com/mortgages/news/mortgage-rates-today-tuesday-december-22-2026",
-     "publishedAt": "2026-12-22",
-     "blurb": "The average 30-year fixed rate climbed to 7.18%, making home purchases pricier heading into 2027."
+     "blurb": "Blavatnik's Access will get a third of the votes at CNBC's parent company as Roberts turns to the coming NBCUniversal spin-off."
     }
    ]
   },
@@ -151,20 +111,12 @@
    "title": "Tech & Work",
    "stories": [
     {
-     "topic": "Tech industry",
-     "title": "S&P cuts Nvidia credit rating, slaps negative outlook amid governance concerns",
-     "source": "Investing.com via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html",
-     "publishedAt": "2026-12-22",
-     "blurb": "A rare downgrade for the AI chip leader, tied to internal-control weaknesses and export-compliance probes."
-    },
-    {
-     "topic": "Video games & Nintendo",
-     "title": "'Legend of Zelda' movie brings games to live action in first footage",
-     "source": "USA Today via Yahoo",
-     "url": "https://www.yahoo.com/entertainment/movies/trailers/articles/legend-zelda-movie-brings-games-151518560.html",
-     "publishedAt": "2026-12-22",
-     "blurb": "Nintendo's Zelda Direct finally showed the live-action film, with nods to Breath of the Wild and Ocarina of Time."
+     "topic": "AI news",
+     "title": "Another AI employee leaves Google over frontier pacing concerns",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+     "publishedAt": "2026-12-21",
+     "blurb": "DeepMind's interpretability lead quit to join METR and wants governments to slow down frontier AI development."
     }
    ]
   },
@@ -172,20 +124,20 @@
    "title": "Culture",
    "stories": [
     {
-     "topic": "Health & nutrition science",
-     "title": "Pregnancy Revs Up Metabolism, But 'Eating for Two' Isn't Needed, Study Finds",
-     "source": "U.S. News & World Report",
-     "url": "https://www.usnews.com/news/health-news/articles/2026-12-22/pregnancy-revs-up-metabolism-but-eating-for-two-isnt-needed-study-finds",
-     "publishedAt": "2026-12-22",
-     "blurb": "New metabolic research suggests pregnant women need only modest extra calories, not double portions."
+     "topic": "Culture & entertainment",
+     "title": "'Doomsday' leads box-office bonanza despite bad reviews; 'Dune' scores with audiences",
+     "source": "AP via ABC News",
+     "url": "https://abcnews.com/Business/wireStory/doomsday-leads-box-office-bonanza-despite-bad-reviews-139076085",
+     "publishedAt": "2026-12-20",
+     "blurb": "Avengers: Doomsday had the biggest opening ever despite poor reviews, while Dune: Part Three won over audiences."
     },
     {
-     "topic": "Fitness & training science",
-     "title": "Holiday Fitness Trackers Might Increase Stress, Guilt Instead Of Boosting Fitness Goals",
-     "source": "U.S. News & World Report",
-     "url": "https://www.usnews.com/news/health-news/articles/2026-12-22/holiday-fitness-trackers-might-increase-stress-guilt-instead-of-boosting-fitness-goals",
-     "publishedAt": "2026-12-22",
-     "blurb": "Worth knowing before gifting a wearable: constant tracking can backfire for some people's motivation."
+     "topic": "Health & nutrition science",
+     "title": "Eating too little fruit could raise your disease risk, study finds",
+     "source": "LiveNOW from FOX",
+     "url": "https://www.livenowfox.com/news/eating-too-little-fruit-is-top-global-dietary-risk-study-finds",
+     "publishedAt": "2026-12-21",
+     "blurb": "A huge Lancet study ranks eating too little fruit as the top dietary risk worldwide, ahead of too much salt."
     }
    ]
   }
