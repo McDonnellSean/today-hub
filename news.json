@@ -1,185 +1,41 @@
 {
- "updatedAt": "2026-12-23T16:42:00-08:00",
- "edition": "Wednesday evening",
- "top": [
-  {
-   "topic": "World news",
-   "title": "Russia pounds Ukraine's Kyiv, Zaporizhzhia ahead of Christmas ceasefire",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/23/russia-pounds-ukraines-kyiv-zaporizhzhia-ahead-of-christmas-ceasefire",
-   "publishedAt": "2026-12-23",
-   "blurb": "At least 14 died in a missile barrage just before the first of three Trump-brokered holiday truces begins."
-  },
-  {
-   "topic": "Business & the economy",
-   "title": "Fed's favored inflation gauge remained elevated in November",
-   "source": "Fox Business",
-   "url": "https://www.foxbusiness.com/economy/november-2026-pce-inflation-report",
-   "publishedAt": "2026-12-23",
-   "blurb": "Core PCE hit 3.4%, a three-year high, and markets now see a January Fed rate hike as very likely."
-  },
-  {
-   "topic": "World news",
-   "title": "U.S. ramps up planning for possible strikes on Cuba",
-   "source": "The New York Times via Philadelphia Inquirer",
-   "url": "https://www.inquirer.com/news/nation-world/us-military-plan-strike-cuba-raid-castro-drones-troops-guantanamo-20261222.html",
-   "publishedAt": "2026-12-22",
-   "blurb": "Officials say strike options against Cuba's drone fleet are being drawn up as Marines head to Guantánamo; no decision yet."
-  },
-  {
-   "topic": "Tech industry",
-   "title": "China Reportedly Weighs Rare Earth Export Ban As Trump Expresses Doubts About AI Chip Bill",
-   "source": "Forbes",
-   "url": "https://www.forbes.com/sites/siladityaray/2026/12/23/china-reportedly-weighs-rare-earth-export-ban-as-trump-expresses-doubts-about-ai-chip-bill/",
-   "publishedAt": "2026-12-23",
-   "blurb": "Beijing could hit back at the US chip export bill by choking off rare earths it overwhelmingly controls."
-  },
-  {
-   "topic": "US national news",
-   "title": "Nationwide Flight Delays Snarl Holiday Travel",
-   "source": "Forbes",
-   "url": "https://www.forbes.com/sites/maryroeloffs/2026/12/23/nationwide-flight-delays-snarl-holiday-travel/",
-   "publishedAt": "2026-12-23",
-   "blurb": "Storms delayed over 5,400 flights on the busiest travel day of the season; check your flight before heading out."
-  },
-  {
-   "topic": "Stock market & investing",
-   "title": "Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order",
-   "source": "The Motley Fool",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
-   "publishedAt": "2026-12-23",
-   "blurb": "Nvidia jumped over 4% and the S&P 500 gained 0.8% as AI stocks rebounded ahead of Christmas."
-  }
- ],
- "sections": [
-  {
-   "title": "Sports",
-   "stories": [
-    {
-     "topic": "Los Angeles Lakers",
-     "title": "Los Angeles plays Denver, looks for 6th straight win",
-     "source": "AP via ESPN",
-     "url": "https://www.espn.com/nba/preview?gameId=401910184",
-     "publishedAt": "2026-12-22",
-     "blurb": "The 23-6 Lakers host Jokic's Nuggets tonight, chasing a sixth straight win before their Christmas Day game."
-    },
-    {
-     "topic": "Arsenal",
-     "title": "Arsenal taking no risks with Saka ahead of return, says Arteta",
-     "source": "beIN Sports",
-     "url": "https://www.beinsports.com/en-mena/football/premier-league/articles-video/arsenal-taking-no-risks-with-saka-ahead-of-return-says-arteta-2026-12-23",
-     "publishedAt": "2026-12-23",
-     "blurb": "Saka likely misses Saturday's trip to Crystal Palace as the six-point leaders protect their key winger."
-    },
-    {
-     "topic": "Premier League",
-     "title": "Ipswich Town sack manager Gary O'Neil after six months in charge",
-     "source": "ITV News",
-     "url": "https://www.itv.com/news/anglia/2026-12-21/ipswich-town-sack-manager-gary-oneil-after-six-months-in-charge",
-     "publishedAt": "2026-12-21",
-     "blurb": "Ipswich, winless in ten and in the drop zone, made the season's latest managerial change after a 4-0 loss to Brighton."
-    },
-    {
-     "topic": "Real Madrid",
-     "title": "Florentino Pérez: \"Merry Christmas, and may 2027 bring health, work, peace, solidarity, and happiness to everyone\"",
-     "source": "Real Madrid",
-     "url": "https://www.realmadrid.com/en-US/news/club/latest-news/felicitacion-navidad-real-madrid-2026-23-12-2026",
-     "publishedAt": "2026-12-23",
-     "blurb": "The club's holiday message features Mourinho vowing Madrid will fight for every trophy in 2027."
-    }
-   ]
-  },
-  {
-   "title": "Local",
-   "stories": [
-    {
-     "topic": "Los Angeles news",
-     "title": "Winds, cold temps persist in SoCal for Christmas week as storm threatens rain, coastal flooding",
-     "source": "ABC7 Los Angeles",
-     "url": "https://abc7.com/post/los-angeles-weather-temperatures-southern-california/58983/",
-     "publishedAt": "2026-12-23",
-     "blurb": "Expect lows near 39, a freeze watch north of LA, and king tides with coastal flood advisories through Saturday."
-    },
-    {
-     "topic": "LA events & things to do",
-     "title": "Best things to do around Christmas in LA and SoCal: Dec. 23-29",
-     "source": "LAist",
-     "url": "https://laist.com/news/arts-and-entertainment/best-things-to-do/music-arts-events-weekly-weekend-los-angeles",
-     "publishedAt": "2026-12-23",
-     "blurb": "A handy holiday-week guide to shows and events, from The Wallis to Orange County stages."
-    }
-   ]
-  },
-  {
-   "title": "World & Money",
-   "stories": [
-    {
-     "topic": "US politics",
-     "title": "White House aide Jarrod Agen appointed as Trump's new communications director",
-     "source": "The Washington Times",
-     "url": "https://www.washingtontimes.com/news/2026/dec/22/white-house-aide-jarrod-agen-appointed-trumps-new-communications/",
-     "publishedAt": "2026-12-22",
-     "blurb": "Trump picked energy official Jarrod Agen to replace Steven Cheung atop the White House messaging operation."
-    },
-    {
-     "topic": "Personal finance",
-     "title": "Mortgage and refinance interest rates today, Wednesday, December 23, 2026: Mortgage rates move higher week over week",
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-wednesday-december-23-2026-mortgage-rates-move-higher-week-over-week-110000955.html",
-     "publishedAt": "2026-12-23",
-     "blurb": "The average 30-year fixed rate climbed to 7.27%, making home purchases pricier heading into 2027."
-    }
-   ]
-  },
-  {
-   "title": "Tech & Work",
-   "stories": [
-    {
-     "topic": "AI news",
-     "title": "Kaiser Permanente nurses continue California strike over AI protections",
-     "source": "FOX 11 Los Angeles",
-     "url": "https://www.foxla.com/news/kaiser-strike-over-ai-in-workplace-december-2026",
-     "publishedAt": "2026-12-22",
-     "blurb": "Thousands of nurses struck for contract limits on hospital AI, a test case for AI rules in the workplace."
-    },
-    {
-     "topic": "Tech industry",
-     "title": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
-     "source": "SecurityWeek",
-     "url": "https://securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack",
-     "publishedAt": "2026-12-22",
-     "blurb": "Update to iOS 27.3.1 now: it fixes a flaw Apple says was exploited against targeted individuals."
-    },
-    {
-     "topic": "Video games & Nintendo",
-     "title": "The Legend Of Zelda Movie First Trailer Is Here",
-     "source": "Nintendo Life",
-     "url": "https://www.nintendolife.com/news/2026/12/the-legend-of-zelda-movie-first-trailer-is-here",
-     "publishedAt": "2026-12-22",
-     "blurb": "Nintendo's Direct gave the first real look at live-action Link and Zelda and named Ganondorf's actor."
-    }
-   ]
-  },
-  {
-   "title": "Culture",
-   "stories": [
-    {
-     "topic": "Fitness & training science",
-     "title": "What Nearly 50,000 Women Reveal About the Limits of Exercise Advice",
-     "source": "Stanford Medicine",
-     "url": "https://medicine.stanford.edu/news/stories/2026/12/whish-trial-exercise-advice-older-women.html",
-     "publishedAt": "2026-12-16",
-     "blurb": "Nudging older women to move more barely changed habits or heart outcomes, showing advice alone isn't enough."
-    },
-    {
-     "topic": "Health & nutrition science",
-     "title": "Study reveals how dietary fats shape the immune system's ability to fight cancer",
-     "source": "Cornell Chronicle",
-     "url": "https://news.cornell.edu/stories/2026/12/study-reveals-how-dietary-fats-shape-immune-systems-ability-fight-cancer",
-     "publishedAt": "2026-12-16",
-     "blurb": "In mice, omega-3-rich diets boosted cancer immunotherapy while omega-6-heavy diets weakened key immune cells."
-    }
-   ]
-  }
- ]
+  "updatedAt": "2026-12-24T05:43:00-08:00",
+  "edition": "Thursday morning",
+  "top": [
+    {"topic": "World news", "title": "U.S.-brokered holiday truce begins between Ukraine and Russia", "source": "CBS News", "url": "https://www.cbsnews.com/news/us-brokered-holiday-truce-begins-ukraine-and-russia/", "publishedAt": "2026-12-24", "blurb": "The first of three 48-hour Christmas pauses is underway, though Moscow already alleges violations and Kyiv wants it made permanent."},
+    {"topic": "US national news", "title": "Holiday travellers face delays as storms sweep across US", "source": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/24/holiday-travellers-face-delays-as-storms-sweep-across-us", "publishedAt": "2026-12-24", "blurb": "Over 10,000 flights were delayed on the busiest holiday travel season in 20 years, with blizzards in the Midwest and outages nationwide."},
+    {"topic": "Business & the economy", "title": "US and China extend trade truce by 6 months", "source": "Al Jazeera", "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says", "publishedAt": "2026-12-24", "blurb": "Lower tariffs on both sides now hold until July 10, removing a January cliff that worried markets and importers."},
+    {"topic": "Los Angeles Lakers", "title": "Luka Doncic leaves Lakers' loss with quad contusion", "source": "AP (via WDIV)", "url": "https://www.clickondetroit.com/sports/2026/12/24/luka-doncic-leaves-lakers-loss-with-quad-contusion/", "publishedAt": "2026-12-24", "blurb": "Denver routed LA 132-110, and Doncic's status for Friday's Christmas game against LeBron and the 76ers is now uncertain."},
+    {"topic": "World news", "title": "Israel's new prime minister holds first face-to-face meeting with Trump", "source": "CBS News", "url": "https://www.cbsnews.com/news/gadi-eisenkot-president-trump-iran-regime-change-funding-first-meeting/", "publishedAt": "2026-12-22", "blurb": "Eisenkot pressed to keep US military aid flowing as Trump signaled it would end and weighed next steps on Iran."},
+    {"topic": "Tech industry", "title": "'We'll see': Trump noncommittal on signing chip export control bill that Congress passed unanimously", "source": "ABC News", "url": "https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170", "publishedAt": "2026-12-22", "blurb": "The bill would bar exports of Nvidia's top chips to China; Trump worries it could hit chip stocks hard."}
+  ],
+  "sections": [
+    {"title": "Sports", "stories": [
+      {"topic": "Arsenal", "title": "Arteta delighted after 'very important player' Hincapie extends Arsenal deal", "source": "beIN Sports", "url": "https://www.beinsports.com/en-au/football/premier-league/articles/arteta-delighted-after-very-important-player-hincapie-extends-arsenal-deal-2026-12-23", "publishedAt": "2026-12-23", "blurb": "The defender is locked in through 2032 as the league leaders head into Christmas six points clear."},
+      {"topic": "Premier League", "title": "Pochettino: Bottom three a 'disaster' but Man United will survive", "source": "ESPN", "url": "https://www.espn.com/soccer/story/_/id/50839496/mauricio-pochettino-man-united-relegation", "publishedAt": "2026-12-20", "blurb": "After losing 3-2 at Arsenal, United will sit bottom at Christmas, a spot very few teams have escaped."},
+      {"topic": "Real Madrid", "title": "Real Madrid down Deportivo 3-0 as Mbappe scores twice, Atletico win", "source": "Al Jazeera", "url": "https://www.aljazeera.com/sports/2026/12/21/real-madrid-down-deportivo-3-0-as-mbappe-scores-twice-atletico-win", "publishedAt": "2026-12-21", "blurb": "Madrid head into the winter break second in LaLiga, eight points behind leaders Barcelona."},
+      {"topic": "World soccer & transfer news", "title": "Premier League transfer news: What every club plans to do in 2027 January window", "source": "Sky Sports", "url": "https://www.skysports.com/football/news/13626605/premier-league-transfer-news-what-every-club-plans-to-do-in-2027-january-window", "publishedAt": "2026-12-23", "blurb": "A club-by-club look at January priorities, including Arsenal's search for a left-sided forward."},
+      {"topic": "Los Angeles Dodgers", "title": "Dodgers To Sign Heston Kjerstad To Minor League Deal", "source": "MLB Trade Rumors", "url": "https://www.mlbtraderumors.com/2026/12/dodgers-to-sign-heston-kjerstad-to-minor-league-deal.html", "publishedAt": "2026-12-23", "blurb": "The former No. 2 overall pick gets a spring training invite as a low-risk outfield depth flier."}
+    ]},
+    {"title": "Local", "stories": [
+      {"topic": "Los Angeles news", "title": "King tides threaten flooding along Southern California coast as cities brace for rising waters", "source": "ABC7 Los Angeles", "url": "https://abc7.com/post/newport-beach-braces-king-tides-kelvin-waves-possible-flooding/20188350/", "publishedAt": "2026-12-23", "blurb": "The highest tide hits Christmas Eve morning; some Metrolink and Surfliner service south of LA is suspended."},
+      {"topic": "LA events & things to do", "title": "Best Things to Do in Los Angeles This Christmas Weekend", "source": "Ones To Watch", "url": "https://onestowatch.com/live/los-angeles-christmas-weekend-events/", "publishedAt": "2026-12-22", "blurb": "From Lakers and Clippers games to Kwanzaa events and The Lion King, options for the long holiday weekend."},
+      {"topic": "LA food & restaurants", "title": "Where to Eat on Christmas: The LA Beat's Last-Minute Guide", "source": "The LA Beat", "url": "https://thelosangelesbeat.com/2026/12/christmas-dining-2026-last-minute-guide/", "publishedAt": "2026-12-21", "blurb": "Most LA kitchens close on Christmas Day, so this lists spots still serving holiday menus on the 24th and 25th."}
+    ]},
+    {"title": "World & Money", "stories": [
+      {"topic": "US politics", "title": "Trump signs farm bill, adds his own policy aimed at rooting out fraud", "source": "The Washington Post", "url": "https://www.washingtonpost.com/politics/2026/12/23/trump-signs-farm-bill-adds-his-own-policy-aimed-rooting-out-fraud/", "publishedAt": "2026-12-23", "blurb": "A five-year farm law is now on the books, paired with an order making states repay improper SNAP payments."},
+      {"topic": "Business & the economy", "title": "Sticky US Inflation Keeps Fed on Track for 2027 Rate Hikes", "source": "Reuters (via U.S. News)", "url": "https://money.usnews.com/investing/news/articles/2026-12-23/traders-bet-on-further-fed-rate-hikes-in-2027", "publishedAt": "2026-12-23", "blurb": "Traders now expect borrowing costs to keep rising next year, which matters for loans, mortgages and stocks."},
+      {"topic": "Stock market & investing", "title": "Merry Christmas: Dow climbs back above 50,000", "source": "AP (via Hays Post)", "url": "https://hayspost.com/posts/9d6ee56e-5876-4f11-832c-0640457acef8", "publishedAt": "2026-12-23", "blurb": "Chip stocks bounced back and all three major indexes rose ahead of today's early close and Friday's holiday."},
+      {"topic": "Personal finance", "title": "Top high-yield savings rates: Up to 5.00% on Wednesday, Dec. 23, 2026", "source": "Fortune", "url": "https://fortune.com/article/best-savings-account-rates-12-23-2026/", "publishedAt": "2026-12-23", "blurb": "With rates still climbing, the best savings accounts pay far more than the national average for idle cash."}
+    ]},
+    {"title": "Tech & Work", "stories": [
+      {"topic": "AI news", "title": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users", "source": "CNBC", "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html", "publishedAt": "2026-12-23", "blurb": "The big AI labs are racing to make talking, not typing, the main way people use their assistants."},
+      {"topic": "Video games & Nintendo", "title": "The Legend Of Zelda Series Has Now Sold Over 163 Million Copies Globally", "source": "Nintendo Life", "url": "https://www.nintendolife.com/news/2026/12/the-legend-of-zelda-series-has-now-sold-over-163-million-copies-globally", "publishedAt": "2026-12-23", "blurb": "A new sales milestone for Nintendo's flagship series, boosted by the Ocarina of Time remake and the upcoming movie."},
+      {"topic": "Video games & Nintendo", "title": "Unsurprisingly, PlatinumGames Halts Development On Project G.G.", "source": "Nintendo Life", "url": "https://www.nintendolife.com/news/2026/12/unsurprisingly-platinumgames-halts-development-on-project-g-g", "publishedAt": "2026-12-23", "blurb": "Hideki Kamiya's long-teased superhero project is now on ice at the Bayonetta studio."}
+    ]},
+    {"title": "Culture", "stories": [
+      {"topic": "Fitness & training science", "title": "Youth Sports Provide Long-Term Health Benefits, Study Finds", "source": "U.S. News & World Report", "url": "https://www.usnews.com/news/health-news/articles/2026-12-22/youth-sports-provide-long-term-health-benefits-study-finds", "publishedAt": "2026-12-22", "blurb": "New research links playing organized sports as a kid with better health well into adulthood."},
+      {"topic": "Health & nutrition science", "title": "There's One Thing Almost All of Us Should Be Eating More Of, Massive Global Health Study Reveals", "source": "ScienceAlert", "url": "https://www.sciencealert.com/theres-one-thing-almost-all-of-us-should-be-eating-more-of-massive-global-health-study-reveals", "publishedAt": "2026-12-16", "blurb": "A 204-country Lancet analysis ranks low fruit intake as the top dietary drain on healthy years of life."}
+    ]}
+  ]
 }
