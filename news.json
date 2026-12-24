@@ -1,46 +1,54 @@
 {
- "updatedAt": "2026-12-11T16:57:09-08:00",
- "edition": "Friday afternoon",
+ "updatedAt": "2026-12-23T16:42:00-08:00",
+ "edition": "Wednesday evening",
  "top": [
   {
-   "topic": "Arsenal",
-   "title": "Arteta gives injury update on Saka and Zubimendi",
-   "source": "Arsenal.com",
-   "url": "https://www.arsenal.com/news/arteta-gives-injury-update-on-saka-and-zubimendi-abGAj3b0CMad",
-   "publishedAt": "2026-12-11",
-   "blurb": "Saka is a week or 10 days from team training; Zubimendi is available again for Sunday against Bournemouth."
+   "topic": "World news",
+   "title": "Russia pounds Ukraine's Kyiv, Zaporizhzhia ahead of Christmas ceasefire",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/23/russia-pounds-ukraines-kyiv-zaporizhzhia-ahead-of-christmas-ceasefire",
+   "publishedAt": "2026-12-23",
+   "blurb": "At least 14 died in a missile barrage just before the first of three Trump-brokered holiday truces begins."
   },
   {
-   "topic": "Los Angeles Lakers",
-   "title": "Lakers' Luka Doncic sitting out against Jazz came with clear benefit",
-   "source": "New York Post",
-   "url": "https://nypost.com/2026/12/11/sports/lakers-luka-doncic-sitting-out-against-jazz-came-with-benefit/",
-   "publishedAt": "2026-12-11",
-   "blurb": "Redick said Doncic is improving daily from his calf contusion, with LA next playing Monday against New Orleans."
+   "topic": "Business & the economy",
+   "title": "Fed's favored inflation gauge remained elevated in November",
+   "source": "Fox Business",
+   "url": "https://www.foxbusiness.com/economy/november-2026-pce-inflation-report",
+   "publishedAt": "2026-12-23",
+   "blurb": "Core PCE hit 3.4%, a three-year high, and markets now see a January Fed rate hike as very likely."
   },
   {
    "topic": "World news",
-   "title": "Trump says Russia's Putin has agreed to a holiday ceasefire",
-   "source": "Reuters",
-   "url": "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/",
-   "publishedAt": "2026-12-11T17:13:01+00:00",
-   "blurb": "Trump said Putin agreed to Ukraine ceasefires Dec. 31-Jan. 2 and Jan. 6-8 after a productive conversation."
+   "title": "U.S. ramps up planning for possible strikes on Cuba",
+   "source": "The New York Times via Philadelphia Inquirer",
+   "url": "https://www.inquirer.com/news/nation-world/us-military-plan-strike-cuba-raid-castro-drones-troops-guantanamo-20261222.html",
+   "publishedAt": "2026-12-22",
+   "blurb": "Officials say strike options against Cuba's drone fleet are being drawn up as Marines head to Guantánamo; no decision yet."
+  },
+  {
+   "topic": "Tech industry",
+   "title": "China Reportedly Weighs Rare Earth Export Ban As Trump Expresses Doubts About AI Chip Bill",
+   "source": "Forbes",
+   "url": "https://www.forbes.com/sites/siladityaray/2026/12/23/china-reportedly-weighs-rare-earth-export-ban-as-trump-expresses-doubts-about-ai-chip-bill/",
+   "publishedAt": "2026-12-23",
+   "blurb": "Beijing could hit back at the US chip export bill by choking off rare earths it overwhelmingly controls."
+  },
+  {
+   "topic": "US national news",
+   "title": "Nationwide Flight Delays Snarl Holiday Travel",
+   "source": "Forbes",
+   "url": "https://www.forbes.com/sites/maryroeloffs/2026/12/23/nationwide-flight-delays-snarl-holiday-travel/",
+   "publishedAt": "2026-12-23",
+   "blurb": "Storms delayed over 5,400 flights on the busiest travel day of the season; check your flight before heading out."
   },
   {
    "topic": "Stock market & investing",
-   "title": "Markets News, Dec. 11, 2026: S&P 500, Nasdaq Rise as Nvidia and Broadcom Lead Chip Stock Rebound; Airline Shares Soar as Oil Prices Sink",
-   "source": "Investopedia",
-   "url": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12112026-12366899",
-   "publishedAt": "2026-12-11",
-   "blurb": "Nasdaq rose 1.1% and the S&P 500 0.3% Friday as chips rebounded and oil plunged, though both fell over 3% on the week."
-  },
-  {
-   "topic": "AI news",
-   "title": "OpenAI Launches GPT-6.3 Astra as New ChatGPT Flagship",
-   "source": "MacRumors",
-   "url": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/",
-   "publishedAt": "2026-12-11T12:57:00-08:00",
-   "blurb": "GPT-6.3 Astra is rolling out in ChatGPT and Codex for paid tiers, with API pricing unchanged from GPT-6.2."
+   "title": "Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order",
+   "source": "The Motley Fool",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
+   "publishedAt": "2026-12-23",
+   "blurb": "Nvidia jumped over 4% and the S&P 500 gained 0.8% as AI stocks rebounded ahead of Christmas."
   }
  ],
  "sections": [
@@ -48,36 +56,36 @@
    "title": "Sports",
    "stories": [
     {
-     "topic": "Arsenal",
-     "title": "Arteta gives injury update on Saka and Zubimendi",
-     "source": "Arsenal.com",
-     "url": "https://www.arsenal.com/news/arteta-gives-injury-update-on-saka-and-zubimendi-abGAj3b0CMad",
-     "publishedAt": "2026-12-11",
-     "blurb": "Saka is a week or 10 days from team training; Zubimendi is available again for Sunday against Bournemouth."
-    },
-    {
      "topic": "Los Angeles Lakers",
-     "title": "Lakers' Luka Doncic sitting out against Jazz came with clear benefit",
-     "source": "New York Post",
-     "url": "https://nypost.com/2026/12/11/sports/lakers-luka-doncic-sitting-out-against-jazz-came-with-benefit/",
-     "publishedAt": "2026-12-11",
-     "blurb": "Redick said Doncic is improving daily from his calf contusion, with LA next playing Monday against New Orleans."
+     "title": "Los Angeles plays Denver, looks for 6th straight win",
+     "source": "AP via ESPN",
+     "url": "https://www.espn.com/nba/preview?gameId=401910184",
+     "publishedAt": "2026-12-22",
+     "blurb": "The 23-6 Lakers host Jokic's Nuggets tonight, chasing a sixth straight win before their Christmas Day game."
     },
     {
-     "topic": "Los Angeles Dodgers",
-     "title": "Dodgers Notes: LA Signs Pitcher, Free Agent Joins Mets, Tarik Skubal Decision Explained",
-     "source": "Sports Illustrated",
-     "url": "https://www.si.com/mlb/dodgers/onsi/dodgers-notes-la-signs-pitcher-free-agent-joins-mets-tarik-skubal-decision-explained",
-     "publishedAt": "2026-12-11",
-     "blurb": "Scott Boras said timing kept Skubal from re-signing with LA, while the Dodgers added a former Giants prospect."
+     "topic": "Arsenal",
+     "title": "Arsenal taking no risks with Saka ahead of return, says Arteta",
+     "source": "beIN Sports",
+     "url": "https://www.beinsports.com/en-mena/football/premier-league/articles-video/arsenal-taking-no-risks-with-saka-ahead-of-return-says-arteta-2026-12-23",
+     "publishedAt": "2026-12-23",
+     "blurb": "Saka likely misses Saturday's trip to Crystal Palace as the six-point leaders protect their key winger."
     },
     {
-     "topic": "Fitness & training science",
-     "title": "Resistance training with tirzepatide may preserve lean mass",
-     "source": "Healio",
-     "url": "https://www.healio.com/news/endocrinology/20261204/resistance-training-may-preserve-lean-mass-for-older-adults-using-tirzepatide",
-     "publishedAt": "2026-12-11",
-     "blurb": "In a 40-week trial, resistance training cut lean-mass loss on tirzepatide and improved strength versus drug alone."
+     "topic": "Premier League",
+     "title": "Ipswich Town sack manager Gary O'Neil after six months in charge",
+     "source": "ITV News",
+     "url": "https://www.itv.com/news/anglia/2026-12-21/ipswich-town-sack-manager-gary-oneil-after-six-months-in-charge",
+     "publishedAt": "2026-12-21",
+     "blurb": "Ipswich, winless in ten and in the drop zone, made the season's latest managerial change after a 4-0 loss to Brighton."
+    },
+    {
+     "topic": "Real Madrid",
+     "title": "Florentino Pérez: \"Merry Christmas, and may 2027 bring health, work, peace, solidarity, and happiness to everyone\"",
+     "source": "Real Madrid",
+     "url": "https://www.realmadrid.com/en-US/news/club/latest-news/felicitacion-navidad-real-madrid-2026-23-12-2026",
+     "publishedAt": "2026-12-23",
+     "blurb": "The club's holiday message features Mourinho vowing Madrid will fight for every trophy in 2027."
     }
    ]
   },
@@ -86,27 +94,19 @@
    "stories": [
     {
      "topic": "Los Angeles news",
-     "title": "Alarming rise in deadly diseases discovered near affluent LA enclave rocked by historic disaster: study",
-     "source": "New York Post",
-     "url": "https://nypost.com/2026/12/11/us-news/rare-la-cancer-cluster-emerges-years-after-toxic-gas-blowout-study/",
-     "publishedAt": "2026-12-11",
-     "blurb": "UCLA found excess leukemia and lymphoma cases near Aliso Canyon after the blowout; findings are preliminary."
+     "title": "Winds, cold temps persist in SoCal for Christmas week as storm threatens rain, coastal flooding",
+     "source": "ABC7 Los Angeles",
+     "url": "https://abc7.com/post/los-angeles-weather-temperatures-southern-california/58983/",
+     "publishedAt": "2026-12-23",
+     "blurb": "Expect lows near 39, a freeze watch north of LA, and king tides with coastal flood advisories through Saturday."
     },
     {
-     "topic": "California news",
-     "title": "Newsom executive order prepares California for tougher AI safety rules",
-     "source": "StateScoop",
-     "url": "https://statescoop.com/newsom-executive-order-prepares-california-for-tougher-ai-safety-rules/",
-     "publishedAt": "2026-12-11T19:14:09Z",
-     "blurb": "Newsom directed agencies to prepare emergency AI shutdown procedures and limits on self-improving systems."
-    },
-    {
-     "topic": "LA food & restaurants",
-     "title": "LA's school-themed neighborhood bar to close after 14-year run",
-     "source": "Manhattan Daily",
-     "url": "https://manhattandaily.com/las-school-themed-neighborhood-bar-to-close-after-14-year-run/",
-     "publishedAt": "2026-12-11T23:21:06+00:00",
-     "blurb": "Culver City gastropub Public School 310 will serve its final day on Sunday, December 20, after 14 years."
+     "topic": "LA events & things to do",
+     "title": "Best things to do around Christmas in LA and SoCal: Dec. 23-29",
+     "source": "LAist",
+     "url": "https://laist.com/news/arts-and-entertainment/best-things-to-do/music-arts-events-weekly-weekend-los-angeles",
+     "publishedAt": "2026-12-23",
+     "blurb": "A handy holiday-week guide to shows and events, from The Wallis to Orange County stages."
     }
    ]
   },
@@ -114,52 +114,20 @@
    "title": "World & Money",
    "stories": [
     {
-     "topic": "World news",
-     "title": "Trump says Russia's Putin has agreed to a holiday ceasefire",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/",
-     "publishedAt": "2026-12-11T17:13:01+00:00",
-     "blurb": "Trump said Putin agreed to Ukraine ceasefires Dec. 31-Jan. 2 and Jan. 6-8 after a productive conversation."
-    },
-    {
      "topic": "US politics",
-     "title": "Supreme Court to weigh Trump bid to keep allies as top federal prosecutors",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/world/supreme-court-weigh-trump-bid-keep-allies-top-federal-prosecutors-2026-12-11/",
-     "publishedAt": "2026-12-11",
-     "blurb": "The court will hear appeals over acting US attorneys installed in New York and Nevada, ruling by end of June."
+     "title": "White House aide Jarrod Agen appointed as Trump's new communications director",
+     "source": "The Washington Times",
+     "url": "https://www.washingtontimes.com/news/2026/dec/22/white-house-aide-jarrod-agen-appointed-trumps-new-communications/",
+     "publishedAt": "2026-12-22",
+     "blurb": "Trump picked energy official Jarrod Agen to replace Steven Cheung atop the White House messaging operation."
     },
     {
-     "topic": "US national news",
-     "title": "Supreme Court maintains Trump decision to end Venezuelan deportation protections, for now",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/legal/government/supreme-court-maintains-trump-decision-end-venezuelan-deportation-protections-2026-12-11/",
-     "publishedAt": "2026-12-11",
-     "blurb": "The court temporarily kept in place the end of humanitarian deportation protections for 600,000 Venezuelans."
-    },
-    {
-     "topic": "US politics",
-     "title": "'Lock the clock' effort to make daylight saving time permanent slows passage of US government funding bill",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/world/us/lock-clock-effort-make-daylight-saving-time-permanent-slows-passage-us-2026-12-11/",
-     "publishedAt": "2026-12-11",
-     "blurb": "A push for permanent daylight saving time delayed Congress's vote to extend funding past a midnight deadline."
-    },
-    {
-     "topic": "Stock market & investing",
-     "title": "Markets News, Dec. 11, 2026: S&P 500, Nasdaq Rise as Nvidia and Broadcom Lead Chip Stock Rebound; Airline Shares Soar as Oil Prices Sink",
-     "source": "Investopedia",
-     "url": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12112026-12366899",
-     "publishedAt": "2026-12-11",
-     "blurb": "Nasdaq rose 1.1% and the S&P 500 0.3% Friday as chips rebounded and oil plunged, though both fell over 3% on the week."
-    },
-    {
-     "topic": "Business & the economy",
-     "title": "White House to proceed with hearing for Fed's Cook despite lawyer's objections",
-     "source": "Reuters",
-     "url": "https://www.reuters.com/legal/government/white-house-proceed-with-hearing-feds-cook-despite-lawyers-objections-2026-12-11/",
-     "publishedAt": "2026-12-11",
-     "blurb": "The White House will hold its Dec. 14 hearing into Fed Governor Lisa Cook's alleged mortgage misstatements."
+     "topic": "Personal finance",
+     "title": "Mortgage and refinance interest rates today, Wednesday, December 23, 2026: Mortgage rates move higher week over week",
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-wednesday-december-23-2026-mortgage-rates-move-higher-week-over-week-110000955.html",
+     "publishedAt": "2026-12-23",
+     "blurb": "The average 30-year fixed rate climbed to 7.27%, making home purchases pricier heading into 2027."
     }
    ]
   },
@@ -168,35 +136,27 @@
    "stories": [
     {
      "topic": "AI news",
-     "title": "OpenAI Launches GPT-6.3 Astra as New ChatGPT Flagship",
-     "source": "MacRumors",
-     "url": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/",
-     "publishedAt": "2026-12-11T12:57:00-08:00",
-     "blurb": "GPT-6.3 Astra is rolling out in ChatGPT and Codex for paid tiers, with API pricing unchanged from GPT-6.2."
+     "title": "Kaiser Permanente nurses continue California strike over AI protections",
+     "source": "FOX 11 Los Angeles",
+     "url": "https://www.foxla.com/news/kaiser-strike-over-ai-in-workplace-december-2026",
+     "publishedAt": "2026-12-22",
+     "blurb": "Thousands of nurses struck for contract limits on hospital AI, a test case for AI rules in the workplace."
     },
     {
-     "topic": "Apple & iPhone",
-     "title": "Apple HomeView gets ChatGPT, Claude and Gemini",
-     "source": "The Apple Post",
-     "url": "https://www.theapplepost.com/2026/12/11/74804/apple-homeview-gains-chatgpt-claude-and-gemini-support-with-new-update/",
-     "publishedAt": "2026-12-11",
-     "blurb": "HomeView 27.3 adds third-party AI assistants alongside Siri, requiring a paired iPhone on iOS 27.3."
+     "topic": "Tech industry",
+     "title": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
+     "source": "SecurityWeek",
+     "url": "https://securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack",
+     "publishedAt": "2026-12-22",
+     "blurb": "Update to iOS 27.3.1 now: it fixes a flaw Apple says was exploited against targeted individuals."
     },
     {
      "topic": "Video games & Nintendo",
-     "title": "FromSoftware's The Duskbloods launch date announced at The Game Awards 2026, coming exclusively for Nintendo Switch 2 on March 18, 2027",
-     "source": "Nintendo",
-     "url": "https://www.nintendo.com/us/whatsnew/fromsoftwares-the-duskbloods-launch-date-announced-at-the-game-awards-2026-coming-exclusively-for-nintendo-switch-2-on-march-18-2027/",
-     "publishedAt": "2026-12-11",
-     "blurb": "FromSoftware's Switch 2 exclusive launches March 18, 2027, with collector's editions and a limited-edition system."
-    },
-    {
-     "topic": "Web development & programming",
-     "title": "ESLint v10.17.0 released",
-     "source": "ESLint",
-     "url": "https://eslint.org/blog/2026/12/eslint-v10.17.0-released/",
-     "publishedAt": "2026-12-11",
-     "blurb": "ESLint 10.17 adds --fix skipping suppressed rules and performance work in scope analysis and token indexing."
+     "title": "The Legend Of Zelda Movie First Trailer Is Here",
+     "source": "Nintendo Life",
+     "url": "https://www.nintendolife.com/news/2026/12/the-legend-of-zelda-movie-first-trailer-is-here",
+     "publishedAt": "2026-12-22",
+     "blurb": "Nintendo's Direct gave the first real look at live-action Link and Zelda and named Ganondorf's actor."
     }
    ]
   },
@@ -204,20 +164,20 @@
    "title": "Culture",
    "stories": [
     {
-     "topic": "Movies & TV",
-     "title": "8 Best New Movies and Shows to Stream This Week (Dec. 11-13)",
-     "source": "TheWrap",
-     "url": "https://www.thewrap.com/creative-content/what-to-watch/best-new-movies-shows-streaming-this-weekend-dec-11-13/",
-     "publishedAt": "2026-12-11",
-     "blurb": "Weekend premieres include Only Murders in the Building season 6 and Netflix's JonBenet Ramsey limited series."
+     "topic": "Fitness & training science",
+     "title": "What Nearly 50,000 Women Reveal About the Limits of Exercise Advice",
+     "source": "Stanford Medicine",
+     "url": "https://medicine.stanford.edu/news/stories/2026/12/whish-trial-exercise-advice-older-women.html",
+     "publishedAt": "2026-12-16",
+     "blurb": "Nudging older women to move more barely changed habits or heart outcomes, showing advice alone isn't enough."
     },
     {
-     "topic": "Music",
-     "title": "New Music Friday: Post Malone, Noah Kahan & More",
-     "source": "On Air Austin",
-     "url": "https://www.onairaustin.com/blog/new-music-friday-post-malone-noah-kahan-twenty-one-pilots-december-11-2026",
-     "publishedAt": "2026-12-11",
-     "blurb": "Friday releases include Noah Kahan's Live from The Great Divide and Post Malone's Stoney 10th-anniversary edition."
+     "topic": "Health & nutrition science",
+     "title": "Study reveals how dietary fats shape the immune system's ability to fight cancer",
+     "source": "Cornell Chronicle",
+     "url": "https://news.cornell.edu/stories/2026/12/study-reveals-how-dietary-fats-shape-immune-systems-ability-fight-cancer",
+     "publishedAt": "2026-12-16",
+     "blurb": "In mice, omega-3-rich diets boosted cancer immunotherapy while omega-6-heavy diets weakened key immune cells."
     }
    ]
   }
