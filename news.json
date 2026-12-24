@@ -1,54 +1,54 @@
 {
- "updatedAt": "2026-12-23T05:56:00-08:00",
- "edition": "Wednesday morning",
+ "updatedAt": "2026-12-23T16:42:00-08:00",
+ "edition": "Wednesday evening",
  "top": [
   {
    "topic": "World news",
-   "title": "Trump says he and Israel's Eisenkot have 'no immediate plan' for new military action against Iran",
-   "source": "AP via WCVB",
-   "url": "https://www.wcvb.com/article/trump-israel-eisenkot-no-immediate-plan-new-military-action-iran/74776062",
+   "title": "Russia pounds Ukraine's Kyiv, Zaporizhzhia ahead of Christmas ceasefire",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/23/russia-pounds-ukraines-kyiv-zaporizhzhia-ahead-of-christmas-ceasefire",
+   "publishedAt": "2026-12-23",
+   "blurb": "At least 14 died in a missile barrage just before the first of three Trump-brokered holiday truces begins."
+  },
+  {
+   "topic": "Business & the economy",
+   "title": "Fed's favored inflation gauge remained elevated in November",
+   "source": "Fox Business",
+   "url": "https://www.foxbusiness.com/economy/november-2026-pce-inflation-report",
+   "publishedAt": "2026-12-23",
+   "blurb": "Core PCE hit 3.4%, a three-year high, and markets now see a January Fed rate hike as very likely."
+  },
+  {
+   "topic": "World news",
+   "title": "U.S. ramps up planning for possible strikes on Cuba",
+   "source": "The New York Times via Philadelphia Inquirer",
+   "url": "https://www.inquirer.com/news/nation-world/us-military-plan-strike-cuba-raid-castro-drones-troops-guantanamo-20261222.html",
    "publishedAt": "2026-12-22",
-   "blurb": "Their first meeting ended with no new Iran strikes planned, and Trump said US military aid to Israel will shift to arms sales."
+   "blurb": "Officials say strike options against Cuba's drone fleet are being drawn up as Marines head to Guantánamo; no decision yet."
   },
   {
-   "topic": "US politics",
-   "title": "'We'll see': Trump noncommittal on signing chip export control bill that Congress passed unanimously",
-   "source": "ABC News",
-   "url": "https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170",
-   "publishedAt": "2026-12-22",
-   "blurb": "Trump won't yet say if he'll sign the chip export bill, worried it could hurt chip stocks."
+   "topic": "Tech industry",
+   "title": "China Reportedly Weighs Rare Earth Export Ban As Trump Expresses Doubts About AI Chip Bill",
+   "source": "Forbes",
+   "url": "https://www.forbes.com/sites/siladityaray/2026/12/23/china-reportedly-weighs-rare-earth-export-ban-as-trump-expresses-doubts-about-ai-chip-bill/",
+   "publishedAt": "2026-12-23",
+   "blurb": "Beijing could hit back at the US chip export bill by choking off rare earths it overwhelmingly controls."
   },
   {
-   "topic": "AI news",
-   "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-   "source": "Anthropic",
-   "url": "https://www.anthropic.com/news/claude-opus-5-6",
-   "publishedAt": "2026-12-21",
-   "blurb": "Anthropic's new models keep the same prices, add new safety blocks, and come with higher holiday usage limits for paid plans."
+   "topic": "US national news",
+   "title": "Nationwide Flight Delays Snarl Holiday Travel",
+   "source": "Forbes",
+   "url": "https://www.forbes.com/sites/maryroeloffs/2026/12/23/nationwide-flight-delays-snarl-holiday-travel/",
+   "publishedAt": "2026-12-23",
+   "blurb": "Storms delayed over 5,400 flights on the busiest travel day of the season; check your flight before heading out."
   },
   {
-   "topic": "AI news",
-   "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
-   "source": "CSO Online",
-   "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html",
-   "publishedAt": "2026-12-21",
-   "blurb": "OpenAI's new security model, available only to vetted customers, finds exploits far better than rivals do, which worries safety experts."
-  },
-  {
-   "topic": "Los Angeles Lakers",
-   "title": "Luka Doncic scores 39, Lakers hold off Pacers 109-108 for their 5th straight victory",
-   "source": "AP via ESPN",
-   "url": "https://www.espn.com/nba/recap?gameId=401910167",
-   "publishedAt": "2026-12-22",
-   "blurb": "Doncic was back from his calf injury, and the Lakers moved to 23-6 on a five-game win streak."
-  },
-  {
-   "topic": "Los Angeles news",
-   "title": "Nearly 100 cars stuck in snow on Highway 18 near Running Springs in San Bernardino Mountains: CHP",
-   "source": "ABC7 Los Angeles",
-   "url": "https://abc7.com/post/san-bernardino-mountains-road-conditions-100-cars-stuck-snow-highway-18-running-springs-chp-says/20186866/",
-   "publishedAt": "2026-12-22",
-   "blurb": "Hail and snow stranded drivers on the road to Big Bear, so check chain rules before driving to the mountains this holiday."
+   "topic": "Stock market & investing",
+   "title": "Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order",
+   "source": "The Motley Fool",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
+   "publishedAt": "2026-12-23",
+   "blurb": "Nvidia jumped over 4% and the S&P 500 gained 0.8% as AI stocks rebounded ahead of Christmas."
   }
  ],
  "sections": [
@@ -57,11 +57,35 @@
    "stories": [
     {
      "topic": "Los Angeles Lakers",
-     "title": "LeBron James previews his return to L.A. on Christmas: \"Shout-out to Adam Silver for scheduling that game\"",
-     "source": "Basketball Network via Yahoo Sports",
-     "url": "https://sports.yahoo.com/nba/articles/lebron-james-previews-return-l-233106546.html",
+     "title": "Los Angeles plays Denver, looks for 6th straight win",
+     "source": "AP via ESPN",
+     "url": "https://www.espn.com/nba/preview?gameId=401910184",
      "publishedAt": "2026-12-22",
-     "blurb": "LeBron plays his first game back at Crypto.com Arena with the 76ers on Christmas Day."
+     "blurb": "The 23-6 Lakers host Jokic's Nuggets tonight, chasing a sixth straight win before their Christmas Day game."
+    },
+    {
+     "topic": "Arsenal",
+     "title": "Arsenal taking no risks with Saka ahead of return, says Arteta",
+     "source": "beIN Sports",
+     "url": "https://www.beinsports.com/en-mena/football/premier-league/articles-video/arsenal-taking-no-risks-with-saka-ahead-of-return-says-arteta-2026-12-23",
+     "publishedAt": "2026-12-23",
+     "blurb": "Saka likely misses Saturday's trip to Crystal Palace as the six-point leaders protect their key winger."
+    },
+    {
+     "topic": "Premier League",
+     "title": "Ipswich Town sack manager Gary O'Neil after six months in charge",
+     "source": "ITV News",
+     "url": "https://www.itv.com/news/anglia/2026-12-21/ipswich-town-sack-manager-gary-oneil-after-six-months-in-charge",
+     "publishedAt": "2026-12-21",
+     "blurb": "Ipswich, winless in ten and in the drop zone, made the season's latest managerial change after a 4-0 loss to Brighton."
+    },
+    {
+     "topic": "Real Madrid",
+     "title": "Florentino Pérez: \"Merry Christmas, and may 2027 bring health, work, peace, solidarity, and happiness to everyone\"",
+     "source": "Real Madrid",
+     "url": "https://www.realmadrid.com/en-US/news/club/latest-news/felicitacion-navidad-real-madrid-2026-23-12-2026",
+     "publishedAt": "2026-12-23",
+     "blurb": "The club's holiday message features Mourinho vowing Madrid will fight for every trophy in 2027."
     }
    ]
   },
@@ -70,19 +94,19 @@
    "stories": [
     {
      "topic": "Los Angeles news",
-     "title": "Victim speaks out after brutal, bloody attack with crowbar in West Hollywood",
+     "title": "Winds, cold temps persist in SoCal for Christmas week as storm threatens rain, coastal flooding",
      "source": "ABC7 Los Angeles",
-     "url": "https://abc7.com/post/west-hollywood-attack-victim-speaks-brutal-crowbar-beating/20187154/",
-     "publishedAt": "2026-12-22",
-     "blurb": "The attacker is still loose after a daytime beating on Holloway Drive, and deputies are asking for tips."
+     "url": "https://abc7.com/post/los-angeles-weather-temperatures-southern-california/58983/",
+     "publishedAt": "2026-12-23",
+     "blurb": "Expect lows near 39, a freeze watch north of LA, and king tides with coastal flood advisories through Saturday."
     },
     {
      "topic": "LA events & things to do",
-     "title": "What to do in Los Angeles this week: Dec. 21 to 27, 2026",
-     "source": "The Bold Italic",
-     "url": "https://www.thebolditalic.com/what-to-do-in-los-angeles-this-week-dec-21-to-27-2026/",
-     "publishedAt": "2026-12-22",
-     "blurb": "Holiday picks for the week, from Las Posadas on Olvera Street to the Kwanzaa parade and Christmas Day movie screenings."
+     "title": "Best things to do around Christmas in LA and SoCal: Dec. 23-29",
+     "source": "LAist",
+     "url": "https://laist.com/news/arts-and-entertainment/best-things-to-do/music-arts-events-weekly-weekend-los-angeles",
+     "publishedAt": "2026-12-23",
+     "blurb": "A handy holiday-week guide to shows and events, from The Wallis to Orange County stages."
     }
    ]
   },
@@ -91,19 +115,19 @@
    "stories": [
     {
      "topic": "US politics",
-     "title": "Trump administration's deal to sell Red Cross HQ to president's library for $25M sparks backlash",
-     "source": "ABC News",
-     "url": "https://abcnews.com/US/trump-administration-agrees-sell-red-cross-buildings-presidents/story?id=139114099",
+     "title": "White House aide Jarrod Agen appointed as Trump's new communications director",
+     "source": "The Washington Times",
+     "url": "https://www.washingtontimes.com/news/2026/dec/22/white-house-aide-jarrod-agen-appointed-trumps-new-communications/",
      "publishedAt": "2026-12-22",
-     "blurb": "The Red Cross says the sale has no legal basis, and Democrats have vowed to block it."
+     "blurb": "Trump picked energy official Jarrod Agen to replace Steven Cheung atop the White House messaging operation."
     },
     {
-     "topic": "Business & the economy",
-     "title": "Access Industries to acquire Brian Roberts' Versant Media stake",
-     "source": "Investing.com",
-     "url": "https://ca.investing.com/news/stock-market-news/access-industries-to-acquire-brian-roberts-versant-media-stake-93CH-5025820",
-     "publishedAt": "2026-12-22",
-     "blurb": "Blavatnik's Access will get a third of the votes at CNBC's parent company as Roberts turns to the coming NBCUniversal spin-off."
+     "topic": "Personal finance",
+     "title": "Mortgage and refinance interest rates today, Wednesday, December 23, 2026: Mortgage rates move higher week over week",
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-wednesday-december-23-2026-mortgage-rates-move-higher-week-over-week-110000955.html",
+     "publishedAt": "2026-12-23",
+     "blurb": "The average 30-year fixed rate climbed to 7.27%, making home purchases pricier heading into 2027."
     }
    ]
   },
@@ -112,11 +136,27 @@
    "stories": [
     {
      "topic": "AI news",
-     "title": "Another AI employee leaves Google over frontier pacing concerns",
-     "source": "TechCrunch",
-     "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
-     "publishedAt": "2026-12-21",
-     "blurb": "DeepMind's interpretability lead quit to join METR and wants governments to slow down frontier AI development."
+     "title": "Kaiser Permanente nurses continue California strike over AI protections",
+     "source": "FOX 11 Los Angeles",
+     "url": "https://www.foxla.com/news/kaiser-strike-over-ai-in-workplace-december-2026",
+     "publishedAt": "2026-12-22",
+     "blurb": "Thousands of nurses struck for contract limits on hospital AI, a test case for AI rules in the workplace."
+    },
+    {
+     "topic": "Tech industry",
+     "title": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
+     "source": "SecurityWeek",
+     "url": "https://securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack",
+     "publishedAt": "2026-12-22",
+     "blurb": "Update to iOS 27.3.1 now: it fixes a flaw Apple says was exploited against targeted individuals."
+    },
+    {
+     "topic": "Video games & Nintendo",
+     "title": "The Legend Of Zelda Movie First Trailer Is Here",
+     "source": "Nintendo Life",
+     "url": "https://www.nintendolife.com/news/2026/12/the-legend-of-zelda-movie-first-trailer-is-here",
+     "publishedAt": "2026-12-22",
+     "blurb": "Nintendo's Direct gave the first real look at live-action Link and Zelda and named Ganondorf's actor."
     }
    ]
   },
@@ -124,20 +164,20 @@
    "title": "Culture",
    "stories": [
     {
-     "topic": "Culture & entertainment",
-     "title": "'Doomsday' leads box-office bonanza despite bad reviews; 'Dune' scores with audiences",
-     "source": "AP via ABC News",
-     "url": "https://abcnews.com/Business/wireStory/doomsday-leads-box-office-bonanza-despite-bad-reviews-139076085",
-     "publishedAt": "2026-12-20",
-     "blurb": "Avengers: Doomsday had the biggest opening ever despite poor reviews, while Dune: Part Three won over audiences."
+     "topic": "Fitness & training science",
+     "title": "What Nearly 50,000 Women Reveal About the Limits of Exercise Advice",
+     "source": "Stanford Medicine",
+     "url": "https://medicine.stanford.edu/news/stories/2026/12/whish-trial-exercise-advice-older-women.html",
+     "publishedAt": "2026-12-16",
+     "blurb": "Nudging older women to move more barely changed habits or heart outcomes, showing advice alone isn't enough."
     },
     {
      "topic": "Health & nutrition science",
-     "title": "Eating too little fruit could raise your disease risk, study finds",
-     "source": "LiveNOW from FOX",
-     "url": "https://www.livenowfox.com/news/eating-too-little-fruit-is-top-global-dietary-risk-study-finds",
-     "publishedAt": "2026-12-21",
-     "blurb": "A huge Lancet study ranks eating too little fruit as the top dietary risk worldwide, ahead of too much salt."
+     "title": "Study reveals how dietary fats shape the immune system's ability to fight cancer",
+     "source": "Cornell Chronicle",
+     "url": "https://news.cornell.edu/stories/2026/12/study-reveals-how-dietary-fats-shape-immune-systems-ability-fight-cancer",
+     "publishedAt": "2026-12-16",
+     "blurb": "In mice, omega-3-rich diets boosted cancer immunotherapy while omega-6-heavy diets weakened key immune cells."
     }
    ]
   }
