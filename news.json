@@ -1,40 +1,185 @@
 {
-  "updatedAt": "2026-12-26T05:53:00-08:00",
-  "edition": "Saturday morning",
+  "updatedAt": "2026-12-26T16:53:00-08:00",
+  "edition": "Saturday evening",
   "top": [
-    {"topic": "World news", "title": "Finnish president says downed object was likely a Russian cruise missile", "source": "ABC News (AP)", "url": "https://abcnews.com/International/wireStory/finnish-president-downed-object-russian-cruise-missile-139178340", "publishedAt": "2026-12-25", "blurb": "Finland's first shootdown of a hostile target since World War II raises the stakes for NATO's border with Russia."},
-    {"topic": "World news", "title": "As Trump again threatens Iran, what are the war's prospects in 2027?", "source": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027", "publishedAt": "2026-12-25", "blurb": "With diplomacy stalled and Hormuz still mined, a fresh Christmas Eve threat clouds the outlook for oil and the Gulf next year."},
-    {"topic": "US politics", "title": "Trump says he'll sign chips export bill after announcing extension of trade truce with China", "source": "PBS NewsHour (AP)", "url": "https://www.pbs.org/newshour/politics/trump-says-hell-sign-chips-export-bill-after-announcing-extension-of-trade-truce-with-china", "publishedAt": "2026-12-24", "blurb": "Tariff relief now runs to July, but Beijing warns the chip curbs could trigger countermeasures and unsettle the deal."},
-    {"topic": "World news", "title": "Bangladesh's ousted leader Hasina to return home Monday as tensions rise in the country", "source": "AP (via WDIV ClickOnDetroit)", "url": "https://www.clickondetroit.com/news/world/2026/12/26/bangladeshs-ousted-leader-hasina-to-return-home-monday-as-tensions-rise-in-the-country/", "publishedAt": "2026-12-25", "blurb": "Hasina faces a death sentence at home, and her planned border crossing has already been tied to deadly clashes."},
-    {"topic": "AI news", "title": "Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government'", "source": "TechCrunch", "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/", "publishedAt": "2026-12-23", "blurb": "OpenAI's chief now backs binding capability limits on frontier labs, a notable shift that could shape 2027 AI regulation."},
-    {"topic": "Los Angeles Lakers", "title": "LeBron, 76ers spoil Luka-less Lakers' Christmas with blowout loss", "source": "New York Post (via Yahoo Sports)", "url": "https://sports.yahoo.com/nba/articles/lebron-76ers-spoil-luka-less-011216221.html", "publishedAt": "2026-12-25", "blurb": "LeBron's return stung as Philly erased an early Lakers lead, handing LA its first back-to-back losses of the season."}
+    {
+      "topic": "World news",
+      "title": "Russia pounds Kyiv with missiles shortly after first Christmas ceasefire ends",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html",
+      "publishedAt": "2026-12-26",
+      "blurb": "The brief holiday truce collapsed within hours, killing one person and hitting Kyiv's water supply as peace hopes fade."
+    },
+    {
+      "topic": "World news",
+      "title": "US warship seen near Cuba after Trump's latest threat: What we know so far",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/26/us-warship-seen-near-cuba-after-trumps-latest-threat-what-we-know-so-far",
+      "publishedAt": "2026-12-26",
+      "blurb": "A US vessel off Cuba's coast and a decision promised within weeks raise the risk of military action amid an oil blockade."
+    },
+    {
+      "topic": "World news",
+      "title": "Chad says 56 soldiers killed in Boko Haram attack",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/26/chad-says-56-soldiers-killed-in-boko-haram-attack",
+      "publishedAt": "2026-12-26",
+      "blurb": "One of the deadliest militant ambushes in years shows the Lake Chad insurgency is gaining strength again."
+    },
+    {
+      "topic": "Premier League",
+      "title": "Haaland and Doku on target in Boxing Day victory at Newcastle",
+      "source": "Manchester City (official site)",
+      "url": "https://www.mancity.com/news/mens/newcastle-v-city-boxing-day-2026-match-report-63933909",
+      "publishedAt": "2026-12-26",
+      "blurb": "City's 2-1 win trims Arsenal's lead to three points before the Gunners play Palace on Sunday."
+    },
+    {
+      "topic": "World news",
+      "title": "20 women killed in second Nigeria stampede during Christmas food distribution",
+      "source": "CBS News (AP)",
+      "url": "https://www.cbsnews.com/news/women-killed-second-nigeria-stampede-christmas-food-distribution/",
+      "publishedAt": "2026-12-26",
+      "blurb": "A second deadly crush at a holiday food handout highlights how severe hunger has become across Nigeria."
+    },
+    {
+      "topic": "Stock market & investing",
+      "title": "Wall St Week Ahead: Investors eye Fed minutes to close out volatile US stocks year",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/wall-st-week-ahead-investors-eye-fed-minutes-close-out-volatile-us-stocks-year-2026-12-24/",
+      "publishedAt": "2026-12-24",
+      "blurb": "Fed minutes due Wednesday could signal how soon more rate hikes arrive as stocks try to finish a bumpy year."
+    }
   ],
   "sections": [
-    {"title": "Sports", "stories": [
-      {"topic": "Arsenal", "title": "Arsenal team news, injury updates vs. Crystal Palace", "source": "ESPN", "url": "https://www.espn.com.au/football/story/_/id/50877726/crystal-palace-vs-arsenal-team-news-injury-updates", "publishedAt": "2026-12-25", "blurb": "Saka is back training but stays out for Sunday's Selhurst Park trip, while Palace are missing eight players."},
-      {"topic": "Premier League", "title": "Follow Boxing Day's Premier League games live", "source": "BBC Sport (via Yahoo Sports)", "url": "https://sports.yahoo.com/soccer/articles/boxing-days-premier-league-games-113008468.html", "publishedAt": "2026-12-26", "blurb": "Seven games today, including Hull v Liverpool and a late Newcastle v Man City clash that could shift the table."},
-      {"topic": "Real Madrid", "title": "Real Madrid in no hurry to resolve forward's contract situation ahead of return from injury vs Getafe", "source": "Madrid Universal (via Yahoo Sports, citing AS)", "url": "https://sports.yahoo.com/soccer/articles/real-madrid-no-hurry-resolve-142000021.html", "publishedAt": "2026-12-23", "blurb": "Rodrygo is back in team training after his ACL tear and could return against Getafe on January 3."},
-      {"topic": "World soccer & transfer news", "title": "Maradona doctors given prison terms of up to 10 years over his death", "source": "Al Jazeera", "url": "https://www.aljazeera.com/sports/2026/12/22/maradona-doctors-given-prison-terms-of-up-to-10-years-over-his-death", "publishedAt": "2026-12-22", "blurb": "The verdict closes a six-year legal saga over the care Argentina's football icon received before he died."},
-      {"topic": "Los Angeles Dodgers", "title": "Dodgers To Sign Heston Kjerstad To Minor League Deal", "source": "MLB Trade Rumors", "url": "https://www.mlbtraderumors.com/2026/12/dodgers-to-sign-heston-kjerstad-to-minor-league-deal.html", "publishedAt": "2026-12-23", "blurb": "A low-risk flyer on a former No. 2 overall pick adds outfield depth with a spring training invite."}
-    ]},
-    {"title": "Local", "stories": [
-      {"topic": "Los Angeles news", "title": "Southern California's next atmospheric river event could last four days", "source": "KTLA (via Yahoo News)", "url": "https://www.yahoo.com/news/weather-news/articles/atmospheric-river-takes-aim-southern-180629549.html", "publishedAt": "2026-12-25", "blurb": "Forecasters expect 3–6 inches of rain from Dec. 30 into New Year's, so plan around flooding and messy commutes."},
-      {"topic": "LA events & things to do", "title": "Best Things to Do in Los Angeles This Christmas Weekend", "source": "OnesToWatch", "url": "https://onestowatch.com/live/los-angeles-christmas-weekend-events/", "publishedAt": "2026-12-22", "blurb": "Kwanzaa events, the final Nutcracker shows and Lakers–Grizzlies on Sunday headline a low-key post-holiday weekend."}
-    ]},
-    {"title": "World & Money", "stories": [
-      {"topic": "US national news", "title": "Super El Niño-fueled nor'easter expected to slam millions along the East Coast as 2026 comes to a close", "source": "Fox Weather", "url": "https://www.foxweather.com/weather-news/going-out-bang-coastal-storm-could-bomb-out-ring-new-year-along-east-coast", "publishedAt": "2026-12-25", "blurb": "A second storm in a week threatens more flooding, outages and flight delays for the Northeast starting Sunday."},
-      {"topic": "Business & the economy", "title": "US holiday retail sales rise 5.7%, says Mastercard SpendingPulse", "source": "Retail Insight Network (via Yahoo Finance)", "url": "https://finance.yahoo.com/news/us-holiday-retail-sales-rise-095208569.html", "publishedAt": "2026-12-23", "blurb": "The strongest holiday growth since 2022, led by electronics, suggests consumers are still spending despite inflation worries."},
-      {"topic": "Stock market & investing", "title": "Maybe Santa came early: What investors are watching heading into the final week of 2026", "source": "CNBC", "url": "https://www.cnbc.com/2026/12/24/stock-market-next-week-outlook-for-dec-28-2026-jan-1-2027.html", "publishedAt": "2026-12-24", "blurb": "A holiday-shortened final week will decide whether stocks close out 2026 with a Santa Claus rally."},
-      {"topic": "Personal finance", "title": "Mortgage Rates Climb on Christmas Eve as Markets Brace for More Fed Hikes", "source": "Realtor.com (via Yahoo Finance)", "url": "https://finance.yahoo.com/real-estate/articles/mortgage-rates-climb-christmas-eve-170219989.html", "publishedAt": "2026-12-24", "blurb": "30-year rates rose to 7.21% after hot inflation data, keeping home buying costly as a January hike looks likely."},
-      {"topic": "Personal finance", "title": "Student loan borrowers have days to lock in bigger savings", "source": "USA Today (via Yahoo Finance)", "url": "https://finance.yahoo.com/economy/policy/articles/student-loan-borrowers-days-lock-202411230.html", "publishedAt": "2026-12-24", "blurb": "Federal borrowers who enroll in autopay by December 31 get a full 1% rate cut through mid-2028."}
-    ]},
-    {"title": "Tech & Work", "stories": [
-      {"topic": "Tech industry", "title": "SpaceX Could Spend $250 Billion on Nvidia Chips in 2027, More Than Nvidia's Entire Revenue Last Year", "source": "24/7 Wall St. (via Yahoo Finance)", "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-could-spend-250-billion-164230610.html", "publishedAt": "2026-12-24", "blurb": "A reported mega-order would make SpaceX one of Nvidia's biggest customers and shows how far AI spending is still climbing."},
-      {"topic": "Video games & Nintendo", "title": "Nintendo acquires PUX Corporation", "source": "Gematsu", "url": "https://www.gematsu.com/2026/12/nintendo-acquires-pux-corporation", "publishedAt": "2026-12-24", "blurb": "Taking control of the AI image-recognition firm signals Nintendo bolstering in-house tech for Switch 2-era development."},
-      {"topic": "Video games & Nintendo", "title": "Activision Shares Statement As Call Of Duty Struggles Against Tough Competition", "source": "Nintendo Life", "url": "https://www.nintendolife.com/news/2026/12/activision-shares-statement-as-call-of-duty-struggles-against-tough-competition", "publishedAt": "2026-12-24", "blurb": "Activision is defending Modern Warfare 4's performance after the series slipped down this year's sales charts."}
-    ]},
-    {"title": "Culture", "stories": [
-      {"topic": "Health & nutrition science", "title": "Cases of flu, COVID and RSV are rising. What you need to know", "source": "NPR", "url": "https://npr.org/2026/12/25/nx-s1-6091298/cases-of-flu-covid-and-rsv-are-rising-what-you-need-to-know", "publishedAt": "2026-12-25", "blurb": "Respiratory viruses are climbing after holiday gatherings, so it's a good week to think about vaccines and staying home sick."}
-    ]}
+    {
+      "title": "Sports",
+      "stories": [
+        {
+          "topic": "Arsenal",
+          "title": "Crystal Palace vs Arsenal: Date, Time, and Everything You Need to Know",
+          "source": "beIN Sports",
+          "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/crystal-palace-vs-arsenal-date-time-and-everything-you-need-to-know-2026-12-26",
+          "publishedAt": "2026-12-26",
+          "blurb": "The leaders visit Selhurst Park Sunday at 11am PT without Saka, needing a win to restore a six-point cushion."
+        },
+        {
+          "topic": "Premier League",
+          "title": "Match report: Liverpool held to draw at Hull City on Boxing Day",
+          "source": "Liverpool FC (official site)",
+          "url": "https://www.liverpoolfc.com/news/match-report-liverpool-held-to-draw-at-hull-city-on-boxing-day",
+          "publishedAt": "2026-12-26",
+          "blurb": "Dropped points at promoted Hull leave Liverpool further adrift of Arsenal in the title race."
+        },
+        {
+          "topic": "World soccer & transfer news",
+          "title": "Premier League transfer news: What every club plans to do in 2027 January window",
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/13626605/premier-league-transfer-news-what-every-club-plans-to-do-in-2027-january-window",
+          "publishedAt": "2026-12-23",
+          "blurb": "A club-by-club guide ahead of the window, including Arsenal's search for a left-sided forward."
+        },
+        {
+          "topic": "Los Angeles Lakers",
+          "title": "LeBron James leads 76ers past Lakers 126-104 in his LA return",
+          "source": "ESPN (AP)",
+          "url": "https://www.espn.in/nba/recap/_/gameId/401909099",
+          "publishedAt": "2026-12-26",
+          "blurb": "Without Doncic, the Lakers dropped back-to-back games for the first time this season on Christmas night."
+        }
+      ]
+    },
+    {
+      "title": "Local",
+      "stories": [
+        {
+          "topic": "Los Angeles news",
+          "title": "Rain in the Los Angeles forecast for last week of 2026",
+          "source": "NBC Los Angeles",
+          "url": "https://www.nbclosangeles.com/weather-news/los-angeles-rain-new-years-eve-forecast/3986483/",
+          "publishedAt": "2026-12-26",
+          "blurb": "A sunny weekend gives way to storms that could dump inches of rain on New Year's Eve and the Rose Parade."
+        },
+        {
+          "topic": "LA events & things to do",
+          "title": "10 New Year's Eve Parties in L.A. to Kick Off 2027",
+          "source": "Los Angeles Magazine",
+          "url": "https://lamag.com/holiday/10-new-years-eve-parties-in-l-a-to-kick-off-2027/",
+          "publishedAt": "2026-12-18",
+          "blurb": "A handy shortlist if you still need New Year's Eve plans; check for rain updates before heading out."
+        }
+      ]
+    },
+    {
+      "title": "World & Money",
+      "stories": [
+        {
+          "topic": "US national news",
+          "title": "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
+          "source": "NPR (AP)",
+          "url": "https://www.npr.org/2026/12/25/nx-s1-6092052/storms-continue-to-disrupt-travel-as-the-holidays-provide-no-break-from-winters-grasp",
+          "publishedAt": "2026-12-25",
+          "blurb": "Flight delays and about 150,000 power outages, mostly in Maine, could snarl post-holiday trips home."
+        }
+      ]
+    },
+    {
+      "title": "Tech & Work",
+      "stories": [
+        {
+          "topic": "AI news",
+          "title": "Nvidia's $70 billion investment spree in 2026 deepens AI companies' reliance on chipmaker",
+          "source": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+          "publishedAt": "2026-12-23",
+          "blurb": "Nvidia funding its own customers raises questions about how much AI demand is self-reinforcing."
+        },
+        {
+          "topic": "Tech industry",
+          "title": "Sale of Meta smart glasses banned in Netherlands over privacy concerns",
+          "source": "ITV News",
+          "url": "https://www.itv.com/news/2026-12-24/sale-of-meta-smart-glasses-banned-in-netherlands-over-privacy-concerns",
+          "publishedAt": "2026-12-24",
+          "blurb": "A European court halting sales sets a precedent for camera-equipped wearables; Meta plans to appeal."
+        },
+        {
+          "topic": "Video games & Nintendo",
+          "title": "Roblox to pay $75M to settle Texas child safety lawsuit",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/",
+          "publishedAt": "2026-12-24",
+          "blurb": "The settlement adds pressure on gaming platforms popular with kids to tighten safety protections."
+        }
+      ]
+    },
+    {
+      "title": "Culture",
+      "stories": [
+        {
+          "topic": "Movies & TV",
+          "title": "Christmas Box Office: 'Avengers: Doomsday' Remains No. 1 as 'Jumanji 3' Powers to $25.8 Million Opening Day",
+          "source": "Variety",
+          "url": "https://variety.com/2026/film/box-office/christmas-box-office-avengers-doomsday-jumanji-3-1236984538/",
+          "publishedAt": "2026-12-26",
+          "blurb": "Theaters are having a huge holiday stretch, with Marvel still on top and Jumanji off to a strong start."
+        },
+        {
+          "topic": "Health & nutrition science",
+          "title": "This simple upgrade to the Mediterranean diet cuts diabetes risk by 31%",
+          "source": "ScienceDaily",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261222034052.htm",
+          "publishedAt": "2026-12-23",
+          "blurb": "A six-year trial found pairing the diet with calorie cuts and exercise lowered type 2 diabetes risk notably."
+        },
+        {
+          "topic": "Fitness & training science",
+          "title": "What Nearly 50,000 Women Reveal About the Limits of Exercise Advice",
+          "source": "Stanford Medicine",
+          "url": "https://medicine.stanford.edu/news/stories/2026/12/whish-trial-exercise-advice-older-women.html",
+          "publishedAt": "2026-12-16",
+          "blurb": "Nudging older women to move more raised activity slightly but didn't measurably cut heart events."
+        }
+      ]
+    }
   ]
 }
