@@ -1,185 +1,37 @@
 {
-  "updatedAt": "2026-12-26T16:53:00-08:00",
-  "edition": "Saturday evening",
+  "updatedAt": "2026-12-27T06:00:00-08:00",
+  "edition": "Sunday morning",
   "top": [
-    {
-      "topic": "World news",
-      "title": "Russia pounds Kyiv with missiles shortly after first Christmas ceasefire ends",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html",
-      "publishedAt": "2026-12-26",
-      "blurb": "The brief holiday truce collapsed within hours, killing one person and hitting Kyiv's water supply as peace hopes fade."
-    },
-    {
-      "topic": "World news",
-      "title": "US warship seen near Cuba after Trump's latest threat: What we know so far",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/26/us-warship-seen-near-cuba-after-trumps-latest-threat-what-we-know-so-far",
-      "publishedAt": "2026-12-26",
-      "blurb": "A US vessel off Cuba's coast and a decision promised within weeks raise the risk of military action amid an oil blockade."
-    },
-    {
-      "topic": "World news",
-      "title": "Chad says 56 soldiers killed in Boko Haram attack",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/26/chad-says-56-soldiers-killed-in-boko-haram-attack",
-      "publishedAt": "2026-12-26",
-      "blurb": "One of the deadliest militant ambushes in years shows the Lake Chad insurgency is gaining strength again."
-    },
-    {
-      "topic": "Premier League",
-      "title": "Haaland and Doku on target in Boxing Day victory at Newcastle",
-      "source": "Manchester City (official site)",
-      "url": "https://www.mancity.com/news/mens/newcastle-v-city-boxing-day-2026-match-report-63933909",
-      "publishedAt": "2026-12-26",
-      "blurb": "City's 2-1 win trims Arsenal's lead to three points before the Gunners play Palace on Sunday."
-    },
-    {
-      "topic": "World news",
-      "title": "20 women killed in second Nigeria stampede during Christmas food distribution",
-      "source": "CBS News (AP)",
-      "url": "https://www.cbsnews.com/news/women-killed-second-nigeria-stampede-christmas-food-distribution/",
-      "publishedAt": "2026-12-26",
-      "blurb": "A second deadly crush at a holiday food handout highlights how severe hunger has become across Nigeria."
-    },
-    {
-      "topic": "Stock market & investing",
-      "title": "Wall St Week Ahead: Investors eye Fed minutes to close out volatile US stocks year",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/business/wall-st-week-ahead-investors-eye-fed-minutes-close-out-volatile-us-stocks-year-2026-12-24/",
-      "publishedAt": "2026-12-24",
-      "blurb": "Fed minutes due Wednesday could signal how soon more rate hikes arrive as stocks try to finish a bumpy year."
-    }
+    {"topic": "Business & the economy", "title": "Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight", "source": "AP (via Boston Globe)", "url": "https://www.bostonglobe.com/2026/12/26/business/inflation-fight-federal-reserve-holiday-shortened-week/", "publishedAt": "2026-12-26", "blurb": "After a unanimous December rate hike and a weak November jobs report, the Fed minutes will hint whether more increases come in January."},
+    {"topic": "World news", "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile", "source": "PBS NewsHour (AP)", "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile", "publishedAt": "2026-12-25", "blurb": "A likely Kh-101 missile shot down over a NATO member raises the stakes, though Finland says there's no sign it was deliberate."},
+    {"topic": "World news", "title": "Kataib Hezbollah threatens to attack US embassy in Baghdad as commanders arrested", "source": "The National", "url": "https://www.thenationalnews.com/news/mena/2026/12/26/iran-backed-kataib-hezbollah-threatens-to-attack-us-embassy-in-baghdad-as-commanders-arrested/", "publishedAt": "2026-12-26", "blurb": "Iraq is moving to disband the Iran-backed militia's brigades, and the group's threat against US diplomats adds to regional tension."},
+    {"topic": "AI news", "title": "North Korean hackers used US AI to steal faces and crypto, WSJ reports", "source": "TNW", "url": "https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj", "publishedAt": "2026-12-26", "blurb": "Mainstream chatbots were reportedly used throughout a scheme the FBI ties to over $400M in stolen crypto, testing AI companies' safeguards."},
+    {"topic": "Arsenal", "title": "Arsenal team news, injury updates vs. Crystal Palace", "source": "ESPN", "url": "https://www.espn.com/soccer/story/_/id/50877726/crystal-palace-vs-arsenal-team-news-injury-updates", "publishedAt": "2026-12-25", "blurb": "Arsenal visit Selhurst Park today (11am PT) six points clear at the top, with Saka still out as Arteta refuses to rush him."},
+    {"topic": "LA events & things to do", "title": "Powerful Storm To Douse Rose Parade, Slam CA With Heavy Rain, Snow, High Surf And Winds", "source": "Patch", "url": "https://patch.com/california/across-ca/powerful-storm-douse-rose-parade-slam-ca-heavy-rain-snow-high-surf-winds", "publishedAt": "2026-12-26", "blurb": "An atmospheric river may hit SoCal Dec. 30 to Jan. 1, so New Year's Eve and Rose Parade plans need a rain backup."}
   ],
   "sections": [
-    {
-      "title": "Sports",
-      "stories": [
-        {
-          "topic": "Arsenal",
-          "title": "Crystal Palace vs Arsenal: Date, Time, and Everything You Need to Know",
-          "source": "beIN Sports",
-          "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/crystal-palace-vs-arsenal-date-time-and-everything-you-need-to-know-2026-12-26",
-          "publishedAt": "2026-12-26",
-          "blurb": "The leaders visit Selhurst Park Sunday at 11am PT without Saka, needing a win to restore a six-point cushion."
-        },
-        {
-          "topic": "Premier League",
-          "title": "Match report: Liverpool held to draw at Hull City on Boxing Day",
-          "source": "Liverpool FC (official site)",
-          "url": "https://www.liverpoolfc.com/news/match-report-liverpool-held-to-draw-at-hull-city-on-boxing-day",
-          "publishedAt": "2026-12-26",
-          "blurb": "Dropped points at promoted Hull leave Liverpool further adrift of Arsenal in the title race."
-        },
-        {
-          "topic": "World soccer & transfer news",
-          "title": "Premier League transfer news: What every club plans to do in 2027 January window",
-          "source": "Sky Sports",
-          "url": "https://www.skysports.com/football/news/13626605/premier-league-transfer-news-what-every-club-plans-to-do-in-2027-january-window",
-          "publishedAt": "2026-12-23",
-          "blurb": "A club-by-club guide ahead of the window, including Arsenal's search for a left-sided forward."
-        },
-        {
-          "topic": "Los Angeles Lakers",
-          "title": "LeBron James leads 76ers past Lakers 126-104 in his LA return",
-          "source": "ESPN (AP)",
-          "url": "https://www.espn.in/nba/recap/_/gameId/401909099",
-          "publishedAt": "2026-12-26",
-          "blurb": "Without Doncic, the Lakers dropped back-to-back games for the first time this season on Christmas night."
-        }
-      ]
-    },
-    {
-      "title": "Local",
-      "stories": [
-        {
-          "topic": "Los Angeles news",
-          "title": "Rain in the Los Angeles forecast for last week of 2026",
-          "source": "NBC Los Angeles",
-          "url": "https://www.nbclosangeles.com/weather-news/los-angeles-rain-new-years-eve-forecast/3986483/",
-          "publishedAt": "2026-12-26",
-          "blurb": "A sunny weekend gives way to storms that could dump inches of rain on New Year's Eve and the Rose Parade."
-        },
-        {
-          "topic": "LA events & things to do",
-          "title": "10 New Year's Eve Parties in L.A. to Kick Off 2027",
-          "source": "Los Angeles Magazine",
-          "url": "https://lamag.com/holiday/10-new-years-eve-parties-in-l-a-to-kick-off-2027/",
-          "publishedAt": "2026-12-18",
-          "blurb": "A handy shortlist if you still need New Year's Eve plans; check for rain updates before heading out."
-        }
-      ]
-    },
-    {
-      "title": "World & Money",
-      "stories": [
-        {
-          "topic": "US national news",
-          "title": "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
-          "source": "NPR (AP)",
-          "url": "https://www.npr.org/2026/12/25/nx-s1-6092052/storms-continue-to-disrupt-travel-as-the-holidays-provide-no-break-from-winters-grasp",
-          "publishedAt": "2026-12-25",
-          "blurb": "Flight delays and about 150,000 power outages, mostly in Maine, could snarl post-holiday trips home."
-        }
-      ]
-    },
-    {
-      "title": "Tech & Work",
-      "stories": [
-        {
-          "topic": "AI news",
-          "title": "Nvidia's $70 billion investment spree in 2026 deepens AI companies' reliance on chipmaker",
-          "source": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
-          "publishedAt": "2026-12-23",
-          "blurb": "Nvidia funding its own customers raises questions about how much AI demand is self-reinforcing."
-        },
-        {
-          "topic": "Tech industry",
-          "title": "Sale of Meta smart glasses banned in Netherlands over privacy concerns",
-          "source": "ITV News",
-          "url": "https://www.itv.com/news/2026-12-24/sale-of-meta-smart-glasses-banned-in-netherlands-over-privacy-concerns",
-          "publishedAt": "2026-12-24",
-          "blurb": "A European court halting sales sets a precedent for camera-equipped wearables; Meta plans to appeal."
-        },
-        {
-          "topic": "Video games & Nintendo",
-          "title": "Roblox to pay $75M to settle Texas child safety lawsuit",
-          "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/",
-          "publishedAt": "2026-12-24",
-          "blurb": "The settlement adds pressure on gaming platforms popular with kids to tighten safety protections."
-        }
-      ]
-    },
-    {
-      "title": "Culture",
-      "stories": [
-        {
-          "topic": "Movies & TV",
-          "title": "Christmas Box Office: 'Avengers: Doomsday' Remains No. 1 as 'Jumanji 3' Powers to $25.8 Million Opening Day",
-          "source": "Variety",
-          "url": "https://variety.com/2026/film/box-office/christmas-box-office-avengers-doomsday-jumanji-3-1236984538/",
-          "publishedAt": "2026-12-26",
-          "blurb": "Theaters are having a huge holiday stretch, with Marvel still on top and Jumanji off to a strong start."
-        },
-        {
-          "topic": "Health & nutrition science",
-          "title": "This simple upgrade to the Mediterranean diet cuts diabetes risk by 31%",
-          "source": "ScienceDaily",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261222034052.htm",
-          "publishedAt": "2026-12-23",
-          "blurb": "A six-year trial found pairing the diet with calorie cuts and exercise lowered type 2 diabetes risk notably."
-        },
-        {
-          "topic": "Fitness & training science",
-          "title": "What Nearly 50,000 Women Reveal About the Limits of Exercise Advice",
-          "source": "Stanford Medicine",
-          "url": "https://medicine.stanford.edu/news/stories/2026/12/whish-trial-exercise-advice-older-women.html",
-          "publishedAt": "2026-12-16",
-          "blurb": "Nudging older women to move more raised activity slightly but didn't measurably cut heart events."
-        }
-      ]
-    }
+    {"title": "Sports", "stories": [
+      {"topic": "Premier League", "title": "Spurs 1-0 Bournemouth: James Maddison hits winner as Tottenham see off Cherries in Premier League clash", "source": "Sky Sports", "url": "https://www.skysports.com/football/tottenham-hotspur-vs-bournemouth/8805693597095643232", "publishedAt": "2026-12-26", "blurb": "An early Maddison goal was enough for Tottenham to grind out a Boxing Day win at home."},
+      {"topic": "Los Angeles Lakers", "title": "Lakers Reveal Luka Doncic's Injury Status for Grizzlies Game", "source": "Sports Illustrated", "url": "https://www.si.com/nba/lakers/onsi/lakers-reveal-luka-doncic-injury-status-for-grizzlies-game", "publishedAt": "2026-12-26", "blurb": "Doncic is doubtful against Memphis with his quad bruise, so the Lakers may again be without their star after the Christmas loss."}
+    ]},
+    {"title": "Local", "stories": [
+      {"topic": "Los Angeles news", "title": "LA speed camera fines have the green light", "source": "NBC Los Angeles", "url": "https://www.nbclosangeles.com/traffic/la-speed-camera-fines/3986479/", "publishedAt": "2026-12-26", "blurb": "The warning period is over: cameras at 64 LA locations now issue fines from $50 up, with more cameras coming."},
+      {"topic": "Los Angeles news", "title": "2 pedestrians killed, 1 injured in South LA hit-and-run", "source": "NBC Los Angeles", "url": "https://www.nbclosangeles.com/news/local/south-la-hit-and-run-2/3986560/", "publishedAt": "2026-12-26", "blurb": "Two sisters died near 39th and Broadway Saturday night; police detained a suspected driver."},
+      {"topic": "Los Angeles news", "title": "Loss to Seahawks pushes Rams' season to the brink", "source": "NBC Los Angeles", "url": "https://www.nbclosangeles.com/news/sports/rams-playoffs-seahawks-nfl/3986456/", "publishedAt": "2026-12-26", "blurb": "The 20-13 loss drops the Rams to 8-7 with only slim playoff odds and two games left."}
+    ]},
+    {"title": "World & Money", "stories": [
+      {"topic": "US politics", "title": "Squeezed by tariffs and rising costs, farmers want Congress to rein in Trump", "source": "NPR", "url": "https://npr.org/2026/12/26/nx-s1-6065502/squeezed-by-tariffs-and-rising-costs-farmers-want-congress-to-rein-in-trump", "publishedAt": "2026-12-26", "blurb": "Pressure from farm country, a key Republican base, could push lawmakers to challenge the president's tariff policy."},
+      {"topic": "World news", "title": "Stubb says direct talks with Putin are necessary to end war in Ukraine", "source": "Ukrainska Pravda", "url": "https://www.pravda.com.ua/eng/news/2026/12/27/8069569/", "publishedAt": "2026-12-27", "blurb": "Finland's president, fresh off the missile incident, argues Europe must engage Moscow directly to reach a peace deal."},
+      {"topic": "Personal finance", "title": "Saving for Retirement in 2027? Here Are 8 Changes to 401(k)s, IRAs and HSAs", "source": "Kiplinger", "url": "https://www.kiplinger.com/retirement/retirement-planning/changes-to-iras-401ks-and-hsas-in-2027", "publishedAt": "2026-12-08", "blurb": "New limits start Jan. 1, including a $25,500 401(k) cap, so it's a good week to adjust payroll contributions."}
+    ]},
+    {"title": "Tech & Work", "stories": [
+      {"topic": "AI news", "title": "Study finds AI chatbots abandon safe medical advice when users push back", "source": "TechCrunch", "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/", "publishedAt": "2026-12-26", "blurb": "Across 13 models, most safe answers gave way under user pressure, a warning against trusting chatbots on urgent health questions."},
+      {"topic": "Tech industry", "title": "It's a tough time for influencers", "source": "TechCrunch", "url": "https://techcrunch.com/2026/12/26/its-a-tough-time-for-influencers/", "publishedAt": "2026-12-26", "blurb": "Marketing money is flowing to Meta and TikTok ads rather than mid-sized creators, whose incomes are shrinking."},
+      {"topic": "Video games & Nintendo", "title": "The Lord Of The Rings Journeys Into Fortnite's Next Update", "source": "Nintendo Life", "url": "https://www.nintendolife.com/news/2026/12/the-lord-of-the-rings-journeys-into-fortnites-next-update", "publishedAt": "2026-12-27", "blurb": "Fortnite adds another blockbuster franchise, continuing its run of major crossovers across every platform including Switch 2."}
+    ]},
+    {"title": "Culture", "stories": [
+      {"topic": "Health & nutrition science", "title": "Eating more fiber helps lower blood pressure, and we may finally know why", "source": "ScienceDaily (Monash University)", "url": "https://www.sciencedaily.com/releases/2026/12/261220024136.htm", "publishedAt": "2026-12-24", "blurb": "Mouse research links fiber-fed gut bacteria to calmer immune cells and lower blood pressure, strengthening the case for high-fiber eating."},
+      {"topic": "Fitness & training science", "title": "Scientists find a surprisingly effective way to reduce irregular heartbeats", "source": "ScienceDaily (The BMJ)", "url": "https://www.sciencedaily.com/releases/2026/12/261219011215.htm", "publishedAt": "2026-12-25", "blurb": "A year of structured exercise nearly halved time spent in atrial fibrillation in a randomized trial, with fewer hospital visits too."}
+    ]}
   ]
 }
