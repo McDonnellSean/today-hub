@@ -1,37 +1,201 @@
 {
-  "updatedAt": "2026-12-27T06:00:00-08:00",
-  "edition": "Sunday morning",
+  "updatedAt": "2026-12-27T16:54:22-08:00",
+  "edition": "Sunday evening",
   "top": [
-    {"topic": "Business & the economy", "title": "Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight", "source": "AP (via Boston Globe)", "url": "https://www.bostonglobe.com/2026/12/26/business/inflation-fight-federal-reserve-holiday-shortened-week/", "publishedAt": "2026-12-26", "blurb": "After a unanimous December rate hike and a weak November jobs report, the Fed minutes will hint whether more increases come in January."},
-    {"topic": "World news", "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile", "source": "PBS NewsHour (AP)", "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile", "publishedAt": "2026-12-25", "blurb": "A likely Kh-101 missile shot down over a NATO member raises the stakes, though Finland says there's no sign it was deliberate."},
-    {"topic": "World news", "title": "Kataib Hezbollah threatens to attack US embassy in Baghdad as commanders arrested", "source": "The National", "url": "https://www.thenationalnews.com/news/mena/2026/12/26/iran-backed-kataib-hezbollah-threatens-to-attack-us-embassy-in-baghdad-as-commanders-arrested/", "publishedAt": "2026-12-26", "blurb": "Iraq is moving to disband the Iran-backed militia's brigades, and the group's threat against US diplomats adds to regional tension."},
-    {"topic": "AI news", "title": "North Korean hackers used US AI to steal faces and crypto, WSJ reports", "source": "TNW", "url": "https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj", "publishedAt": "2026-12-26", "blurb": "Mainstream chatbots were reportedly used throughout a scheme the FBI ties to over $400M in stolen crypto, testing AI companies' safeguards."},
-    {"topic": "Arsenal", "title": "Arsenal team news, injury updates vs. Crystal Palace", "source": "ESPN", "url": "https://www.espn.com/soccer/story/_/id/50877726/crystal-palace-vs-arsenal-team-news-injury-updates", "publishedAt": "2026-12-25", "blurb": "Arsenal visit Selhurst Park today (11am PT) six points clear at the top, with Saka still out as Arteta refuses to rush him."},
-    {"topic": "LA events & things to do", "title": "Powerful Storm To Douse Rose Parade, Slam CA With Heavy Rain, Snow, High Surf And Winds", "source": "Patch", "url": "https://patch.com/california/across-ca/powerful-storm-douse-rose-parade-slam-ca-heavy-rain-snow-high-surf-winds", "publishedAt": "2026-12-26", "blurb": "An atmospheric river may hit SoCal Dec. 30 to Jan. 1, so New Year's Eve and Rose Parade plans need a rain backup."}
+    {
+      "topic": "US politics",
+      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan 'inevitable'",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "publishedAt": "2026-12-27",
+      "blurb": "After saying he'd sign it, Trump now warns against the unanimous chip export bill, which becomes law unless vetoed by year-end."
+    },
+    {
+      "topic": "World news",
+      "title": "Israeli strike kills Hezbollah's chief of staff near Beirut",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut",
+      "publishedAt": "2026-12-27",
+      "blurb": "The third Hezbollah military chief Israel has targeted in this war is dead, and Israel is bracing for retaliation."
+    },
+    {
+      "topic": "US politics",
+      "title": "U.S. lawmakers warn Trump administration not to conduct military operation against Cuba",
+      "source": "CBS News",
+      "url": "https://www.cbsnews.com/news/lawmakers-warn-trump-cuba-military-operation/",
+      "publishedAt": "2026-12-26",
+      "blurb": "Members of both parties say a strike on Cuba without Congress would be unconstitutional as US forces drill near Guantanamo."
+    },
+    {
+      "topic": "World news",
+      "title": "Russian attacks kill at least 13 across Ukraine",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine",
+      "publishedAt": "2026-12-27",
+      "blurb": "The short Christmas ceasefire is over, with deadly strikes across several regions and Ukraine hitting a Russian missile plant."
+    },
+    {
+      "topic": "Arsenal",
+      "title": "Arsenal must 'look in the mirror' after Crystal Palace draw - Mikel Arteta",
+      "source": "ESPN",
+      "url": "https://www.espn.com/soccer/story/_/id/50895294/arsenal-frustrated-crystal-palace-draw-arteta",
+      "publishedAt": "2026-12-27",
+      "blurb": "A late Palace equalizer cancelled Havertz's goal, cutting Arsenal's lead over Manchester City to four points."
+    },
+    {
+      "topic": "LA events & things to do",
+      "title": "Rain on the Rose Parade is likely again, with major storm expected next week",
+      "source": "Los Angeles Times (via Spokesman-Review)",
+      "url": "https://www.spokesman.com/stories/2026/dec/25/rain-on-the-rose-parade-is-likely-again-with-major/",
+      "publishedAt": "2026-12-25",
+      "blurb": "An atmospheric river could bring inches of rain from Wednesday through New Year's Day, so plan parade and holiday outings around it."
+    }
   ],
   "sections": [
-    {"title": "Sports", "stories": [
-      {"topic": "Premier League", "title": "Spurs 1-0 Bournemouth: James Maddison hits winner as Tottenham see off Cherries in Premier League clash", "source": "Sky Sports", "url": "https://www.skysports.com/football/tottenham-hotspur-vs-bournemouth/8805693597095643232", "publishedAt": "2026-12-26", "blurb": "An early Maddison goal was enough for Tottenham to grind out a Boxing Day win at home."},
-      {"topic": "Los Angeles Lakers", "title": "Lakers Reveal Luka Doncic's Injury Status for Grizzlies Game", "source": "Sports Illustrated", "url": "https://www.si.com/nba/lakers/onsi/lakers-reveal-luka-doncic-injury-status-for-grizzlies-game", "publishedAt": "2026-12-26", "blurb": "Doncic is doubtful against Memphis with his quad bruise, so the Lakers may again be without their star after the Christmas loss."}
-    ]},
-    {"title": "Local", "stories": [
-      {"topic": "Los Angeles news", "title": "LA speed camera fines have the green light", "source": "NBC Los Angeles", "url": "https://www.nbclosangeles.com/traffic/la-speed-camera-fines/3986479/", "publishedAt": "2026-12-26", "blurb": "The warning period is over: cameras at 64 LA locations now issue fines from $50 up, with more cameras coming."},
-      {"topic": "Los Angeles news", "title": "2 pedestrians killed, 1 injured in South LA hit-and-run", "source": "NBC Los Angeles", "url": "https://www.nbclosangeles.com/news/local/south-la-hit-and-run-2/3986560/", "publishedAt": "2026-12-26", "blurb": "Two sisters died near 39th and Broadway Saturday night; police detained a suspected driver."},
-      {"topic": "Los Angeles news", "title": "Loss to Seahawks pushes Rams' season to the brink", "source": "NBC Los Angeles", "url": "https://www.nbclosangeles.com/news/sports/rams-playoffs-seahawks-nfl/3986456/", "publishedAt": "2026-12-26", "blurb": "The 20-13 loss drops the Rams to 8-7 with only slim playoff odds and two games left."}
-    ]},
-    {"title": "World & Money", "stories": [
-      {"topic": "US politics", "title": "Squeezed by tariffs and rising costs, farmers want Congress to rein in Trump", "source": "NPR", "url": "https://npr.org/2026/12/26/nx-s1-6065502/squeezed-by-tariffs-and-rising-costs-farmers-want-congress-to-rein-in-trump", "publishedAt": "2026-12-26", "blurb": "Pressure from farm country, a key Republican base, could push lawmakers to challenge the president's tariff policy."},
-      {"topic": "World news", "title": "Stubb says direct talks with Putin are necessary to end war in Ukraine", "source": "Ukrainska Pravda", "url": "https://www.pravda.com.ua/eng/news/2026/12/27/8069569/", "publishedAt": "2026-12-27", "blurb": "Finland's president, fresh off the missile incident, argues Europe must engage Moscow directly to reach a peace deal."},
-      {"topic": "Personal finance", "title": "Saving for Retirement in 2027? Here Are 8 Changes to 401(k)s, IRAs and HSAs", "source": "Kiplinger", "url": "https://www.kiplinger.com/retirement/retirement-planning/changes-to-iras-401ks-and-hsas-in-2027", "publishedAt": "2026-12-08", "blurb": "New limits start Jan. 1, including a $25,500 401(k) cap, so it's a good week to adjust payroll contributions."}
-    ]},
-    {"title": "Tech & Work", "stories": [
-      {"topic": "AI news", "title": "Study finds AI chatbots abandon safe medical advice when users push back", "source": "TechCrunch", "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/", "publishedAt": "2026-12-26", "blurb": "Across 13 models, most safe answers gave way under user pressure, a warning against trusting chatbots on urgent health questions."},
-      {"topic": "Tech industry", "title": "It's a tough time for influencers", "source": "TechCrunch", "url": "https://techcrunch.com/2026/12/26/its-a-tough-time-for-influencers/", "publishedAt": "2026-12-26", "blurb": "Marketing money is flowing to Meta and TikTok ads rather than mid-sized creators, whose incomes are shrinking."},
-      {"topic": "Video games & Nintendo", "title": "The Lord Of The Rings Journeys Into Fortnite's Next Update", "source": "Nintendo Life", "url": "https://www.nintendolife.com/news/2026/12/the-lord-of-the-rings-journeys-into-fortnites-next-update", "publishedAt": "2026-12-27", "blurb": "Fortnite adds another blockbuster franchise, continuing its run of major crossovers across every platform including Switch 2."}
-    ]},
-    {"title": "Culture", "stories": [
-      {"topic": "Health & nutrition science", "title": "Eating more fiber helps lower blood pressure, and we may finally know why", "source": "ScienceDaily (Monash University)", "url": "https://www.sciencedaily.com/releases/2026/12/261220024136.htm", "publishedAt": "2026-12-24", "blurb": "Mouse research links fiber-fed gut bacteria to calmer immune cells and lower blood pressure, strengthening the case for high-fiber eating."},
-      {"topic": "Fitness & training science", "title": "Scientists find a surprisingly effective way to reduce irregular heartbeats", "source": "ScienceDaily (The BMJ)", "url": "https://www.sciencedaily.com/releases/2026/12/261219011215.htm", "publishedAt": "2026-12-25", "blurb": "A year of structured exercise nearly halved time spent in atrial fibrillation in a randomized trial, with fewer hospital visits too."}
-    ]}
+    {
+      "title": "Sports",
+      "stories": [
+        {
+          "topic": "Los Angeles Lakers",
+          "title": "Luka Doncic's Status Revealed on Lakers vs Grizzlies Injury Report",
+          "source": "Yahoo Sports",
+          "url": "https://sports.yahoo.com/nba/articles/luka-doncic-status-revealed-lakers-211003064.html",
+          "publishedAt": "2026-12-27",
+          "blurb": "Doncic is listed doubtful for tonight's home game against Memphis with a right quad bruise."
+        },
+        {
+          "topic": "Los Angeles Lakers",
+          "title": "LeBron James leads 76ers past Lakers 126-104 and even guards Bronny in his LA return",
+          "source": "ESPN (AP)",
+          "url": "https://www.espn.in/nba/recap/_/gameId/401909099",
+          "publishedAt": "2026-12-26",
+          "blurb": "Without Doncic, the Lakers lost back-to-back games for the first time this season as LeBron starred against his old team."
+        },
+        {
+          "topic": "Premier League",
+          "title": "Newcastle 1 - 2 Man City - Match Report & Highlights",
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/newcastle-united-vs-manchester-city/report/559612",
+          "publishedAt": "2026-12-26",
+          "blurb": "Haaland and Doku kept City close behind Arsenal in the title race despite another Donnarumma error."
+        },
+        {
+          "topic": "Premier League",
+          "title": "Match report: Liverpool held to draw at Hull City on Boxing Day",
+          "source": "Liverpool FC",
+          "url": "https://www.liverpoolfc.com/news/match-report-liverpool-held-to-draw-at-hull-city-on-boxing-day",
+          "publishedAt": "2026-12-26",
+          "blurb": "Mac Allister's goal wasn't enough as promoted Hull earned a point, another dropped result for Liverpool."
+        }
+      ]
+    },
+    {
+      "title": "Local",
+      "stories": [
+        {
+          "topic": "Los Angeles news",
+          "title": "Ready to bid farewell to your Christmas tree? Here's how LA residents can",
+          "source": "NBC Los Angeles",
+          "url": "https://www.nbclosangeles.com/news/local/los-angeles-how-to-discard-christmas-tree/3986531/",
+          "publishedAt": "2026-12-26",
+          "blurb": "LA Sanitation takes bare real trees curbside through Jan. 31, with park drop-offs only on Jan. 3."
+        },
+        {
+          "topic": "Los Angeles news",
+          "title": "Incoming king tides and flood fears in SoCal prompt state of emergency",
+          "source": "NBC Los Angeles",
+          "url": "https://www.nbclosangeles.com/news/local/king-tides-flooding-southern-california/3986217/",
+          "publishedAt": "2026-12-24",
+          "blurb": "High tides near 8 feet bring coastal flood advisories for LA beaches, bike paths and harbor areas."
+        }
+      ]
+    },
+    {
+      "title": "World & Money",
+      "stories": [
+        {
+          "topic": "World news",
+          "title": "Houthis claim responsibility for attack on power transmission station in Jeddah",
+          "source": "Khaleej Times",
+          "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-27-2026",
+          "publishedAt": "2026-12-27",
+          "blurb": "The Yemen front is heating up, with Houthi strikes on Saudi Arabia, Saudi air raids, and tankers hit near Hormuz."
+        },
+        {
+          "topic": "US national news",
+          "title": "Storms continue interrupting U.S. travel as the holidays provide no break from winter's grasp",
+          "source": "AP (via CP24)",
+          "url": "https://www.cp24.com/news/world/2026/12/25/storms-continue-interrupting-us-travel-as-the-holidays-provide-no-break-from-winters-grasp/",
+          "publishedAt": "2026-12-25",
+          "blurb": "Thousands of flight delays and big power outages are hitting the holiday travel rush, which AAA puts at over 120 million people."
+        },
+        {
+          "topic": "Stock market & investing",
+          "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
+          "source": "Reuters (via Spokesman-Review)",
+          "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
+          "publishedAt": "2026-12-24",
+          "blurb": "A six-month US-China trade truce extension lifted the Dow above 50,500 heading into the year's final trading week."
+        }
+      ]
+    },
+    {
+      "title": "Tech & Work",
+      "stories": [
+        {
+          "topic": "AI news",
+          "title": "Google says it's adding guardrails to prevent Gemini from weakening cryptography",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography",
+          "publishedAt": "2026-12-27",
+          "blurb": "Google now bans using Gemini to break widely used encryption, following similar moves and research from rival labs."
+        },
+        {
+          "topic": "Tech industry",
+          "title": "Asia-Pacific ends 2026 on high cyber alert",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+          "publishedAt": "2026-12-27",
+          "blurb": "A run of breaches across China, Japan, Korea and Singapore, some possibly AI-assisted, exposed millions of people's data."
+        },
+        {
+          "topic": "Video games & Nintendo",
+          "title": "Mega Man Team Hopes To Celebrate Series' 40th Anniversary With \"Lots Of Good News\"",
+          "source": "Nintendo Life",
+          "url": "https://www.nintendolife.com/news/2026/12/mega-man-team-hopes-to-celebrate-series-40th-anniversary-with-lots-of-good-news",
+          "publishedAt": "2026-12-27",
+          "blurb": "Capcom is hinting at announcements for the Blue Bomber's 40th birthday in 2027."
+        }
+      ]
+    },
+    {
+      "title": "Culture",
+      "stories": [
+        {
+          "topic": "Movies & TV",
+          "title": "'Avengers: Doomsday' fights off newcomers 'Jumanji' and 'Werwulf' at the box office",
+          "source": "AP (via KIRO 7)",
+          "url": "https://www.kiro7.com/news/business/avengers-doomsday/ROCDEUITDY7DXMAM73FKV5NFPM/",
+          "publishedAt": "2026-12-27",
+          "blurb": "Marvel's latest passed $1.5 billion worldwide as Jumanji: Open World opened with $56 million in second place."
+        },
+        {
+          "topic": "Fitness & training science",
+          "title": "How to know when less is more when strength training",
+          "source": "CNN (via CP24)",
+          "url": "https://www.cp24.com/news/world/2026/12/27/how-to-know-when-less-is-more-when-strength-training/",
+          "publishedAt": "2026-12-27",
+          "blurb": "New guidelines find you don't need to lift to failure; stopping two or three reps short builds strength just as well."
+        },
+        {
+          "topic": "Health & nutrition science",
+          "title": "This simple upgrade to the Mediterranean diet cuts diabetes risk by 31%",
+          "source": "ScienceDaily",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261222034052.htm",
+          "publishedAt": "2026-12-23",
+          "blurb": "A six-year trial found pairing the diet with modest calorie cuts and exercise lowered type 2 diabetes risk by about a third."
+        }
+      ]
+    }
   ]
 }
