@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="style.css?v=121">
+<link rel="stylesheet" href="style.css?v=122">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -147,56 +147,48 @@
 
   <!-- ============ COACHING ============ -->
   <section class="tab-page" id="page-coaching" hidden>
-    <div class="card coach-panel coach-practice">
-      <label class="field-label" for="themeSelect">Session theme</label>
-      <select id="themeSelect"></select>
-      <div class="sess-head">
-        <span class="sess-title" id="sessTitle"></span>
-        <span class="sess-total" id="sessTotal"></span>
-      </div>
-      <div class="sess-bar"><span id="sessBarFill"></span></div>
-      <div class="sess-actions">
-        <button type="button" class="sess-finish" id="sessFinish">Finish session</button>
-      </div>
-      <div class="sess-blocks" id="sessBlocks"></div>
-      <form class="sess-add" id="sessForm">
-        <input type="text" id="sessName" placeholder="Drill name" autocomplete="off">
-        <div class="sess-durs" id="sessDurs">
-          <button type="button" class="sess-dur is-on" data-mins="15">15</button>
-          <button type="button" class="sess-dur" data-mins="20">20</button>
-          <button type="button" class="sess-dur" data-mins="25">25</button>
-          <button type="button" class="sess-dur" data-mins="30">30</button>
+    <div class="c2-head"><div class="c2-sub">Beach FC · BU09</div><h2>Coaching</h2></div>
+
+    <div class="c2-section">
+      <div class="c2-sec-head">
+        <div class="c2-sec-titles">
+          <h3>Session plan</h3>
+          <button type="button" class="c2-date" id="sessTitle" aria-label="Change practice date"></button>
         </div>
-        <textarea id="sessDetails" rows="1" placeholder="Details"></textarea>
-        <button type="submit" class="small-btn sess-add-btn">Add block</button>
-      </form>
-
-    </div>
-
-    <div class="card coach-panel coach-events">
-      <h3>Upcoming events</h3>
-      <ul id="coachingEvents"></ul>
-    </div>
-
-    <div class="card coach-panel coach-drills">
-      <div class="dx-head">
-        <h3>Drill collections</h3>
-        <span class="dx-total" id="dxTotal"></span>
-        <button type="button" class="collapse-btn" id="dxToggle" aria-label="Collapse or expand drill collections">▾</button>
+        <label class="c2-theme"><span class="c2-sr">Session theme</span><select id="themeSelect"></select><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></label>
       </div>
-      <div id="dxBody">
-        <div class="dx-progress" id="dxProgress"></div>
-        <input type="search" id="dxSearch" class="dx-search" placeholder="Search all drills — title or creator" autocomplete="off">
-        <div class="dx-deck" id="dxDeck"></div>
-        <div class="dx-list" id="dxList"></div>
-        <p class="muted-note" id="drillsNote">Your Instagram saved collections.</p>
+      <div class="c2-card">
+        <div class="c2-total"><span id="sessCount"></span><span class="sess-total" id="sessTotal"></span></div>
+        <div class="c2-bar"><span id="sessBarFill"></span></div>
+        <div id="sessBlocks"></div>
+        <button type="button" class="c2-add-drill" id="sessAddOpen"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add a drill</button>
       </div>
+      <button type="button" class="c2-finish" id="sessFinish">Finish session</button>
     </div>
 
-    <div class="card coach-panel coach-past">
-      <h3 class="past-head">Past sessions <span class="pill" id="pastCount"></span><button type="button" class="collapse-btn" id="pastToggle" aria-label="Collapse or expand past sessions">▸</button></h3>
-      <div id="pastBody" hidden>
-        <div id="pastPlans"></div>
+    <div class="c2-section" id="drillLibrary">
+      <div class="c2-sec-head c2-sec-head-center">
+        <h3>Drill library</h3>
+        <span class="c2-count" id="dxTotal"></span>
+      </div>
+      <div class="c2-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="dxSearch" placeholder="Search drills or creators" aria-label="Search drills or creators" autocomplete="off"></div>
+      <div class="c2-deck" id="dxDeck"></div>
+      <div class="c2-card" id="dxList"></div>
+      <p class="c2-note" id="drillsNote">Your Instagram saved collections.</p>
+    </div>
+
+    <div class="c2-section">
+      <div class="c2-sec-head c2-sec-head-center">
+        <h3>Events</h3>
+        <button type="button" class="c2-plus" id="coachEvAdd" aria-label="Add event"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <ul class="c2-card c2-events" id="coachingEvents"></ul>
+    </div>
+
+    <div class="c2-section">
+      <div class="c2-card">
+        <button type="button" class="c2-past-head" id="pastToggle" aria-expanded="false"><span class="c2-past-text"><b>Past sessions <span class="c2-pill" id="pastCount"></span></b><span>Plans and themes you've run</span></span><span class="c2-past-chev"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <div id="pastBody" hidden><div id="pastPlans"></div></div>
       </div>
     </div>
   </section>
@@ -456,6 +448,35 @@
   </div>
 </div>
 
+<!-- v122: add-a-drill sheet -->
+<div class="edit-backdrop cal-backdrop" id="drillAddSheet" hidden>
+  <form class="cal-sheet cal-add" id="sessForm" role="dialog" aria-modal="true" aria-labelledby="drillAddTitle" autocomplete="off">
+    <span class="cal-grab" aria-hidden="true"></span>
+    <div class="cal-add-bar">
+      <button type="button" class="cal-text-btn" id="drillAddCancel">Cancel</button>
+      <div class="cal-add-title" id="drillAddTitle">New drill</div>
+      <button type="submit" class="cal-add-save" id="drillAddSave" disabled>Add</button>
+    </div>
+    <input type="text" class="cal-what" id="sessName" aria-label="Drill name" placeholder="Drill name" maxlength="80">
+    <div class="d2-block">
+      <div class="d2-label"><span>Minutes</span><span class="d2-when" id="sessWhen"></span></div>
+      <div class="d2-durs" id="sessDurs" role="group" aria-label="Minutes">
+        <button type="button" class="sess-dur" data-mins="15" aria-pressed="true">15</button>
+        <button type="button" class="sess-dur" data-mins="20" aria-pressed="false">20</button>
+        <button type="button" class="sess-dur" data-mins="25" aria-pressed="false">25</button>
+        <button type="button" class="sess-dur" data-mins="30" aria-pressed="false">30</button>
+        <button type="button" class="sess-dur d2-custom" data-mins="custom" aria-pressed="false">Custom</button>
+      </div>
+      <label class="d2-custom-row" id="sessCustomRow" hidden><input type="number" id="sessCustom" inputmode="numeric" min="1" max="120" placeholder="12" aria-label="Custom minutes"><span>min</span></label>
+    </div>
+    <div class="d2-block">
+      <div class="d2-label"><span>Coaching points <small>optional · one per line</small></span></div>
+      <textarea class="d2-points" id="sessDetails" rows="3" aria-label="Coaching points"></textarea>
+    </div>
+    <div class="cal-group"><button type="button" class="d2-pick" id="drillPick"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3346c8" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Pick from drill library</span><span class="c2-past-chev"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button></div>
+  </form>
+</div>
+
 <!-- v121: calendar — a day's schedule, and the add-event sheet -->
 <div class="edit-backdrop cal-backdrop" id="calDaySheet" hidden>
   <div class="cal-sheet" role="dialog" aria-modal="true" aria-labelledby="calDayTitle">
@@ -494,8 +515,8 @@
   </form>
 </div>
 
-<script src="app.js?v=121"></script>
-<script async src="meal-images.js?v=121"></script>
+<script src="app.js?v=122"></script>
+<script async src="meal-images.js?v=122"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new

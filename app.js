@@ -1654,14 +1654,14 @@ function calSyncAdd() {
   document.querySelectorAll("#calAddSheet .cal-types button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === calAddKind)));
   document.getElementById("calAddSave").disabled = !document.getElementById("calWhat").value.trim();
 }
-function openCalAdd(key, fromDay) {
+function openCalAdd(key, fromDay, kind) {
   calAddReturnToDay = !!fromDay;
   if (fromDay) calCloseSheet("calDaySheet");
   document.getElementById("calAddForm").reset();
   document.getElementById("calDate").value = key || todayKey();
   document.getElementById("calStart").value = "";
   document.getElementById("calEnd").value = "";
-  calAddKind = "custom"; calTimeOn = false;
+  calAddKind = kind || "custom"; calTimeOn = false;
   calSyncAdd();
   calOpenSheet("calAddSheet");
   setTimeout(() => { try { document.getElementById("calWhat").focus({ preventScroll: true }); } catch (e) {} }, 220);
@@ -1761,6 +1761,43 @@ function buildEventRow(e) {
   return row;
 }
 
+/* v122: Coaching's event rows — flat, swipe for the round trash. */
+function c2EventRow(e) {
+  const d = new Date(e.date + "T12:00:00");
+  const diff = Math.round((d - new Date(todayKey() + "T12:00:00")) / 86400000);
+  const rel = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : "In " + diff + " days";
+  const row = el("li", "c2-swipe");
+  const del = el("button", "c2-del");
+  del.type = "button";
+  del.setAttribute("aria-label", "Delete " + e.title);
+  del.innerHTML = C2_TRASH;
+  del.addEventListener("click", () => {
+    state.events = state.events.filter((x) => x.id !== e.id);
+    if (openSwipeRow === row) openSwipeRow = null;
+    save(); renderWeek(); renderCoaching();
+  });
+  row.appendChild(del);
+  const content = el("button", "c2-event");
+  content.type = "button";
+  const db = el("span", "c2-evdate");
+  db.appendChild(el("span", "c2-evmon", d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()));
+  db.appendChild(el("span", "c2-evdom", String(d.getDate())));
+  content.appendChild(db);
+  const main = el("span", "c2-main");
+  main.appendChild(el("span", "c2-name", e.title));
+  main.appendChild(el("span", "c2-detail", [d.toLocaleDateString("en-US", { weekday: "long" }), e.place, rel].filter(Boolean).join(" · ")));
+  content.appendChild(main);
+  const t = e.start ? (e.end ? fmtTimeRange(e.start, e.end) : fmtTime(e.start)) : (e.time || "");
+  if (t) content.appendChild(el("span", "c2-evtime", t));
+  content.addEventListener("click", () => {
+    if (row.classList.contains("is-open")) { row.dispatchEvent(new Event("swipe-close")); return; }
+    openEventEditor(e);
+  });
+  row.appendChild(content);
+  makeSwipeable(row, content);
+  return row;
+}
+
 /* ---------- COACHING ---------- */
 /* v45: session plan builder — the 90 minutes as blocks in Sean's
    notes format (duration · drill · detail lines). The left column
@@ -1781,6 +1818,18 @@ function fmtRange(start, end) {
   if (s.slice(-2) === e.slice(-2)) s = s.slice(0, -2);
   return s + "–" + e;
 }
+const C2_TRASH = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+const C2_ICON = {
+  plus: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  check: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>',
+  play: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>',
+};
+function c2Range(start, end) { // minutes → "5:30–5:45", "6:30–7pm"
+  return fmtTimeRange(pad(Math.floor(start / 60)) + ":" + pad(start % 60), pad(Math.floor(end / 60)) + ":" + pad(end % 60));
+}
+/* v122: session plan rows in the flat final-mix style — clock range
+   first, minutes under it, coaching points joined on one line.
+   Swipe left for the round trash button; tap to edit. */
 function renderSessionBlocks() {
   const wrap = document.getElementById("sessBlocks");
   if (!wrap) return;
@@ -1790,27 +1839,27 @@ function renderSessionBlocks() {
   let total = 0;
   blocks.forEach((b) => {
     total += b.mins;
-    // v81: swipe-to-delete like the Today reminders (the ✕ is gone),
-    // and tapping the block opens the full block editor.
-    const row = el("div", "swipe-row sess-swipe");
-    const del = el("button", "swipe-del", "Delete");
+    const row = el("div", "c2-swipe");
+    const del = el("button", "c2-del");
     del.type = "button";
-    del.setAttribute("aria-label", "Delete drill");
+    del.setAttribute("aria-label", "Delete " + b.name);
+    del.innerHTML = C2_TRASH;
     del.addEventListener("click", () => {
       state.coaching.blocks = (state.coaching.blocks || []).filter((x) => x.id !== b.id);
       openSwipeRow = null;
       save(); renderCoaching();
     });
     row.appendChild(del);
-    const content = el("div", "swipe-content sess-block");
-    const when = el("span", "sess-when");
-    when.appendChild(el("span", "sess-mins", b.mins + " min"));
-    when.appendChild(el("span", "sess-range", fmtRange(cursor, cursor + b.mins)));
+    const content = el("button", "c2-block");
+    content.type = "button";
+    const when = el("span", "c2-when");
+    when.appendChild(el("span", "c2-range", c2Range(cursor, cursor + b.mins)));
+    when.appendChild(el("span", "c2-mins", b.mins + " min"));
     content.appendChild(when);
-    const main = el("span", "sess-main");
-    main.appendChild(el("span", "sess-name", b.name));
-    (b.details || "").split("\n").map((s) => s.trim()).filter(Boolean)
-      .forEach((line) => main.appendChild(el("span", "sess-detail", "— " + line)));
+    const main = el("span", "c2-main");
+    main.appendChild(el("span", "c2-name", b.name));
+    const pts = (b.details || "").split("\n").map((x) => x.trim()).filter(Boolean);
+    if (pts.length) main.appendChild(el("span", "c2-detail", pts.join(" · ")));
     content.appendChild(main);
     content.addEventListener("click", () => {
       if (row.classList.contains("is-open")) { row.dispatchEvent(new Event("swipe-close")); return; }
@@ -1821,12 +1870,14 @@ function renderSessionBlocks() {
     wrap.appendChild(row);
     cursor += b.mins;
   });
-  /* v92: no empty-state line — Sean had "No blocks yet..." removed. */
+  if (!blocks.length) wrap.appendChild(el("div", "c2-empty", "No drills yet. Add one below or from the library."));
   const totalEl = document.getElementById("sessTotal");
   const fill = document.getElementById("sessBarFill");
+  const count = document.getElementById("sessCount");
+  if (count) count.textContent = blocks.length + (blocks.length === 1 ? " drill" : " drills");
   if (totalEl && fill) {
     const left = 90 - total;
-    totalEl.textContent = total + " / 90 min" + (left > 0 ? " · " + left + " left" : left === 0 ? " · full session" : " · " + Math.abs(left) + " over");
+    totalEl.textContent = total + " / 90 min" + (left > 0 ? " · " + left + " left" : left === 0 ? " · full" : " · " + Math.abs(left) + " over");
     totalEl.className = "sess-total" + (total === 90 ? " is-full" : total > 90 ? " is-over" : "");
     fill.style.width = Math.min(100, (total / 90) * 100) + "%";
     fill.className = total === 90 ? "is-full" : total > 90 ? "is-over" : "";
@@ -2140,9 +2191,7 @@ function renderPlans() {
     // v81: just the date — Sean had the "Current practice" and
     // "Session plan" headings removed.
     const d = new Date(active.date + "T12:00:00");
-    title.textContent = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-    /* v90: the date is tappable — the pencil marks it as editable. */
-    title.appendChild(el("span", "sess-date-pen", "✎"));
+    title.textContent = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) + " · 5:30–7pm"; // v122: tap to change the date
   }
 }
 
@@ -2160,8 +2209,8 @@ function renderCoaching() {
   const list = document.getElementById("coachingEvents");
   list.innerHTML = "";
   const upcomingC = upcomingEvents();
-  if (!upcomingC.length) list.appendChild(el("li", "ev-empty", "Nothing coming up."));
-  upcomingC.forEach((e) => list.appendChild(buildEventRow(e)));
+  if (!upcomingC.length) list.appendChild(el("li", "c2-empty", "Nothing coming up. Tap + to add one."));
+  upcomingC.forEach((e) => list.appendChild(c2EventRow(e)));
 
   renderDrills();
 }
@@ -2181,6 +2230,7 @@ let drillsData = null;
 let activeDeckId = null;
 let drillQuery = "";
 let dxAnimate = true;
+let dxShowAll = null; // v122: collection id whose full list is open
 const THEME_ACCENTS = {
   "Passing": "#2563eb", "Shooting": "#e0651f", "Dribbling": "#7c3aed",
   "Defending": "#0e7a3d", "Transitions": "#0891b2", "Decision Making": "#db2777",
@@ -2229,24 +2279,15 @@ function renderDrills() {
     activeDeckId = ((match || cols[0] || {}).id) || null;
   }
   deck.innerHTML = "";
-  let activeCard = null;
   cols.forEach((c) => {
-    const isTheme = (c.theme || "").toLowerCase() === theme;
-    const card = el("button", "dx-card" + (c.id === activeDeckId ? " is-active" : "") + (isTheme ? " is-theme" : ""));
+    const card = el("button", "c2-tile" + (c.id === activeDeckId ? " is-active" : ""));
     card.type = "button";
-    card.style.setProperty("--acc", THEME_ACCENTS[c.theme] || "#2456a6");
-    const glyph = el("span", "dx-glyph");
-    glyph.innerHTML = themeGlyph(c.theme);
-    card.appendChild(glyph);
-    card.appendChild(el("span", "dx-card-name", c.theme || c.name));
-    const meta = el("span", "dx-card-meta");
-    meta.appendChild(el("span", "dx-card-count", (c.drills || []).length + " drills"));
-    const inPlan = (c.drills || []).filter(drillInPlan).length;
-    if (inPlan) meta.appendChild(el("span", "dx-card-inplan", inPlan + " in plan"));
+    card.setAttribute("aria-pressed", String(c.id === activeDeckId));
+    card.appendChild(el("span", "c2-tile-name", (c.theme || c.name).replace("Decision Making", "Decisions")));
+    const n = (c.drills || []).length;
     const freshN = (c.drills || []).filter((d) => d.fresh).length;
-    if (freshN) meta.appendChild(el("span", "dx-card-new", freshN + " new"));
-    card.appendChild(meta);
-    if (isTheme) card.appendChild(el("span", "dx-themechip", "THEME"));
+    const inPlan = (c.drills || []).filter(drillInPlan).length;
+    card.appendChild(el("span", "c2-tile-meta", inPlan ? n + " · " + inPlan + " in plan" : freshN ? n + " · " + freshN + " new" : n + " drills"));
     card.addEventListener("click", () => {
       activeDeckId = c.id;
       drillQuery = "";
@@ -2255,20 +2296,15 @@ function renderDrills() {
       dxAnimate = true;
       renderDrills();
     });
-    if (c.id === activeDeckId) activeCard = card;
     deck.appendChild(card);
   });
-  if (activeCard && typeof activeCard.offsetLeft === "number") {
-    deck.scrollLeft = Math.max(0, activeCard.offsetLeft - 14);
-  }
   const totalEl = document.getElementById("dxTotal");
   if (totalEl) totalEl.textContent = cols.reduce((s, c) => s + (c.drills || []).length, 0) + " drills";
-  renderDrillProgress();
   renderDrillList();
   const note = document.getElementById("drillsNote");
   if (note && drillsData && drillsData.updatedAt) {
     const d = new Date(drillsData.updatedAt);
-    note.textContent = "Synced from your Instagram collections · " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " — tap + Add to drop a drill into the plan.";
+    note.textContent = "Synced from your Instagram collections · " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   }
 }
 function renderDrillProgress() {
@@ -2307,43 +2343,53 @@ function renderDrillList() {
   /* v88: fresh rotation picks always surface first. */
   items.sort((a, b) => (b.d.fresh ? 1 : 0) - (a.d.fresh ? 1 : 0));
   if (!items.length) {
-    list.appendChild(el("p", "muted-note", q ? "No drills match \u201C" + drillQuery.trim() + "\u201D." : "Drills sync from Instagram — ask Milo to refresh the feed."));
+    list.appendChild(el("p", "c2-empty", q ? "No drills match \u201C" + drillQuery.trim() + "\u201D." : "Drills sync from Instagram — ask Milo to refresh the feed."));
     return;
   }
-  if (q) list.appendChild(el("div", "dx-results-label", items.length + (items.length === 1 ? " result" : " results") + " across all collections"));
-  items.forEach(({ d, c }, i) => {
-    const card = el("div", "dx-drill");
-    card.style.setProperty("--i", i);
-    card.style.setProperty("--acc", THEME_ACCENTS[c.theme] || "#2456a6");
-    const main = el("span", "dx-main");
-    main.appendChild(el("span", "dx-title", d.title));
-    const sub = el("span", "dx-sub");
-    if (d.fresh) sub.appendChild(el("span", "dx-newchip", "NEW"));
-    if (d.creator) sub.appendChild(el("span", "dx-creator", "@" + d.creator));
-    if (q && c.theme) sub.appendChild(el("span", "dx-coltag", c.theme));
-    main.appendChild(sub);
-    card.appendChild(main);
+  if (q) list.appendChild(el("div", "c2-results", items.length + (items.length === 1 ? " result" : " results") + " across all collections"));
+  const LIMIT = 8;
+  const showAll = q || dxShowAll === activeDeckId;
+  items.slice(0, showAll ? items.length : LIMIT).forEach(({ d, c }) => {
+    const row = el("div", "c2-drill");
+    const main = el("span", "c2-main");
+    main.appendChild(el("span", "c2-name", d.title));
+    const sub = el("span", "c2-detail");
+    if (d.fresh) sub.appendChild(el("b", "c2-new", "NEW"));
+    const bits = [d.creator ? "@" + d.creator : "", q && c.theme ? c.theme : ""].filter(Boolean).join(" · ");
+    if (bits) sub.appendChild(document.createTextNode((d.fresh ? " · " : "") + bits));
+    if (d.fresh || bits) main.appendChild(sub);
+    row.appendChild(main);
     if (d.url) {
-      const watch = el("a", "dx-watch", "Watch ↗");
+      const watch = el("a", "c2-icon-btn c2-watch");
       watch.href = d.url; watch.target = "_blank"; watch.rel = "noopener";
-      card.appendChild(watch);
+      watch.setAttribute("aria-label", "Watch " + d.title);
+      watch.innerHTML = C2_ICON.play;
+      row.appendChild(watch);
     }
     const inPlan = drillInPlan(d);
-    const btn = el("button", "dx-add" + (inPlan ? " is-in" : ""), inPlan ? "✓ In plan" : "+ Add");
+    const btn = el("button", "c2-icon-btn c2-addbtn" + (inPlan ? " is-in" : ""));
     btn.type = "button";
+    btn.innerHTML = inPlan ? C2_ICON.check : C2_ICON.plus;
     btn.setAttribute("aria-label", (inPlan ? "Remove " : "Add ") + d.title + (inPlan ? " from" : " to") + " the session plan");
     btn.addEventListener("click", () => {
       state.coaching.blocks = state.coaching.blocks || [];
       if (drillInPlan(d)) {
         state.coaching.blocks = state.coaching.blocks.filter((b) => b.name !== d.title);
       } else {
-        state.coaching.blocks.push({ id: uid(), mins: sessMins, name: d.title, details: d.creator ? "From " + c.name + " · @" + d.creator : "From " + c.name });
+        state.coaching.blocks.push({ id: uid(), mins: 15, name: d.title, details: d.creator ? "@" + d.creator : "" });
       }
       save(); renderCoaching();
     });
-    card.appendChild(btn);
-    list.appendChild(card);
+    row.appendChild(btn);
+    list.appendChild(row);
   });
+  if (!q && items.length > LIMIT) {
+    const c = drillCollections().find((x) => x.id === activeDeckId);
+    const more = el("button", "c2-more", showAll ? "Show fewer" : "See all " + items.length + " " + ((c && c.theme) || "").toLowerCase() + " drills");
+    more.type = "button";
+    more.addEventListener("click", () => { dxShowAll = showAll ? null : activeDeckId; renderDrillList(); });
+    list.appendChild(more);
+  }
 }
 
 /* ---------- HEALTH ---------- */
@@ -3963,23 +4009,70 @@ document.getElementById("eventAddForm").addEventListener("submit", (e) => {
 
 document.getElementById("themeSelect").addEventListener("change", (e) => { state.coaching.theme = e.target.value; save(); activeDeckId = null; dxAnimate = true; renderDrills(); });
 document.getElementById("dxSearch").addEventListener("input", (e) => { drillQuery = e.target.value; dxAnimate = true; renderDrillList(); });
+/* v122: add-a-drill sheet — name, 15/20/25/30/Custom minutes,
+   optional coaching points (one per line), or pick from the library. */
+let sessCustomOn = false;
+function drillSheetMins() {
+  if (sessCustomOn) return Math.max(0, Math.min(180, parseInt(document.getElementById("sessCustom").value, 10) || 0));
+  return sessMins;
+}
+function syncDrillSheet() {
+  document.querySelectorAll("#sessDurs .sess-dur").forEach((x) => {
+    const on = x.dataset.mins === "custom" ? sessCustomOn : (!sessCustomOn && parseInt(x.dataset.mins, 10) === sessMins);
+    x.setAttribute("aria-pressed", String(on));
+  });
+  document.getElementById("sessCustomRow").hidden = !sessCustomOn;
+  const mins = drillSheetMins();
+  const total = (state.coaching.blocks || []).reduce((t, b) => t + (b.mins || 0), 0);
+  const start = 17 * 60 + 30 + total;
+  const when = document.getElementById("sessWhen");
+  if (mins) {
+    const after = total + mins;
+    when.textContent = c2Range(start, start + mins) + " · " + (after > 90 ? (after - 90) + " min over" : after === 90 ? "fills 90 min" : (90 - after) + " min left");
+    when.classList.toggle("is-over", after > 90);
+  } else { when.textContent = ""; }
+  document.getElementById("drillAddSave").disabled = !document.getElementById("sessName").value.trim() || !mins;
+}
+function openDrillSheet() {
+  document.getElementById("sessForm").reset();
+  sessMins = 15; sessCustomOn = false;
+  syncDrillSheet();
+  calOpenSheet("drillAddSheet");
+  setTimeout(() => { try { document.getElementById("sessName").focus({ preventScroll: true }); } catch (e) {} }, 220);
+}
 document.querySelectorAll("#sessDurs .sess-dur").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (btn.dataset.mins === "custom") {
+      sessCustomOn = true; syncDrillSheet();
+      setTimeout(() => { try { document.getElementById("sessCustom").focus(); } catch (e) {} }, 30);
+      return;
+    }
+    sessCustomOn = false;
     sessMins = parseInt(btn.dataset.mins, 10) || 15;
-    document.querySelectorAll("#sessDurs .sess-dur").forEach((x) => x.classList.toggle("is-on", x === btn));
+    syncDrillSheet();
   });
 });
+["sessName", "sessCustom"].forEach((id) => document.getElementById(id).addEventListener("input", syncDrillSheet));
+document.getElementById("sessAddOpen").addEventListener("click", openDrillSheet);
+document.getElementById("drillAddCancel").addEventListener("click", () => calCloseSheet("drillAddSheet"));
+document.getElementById("drillAddSheet").addEventListener("click", (e) => { if (e.target.id === "drillAddSheet") calCloseSheet("drillAddSheet"); });
+document.getElementById("drillPick").addEventListener("click", () => {
+  calCloseSheet("drillAddSheet");
+  const lib = document.getElementById("drillLibrary");
+  if (lib) setTimeout(() => lib.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
+});
+document.getElementById("coachEvAdd").addEventListener("click", () => openCalAdd(todayKey(), false, "coach"));
 document.getElementById("sessFinish").addEventListener("click", finishSession);
 document.getElementById("sessTitle").addEventListener("click", openDateEditor);
 document.getElementById("sessForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("sessName").value.trim();
-  if (!name) return;
+  const mins = drillSheetMins();
+  if (!name || !mins) return;
   state.coaching.blocks = state.coaching.blocks || [];
-  state.coaching.blocks.push({ id: uid(), mins: sessMins, name, details: document.getElementById("sessDetails").value.trim() });
-  document.getElementById("sessName").value = "";
-  document.getElementById("sessDetails").value = "";
+  state.coaching.blocks.push({ id: uid(), mins, name, details: document.getElementById("sessDetails").value.trim() });
   save(); renderCoaching();
+  calCloseSheet("drillAddSheet");
 });
 document.getElementById("workoutNote").addEventListener("input", (e) => { state.workoutNote = e.target.value; save(); });
 document.querySelectorAll("#newsSeg button").forEach((b) => b.addEventListener("click", () => {
@@ -4392,7 +4485,8 @@ function wireCollapsible(toggleId, bodyId, storeKey) {
     const btn = document.getElementById(toggleId);
     if (!body || !btn) return;
     body.hidden = !open;
-    btn.textContent = open ? "▾" : "▸";
+    if (btn.classList.contains("c2-past-head")) btn.classList.toggle("is-open", open); // v122: rich header keeps its markup
+    else btn.textContent = open ? "▾" : "▸";
     btn.setAttribute("aria-expanded", String(open));
   };
   document.getElementById(toggleId).addEventListener("click", () => {
