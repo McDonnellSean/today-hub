@@ -587,7 +587,8 @@ function templateFor(date) {
 function timelineFor(key) {
   if (!state.timelines[key]) {
     const [y, m, d] = key.split("-").map(Number);
-    state.timelines[key] = templateFor(new Date(y, m - 1, d));
+    const hid = (state.calHidden && state.calHidden[key]) || []; // v121: blocks deleted from the calendar
+    state.timelines[key] = templateFor(new Date(y, m - 1, d)).filter((i) => !hid.includes(i.type));
     save();
   }
   return state.timelines[key].slice().sort((a, b) => a.time.localeCompare(b.time));
@@ -1407,119 +1408,314 @@ function dayBlocks(date) {
    from the current day to that one, stacking a panel per day in the
    range (e.g. Tue–Thu shows three). Tap any day again to collapse
    back to just that day. weekFromKey holds the range's other end. */
-let weekSelKey = null;
-let weekFromKey = null;
-let weekOffset = 0; // v116: real week navigation — whole weeks from the current one
-function renderWeek() {
-  const now = new Date();
-  const monday = new Date(now);
-  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7) + weekOffset * 7); // back to Monday, then shift by the nav offset
-  const wrap = document.getElementById("weekList");
-  wrap.innerHTML = "";
-  const days = [];
-  for (let i = 0; i < 7; i++) { const d = new Date(monday); d.setDate(monday.getDate() + i); days.push(d); }
-  if (!weekSelKey || !days.some((d) => dateKey(d) === weekSelKey)) { weekSelKey = weekOffset === 0 ? todayKey() : dateKey(days[0]); weekFromKey = null; }
-  if (weekFromKey && !days.some((d) => dateKey(d) === weekFromKey)) weekFromKey = null;
-  const lo = weekFromKey ? (weekFromKey < weekSelKey ? weekFromKey : weekSelKey) : weekSelKey;
-  const hi = weekFromKey ? (weekFromKey < weekSelKey ? weekSelKey : weekFromKey) : weekSelKey;
+/* v121: Week tab is a calendar — a Week / Month switch, tap any day
+   to see its schedule in a sheet, + to add. Everything on a day can
+   be swiped away: custom events are deleted, built-in blocks (Work,
+   Coaching, Gym, holidays) are hidden for that date only via
+   state.calHidden = { "YYYY-MM-DD": ["work", "coaching", ...] }. */
+const CAL_KIND = { work: "work", coaching: "coach", gym: "gym", hol: "hol", custom: "custom", coach: "coach" };
+let calView = "week";
+try { if (localStorage.getItem("todayHub.calView") === "month") calView = "month"; } catch (e) { /* private mode */ }
+let calAnchor = new Date();
+let calDayKey = null;
+let calAddReturnToDay = false;
 
-  // v116: week navigation — Prev / Next whole weeks, a Today jump-back
-  // whenever you're off the current week, and the visible range.
-  const nav = el("div", "week-nav");
-  const prevBtn = el("button", "week-nav-btn", "‹ Prev");
-  prevBtn.type = "button";
-  prevBtn.setAttribute("aria-label", "Previous week");
-  prevBtn.addEventListener("click", () => { weekOffset--; weekSelKey = null; weekFromKey = null; renderWeek(); });
-  nav.appendChild(prevBtn);
-  const navLabel = el("div", "week-nav-label");
-  const weekTitle = weekOffset === 0 ? "This week"
-    : weekOffset === -1 ? "Last week"
-    : weekOffset === 1 ? "Next week"
-    : "Week of " + days[0].toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  navLabel.appendChild(el("div", "week-nav-title", weekTitle));
-  navLabel.appendChild(el("div", "week-nav-sub",
-    days[0].toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " – " +
-    days[6].toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })));
-  nav.appendChild(navLabel);
-  const navRight = el("div", "week-nav-right");
-  if (weekOffset !== 0) {
-    const todayBtn = el("button", "week-nav-btn", "Today");
-    todayBtn.type = "button";
-    todayBtn.addEventListener("click", () => { weekOffset = 0; weekSelKey = null; weekFromKey = null; renderWeek(); });
-    navRight.appendChild(todayBtn);
-  }
-  const nextBtn = el("button", "week-nav-btn", "Next ›");
-  nextBtn.type = "button";
-  nextBtn.setAttribute("aria-label", "Next week");
-  nextBtn.addEventListener("click", () => { weekOffset++; weekSelKey = null; weekFromKey = null; renderWeek(); });
-  navRight.appendChild(nextBtn);
-  nav.appendChild(navRight);
-  wrap.appendChild(nav);
-
-  const strip = el("div", "week-strip");
-  days.forEach((d) => {
-    const key = dateKey(d);
-    const btn = el("button", "ws-day"
-      + (weekFromKey && key >= lo && key <= hi ? " is-inrange" : "")
-      + (key === lo || key === hi ? " is-selected" : "")
-      + (key === todayKey() ? " is-today" : "")
-      + (key < todayKey() ? " is-past" : ""));
-    btn.type = "button";
-    btn.setAttribute("aria-label", d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }));
-    btn.appendChild(el("span", "ws-dow", d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase()));
-    btn.appendChild(el("span", "ws-num", String(d.getDate())));
-    btn.addEventListener("click", () => {
-      if (weekFromKey) { weekFromKey = null; weekSelKey = key; }       // range on → collapse to tapped day
-      else if (key !== weekSelKey) { weekFromKey = weekSelKey; weekSelKey = key; } // extend into a range
-      renderWeek();
-    });
-    strip.appendChild(btn);
-  });
-  wrap.appendChild(strip);
-  wrap.appendChild(el("div", "week-hint", weekFromKey ? "Tap any day to go back to a single day" : "Tap another day to see a range"));
-
-  /* v83: no Today panel in single-day view — the Today tab already
-     covers it. Today only appears when the selection is a range. */
-  const multiDay = lo !== hi;
-  let shownPanels = 0;
-  days.filter((d) => { const k = dateKey(d); return k >= lo && k <= hi; }).forEach((sel) => {
-    const key = dateKey(sel);
-    if (key === todayKey() && !multiDay) return;
-    shownPanels++;
-    const panel = el("div", "week-panel");
-    const head = el("div", "week-day-head");
-    const nameWrap = el("span", "week-day-name");
-    nameWrap.appendChild(el("span", "", sel.toLocaleDateString("en-US", { weekday: "long" })));
-    if (key === todayKey()) nameWrap.appendChild(el("span", "today-chip", "TODAY"));
-    head.appendChild(nameWrap);
-    head.appendChild(el("span", "date", sel.toLocaleDateString("en-US", { month: "long", day: "numeric" })));
-    panel.appendChild(head);
-    const blocks = dayBlocks(sel);
-    state.events.filter((e) => e.date === key).forEach((e) => {
-      blocks.push({ time: e.time, title: e.title + (e.place ? " · " + e.place : ""), event: true });
-    });
-    const ledger = el("div", "week-blocks");
-    blocks.forEach((b) => {
-      const row = el("div", "week-block" + (b.event ? " is-event" : ""));
-      row.appendChild(el("span", "wb-time", b.time));
-      row.appendChild(el("span", "wb-title", b.title));
-      ledger.appendChild(row);
-    });
-    panel.appendChild(ledger);
-    wrap.appendChild(panel);
-  });
-  if (!shownPanels) wrap.appendChild(el("div", "week-hint", "Today's on the Today tab — tap another day to view it here."));
-  /* v40: Upcoming events rebuilt to match the rest of the app —
-     no more raw "2026-12-05 · 10:30 AM —" text in gold. Each event
-     is a flat row: a quiet date block (DEC over a big 5), the title
-     with a muted subline (weekday · place · in 3 days), and the
-     time right-aligned in tabular type. */
-  const evList = document.getElementById("weekEvents");
-  evList.innerHTML = "";
-  const upcoming = upcomingEvents();
-  if (!upcoming.length) evList.appendChild(el("li", "ev-empty", "Nothing coming up."));
-  upcoming.forEach((e) => evList.appendChild(buildEventRow(e)));
+function nthWeekday(y, m, dow, n) { // n-th weekday of month (n = -1 → last)
+  if (n > 0) { const d = new Date(y, m, 1); d.setDate(1 + ((dow - d.getDay() + 7) % 7) + (n - 1) * 7); return d; }
+  const d = new Date(y, m + 1, 0); d.setDate(d.getDate() - ((d.getDay() - dow + 7) % 7)); return d;
 }
+const calHolCache = {};
+function holidaysFor(y) {
+  if (calHolCache[y]) return calHolCache[y];
+  const h = {};
+  const put = (d, name, short) => { h[dateKey(d)] = { name, short }; };
+  put(new Date(y, 0, 1), "New Year's Day", "New Year");
+  put(nthWeekday(y, 0, 1, 3), "Martin Luther King Jr. Day", "MLK Day");
+  put(new Date(y, 1, 14), "Valentine's Day", "Valentine's");
+  put(nthWeekday(y, 1, 1, 3), "Presidents' Day", "Presidents");
+  put(nthWeekday(y, 4, 0, 2), "Mother's Day", "Mother's Day");
+  put(nthWeekday(y, 4, 1, -1), "Memorial Day", "Memorial");
+  put(nthWeekday(y, 5, 0, 3), "Father's Day", "Father's Day");
+  put(new Date(y, 5, 19), "Juneteenth", "Juneteenth");
+  put(new Date(y, 6, 4), "Independence Day", "July 4th");
+  put(nthWeekday(y, 8, 1, 1), "Labor Day", "Labor Day");
+  put(new Date(y, 9, 31), "Halloween", "Halloween");
+  put(new Date(y, 10, 11), "Veterans Day", "Veterans");
+  put(nthWeekday(y, 10, 4, 4), "Thanksgiving", "Thanksgiving");
+  put(new Date(y, 11, 24), "Christmas Eve", "Xmas Eve");
+  put(new Date(y, 11, 25), "Christmas", "Xmas");
+  put(new Date(y, 11, 31), "New Year's Eve", "NYE");
+  calHolCache[y] = h;
+  return h;
+}
+function calHiddenFor(key) { return (state.calHidden && state.calHidden[key]) || []; }
+function eventStart(e) { // "HH:MM" for sorting; "" when untimed
+  if (e.start) return e.start;
+  const m = /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i.exec(e.time || "");
+  if (!m) return "";
+  let h = Number(m[1]) % 12; if (/pm/i.test(m[3])) h += 12;
+  return pad(h) + ":" + (m[2] || "00");
+}
+/* Everything on one calendar day, sorted: untimed first, then by time. */
+function calItems(d) {
+  const key = dateKey(d);
+  const hidden = calHiddenFor(key);
+  const out = [];
+  const hol = holidaysFor(d.getFullYear())[key];
+  if (hol && !hidden.includes("hol")) out.push({ src: "tpl", type: "hol", kind: "hol", start: "", end: "", title: hol.name, short: hol.short, detail: "Holiday" });
+  const base = state.timelines[key] || templateFor(d);
+  base.filter((i) => i.type === "work" || i.type === "coaching" || i.type === "gym").forEach((i) => {
+    if (hidden.includes(i.type)) return;
+    const gymName = WORKOUT_ROUTINE[d.getDay()] && WORKOUT_ROUTINE[d.getDay()].name;
+    let title = i.title, short = "";
+    if (i.type === "work") { title = "Work"; }
+    if (i.type === "coaching") { title = "Coaching — Beach FC BU09"; short = "Coach"; }
+    if (i.type === "gym") {
+      const optional = /optional/i.test(i.title);
+      title = optional ? "Gym (optional, light)" : "Gym · " + (gymName || "Session");
+      short = optional ? "" : (gymName || "Gym");
+    }
+    out.push({ src: "tpl", type: i.type, kind: CAL_KIND[i.type], start: i.time || "", end: i.end || "", title, short, detail: i.detail || "", coaching: i.type === "coaching" });
+  });
+  // weekend lifting days live in the routine, not the day template
+  const dow = d.getDay();
+  if ((dow === 0 || dow === 6) && WORKOUT_ROUTINE[dow] && !hidden.includes("gym") && !base.some((i) => i.type === "gym")) {
+    out.push({ src: "tpl", type: "gym", kind: "gym", start: "", end: "", title: "Gym · " + WORKOUT_ROUTINE[dow].name, short: WORKOUT_ROUTINE[dow].name, detail: "Any time today" });
+  }
+  state.events.filter((e) => e.date === key).forEach((e) => {
+    out.push({ src: "event", id: e.id, kind: CAL_KIND[e.kind] || "custom", start: eventStart(e), end: e.end || "",
+      timeText: e.start ? "" : (e.time || ""), title: e.title, short: e.title, detail: e.place || "" });
+  });
+  return out.sort((a, b) => (a.start || "").localeCompare(b.start || ""));
+}
+function calTimeText(it) {
+  if (it.start && it.end) return fmtTimeRange(it.start, it.end);
+  if (it.start) return fmtTime(it.start);
+  return it.timeText || "All day";
+}
+function calDeleteItem(key, it) {
+  if (it.src === "event") {
+    state.events = state.events.filter((x) => x.id !== it.id);
+  } else {
+    if (!state.calHidden) state.calHidden = {};
+    const list = state.calHidden[key] || (state.calHidden[key] = []);
+    if (!list.includes(it.type)) list.push(it.type);
+    // an explicit delete also takes it off that day's hour by hour
+    if (state.timelines[key] && it.type !== "hol") state.timelines[key] = state.timelines[key].filter((i) => i.type !== it.type);
+  }
+  save(); renderWeek(); renderToday(); renderCoaching();
+  if (calDayKey === key) renderCalDay();
+}
+
+const CAL_ICON = {
+  chev: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  trash: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+};
+function calChip(it, withTime) {
+  const t = withTime && it.start ? " " + calTimeText(it) : "";
+  const label = it.kind === "hol" ? it.title : (it.type === "gym" ? it.title : it.type === "coaching" ? "Coaching" : it.title);
+  return el("span", "cal-chip k-" + it.kind, label + t);
+}
+function calMonday(d) { const m = new Date(d.getFullYear(), d.getMonth(), d.getDate()); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; }
+const calFmt = (d, o) => d.toLocaleDateString("en-US", o);
+
+function renderWeek() {
+  const body = document.getElementById("calBody");
+  if (!body) return;
+  body.innerHTML = "";
+  document.querySelectorAll("#page-week .cal-seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === calView)));
+  const sub = document.getElementById("calSub"), title = document.getElementById("calTitle");
+  const tk = todayKey();
+  if (calView === "week") {
+    const mon = calMonday(calAnchor);
+    const days = [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
+    const thisMon = dateKey(calMonday(new Date())), off = Math.round((mon - calMonday(new Date())) / (7 * 86400000));
+    sub.textContent = calFmt(days[0], { month: "short", day: "numeric" }) + " – " + calFmt(days[6], { month: "short", day: "numeric" });
+    title.textContent = dateKey(mon) === thisMon ? "This week" : off === 1 ? "Next week" : off === -1 ? "Last week" : "Week of " + calFmt(mon, { month: "short", day: "numeric" });
+    const card = el("ul", "cal-week");
+    days.forEach((d) => {
+      const key = dateKey(d);
+      const li = el("li");
+      const btn = el("button", "cal-wrow" + (key === tk ? " is-today" : "") + (key < tk ? " is-past" : ""));
+      btn.type = "button";
+      btn.setAttribute("aria-label", calFmt(d, { weekday: "long", month: "long", day: "numeric" }));
+      const date = el("span", "cal-wdate");
+      date.appendChild(el("span", "cal-wdow", calFmt(d, { weekday: "short" }).toUpperCase()));
+      date.appendChild(el("span", "cal-wnum", String(d.getDate())));
+      btn.appendChild(date);
+      const chips = el("span", "cal-wchips");
+      const items = calItems(d);
+      if (!items.length) chips.appendChild(el("span", "cal-wempty", "Nothing planned"));
+      items.forEach((it) => chips.appendChild(calChip(it, it.type !== "gym")));
+      btn.appendChild(chips);
+      const chev = el("span", "cal-chev"); chev.innerHTML = CAL_ICON.chev; btn.appendChild(chev);
+      btn.addEventListener("click", () => openCalDay(key));
+      li.appendChild(btn); card.appendChild(li);
+    });
+    body.appendChild(card);
+  } else {
+    const y = calAnchor.getFullYear(), m = calAnchor.getMonth();
+    sub.textContent = String(y);
+    title.textContent = calFmt(new Date(y, m, 1), { month: "long" });
+    const card = el("div", "cal-month");
+    const head = el("div", "cal-mhead");
+    ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach((n) => head.appendChild(el("span", "", n)));
+    card.appendChild(head);
+    const start = calMonday(new Date(y, m, 1));
+    const last = new Date(y, m + 1, 0);
+    const end = new Date(last); end.setDate(last.getDate() + (7 - ((last.getDay() + 6) % 7) - 1));
+    const grid = el("div", "cal-mgrid");
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const day = new Date(d), key = dateKey(day);
+      const cell = el("button", "cal-cell" + (day.getMonth() !== m ? " is-out" : "") + (key === tk ? " is-today" : ""));
+      cell.type = "button";
+      const items = calItems(day).filter((it) => it.type !== "work");
+      cell.setAttribute("aria-label", calFmt(day, { weekday: "long", month: "long", day: "numeric" }) + (items.length ? ", " + items.length + " planned" : ""));
+      cell.appendChild(el("span", "cal-cnum", String(day.getDate())));
+      items.filter((it) => it.short || it.kind === "custom").slice(0, 3).forEach((it) => cell.appendChild(el("span", "cal-mchip k-" + it.kind, it.short || it.title)));
+      const more = items.filter((it) => it.short || it.kind === "custom").length - 3;
+      if (more > 0) cell.appendChild(el("span", "cal-more", "+" + more));
+      cell.addEventListener("click", () => openCalDay(key));
+      grid.appendChild(cell);
+    }
+    card.appendChild(grid);
+    body.appendChild(card);
+    const legend = el("div", "cal-legend");
+    [["coach", "Coaching"], ["gym", "Gym"], ["hol", "Holiday"], ["custom", "Custom"]].forEach(([k, n]) => {
+      const s = el("span", "k-" + k); s.appendChild(el("i")); s.appendChild(document.createTextNode(n)); legend.appendChild(s);
+    });
+    body.appendChild(legend);
+  }
+}
+
+function calOpenSheet(id) {
+  const s = document.getElementById(id);
+  s.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("is-open")));
+}
+function calCloseSheet(id) {
+  const s = document.getElementById(id);
+  s.classList.remove("is-open");
+  setTimeout(() => { if (!s.classList.contains("is-open")) s.hidden = true; }, 190);
+}
+function openCalDay(key) { calDayKey = key; renderCalDay(); calOpenSheet("calDaySheet"); }
+function renderCalDay() {
+  const key = calDayKey; if (!key) return;
+  const [y, mo, da] = key.split("-").map(Number);
+  const d = new Date(y, mo - 1, da);
+  const diff = Math.round((new Date(y, mo - 1, da, 12) - new Date(todayKey() + "T12:00:00")) / 86400000);
+  const rel = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : diff === -1 ? "Yesterday" : "";
+  document.getElementById("calDaySub").textContent = calFmt(d, { weekday: "long" }) + (rel ? " · " + rel : "");
+  document.getElementById("calDayTitle").textContent = calFmt(d, { month: "long", day: "numeric" });
+  const items = calItems(d);
+  document.getElementById("calDayCount").textContent = items.length ? items.length + (items.length === 1 ? " thing" : " things") + " scheduled" : "Nothing scheduled yet";
+  document.getElementById("calDayHint").hidden = !items.length;
+  const list = document.getElementById("calDayList");
+  list.innerHTML = "";
+  items.forEach((it) => {
+    const li = el("li", "cal-drow k-" + it.kind);
+    const content = el(it.coaching ? "button" : "div", "cal-dcontent");
+    if (it.coaching) content.type = "button";
+    content.appendChild(el("span", "cal-dbar"));
+    content.appendChild(el("span", "cal-dtime", calTimeText(it)));
+    const main = el("span", "cal-dmain");
+    main.appendChild(el("span", "cal-dtitle", it.title));
+    if (it.detail || it.coaching) main.appendChild(el("span", "cal-ddetail" + (it.coaching ? " is-link" : ""), it.coaching ? (it.detail.split(" · ")[0] || "El Segundo") + " · Practice plan" : it.detail));
+    content.appendChild(main);
+    if (it.coaching) {
+      const c = el("span", "cal-chev"); c.innerHTML = CAL_ICON.chev; content.appendChild(c);
+      content.addEventListener("click", () => { calCloseSheet("calDaySheet"); const t = document.querySelector('.tab-bar [data-tab="coaching"]'); if (t) t.click(); });
+    }
+    const del = el("button", "cal-del");
+    del.type = "button";
+    del.setAttribute("aria-label", "Delete " + it.title);
+    del.innerHTML = CAL_ICON.trash;
+    del.addEventListener("click", () => { if (openSwipeRow === li) openSwipeRow = null; calDeleteItem(key, it); });
+    li.appendChild(del);
+    li.appendChild(content);
+    makeSwipeable(li, content);
+    list.appendChild(li);
+  });
+}
+
+/* add sheet */
+let calAddKind = "custom", calTimeOn = false;
+function calFmtDateBtn(v) { if (!v) return ""; const [y, m, d] = v.split("-").map(Number); return calFmt(new Date(y, m - 1, d), { weekday: "short", month: "short", day: "numeric" }); }
+function calFmtTimeBtn(v) { if (!v) return "None"; const [h, m] = v.split(":").map(Number); return (h % 12 || 12) + ":" + pad(m) + " " + (h >= 12 ? "PM" : "AM"); }
+function calSyncAdd() {
+  document.getElementById("calDateText").textContent = calFmtDateBtn(document.getElementById("calDate").value);
+  document.getElementById("calStartText").textContent = calFmtTimeBtn(document.getElementById("calStart").value);
+  document.getElementById("calEndText").textContent = calFmtTimeBtn(document.getElementById("calEnd").value);
+  const sw = document.getElementById("calTimeSwitch");
+  sw.setAttribute("aria-checked", String(calTimeOn));
+  document.getElementById("calNoTime").hidden = calTimeOn;
+  document.getElementById("calStartRow").hidden = !calTimeOn;
+  document.getElementById("calEndRow").hidden = !calTimeOn;
+  document.querySelectorAll("#calAddSheet .cal-types button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === calAddKind)));
+  document.getElementById("calAddSave").disabled = !document.getElementById("calWhat").value.trim();
+}
+function openCalAdd(key, fromDay) {
+  calAddReturnToDay = !!fromDay;
+  if (fromDay) calCloseSheet("calDaySheet");
+  document.getElementById("calAddForm").reset();
+  document.getElementById("calDate").value = key || todayKey();
+  document.getElementById("calStart").value = "";
+  document.getElementById("calEnd").value = "";
+  calAddKind = "custom"; calTimeOn = false;
+  calSyncAdd();
+  calOpenSheet("calAddSheet");
+  setTimeout(() => { try { document.getElementById("calWhat").focus({ preventScroll: true }); } catch (e) {} }, 220);
+}
+function closeCalAdd(saved) {
+  calCloseSheet("calAddSheet");
+  if (calAddReturnToDay && calDayKey) { setTimeout(() => { renderCalDay(); calOpenSheet("calDaySheet"); }, 200); }
+}
+(function wireCalendar() {
+  if (!document.getElementById("calBody")) return;
+  document.querySelectorAll("#page-week .cal-seg button").forEach((b) => b.addEventListener("click", () => {
+    calView = b.dataset.view;
+    try { localStorage.setItem("todayHub.calView", calView); } catch (e) {}
+    renderWeek();
+  }));
+  const shift = (n) => {
+    const d = new Date(calAnchor);
+    if (calView === "week") d.setDate(d.getDate() + 7 * n); else { d.setDate(1); d.setMonth(d.getMonth() + n); }
+    calAnchor = d; renderWeek();
+  };
+  document.getElementById("calPrev").addEventListener("click", () => shift(-1));
+  document.getElementById("calNext").addEventListener("click", () => shift(1));
+  document.getElementById("calToday").addEventListener("click", () => { calAnchor = new Date(); renderWeek(); });
+  document.getElementById("calAdd").addEventListener("click", () => openCalAdd(todayKey(), false));
+  document.getElementById("calDayAdd").addEventListener("click", () => openCalAdd(calDayKey, true));
+  document.getElementById("calDayClose").addEventListener("click", () => { calCloseSheet("calDaySheet"); calDayKey = null; });
+  document.getElementById("calDaySheet").addEventListener("click", (e) => { if (e.target.id === "calDaySheet") { calCloseSheet("calDaySheet"); calDayKey = null; } });
+  document.getElementById("calAddSheet").addEventListener("click", (e) => { if (e.target.id === "calAddSheet") closeCalAdd(false); });
+  document.getElementById("calAddCancel").addEventListener("click", () => closeCalAdd(false));
+  ["calWhat", "calDate", "calStart", "calEnd"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", calSyncAdd);
+    document.getElementById(id).addEventListener("change", calSyncAdd);
+  });
+  document.getElementById("calTimeSwitch").addEventListener("click", () => {
+    calTimeOn = !calTimeOn;
+    const s = document.getElementById("calStart");
+    if (calTimeOn && !s.value) s.value = "18:00";
+    calSyncAdd();
+  });
+  document.querySelectorAll("#calAddSheet .cal-types button").forEach((b) => b.addEventListener("click", () => { calAddKind = b.dataset.kind; calSyncAdd(); }));
+  document.getElementById("calAddForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.getElementById("calWhat").value.trim();
+    const date = document.getElementById("calDate").value;
+    if (!title || !date) return;
+    const start = calTimeOn ? document.getElementById("calStart").value : "";
+    let end = calTimeOn ? document.getElementById("calEnd").value : "";
+    if (end && start && end <= start) end = "";
+    state.events.push({ id: uid(), date, title, kind: calAddKind, start, end, time: start ? fmtTime(start) : "", place: "" });
+    save(); renderWeek(); renderCoaching();
+    if (calAddReturnToDay) calDayKey = date;
+    closeCalAdd(true);
+  });
+})();
 
 /* v82: events Sean manages himself — the list shows today onward
    only; once a day passes its events drop off on their own. */
