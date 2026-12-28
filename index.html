@@ -15,8 +15,9 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=118">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style.css?v=120">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -39,10 +40,21 @@
 <main>
   <!-- ============ TODAY ============ -->
   <section class="tab-page" id="page-today">
-    <h2 id="todayHeading">Today</h2>
-    <div class="today-hero" id="todayHero"></div>
+    <div class="t2-head">
+      <div class="t2-date" id="todayDate"></div>
+      <h2 id="todayHeading">Today</h2>
+    </div>
+    <div class="today-hero t2-hero" id="todayHero"></div>
 
-    <div class="card today-card focus-card is-collapsed" id="remindersCard">
+    <!-- v120: quick actions (Log meal / Add to day / Reminder) -->
+    <div class="t2-actions">
+      <button type="button" class="t2-action" id="qaLogMeal"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a3 3 0 006 0V3M10 11v10M17 3c-2 2-2 6 0 8v10"/></svg><span>Log meal</span></button>
+      <button type="button" class="t2-action" id="qaAddDay"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3346c8" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Add to day</span></button>
+      <button type="button" class="t2-action" id="qaReminder" aria-expanded="false" aria-controls="remindersCard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/></svg><span>Reminder</span><span class="t2-badge" id="qaReminderBadge" hidden></span></button>
+    </div>
+
+    <!-- v120: reminders card is hidden until the Reminder quick action opens it -->
+    <div class="card today-card focus-card is-collapsed" id="remindersCard" hidden>
       <button type="button" class="reminders-toggle" id="remindersToggle" aria-expanded="false">
         <span class="rt-title">Top reminders</span>
         <span class="rt-count" id="remindersCount"></span>
@@ -66,8 +78,8 @@
     </div>
 
     <div class="tl-head">
-      <h3 class="section-label tl-label">Hour by hour</h3>
-      <button type="button" class="tl-add-btn" id="tlAddBtn" aria-expanded="false">Add <span class="tl-add-plus">+</span></button>
+      <h3 class="section-label tl-label t2-label">Hour by hour</h3>
+      <button type="button" class="tl-add-btn t2-add" id="tlAddBtn" aria-expanded="false" aria-label="Add to hour by hour"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     </div>
     <div class="tl-add-panel" id="tlAddPanel" hidden>
       <form id="timelineAddForm" class="tl-add-form">
@@ -81,12 +93,12 @@
       </form>
     </div>
     <div class="day-strip" id="dayStrip"></div>
-    <div id="timeline" class="timeline"></div>
+    <div id="timeline" class="t2-list"></div>
 
-    <div class="card today-card games-card" id="gamesCard">
-      <h3 class="games-head">Games today <button type="button" class="small-btn" id="gamesRefresh">↻ Refresh</button></h3>
-      <ul class="check-list" id="gamesList"></ul>
-      <p class="muted-note" id="gamesStatus"></p>
+    <div class="t2-games" id="gamesCard">
+      <ul class="t2-games-list" id="gamesList" aria-label="Games today"></ul>
+      <p class="muted-note t2-games-status" id="gamesStatus"></p>
+      <button type="button" class="small-btn" id="gamesRefresh" hidden>Refresh</button>
     </div>
 
   </section>
@@ -297,12 +309,12 @@
 
 <!-- Bottom tab bar: 6 tabs -->
 <nav class="tab-bar" aria-label="Today Hub tabs">
-  <button data-tab="today" class="tab-btn is-active">Today</button>
-  <button data-tab="week" class="tab-btn">Week</button>
-  <button data-tab="coaching" class="tab-btn">Coaching</button>
-  <button data-tab="health" class="tab-btn">Health</button>
-  <button data-tab="money" class="tab-btn">Money</button>
-  <button data-tab="news" class="tab-btn">News</button>
+  <button data-tab="today" class="tab-btn is-active"><svg class="tab-ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span></button>
+  <button data-tab="week" class="tab-btn"><svg class="tab-ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Week</span></button>
+  <button data-tab="coaching" class="tab-btn"><svg class="tab-ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/></svg><span>Coaching</span></button>
+  <button data-tab="health" class="tab-btn"><svg class="tab-ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg><span>Health</span></button>
+  <button data-tab="money" class="tab-btn"><svg class="tab-ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/></svg><span>Money</span></button>
+  <button data-tab="news" class="tab-btn"><svg class="tab-ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>News</span></button>
 </nav>
 
 <!-- v25: in-app edit sheet (replaces Safari's prompt() dialog) -->
@@ -426,8 +438,8 @@
   </div>
 </div>
 
-<script src="app.js?v=118"></script>
-<script async src="meal-images.js?v=118"></script>
+<script src="app.js?v=120"></script>
+<script async src="meal-images.js?v=120"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new

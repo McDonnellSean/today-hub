@@ -17,6 +17,13 @@ function fmtTime(t) { // "17:30" -> "5:30pm"
   const hr = h % 12 === 0 ? 12 : h % 12;
   return m ? hr + ":" + pad(m) + ap : hr + ap;
 }
+// v120: one-line ranges — "8am–5pm", "5:30–7pm", "8–11am"
+function fmtTimeRange(a, b) {
+  const s = fmtTime(a), e = fmtTime(b);
+  if (!s || !e) return s || e;
+  const sap = s.slice(-2), eap = e.slice(-2);
+  return (sap === eap ? s.slice(0, -2) : s) + "–" + e;
+}
 function prettyDate(d) {
   return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 }
@@ -166,6 +173,88 @@ function liveGameRow(g) {
   body.appendChild(el("div", "tl-detail", g.comp + (g.venue ? " · " + g.venue : "")));
   li.appendChild(body);
   return li;
+}
+
+// v120: compact game line — logos, matchup, time + league + venue, Scores ›
+function t2GameRow(g) {
+  const li = el("li", "t2-game");
+  const logos = el("span", "t2-logos");
+  [g.away, g.home].forEach((side) => {
+    if (side && side.logo) {
+      const img = document.createElement("img");
+      img.className = "team-logo"; img.src = side.logo; img.alt = ""; img.loading = "lazy";
+      img.addEventListener("error", () => { img.style.display = "none"; });
+      logos.appendChild(img);
+    }
+  });
+  li.appendChild(logos);
+  const body = el("div", "t2-game-body");
+  body.appendChild(el("div", "t2-game-title", g.title));
+  const when = g.state === "in" ? "Live" : g.state === "post" ? "Final" : fmtTime(g.time);
+  body.appendChild(el("div", "t2-game-sub", when + " · " + g.comp + (g.venue ? " · " + g.venue : "")));
+  li.appendChild(body);
+  const comp = GAME_COMP[g.compKey];
+  if (g.eventId && comp) {
+    const a = document.createElement("a");
+    a.className = "t2-scores";
+    a.href = comp.sport === "basketball"
+      ? "https://www.espn.com/nba/game/_/gameId/" + g.eventId
+      : "https://www.espn.com/soccer/match/_/gameId/" + g.eventId;
+    a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "Scores ›";
+    a.setAttribute("aria-label", "Scores for " + g.title);
+    li.appendChild(a);
+  }
+  return li;
+}
+
+// v120: swipe-left-to-delete for hour-by-hour rows (same feel as reminders)
+function t2SwipeDelete(row, content, title, onDelete) {
+  row.classList.add("t2-swipe");
+  const del = el("button", "t2-del", "Delete");
+  del.type = "button";
+  del.setAttribute("aria-label", "Delete " + title);
+  del.addEventListener("click", () => { if (openSwipeRow === row) openSwipeRow = null; onDelete(); });
+  row.appendChild(del);
+  row.appendChild(content);
+  const OPEN_X = -84;
+  let startX = 0, startY = 0, baseX = 0, dx = 0, dragging = false, horizontal = false, suppressClick = false;
+  content.addEventListener("click", (e) => {
+    if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); return; }
+    if (row.classList.contains("is-open") && !e.target.closest(".t2-check")) { e.preventDefault(); e.stopPropagation(); close(); }
+  }, true);
+  function setX(x, animate) {
+    content.style.transition = animate ? "transform .22s ease" : "none";
+    content.style.transform = x ? "translateX(" + x + "px)" : "";
+  }
+  function close() { row.classList.remove("is-open", "is-swiping"); setX(0, true); if (openSwipeRow === row) openSwipeRow = null; }
+  content.addEventListener("pointerdown", (e) => {
+    startX = e.clientX; startY = e.clientY;
+    baseX = row.classList.contains("is-open") ? OPEN_X : 0;
+    dx = 0; dragging = true; horizontal = false;
+  });
+  content.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const mx = e.clientX - startX, my = e.clientY - startY;
+    if (!horizontal && Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) {
+      horizontal = true;
+      row.classList.add("is-swiping");
+      if (openSwipeRow && openSwipeRow !== row) openSwipeRow.dispatchEvent(new Event("swipe-close"));
+    }
+    if (horizontal) { dx = Math.max(OPEN_X, Math.min(0, baseX + mx)); setX(dx, false); }
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    if (!horizontal) return;
+    suppressClick = true;
+    row.classList.remove("is-swiping");
+    if (dx < OPEN_X / 2) { row.classList.add("is-open"); setX(OPEN_X, true); openSwipeRow = row; }
+    else close();
+  }
+  content.addEventListener("pointerup", endDrag);
+  content.addEventListener("pointercancel", endDrag);
+  row.addEventListener("swipe-close", close);
 }
 
 /* ---------- seeded / default state ---------- */
@@ -685,7 +774,13 @@ function openMealRecipe(slot) {
 
 function renderToday() {
   const now = new Date();
-  document.getElementById("todayHeading").textContent = prettyDate(now);
+  // v120: date line + greeting header (the big date heading is gone)
+  const hr = now.getHours();
+  document.getElementById("todayHeading").textContent =
+    (hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening") + ", Sean";
+  const dateEl = document.getElementById("todayDate");
+  if (dateEl) dateEl.textContent = now.toLocaleDateString("en-US", { weekday: "long" }) + " · " +
+    now.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
   // Reminders
   const rList = document.getElementById("remindersList");
@@ -694,6 +789,9 @@ function renderToday() {
   if (rCount) {
     const open = state.reminders.filter((r) => !r.done).length;
     rCount.textContent = open === 0 ? "all clear" : open + (open === 1 ? " open" : " open");
+    // v120: the Reminder quick action carries the open count
+    const badge = document.getElementById("qaReminderBadge");
+    if (badge) { badge.hidden = open === 0; badge.textContent = String(open); }
   }
   state.reminders.forEach((r) => rList.appendChild(swipeReminderRow(r)));
 
@@ -719,86 +817,69 @@ function renderToday() {
   renderDayStrip(day);
   renderTodayHero(day, tlItems);
 
-  tlItems.forEach((item, idx) => {
+  // v120: hour-by-hour is one clean list — time on the left (always one
+  // line), title + detail, a › on rows that open something (meals open
+  // their recipe, gym/cardio their Health section), a round check on the
+  // right. The current item is highlighted; deletable rows swipe left.
+  tlItems.forEach((item) => {
     const itemState = day.states[item.id] || "upcoming";
-    const row = el("div", "tl-item type-" + item.type + " state-" + itemState + (item.done ? " is-done" : ""));
-    if (!tlEntrancePlayed) row.style.animationDelay = Math.min(idx * 45, 400) + "ms";
-    // Glowing node on the journey rail, colored by type (via CSS var).
-    row.appendChild(el("span", "tl-node"));
-    const body = el("div", "tl-body");
-    const meta = el("div", "tl-meta");
-    let when = item.end ? fmtTime(item.time) + " – " + fmtTime(item.end) : fmtTime(item.time);
-    const dur = item.end ? fmtDuration(item.time, item.end) : "";
-    if (dur) when += " · " + dur;
-    meta.appendChild(el("span", "tl-time", when));
-    if (itemState === "current") {
-      const chip = el("span", "now-chip");
-      chip.appendChild(el("span", "now-dot"));
-      chip.appendChild(document.createTextNode("NOW"));
-      meta.appendChild(chip);
-    }
-    body.appendChild(meta);
-    // The Tonight row mirrors the Life tab's tonight plan.
+    const row = el("div", "t2-row state-" + itemState + (item.done ? " is-done" : "") + (item.live ? " is-live" : ""));
+    const content = el("div", "t2-content");
+    const main = el("div", "t2-main");
+    main.appendChild(el("span", "t2-time", item.end ? fmtTimeRange(item.time, item.end) : fmtTime(item.time)));
+    const text = el("div", "t2-text");
     const title = item.type === "tonight" && state.life.tonightPlan
       ? "Tonight — " + state.life.tonightPlan : item.title;
-    body.appendChild(el("div", "tl-title", title));
-    // v100: meal rows show the actual planned meal, not "Meal 1 of 3".
+    text.appendChild(el("div", "t2-title", title));
     const mealSlot = item.type === "meal" ? MEAL_SLOT_BY_TITLE[item.title] : null;
     const planMeal = mealSlot ? activePlanMeal(mealSlot) : null;
-    // v116: gym rows deep-link to the workout section and cardio rows
-    // to the cardio section, same tap-through pattern as the meals.
     const healthSection = item.type === "gym" ? "workout"
       : (item.type === "cardio" || /^(cardio|run|running)\b/i.test(item.title || "") ? "cardio" : null);
-    if (planMeal) body.appendChild(el("div", "tl-detail", planMeal.title));
-    else if (item.detail) body.appendChild(el("div", "tl-detail", item.detail));
-    if (item.live) {
-      // Live ESPN rows are read-only: no check-off, edit or delete.
-      row.appendChild(body);
-    } else {
-      const cb = document.createElement("input");
-      cb.type = "checkbox"; cb.checked = item.done;
-      cb.addEventListener("change", () => { item.done = cb.checked; save(); renderToday(); renderHealth(); });
-      row.appendChild(cb); row.appendChild(body);
-      if (item.locked && planMeal) {
-        // v100: locked meal rows don't edit — they jump to the recipe.
-        body.classList.add("meal-link");
-        body.title = "See the recipe";
-        body.addEventListener("click", () => openMealRecipe(mealSlot));
-      } else if (item.locked && healthSection) {
-        // v116: locked gym rows jump to their Health section.
-        body.classList.add("health-link");
-        body.title = healthSection === "workout" ? "Open workout" : "Open cardio";
-        body.addEventListener("click", () => openHealthSection(healthSection));
-      }
-      if (!item.locked) {
-        // Locked foundational items (meals + Work) get check-off only:
-        // no edit prompt and no delete control at all.
-        if (healthSection) {
-          // v116: a cardio row Sean added himself also tap-throughs.
-          body.classList.add("health-link");
-          body.title = healthSection === "workout" ? "Open workout" : "Open cardio";
-          body.addEventListener("click", () => openHealthSection(healthSection));
-        } else {
-          body.title = "Tap to edit";
-          body.addEventListener("click", () => {
-            if (item.type === "tonight") {
-              openTextEditor("Tonight's plan", state.life.tonightPlan || "", (v) => {
-                state.life.tonightPlan = v; save(); renderToday();
-              });
-            } else editTimelineItem(item);
-          });
-        }
-        const del = el("button", "del-btn", "×");
-        del.setAttribute("aria-label", "Delete");
-        del.addEventListener("click", () => {
-          if (item.locked) return; // delete path refuses locked items, not just the hidden button
-          const items = state.timelines[todayKey()];
-          state.timelines[todayKey()] = items.filter((i) => i.id !== item.id);
-          save(); renderToday(); renderHealth();
-        });
-        row.appendChild(del);
+    const detailTxt = planMeal ? planMeal.title
+      : (item.detail || (item.type === "tonight" && !state.life.tonightPlan ? "Tap to plan your evening" : ""));
+    let open = null, label = "";
+    if (!item.live) {
+      if (planMeal && item.locked) { open = () => openMealRecipe(mealSlot); label = "See the recipe"; }
+      else if (healthSection) { open = () => openHealthSection(healthSection); label = healthSection === "workout" ? "Open workout" : "Open cardio"; }
+      else if (!item.locked) {
+        label = "Tap to edit";
+        open = () => {
+          if (item.type === "tonight") {
+            openTextEditor("Tonight's plan", state.life.tonightPlan || "", (v) => {
+              state.life.tonightPlan = v; save(); renderToday();
+            });
+          } else editTimelineItem(item);
+        };
       }
     }
+    const isLink = !!open && label !== "Tap to edit";
+    if (detailTxt) text.appendChild(el("div", "t2-detail" + (isLink ? " is-link" : ""), detailTxt));
+    main.appendChild(text);
+    if (isLink) main.appendChild(el("span", "t2-chev", "›"));
+    if (open) {
+      main.classList.add("is-tappable");
+      main.setAttribute("role", "button");
+      main.tabIndex = 0;
+      main.setAttribute("aria-label", title + " — " + label);
+      main.addEventListener("click", open);
+      main.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    }
+    content.appendChild(main);
+    if (!item.live) {
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.className = "t2-check"; cb.checked = item.done;
+      cb.setAttribute("aria-label", "Mark " + title + " done");
+      cb.addEventListener("change", () => { item.done = cb.checked; save(); renderToday(); renderHealth(); });
+      content.appendChild(cb);
+    }
+    if (!item.live && !item.locked) {
+      // Locked foundational items (meals + Work) can't be deleted.
+      t2SwipeDelete(row, content, title, () => {
+        const items = state.timelines[todayKey()];
+        state.timelines[todayKey()] = items.filter((i) => i.id !== item.id);
+        save(); renderToday(); renderHealth();
+      });
+    } else row.appendChild(content);
     tl.appendChild(row);
   });
   tlEntrancePlayed = true;
@@ -808,7 +889,7 @@ function renderToday() {
   const gList = document.getElementById("gamesList");
   gList.innerHTML = "";
   const manualGames = state.gamesByDate[todayKey()] || [];
-  liveGames.games.forEach((g) => gList.appendChild(liveGameRow(g)));
+  liveGames.games.forEach((g) => gList.appendChild(t2GameRow(g)));
   manualGames.forEach((g) => gList.appendChild(checkRow(g, () => renderToday(), () => {
     state.gamesByDate[todayKey()] = manualGames.filter((x) => x.id !== g.id); save();
   })));
@@ -830,9 +911,9 @@ function renderToday() {
       ? "Couldn't refresh games — showing the last update from " + fmtClock(liveGames.updatedAt) + "."
       : "Couldn't refresh games right now — check your connection.";
   } else if (liveGames.updatedAt) {
-    gStatus.textContent = "Updated " + fmtClock(liveGames.updatedAt) + ".";
+    gStatus.textContent = ""; // v120: no "Updated" line unless something's wrong
   } else {
-    gStatus.textContent = "Loading games…";
+    gStatus.textContent = "";
   }
 
 }
@@ -1014,30 +1095,35 @@ function renderTodayHero(day, tlItems) {
   else if (day.next) { nowTxt = "Up first · " + day.next.title; nextTxt = "Starts " + fmtTime(day.next.time); }
 
   // --- compact bar (always visible, tap to expand/collapse) ---
-  const bar = el("button", "hero-compact");
+  // v120: ring + Meals / Workout / Sleep / Money in plain words.
+  const bar = el("button", "hero-compact t2-bar");
   bar.type = "button";
   bar.setAttribute("aria-expanded", heroOpen ? "true" : "false");
-  bar.setAttribute("aria-label", "Day score and systems — tap to " + (heroOpen ? "collapse" : "expand"));
-  const mini = el("span", "hero-ring mini-ring");
-  mini.style.setProperty("--p", score);
-  mini.style.setProperty("--score-c", scoreColor(score));
-  const mi = el("span", "mini-in");
-  mi.appendChild(el("b", "", String(score)));
-  mini.appendChild(mi);
-  bar.appendChild(mini);
-  const mid = el("span", "hc-mid");
-  mid.appendChild(el("span", "hc-now", nowTxt));
-  if (nextTxt) mid.appendChild(el("span", "hc-next", nextTxt));
-  bar.appendChild(mid);
-  const dots = el("span", "hc-dots");
-  systems.forEach((s) => {
-    const d = el("span", "hc-dot sys-" + s.key);
-    d.appendChild(el("i", "", s.label.slice(0, 3)));
-    d.appendChild(el("b", "", typeof s.pct === "number" ? s.pct + "%" : "—"));
-    dots.appendChild(d);
+  bar.setAttribute("aria-label", "Day score " + score + " — tap to " + (heroOpen ? "collapse" : "see details"));
+  const ring = el("span", "t2-ring");
+  const C = 2 * Math.PI * 22;
+  ring.innerHTML = '<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="#ececf2" stroke-width="6"/>' +
+    '<circle cx="26" cy="26" r="22" fill="none" stroke="' + scoreColor(score) + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' +
+    (C * score / 100).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 26 26)"/></svg>';
+  ring.appendChild(el("b", "", String(score)));
+  bar.appendChild(ring);
+  const meals = tlItems.filter((i) => i.type === "meal");
+  const mealsDone = meals.filter((i) => i.done).length;
+  const sysBy = Object.fromEntries(systems.map((x) => [x.key, x]));
+  const stats = el("span", "t2-stats");
+  [
+    ["Meals", mealsDone + "/" + meals.length],
+    ["Workout", sysBy.workout.pct + "%"],
+    ["Sleep", typeof sysBy.sleep.pct === "number" ? String(sysBy.sleep.pct) : "—"],
+    ["Money", sysBy.money.pct + "%"],
+  ].forEach(([lab, val], i) => {
+    const st = el("span", "t2-stat" + (i === 3 && sysBy.money.pct >= 50 ? " is-good" : ""));
+    st.appendChild(el("i", "", lab));
+    st.appendChild(el("b", "", val));
+    stats.appendChild(st);
   });
-  bar.appendChild(dots);
-  bar.appendChild(el("span", "hc-chev", heroOpen ? "▾" : "▸"));
+  bar.appendChild(stats);
+  bar.appendChild(el("span", "hc-chev t2-chev-ico", heroOpen ? "⌄" : "›"));
   hero.appendChild(bar);
 
   // --- expanded panel ---
@@ -1115,7 +1201,8 @@ function renderTodayHero(day, tlItems) {
     hero.classList.toggle("is-open", heroOpen);
     bar.setAttribute("aria-expanded", heroOpen ? "true" : "false");
     const ch = bar.querySelector(".hc-chev");
-    if (ch) ch.textContent = heroOpen ? "▾" : "▸";
+    if (ch) ch.textContent = heroOpen ? "⌄" : "›";
+    bar.setAttribute("aria-label", "Day score " + score + " — tap to " + (heroOpen ? "collapse" : "see details"));
   });
 }
 
@@ -3825,18 +3912,23 @@ async function doAppRefresh() {
 // every minute. Guarded so the interval never stacks, and a tick is
 // skipped while Sean is typing in a Today-tab form (don't steal focus).
 let todayTick = null;
+function refreshTodayIfIdle() {
+  if (document.hidden) return;
+  const page = document.getElementById("page-today");
+  if (!page || page.hidden) return;
+  const active = document.activeElement;
+  const typing = active && page.contains(active)
+    && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT")
+    && active.type !== "checkbox";
+  if (typing) return;
+  renderToday();
+}
 function startTodayClock() {
   if (todayTick) return;
-  todayTick = setInterval(() => {
-    const page = document.getElementById("page-today");
-    if (!page || page.hidden) return;
-    const active = document.activeElement;
-    const typing = active && page.contains(active)
-      && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT")
-      && active.type !== "checkbox";
-    if (typing) return;
-    renderToday();
-  }, 60 * 1000);
+  todayTick = setInterval(refreshTodayIfIdle, 60 * 1000);
+  // v119: when the app comes back from the background (iOS pauses timers),
+  // repaint right away so the now/next line and the date aren't stale.
+  document.addEventListener("visibilitychange", refreshTodayIfIdle);
 }
 
 
@@ -3865,6 +3957,40 @@ function setRemindersOpen(open) {
   btn.setAttribute("aria-expanded", open ? "true" : "false");
 }
 document.getElementById("remindersToggle").addEventListener("click", () => setRemindersOpen(!remindersOpen));
+
+/* v120: Today quick actions. Reminder shows/hides the reminders card
+   (it no longer sits on Today full-time), Add to day opens the
+   hour-by-hour composer, Log meal jumps to Health's meals. */
+function setRemindersShown(show) {
+  const card = document.getElementById("remindersCard");
+  const qa = document.getElementById("qaReminder");
+  if (!card) return;
+  card.hidden = !show;
+  setRemindersOpen(show);
+  if (qa) { qa.setAttribute("aria-expanded", show ? "true" : "false"); qa.classList.toggle("is-on", show); }
+  if (show && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+document.getElementById("qaReminder").addEventListener("click", () => {
+  setRemindersShown(document.getElementById("remindersCard").hidden);
+});
+document.getElementById("qaAddDay").addEventListener("click", () => {
+  const p = document.getElementById("tlAddPanel");
+  if (p.hidden) document.getElementById("tlAddBtn").click();
+  setTimeout(() => { if (p.scrollIntoView) p.scrollIntoView({ behavior: "smooth", block: "center" }); }, 30);
+});
+document.getElementById("qaLogMeal").addEventListener("click", () => {
+  if (!mealsOpen) {
+    mealsOpen = true;
+    try { localStorage.setItem("todayHub.mealsOpen", "1"); } catch (e) { /* ignore */ }
+    applyMealsOpen();
+  }
+  gotoTab("health");
+  renderHealth();
+  setTimeout(() => {
+    const card = document.getElementById("mealsCard");
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 60);
+});
 
 /* v42: encrypted reminder inbox. Milo publishes reminders Sean asks
    for in chat to inbox.json in the (public) repo — but each one is
@@ -4016,7 +4142,7 @@ renderAll();
 maybeShowGreeting();
 renderInboxBox(false);
 checkInbox();
-setInterval(checkInbox, 45000);
+setInterval(() => { if (!document.hidden) checkInbox(); }, 45000); // v119: no polling while in the background
 document.addEventListener("visibilitychange", () => { if (!document.hidden) checkInbox(); });
 window.addEventListener("focus", checkInbox);
 refreshLiveGames(true);
