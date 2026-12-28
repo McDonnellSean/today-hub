@@ -1,54 +1,54 @@
 {
-  "updatedAt": "2026-12-27T16:54:22-08:00",
-  "edition": "Sunday evening",
+  "updatedAt": "2026-12-28T06:15:00-08:00",
+  "edition": "Monday morning",
   "top": [
     {
-      "topic": "US politics",
-      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan 'inevitable'",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-      "publishedAt": "2026-12-27",
-      "blurb": "After saying he'd sign it, Trump now warns against the unanimous chip export bill, which becomes law unless vetoed by year-end."
-    },
-    {
       "topic": "World news",
-      "title": "Israeli strike kills Hezbollah's chief of staff near Beirut",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut",
-      "publishedAt": "2026-12-27",
-      "blurb": "The third Hezbollah military chief Israel has targeted in this war is dead, and Israel is bracing for retaliation."
-    },
-    {
-      "topic": "US politics",
-      "title": "U.S. lawmakers warn Trump administration not to conduct military operation against Cuba",
+      "title": "U.S. military launches strikes against Cuba following weeks of anticipated action",
       "source": "CBS News",
-      "url": "https://www.cbsnews.com/news/lawmakers-warn-trump-cuba-military-operation/",
+      "url": "https://www.cbsnews.com/news/cuba-us-military-strikes/",
+      "publishedAt": "2026-12-28",
+      "blurb": "F-35s hit warehouses in Havana's port that officials say held military drones; the U.S. calls it limited, Cuba calls it unjustified."
+    },
+    {
+      "topic": "US politics",
+      "title": "Trump's Cuba strikes draw Republican cheers and rebukes",
+      "source": "Axios",
+      "url": "https://www.axios.com/2026/12/28/trump-cuba-strikes-congress-reactions",
+      "publishedAt": "2026-12-28",
+      "blurb": "Florida Republicans applaud while Massie and Democrats question the legal basis, setting up a war powers fight days before Democrats take Congress."
+    },
+    {
+      "topic": "US politics",
+      "title": "Trump says he won't sign chip export control bill, but will allow it to move forward",
+      "source": "CBS News",
+      "url": "https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/",
+      "publishedAt": "2026-12-27",
+      "blurb": "The veto-proof AI chip export limits on China will become law without his signature, despite his warnings about Beijing's response."
+    },
+    {
+      "topic": "US national news",
+      "title": "Storm Batters US Northeast, Canceling Hundreds of Flights",
+      "source": "Bloomberg (via Insurance Journal)",
+      "url": "https://www.insurancejournal.com/news/east/2026/12/28/897157.htm",
+      "publishedAt": "2026-12-28",
+      "blurb": "Hundreds of flights are cancelled and about 380,000 customers have lost power, hitting the busy return trip after the holidays."
+    },
+    {
+      "topic": "AI news",
+      "title": "Orlando Health acknowledges 'AI-enabled' cyberattack on health system",
+      "source": "Tampa Bay Times",
+      "url": "https://www.tampabay.com/news/health/2026/12/26/orlando-health-ai-cyberattack-hospital-hack/",
       "publishedAt": "2026-12-26",
-      "blurb": "Members of both parties say a strike on Cuba without Congress would be unconstitutional as US forces drill near Guantanamo."
+      "blurb": "A major hospital network says attackers used AI against it, an early real-world case that will shape how hospitals defend themselves."
     },
     {
-      "topic": "World news",
-      "title": "Russian attacks kill at least 13 across Ukraine",
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine",
+      "topic": "Los Angeles Lakers",
+      "title": "Reaves, Lakers Beat Grizzlies Amid Luka Injury, Game Recap, Box Score, Top Player Stats & Highlights",
+      "source": "Bleacher Report",
+      "url": "https://bleacherreport.com/articles/25549699-reaves-lakers-beat-grizzlies-amid-luka-injury-game-recap-box-score-top-player-stats-highlights",
       "publishedAt": "2026-12-27",
-      "blurb": "The short Christmas ceasefire is over, with deadly strikes across several regions and Ukraine hitting a Russian missile plant."
-    },
-    {
-      "topic": "Arsenal",
-      "title": "Arsenal must 'look in the mirror' after Crystal Palace draw - Mikel Arteta",
-      "source": "ESPN",
-      "url": "https://www.espn.com/soccer/story/_/id/50895294/arsenal-frustrated-crystal-palace-draw-arteta",
-      "publishedAt": "2026-12-27",
-      "blurb": "A late Palace equalizer cancelled Havertz's goal, cutting Arsenal's lead over Manchester City to four points."
-    },
-    {
-      "topic": "LA events & things to do",
-      "title": "Rain on the Rose Parade is likely again, with major storm expected next week",
-      "source": "Los Angeles Times (via Spokesman-Review)",
-      "url": "https://www.spokesman.com/stories/2026/dec/25/rain-on-the-rose-parade-is-likely-again-with-major/",
-      "publishedAt": "2026-12-25",
-      "blurb": "An atmospheric river could bring inches of rain from Wednesday through New Year's Day, so plan parade and holiday outings around it."
+      "blurb": "Austin Reaves scored 40 in a 110-98 win while Doncic missed a second straight game with a quad injury."
     }
   ],
   "sections": [
@@ -56,36 +56,28 @@
       "title": "Sports",
       "stories": [
         {
-          "topic": "Los Angeles Lakers",
-          "title": "Luka Doncic's Status Revealed on Lakers vs Grizzlies Injury Report",
-          "source": "Yahoo Sports",
-          "url": "https://sports.yahoo.com/nba/articles/luka-doncic-status-revealed-lakers-211003064.html",
+          "topic": "Arsenal",
+          "title": "Arsenal must 'look in the mirror' after Crystal Palace draw - Mikel Arteta",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50895294/arsenal-frustrated-crystal-palace-draw-arteta",
           "publishedAt": "2026-12-27",
-          "blurb": "Doncic is listed doubtful for tonight's home game against Memphis with a right quad bruise."
-        },
-        {
-          "topic": "Los Angeles Lakers",
-          "title": "LeBron James leads 76ers past Lakers 126-104 and even guards Bronny in his LA return",
-          "source": "ESPN (AP)",
-          "url": "https://www.espn.in/nba/recap/_/gameId/401909099",
-          "publishedAt": "2026-12-26",
-          "blurb": "Without Doncic, the Lakers lost back-to-back games for the first time this season as LeBron starred against his old team."
+          "blurb": "Arteta called out his side's sloppiness after dropped points at Palace narrowed the gap at the top of the table."
         },
         {
           "topic": "Premier League",
-          "title": "Newcastle 1 - 2 Man City - Match Report & Highlights",
+          "title": "Coventry 1-3 Chelsea: Joao Pedro marked his return with a hat-trick as Cole Palmer also starred for the Blues",
           "source": "Sky Sports",
-          "url": "https://www.skysports.com/football/newcastle-united-vs-manchester-city/report/559612",
-          "publishedAt": "2026-12-26",
-          "blurb": "Haaland and Doku kept City close behind Arsenal in the title race despite another Donnarumma error."
+          "url": "https://www.skysports.com/football/coventry-city-vs-chelsea/7925064469202080232",
+          "publishedAt": "2026-12-27",
+          "blurb": "Joao Pedro's comeback hat-trick moved Chelsea up to eighth, though he limped off late with a new knock."
         },
         {
           "topic": "Premier League",
-          "title": "Match report: Liverpool held to draw at Hull City on Boxing Day",
-          "source": "Liverpool FC",
-          "url": "https://www.liverpoolfc.com/news/match-report-liverpool-held-to-draw-at-hull-city-on-boxing-day",
-          "publishedAt": "2026-12-26",
-          "blurb": "Mac Allister's goal wasn't enough as promoted Hull earned a point, another dropped result for Liverpool."
+          "title": "Manchester United 2-0 Nottingham Forest: Final score, goals, highlights, reaction",
+          "source": "NBC Sports",
+          "url": "https://www.nbcsports.com/soccer/live/manchester-united-vs-nottingham-forest-live-updates-score-goals-highlights-stats-2026-december-27",
+          "publishedAt": "2026-12-27",
+          "blurb": "A clean-sheet home win gives struggling United some breathing room heading into the new year."
         }
       ]
     },
@@ -94,19 +86,19 @@
       "stories": [
         {
           "topic": "Los Angeles news",
-          "title": "Ready to bid farewell to your Christmas tree? Here's how LA residents can",
-          "source": "NBC Los Angeles",
-          "url": "https://www.nbclosangeles.com/news/local/los-angeles-how-to-discard-christmas-tree/3986531/",
-          "publishedAt": "2026-12-26",
-          "blurb": "LA Sanitation takes bare real trees curbside through Jan. 31, with park drop-offs only on Jan. 3."
+          "title": "SoCal to see sunny weekend before series of storms brings days of rain through New Year's",
+          "source": "ABC7 Los Angeles",
+          "url": "https://abc7.com/post/los-angeles-weather-temperatures-southern-california/58983/",
+          "publishedAt": "2026-12-27",
+          "blurb": "Rain arrives late Monday and peaks on New Year's Eve, so plan outdoor celebrations and travel with flooding in mind."
         },
         {
-          "topic": "Los Angeles news",
-          "title": "Incoming king tides and flood fears in SoCal prompt state of emergency",
-          "source": "NBC Los Angeles",
-          "url": "https://www.nbclosangeles.com/news/local/king-tides-flooding-southern-california/3986217/",
-          "publishedAt": "2026-12-24",
-          "blurb": "High tides near 8 feet bring coastal flood advisories for LA beaches, bike paths and harbor areas."
+          "topic": "LA events & things to do",
+          "title": "Best things to do around Christmas in LA and SoCal: Dec. 23-29",
+          "source": "LAist",
+          "url": "https://laist.com/news/arts-and-entertainment/best-things-to-do/music-arts-events-weekly-weekend-los-angeles",
+          "publishedAt": "2026-12-23",
+          "blurb": "A handy list of shows, screenings and holiday events still running before the storms roll in this week."
         }
       ]
     },
@@ -114,28 +106,12 @@
       "title": "World & Money",
       "stories": [
         {
-          "topic": "World news",
-          "title": "Houthis claim responsibility for attack on power transmission station in Jeddah",
-          "source": "Khaleej Times",
-          "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-27-2026",
-          "publishedAt": "2026-12-27",
-          "blurb": "The Yemen front is heating up, with Houthi strikes on Saudi Arabia, Saudi air raids, and tankers hit near Hormuz."
-        },
-        {
-          "topic": "US national news",
-          "title": "Storms continue interrupting U.S. travel as the holidays provide no break from winter's grasp",
-          "source": "AP (via CP24)",
-          "url": "https://www.cp24.com/news/world/2026/12/25/storms-continue-interrupting-us-travel-as-the-holidays-provide-no-break-from-winters-grasp/",
-          "publishedAt": "2026-12-25",
-          "blurb": "Thousands of flight delays and big power outages are hitting the holiday travel rush, which AAA puts at over 120 million people."
-        },
-        {
           "topic": "Stock market & investing",
-          "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
-          "source": "Reuters (via Spokesman-Review)",
-          "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
-          "publishedAt": "2026-12-24",
-          "blurb": "A six-month US-China trade truce extension lifted the Dow above 50,500 heading into the year's final trading week."
+          "title": "World shares are mixed and US futures slip after US launches strikes on Cuba",
+          "source": "Associated Press (via WECT)",
+          "url": "https://www.wect.com/2026/12/28/world-shares-are-mixed-us-futures-slip-after-us-launches-strikes-cuba/",
+          "publishedAt": "2026-12-28",
+          "blurb": "S&P 500 futures are down about 0.6% as the year's final trading week opens under geopolitical and chip-policy jitters."
         }
       ]
     },
@@ -143,28 +119,28 @@
       "title": "Tech & Work",
       "stories": [
         {
-          "topic": "AI news",
-          "title": "Google says it's adding guardrails to prevent Gemini from weakening cryptography",
-          "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography",
+          "topic": "Tech industry",
+          "title": "Europe gained 57 new unicorns in 2026, TechCrunch counts",
+          "source": "The Next Web",
+          "url": "https://thenextweb.com/news/european-unicorns-2026-57-new-techcrunch-atomico",
           "publishedAt": "2026-12-27",
-          "blurb": "Google now bans using Gemini to break widely used encryption, following similar moves and research from rival labs."
+          "blurb": "European startups minted more billion-dollar firms, yet the region's share of global venture money keeps shrinking as AI draws capital to the US."
         },
         {
           "topic": "Tech industry",
-          "title": "Asia-Pacific ends 2026 on high cyber alert",
+          "title": "It's a tough time for influencers",
           "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-          "publishedAt": "2026-12-27",
-          "blurb": "A run of breaches across China, Japan, Korea and Singapore, some possibly AI-assisted, exposed millions of people's data."
+          "url": "https://techcrunch.com/2026/12/26/its-a-tough-time-for-influencers",
+          "publishedAt": "2026-12-26",
+          "blurb": "Brand budgets are flowing to Meta and TikTok directly, squeezing mid-sized creators' pay even as marketing spend grows."
         },
         {
           "topic": "Video games & Nintendo",
-          "title": "Mega Man Team Hopes To Celebrate Series' 40th Anniversary With \"Lots Of Good News\"",
-          "source": "Nintendo Life",
-          "url": "https://www.nintendolife.com/news/2026/12/mega-man-team-hopes-to-celebrate-series-40th-anniversary-with-lots-of-good-news",
+          "title": "Nintendo Switch 2 eShop charts - December 27, 2026 - Zelda: Ocarina of Time leads for the holidays",
+          "source": "Nintendo Everything",
+          "url": "https://nintendoeverything.com/nintendo-switch-2-eshop-charts-december-27-2026/",
           "publishedAt": "2026-12-27",
-          "blurb": "Capcom is hinting at announcements for the Blue Bomber's 40th birthday in 2027."
+          "blurb": "A classic Zelda tops holiday downloads on Switch 2, showing how much new owners are leaning on retro catalogs."
         }
       ]
     },
@@ -172,28 +148,20 @@
       "title": "Culture",
       "stories": [
         {
-          "topic": "Movies & TV",
-          "title": "'Avengers: Doomsday' fights off newcomers 'Jumanji' and 'Werwulf' at the box office",
-          "source": "AP (via KIRO 7)",
-          "url": "https://www.kiro7.com/news/business/avengers-doomsday/ROCDEUITDY7DXMAM73FKV5NFPM/",
-          "publishedAt": "2026-12-27",
-          "blurb": "Marvel's latest passed $1.5 billion worldwide as Jumanji: Open World opened with $56 million in second place."
-        },
-        {
-          "topic": "Fitness & training science",
-          "title": "How to know when less is more when strength training",
-          "source": "CNN (via CP24)",
-          "url": "https://www.cp24.com/news/world/2026/12/27/how-to-know-when-less-is-more-when-strength-training/",
-          "publishedAt": "2026-12-27",
-          "blurb": "New guidelines find you don't need to lift to failure; stopping two or three reps short builds strength just as well."
-        },
-        {
           "topic": "Health & nutrition science",
-          "title": "This simple upgrade to the Mediterranean diet cuts diabetes risk by 31%",
+          "title": "Hardly anyone uses this surprisingly simple way to lower blood pressure",
           "source": "ScienceDaily",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261222034052.htm",
-          "publishedAt": "2026-12-23",
-          "blurb": "A six-year trial found pairing the diet with modest calorie cuts and exercise lowered type 2 diabetes risk by about a third."
+          "url": "https://www.sciencedaily.com/releases/2026/12/261221080327.htm",
+          "publishedAt": "2026-12-27",
+          "blurb": "Potassium-based salt substitutes cut sodium and can lower blood pressure, though people with kidney issues should check with a doctor first."
+        },
+        {
+          "topic": "Movies & TV",
+          "title": "2026 In Memoriam: Clint Eastwood, Michael Caine And More Celebrities We Lost",
+          "source": "Forbes",
+          "url": "https://forbes.com/sites/hannahabraham/2026/12/25/2026-in-memoriam-clint-eastwood-michael-caine-and-more-celebrities-we-lost",
+          "publishedAt": "2026-12-25",
+          "blurb": "A month-by-month look back at the entertainment figures who died this year, ending with two screen legends in December."
         }
       ]
     }
