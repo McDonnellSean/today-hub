@@ -2996,6 +2996,68 @@ function renderWorkoutWeek() {
     "Double progression: top the rep range on every set → +5 lb upper / +10 lb lower next session. Straight sets only — no supersets. Cardio is separate: outdoor sessions live in the Cardio card (3×/week)."));
 }
 
+/* v123: macros for the day as three small rings (protein outside,
+   carbs, fat inside) with the numbers stacked beside them. Protein
+   comes from the protein log (meals + anything logged by hand);
+   carbs and fat from the meals checked off. */
+function renderMacroRings(done) {
+  const host = document.getElementById("macroCard");
+  if (!host) return;
+  const t = (PLAN_DATA && PLAN_DATA.targets) || {};
+  const day = (state.proteinLog && state.proteinLog[todayKey()]) || {};
+  const protein = Object.values(day).reduce((s, v) => s + (Number(v) || 0), 0);
+  const rows = [
+    ["Protein", protein, state.proteinGoal || t.protein || 170, "#3346c8", 34],
+    ["Carbs", Math.round(done.c || 0), t.carbs || 285, "#b4610c", 26],
+    ["Fat", Math.round(done.f || 0), t.fat || 75, "#1d6b43", 18],
+  ];
+  let svg = '<svg aria-hidden="true" width="84" height="84" viewBox="0 0 84 84">';
+  rows.forEach(([, v, g, col, r]) => {
+    const C = 2 * Math.PI * r, pct = Math.max(0, Math.min(1, g ? v / g : 0));
+    svg += '<circle cx="42" cy="42" r="' + r + '" fill="none" stroke="' + col + '" stroke-opacity=".14" stroke-width="7"/>';
+    if (pct > 0) svg += '<circle cx="42" cy="42" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (C * pct).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 42 42)"/>';
+  });
+  svg += "</svg>";
+  host.innerHTML = "";
+  const ring = el("span", "h2-ring");
+  ring.innerHTML = svg;
+  host.appendChild(ring);
+  const list = el("div", "h2-macro-rows");
+  rows.forEach(([label, v, g, col]) => {
+    const r = el("div", "h2-macro-row");
+    const dot = el("i"); dot.style.background = col; r.appendChild(dot);
+    r.appendChild(el("span", "h2-macro-label", label));
+    const val = el("span", "h2-macro-val", String(v));
+    val.appendChild(el("small", "", " / " + g + "g"));
+    r.appendChild(val);
+    list.appendChild(r);
+  });
+  host.appendChild(list);
+  host.setAttribute("aria-label", rows.map(([l, v, g]) => l + " " + v + " of " + g + " grams").join(", "));
+  host.setAttribute("role", "img");
+}
+/* v123: on coaching and rest days, show the next lifting session. */
+function renderWorkoutNext(dow) {
+  const host = document.getElementById("workoutNext");
+  if (!host) return;
+  host.innerHTML = "";
+  if (WORKOUT_ROUTINE[dow] && dow !== 1 && dow !== 3) return;
+  for (let i = 1; i <= 7; i++) {
+    const d = (dow + i) % 7;
+    const s = WORKOUT_ROUTINE[d];
+    if (!s || d === 1 || d === 3) continue;
+    const btn = el("button", "h2-next");
+    btn.type = "button";
+    const tx = el("span", "h2-next-txt");
+    tx.appendChild(el("span", "h2-slot", i === 1 ? "TOMORROW" : new Date(Date.now() + i * 86400000).toLocaleDateString("en-US", { weekday: "long" }).toUpperCase()));
+    tx.appendChild(el("span", "h2-next-title", s.name + " · " + s.exercises.length + " exercises"));
+    btn.appendChild(tx);
+    btn.addEventListener("click", () => { const t = document.getElementById("workoutWeekToggle"); const w = document.getElementById("workoutWeek"); if (t && w && w.hidden) t.click(); });
+    host.appendChild(btn);
+    break;
+  }
+}
+
 function renderHealth() {
   // Meals are the same objects as Today's timeline meal rows -> fully synced.
   const meals = timelineFor(todayKey()).filter((i) => i.type === "meal");
@@ -3003,6 +3065,7 @@ function renderHealth() {
   list.innerHTML = "";
   const key = todayKey();
   const planMeals = (typeof PLAN_DATA !== "undefined" && PLAN_DATA && Array.isArray(PLAN_DATA.meals)) ? PLAN_DATA.meals : null;
+  const macroDone = { c: 0, f: 0 };
   if (planMeals) {
     // v52: visual meal cards. Each slot (breakfast / lunch / snack /
     // dinner / dessert) shows ONE active meal as a photo card; tap
@@ -3042,20 +3105,43 @@ function renderHealth() {
       else if (slot === "dinner") done = !!checks.dinnerOption && !!((mealByTitle("Dinner") || {}).done);
       else done = !!checks[slot];
 
-      const li = el("li", "meal-card" + (done ? " is-done" : ""));
+      // v123: flat list row — photo, slot · time, title, protein,
+      // round check. Tap the row to open the recipe; Swap meal inside.
+      if (done) { macroDone.c += active.carbs || 0; macroDone.f += active.fat || 0; }
+      const isOpen = openRecipeId === active.id || openSwapSlot === slot;
+      const li = el("li", "h2-meal" + (done ? " is-done" : "") + (isOpen ? " is-open" : ""));
       li.id = "mealCard-" + slot; // v100: Hour by Hour meal rows scroll here
-      const photo = el("div", "meal-photo");
-      if (active.img) {
+      const row = el("div", "h2-meal-row");
+      const thumbSrc = (window.MEAL_IMGS && window.MEAL_IMGS[active.id]) || active.img;
+      if (thumbSrc) {
         const im = document.createElement("img");
-        im.src = (window.MEAL_IMGS && window.MEAL_IMGS[active.id]) || active.img; im.alt = active.title; im.loading = "lazy";
-        im.addEventListener("error", () => photo.classList.add("no-img"));
-        photo.appendChild(im);
-      } else photo.classList.add("no-img");
-      photo.appendChild(el("span", "meal-slot", SLOT_LABEL[slot].toUpperCase()));
-      photo.appendChild(el("span", "meal-protein-chip", active.protein + "g protein"));
-      const checkBtn = el("button", "meal-check", done ? "\u2713" : "");
+        im.src = thumbSrc; im.alt = ""; im.className = "h2-thumb"; im.loading = "lazy";
+        im.addEventListener("error", () => im.classList.add("is-broken"));
+        row.appendChild(im);
+      } else row.appendChild(el("span", "h2-thumb is-broken"));
+      const openBtn = el("button", "h2-meal-main");
+      openBtn.type = "button";
+      openBtn.setAttribute("aria-expanded", String(isOpen));
+      const tl = mealByTitle(SLOT_LABEL[slot]);
+      const when = tl && tl.time ? fmtTime(tl.time) : slot === "snack" ? "anytime" : slot === "dessert" ? "after dinner" : "";
+      const txt = el("span", "h2-meal-txt");
+      txt.appendChild(el("span", "h2-slot", SLOT_LABEL[slot].toUpperCase() + (when ? " · " + when : "")));
+      txt.appendChild(el("span", "h2-meal-title", active.title));
+      txt.appendChild(el("span", "h2-meal-sub", active.protein + "g protein" + (checks.picks[slot] ? " · swapped" : "")));
+      openBtn.appendChild(txt);
+      const chev = el("span", "h2-chev");
+      chev.innerHTML = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+      openBtn.appendChild(chev);
+      openBtn.addEventListener("click", () => {
+        if (isOpen) { openRecipeId = null; openSwapSlot = null; }
+        else { openRecipeId = active.id; openSwapSlot = null; }
+        renderHealth();
+      });
+      row.appendChild(openBtn);
+      const checkBtn = el("button", "h2-check" + (done ? " is-on" : ""));
       checkBtn.type = "button";
-      checkBtn.setAttribute("aria-label", "Mark " + SLOT_LABEL[slot] + " as eaten");
+      checkBtn.setAttribute("aria-pressed", String(done));
+      checkBtn.setAttribute("aria-label", (done ? "Eaten: " : "Mark eaten: ") + SLOT_LABEL[slot]);
       checkBtn.addEventListener("click", () => {
         const nowDone = !done;
         checks.doneSlots[slot] = nowDone;
@@ -3066,63 +3152,75 @@ function renderHealth() {
         setSlotProtein(slot, nowDone ? active.protein : 0);
         save(); renderHealth(); renderToday();
       });
-      photo.appendChild(checkBtn);
-      li.appendChild(photo);
+      row.appendChild(checkBtn);
+      li.appendChild(row);
 
-      const body = el("div", "meal-body");
-      body.appendChild(el("div", "meal-title" + (done ? " done" : ""), active.title));
-      body.appendChild(el("p", "meal-detail", active.detail));
-      body.appendChild(el("p", "meal-macros", active.protein + "g protein \u00b7 " + active.carbs + "g carbs \u00b7 " + active.fat + "g fat \u00b7 " + active.fiber + "g fiber"));
-      const actions = el("div", "meal-actions");
-      const recipeBtn = el("button", "meal-act" + (openRecipeId === active.id ? " on" : ""), "Recipe");
-      recipeBtn.type = "button";
-      recipeBtn.addEventListener("click", () => { openRecipeId = openRecipeId === active.id ? null : active.id; renderHealth(); });
-      actions.appendChild(recipeBtn);
-      const swapBtn = el("button", "meal-act" + (openSwapSlot === slot ? " on" : ""), checks.picks[slot] ? "Swap \u00b7 swapped" : "Swap");
-      swapBtn.type = "button";
-      swapBtn.addEventListener("click", () => { openSwapSlot = openSwapSlot === slot ? null : slot; renderHealth(); });
-      actions.appendChild(swapBtn);
-      body.appendChild(actions);
-
-      if (openRecipeId === active.id && active.recipe) {
-        const rp = el("div", "meal-recipe");
-        rp.appendChild(el("span", "meal-recipe-label", "INGREDIENTS"));
-        rp.appendChild(el("p", "meal-recipe-text", active.recipe.ingredients));
-        rp.appendChild(el("span", "meal-recipe-label", "HOW TO MAKE IT"));
-        rp.appendChild(el("p", "meal-recipe-text", active.recipe.steps));
-        body.appendChild(rp);
-      }
+      const body = el("div", "h2-meal-body");
       if (openSwapSlot === slot) {
-        const sp = el("div", "meal-swaps");
-        sp.appendChild(el("p", "meal-swaps-note", "Same slot, same macro target \u2014 pick what sounds good today:"));
+        const head = el("div", "h2-swap-head");
+        head.appendChild(el("span", "h2-label", "Swap for · same macro target"));
+        const back = el("button", "h2-link", "Back to recipe");
+        back.type = "button";
+        back.addEventListener("click", () => { openSwapSlot = null; openRecipeId = active.id; renderHealth(); });
+        head.appendChild(back);
+        body.appendChild(head);
+        const box = el("div", "h2-swaps");
         pool.filter((m) => m.id !== active.id).forEach((m) => {
-          const row = el("div", "swap-row");
-          if (m.img) {
+          const r = el("div", "h2-swap");
+          const src = (window.MEAL_IMGS && window.MEAL_IMGS[m.id]) || m.img;
+          if (src) {
             const th = document.createElement("img");
-            th.src = (window.MEAL_IMGS && window.MEAL_IMGS[m.id]) || m.img; th.alt = ""; th.className = "swap-thumb"; th.loading = "lazy";
+            th.src = src; th.alt = ""; th.className = "h2-swap-thumb"; th.loading = "lazy";
             th.addEventListener("error", () => th.remove());
-            row.appendChild(th);
+            r.appendChild(th);
           }
-          const tx = el("span", "swap-txt");
-          tx.appendChild(el("span", "swap-title", m.title));
-          tx.appendChild(el("span", "swap-macros", m.protein + "g protein \u00b7 " + m.carbs + "g carbs \u00b7 " + m.fat + "g fat"));
-          row.appendChild(tx);
-          const use = el("button", "swap-use", "Use");
+          const tx = el("span", "h2-swap-txt");
+          tx.appendChild(el("span", "h2-swap-title", m.title));
+          tx.appendChild(el("span", "h2-swap-sub", m.protein + "g protein · " + m.carbs + "g carbs · " + m.fat + "g fat"));
+          r.appendChild(tx);
+          const use = el("button", "h2-use", "Use");
           use.type = "button";
+          use.setAttribute("aria-label", "Use " + m.title);
           use.addEventListener("click", () => {
             const isDefault = defaults.some((d) => d.id === m.id);
             if (isDefault) delete checks.picks[slot]; else checks.picks[slot] = m.id;
             if (slot === "dinner") { if (m.option) checks.dinnerOption = m.option; else delete checks.dinnerOption; }
             if (checks.doneSlots[slot]) setSlotProtein(slot, m.protein);
-            openSwapSlot = null;
+            openSwapSlot = null; openRecipeId = m.id;
             save(); renderHealth(); renderToday();
           });
-          row.appendChild(use);
-          sp.appendChild(row);
+          r.appendChild(use);
+          box.appendChild(r);
         });
-        body.appendChild(sp);
+        body.appendChild(box);
+      } else if (openRecipeId === active.id) {
+        const chips = el("div", "h2-chips");
+        [["protein", active.protein], ["carbs", active.carbs], ["fat", active.fat], ["fiber", active.fiber]].forEach(([k, v]) => {
+          if (v !== undefined) chips.appendChild(el("span", "h2-chip", v + "g " + k));
+        });
+        body.appendChild(chips);
+        if (active.recipe) {
+          body.appendChild(el("div", "h2-label", "Ingredients"));
+          const ul = el("ul", "h2-ingredients");
+          String(active.recipe.ingredients || "").replace(/\s*\(see Recipes\)/i, "").split("·").map((x) => x.trim()).filter(Boolean)
+            .forEach((x) => ul.appendChild(el("li", "", x)));
+          body.appendChild(ul);
+          body.appendChild(el("div", "h2-label", "How to make it"));
+          const ol = el("ol", "h2-steps");
+          String(active.recipe.steps || "").split(/(?<=\.)\s+(?=[A-Z])/).map((x) => x.trim()).filter(Boolean)
+            .forEach((x) => ol.appendChild(el("li", "", x)));
+          body.appendChild(ol);
+        } else if (active.detail) {
+          body.appendChild(el("p", "h2-meal-detail", active.detail));
+        }
+        const swap = el("button", "h2-swap-btn");
+        swap.type = "button";
+        swap.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>';
+        swap.appendChild(document.createTextNode("Swap meal"));
+        swap.addEventListener("click", () => { openSwapSlot = slot; renderHealth(); });
+        body.appendChild(swap);
       }
-      li.appendChild(body);
+      if (isOpen) li.appendChild(body);
       list.appendChild(li);
     });
   } else {
@@ -3156,13 +3254,18 @@ function renderHealth() {
     });
   }
   const doneCount = meals.filter((m) => m.done).length;
-  document.getElementById("mealCount").textContent = doneCount + " / " + meals.length + " done";
-  renderProteinSummary(meals);
+  // v123: count every slot (5 with the plan), not just the 3 timeline meals
+  const slotCount = planMeals ? document.querySelectorAll("#healthMeals .h2-meal").length : meals.length;
+  const slotDone = planMeals ? document.querySelectorAll("#healthMeals .h2-meal.is-done").length : doneCount;
+  document.getElementById("mealCount").textContent = slotDone + " of " + slotCount + " eaten";
+  const hd = document.getElementById("healthDate");
+  if (hd) hd.textContent = new Date().toLocaleDateString("en-US", { weekday: "long" }) + " · " + new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  renderMacroRings(macroDone);
   renderPlanExtras();
 
   const dow = new Date().getDay();
   let workout = "Rest day";
-  if (dow === 1 || dow === 3) workout = "Coaching night — practice 5:30–7pm counts as the workout";
+  if (dow === 1 || dow === 3) workout = "Coaching night · practice 5:30–7pm counts as today's workout";
   else if (WORKOUT_ROUTINE[dow]) workout = WORKOUT_ROUTINE[dow].name + " day";
   document.getElementById("workoutToday").textContent = workout;
   const wpill = document.getElementById("workoutPill");
@@ -3172,6 +3275,7 @@ function renderHealth() {
   // the Health tab (or app init) again — that is exactly what caused
   // the v64 meal-plan regression.
   try { renderWorkoutSession(dow); } catch (e) { /* workout card only */ }
+  try { renderWorkoutNext(dow); } catch (e) { /* next-session row only */ }
 
   try { renderCardioPlan(); } catch (e) { /* cardio plan only */ }
   try { renderRunHistory(); } catch (e) { /* run history only */ }
@@ -4439,7 +4543,7 @@ loadSleepData();
 /* v63: Today's meals card collapses so Health's workout/run/sleep
    cards are reachable without scrolling past the whole meal plan.
    State persists per device; default is open. */
-let mealsOpen = localStorage.getItem("todayHub.mealsOpen") !== "0";
+let mealsOpen = true; // v123: Health sections are always open
 function applyMealsOpen() {
   const body = document.getElementById("mealsBody");
   const btn = document.getElementById("mealsToggle");
@@ -4457,7 +4561,7 @@ applyMealsOpen();
 
 /* v66: Today's workout card is also collapsible (dropdown). Default
    is collapsed per Sean's request; the choice persists per device. */
-let workoutOpen = localStorage.getItem("todayHub.workoutOpen") === "1";
+let workoutOpen = true; // v123
 function applyWorkoutOpen() {
   const body = document.getElementById("workoutBody");
   const btn = document.getElementById("workoutToggle");
@@ -4496,8 +4600,7 @@ function wireCollapsible(toggleId, bodyId, storeKey) {
   });
   apply();
 }
-wireCollapsible("cardioToggle", "cardioBody", "todayHub.cardioOpen");
-wireCollapsible("sleepToggle", "sleepBody", "todayHub.sleepOpen");
+/* v123: Cardio and Sleep are always open now. */
 wireCollapsible("pastToggle", "pastBody", "todayHub.pastOpen");
 
 /* v91: drill collections collapse too — Sean doesn't want to
@@ -4525,7 +4628,7 @@ document.getElementById("workoutWeekToggle").addEventListener("click", () => {
   const wk = document.getElementById("workoutWeek");
   const btn = document.getElementById("workoutWeekToggle");
   wk.hidden = !wk.hidden;
-  btn.textContent = wk.hidden ? "Full routine ▾" : "Full routine ▴";
+  btn.textContent = wk.hidden ? "Full routine ▾" : "Hide full routine ▴";
 });
 
 loadDrills();

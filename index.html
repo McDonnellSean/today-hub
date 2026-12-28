@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="style.css?v=122">
+<link rel="stylesheet" href="style.css?v=123">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -195,46 +195,48 @@
 
   <!-- ============ HEALTH ============ -->
   <section class="tab-page" id="page-health" hidden>
-    <h2>Health</h2>
+    <div class="c2-head"><div class="c2-sub" id="healthDate"></div><h2>Health</h2></div>
 
-    <div class="card health-panel hp-meals" id="mealsCard">
-      <h3 class="meals-head">Today's meals <span class="pill" id="mealCount"></span><button type="button" class="collapse-btn" id="mealsToggle" aria-label="Collapse or expand meals">▾</button></h3>
-      <div id="mealsBody">
-        <ul class="check-list" id="healthMeals"></ul>
-        <div id="proteinSummary"></div>
+    <div class="h2-macros" id="macroCard"></div>
+
+    <div class="c2-section" id="mealsCard">
+      <div class="c2-sec-head c2-sec-head-center"><h3>Meals</h3><span class="c2-count" id="mealCount"></span><button type="button" id="mealsToggle" hidden></button></div>
+      <div class="c2-card" id="mealsBody">
+        <ul class="h2-meals" id="healthMeals"></ul>
+        <div id="proteinSummary" hidden></div>
         <div id="planExtras"></div>
       </div>
     </div>
 
-    <div class="card health-panel hp-workout" id="workoutCard">
-      <h3 class="wo-head">Today's workout <span class="pill" id="workoutPill"></span><button type="button" class="collapse-btn" id="workoutToggle" aria-label="Collapse or expand workout">▾</button></h3>
-      <div id="workoutBody">
-        <p id="workoutToday" class="big-line"></p>
+    <div class="c2-section" id="workoutCard">
+      <div class="c2-sec-head c2-sec-head-center"><h3>Today's workout</h3><span class="c2-count" id="workoutPill"></span><button type="button" id="workoutToggle" hidden></button></div>
+      <div class="c2-card h2-workout" id="workoutBody">
+        <p id="workoutToday" class="h2-wo-today"></p>
+        <div id="workoutNext"></div>
         <div id="workoutSession"></div>
-        <button type="button" class="wo-week-toggle" id="workoutWeekToggle">Full routine ▾</button>
-        <div id="workoutWeek" hidden></div>
-        <label class="field-label" for="workoutNote">Workout notes</label>
-        <input type="text" id="workoutNote" placeholder="e.g. Felt strong, added 5 lbs">
+        <div class="h2-wo-notes"><input type="text" id="workoutNote" aria-label="Workout notes" placeholder="Workout notes, e.g. felt strong"></div>
+        <button type="button" class="c2-more" id="workoutWeekToggle">Full routine ▾</button>
+        <div id="workoutWeek" class="h2-wo-week" hidden></div>
       </div>
     </div>
 
-    <div class="card health-panel hp-run" id="cardioCard">
-      <h3 class="wo-head">Cardio <span class="pill" id="cardioPill"></span><button type="button" class="collapse-btn" id="cardioToggle" aria-label="Collapse or expand cardio">▾</button></h3>
-      <div id="cardioBody">
+    <div class="c2-section" id="cardioCard">
+      <div class="c2-sec-head c2-sec-head-center"><h3>Cardio</h3><span class="c2-count" id="cardioPill"></span><button type="button" id="cardioToggle" hidden></button></div>
+      <div class="c2-card h2-cardio" id="cardioBody">
         <div id="cardioPlan"></div>
         <ul id="runLog"></ul>
       </div>
     </div>
 
-    <div class="card health-panel hp-sleep" id="sleepCard">
-      <h3 class="wo-head">Sleep <span class="pill" id="sleepPill"></span><button type="button" class="collapse-btn" id="sleepToggle" aria-label="Collapse or expand sleep">▾</button></h3>
-      <div id="sleepBody">
+    <div class="c2-section" id="sleepCard">
+      <div class="c2-sec-head c2-sec-head-center"><h3>Sleep</h3><span class="c2-count" id="sleepPill"></span><button type="button" id="sleepToggle" hidden></button></div>
+      <div class="c2-card h2-sleep" id="sleepBody">
         <div id="sleepPreview"></div>
-        <p class="muted-note sleep-usual">Usual window · ~12:30am – 8:00am</p>
+        <p class="h2-sleep-usual">Usual window · 12:30–8am</p>
         <ul id="sleepLog"></ul>
-        <form class="stack-form" id="sleepForm">
-          <label>Last night <input type="text" id="sleepDetail" placeholder="e.g. 12:45am – 7:50am, felt rested" required></label>
-          <button type="submit" class="small-btn health-btn">Log sleep</button>
+        <form class="h2-sleep-form" id="sleepForm">
+          <input type="text" id="sleepDetail" aria-label="Log last night" placeholder="Log a night, e.g. 12:45–7:50am" required>
+          <button type="submit">Log</button>
         </form>
       </div>
     </div>
@@ -515,8 +517,8 @@
   </form>
 </div>
 
-<script src="app.js?v=122"></script>
-<script async src="meal-images.js?v=122"></script>
+<script src="app.js?v=123"></script>
+<script async src="meal-images.js?v=123"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
