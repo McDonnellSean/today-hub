@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="style.css?v=120">
+<link rel="stylesheet" href="style.css?v=121">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -105,9 +105,27 @@
 
   <!-- ============ WEEK ============ -->
   <section class="tab-page" id="page-week" hidden>
-    <h2>Week</h2>
-    <div id="weekList"></div>
-    <div class="card week-events-card">
+    <div class="cal-head">
+      <div class="cal-titles">
+        <div class="cal-sub" id="calSub"></div>
+        <h2 id="calTitle">This week</h2>
+      </div>
+      <div class="cal-nav">
+        <button type="button" class="cal-icon-btn" id="calPrev" aria-label="Previous"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="cal-icon-btn" id="calNext" aria-label="Next"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="cal-icon-btn cal-plus" id="calAdd" aria-label="Add event"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+    <div class="cal-controls">
+      <div class="cal-seg" role="group" aria-label="Calendar view">
+        <button type="button" data-view="week" aria-pressed="true">Week</button>
+        <button type="button" data-view="month" aria-pressed="false">Month</button>
+      </div>
+      <button type="button" class="cal-today" id="calToday">Today</button>
+    </div>
+    <div id="calBody"></div>
+    <div id="weekList" hidden></div>
+    <div class="card week-events-card" hidden>
       <div class="ev-head">
         <h3>Upcoming deadlines &amp; events</h3>
         <button type="button" class="tl-add-btn" id="evAddBtn" aria-expanded="false">Add <span class="tl-add-plus">+</span></button>
@@ -438,8 +456,46 @@
   </div>
 </div>
 
-<script src="app.js?v=120"></script>
-<script async src="meal-images.js?v=120"></script>
+<!-- v121: calendar — a day's schedule, and the add-event sheet -->
+<div class="edit-backdrop cal-backdrop" id="calDaySheet" hidden>
+  <div class="cal-sheet" role="dialog" aria-modal="true" aria-labelledby="calDayTitle">
+    <span class="cal-grab" aria-hidden="true"></span>
+    <div class="cal-sheet-head">
+      <div class="cal-sheet-titles"><div class="cal-sub" id="calDaySub"></div><div class="cal-sheet-title" id="calDayTitle"></div></div>
+      <button type="button" class="cal-icon-btn cal-plus cal-plus-lg" id="calDayAdd" aria-label="Add to this day"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" class="cal-close" id="calDayClose" aria-label="Close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cal-day-count" id="calDayCount"></div>
+    <ul class="cal-day-list" id="calDayList"></ul>
+    <div class="cal-day-hint" id="calDayHint">Swipe left on anything to delete it from this day.</div>
+  </div>
+</div>
+<div class="edit-backdrop cal-backdrop" id="calAddSheet" hidden>
+  <form class="cal-sheet cal-add" id="calAddForm" role="dialog" aria-modal="true" aria-labelledby="calAddTitle" autocomplete="off">
+    <span class="cal-grab" aria-hidden="true"></span>
+    <div class="cal-add-bar">
+      <button type="button" class="cal-text-btn" id="calAddCancel">Cancel</button>
+      <div class="cal-add-title" id="calAddTitle">New event</div>
+      <button type="submit" class="cal-add-save" id="calAddSave" disabled>Add</button>
+    </div>
+    <input type="text" class="cal-what" id="calWhat" aria-label="What" placeholder="What's happening?" maxlength="80">
+    <div class="cal-group">
+      <div class="cal-field"><span>Date</span><label class="cal-val"><span id="calDateText"></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><input type="date" id="calDate" aria-label="Date" required></label></div>
+      <div class="cal-field"><span>Time</span><span class="cal-time-wrap"><span class="cal-muted" id="calNoTime">No time</span><button type="button" class="cal-switch" id="calTimeSwitch" role="switch" aria-checked="false" aria-label="Set a time"><span></span></button></span></div>
+      <div class="cal-field" id="calStartRow" hidden><span>Starts</span><label class="cal-val"><span id="calStartText"></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><input type="time" id="calStart" aria-label="Start time"></label></div>
+      <div class="cal-field" id="calEndRow" hidden><span>Ends <small>optional</small></span><label class="cal-val"><span id="calEndText"></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><input type="time" id="calEnd" aria-label="End time"></label></div>
+    </div>
+    <div class="cal-type-label">Type</div>
+    <div class="cal-types" role="group" aria-label="Type">
+      <button type="button" data-kind="custom" aria-pressed="true"><i></i>Custom</button>
+      <button type="button" data-kind="coach" aria-pressed="false"><i></i>Coaching</button>
+      <button type="button" data-kind="gym" aria-pressed="false"><i></i>Gym</button>
+    </div>
+  </form>
+</div>
+
+<script src="app.js?v=121"></script>
+<script async src="meal-images.js?v=121"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
