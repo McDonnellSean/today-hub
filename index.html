@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="style.css?v=124">
+<link rel="stylesheet" href="style.css?v=125">
 </head>
 <body>
 <div class="greet-overlay" id="greetOverlay" hidden role="dialog" aria-label="Welcome">
@@ -262,29 +262,14 @@
 
   <!-- ============ NEWS ============ -->
   <section class="tab-page" id="page-news" hidden>
-    <h2>News</h2>
-    <p class="muted-note" id="newsUpdated">Your digest — curated by Milo, refreshed morning and afternoon.</p>
-
-    <div class="news-controls">
-      <div class="news-seg" id="newsSeg">
-        <button type="button" data-mode="digest" class="is-on">Digest</button>
-        <button type="button" data-mode="latest">Latest</button>
-      </div>
-      <button type="button" class="news-filter-btn" id="newsFilterBtn">All topics <span class="nfb-caret">▾</span></button>
-      <div class="news-filter-panel" id="newsFilterPanel" hidden></div>
+    <div class="n2-head">
+      <div class="c2-head n2-titles"><div class="c2-sub" id="newsUpdated">News</div><h2>News</h2></div>
+      <button type="button" class="n2-listen" id="newsListen"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg><span id="newsListenLabel">Listen</span></button>
     </div>
-
-    <div class="card news-panel np-top" id="newsTopCard">
-      <h3>Top stories</h3>
-      <div id="newsTop"></div>
-    </div>
-
-    <div id="newsSections"></div>
-
-    <div class="card news-panel np-feed" id="newsFeedCard" hidden>
-      <h3 id="newsFeedTitle">Latest</h3>
-      <div id="newsFeed"></div>
-    </div>
+    <div class="n2-chips" id="newsChips" role="group" aria-label="Filter by section"></div>
+    <div id="newsTop"></div>
+    <div class="c2-card n2-feed" id="newsFeed"></div>
+    <div class="n2-sentinel" id="newsSentinel"></div>
   </section>
 </main>
 
@@ -419,6 +404,14 @@
   </div>
 </div>
 
+<!-- v125: News listen player -->
+<div class="n2-player" id="newsPlayer" hidden>
+  <button type="button" class="n2-pp" id="newsPlayPause" aria-label="Pause"></button>
+  <div class="n2-p-txt"><div class="n2-p-sub" id="newsPlayerSub"></div><div class="n2-p-title" id="newsPlayerTitle"></div><div class="n2-p-bar"><span id="newsPlayerBar"></span></div></div>
+  <button type="button" class="n2-p-btn" id="newsNext" aria-label="Next story"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5l9 7-9 7zM16 5h3v14h-3z"/></svg></button>
+  <button type="button" class="n2-p-btn" id="newsStop" aria-label="Stop listening"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
 <!-- v124: add/edit paycheck sheet + Money report pages -->
 <div class="edit-backdrop cal-backdrop" id="payAddSheet" hidden>
   <form class="cal-sheet cal-add" id="payForm" role="dialog" aria-modal="true" aria-labelledby="payAddTitle" autocomplete="off">
@@ -513,8 +506,8 @@
   </form>
 </div>
 
-<script src="app.js?v=124"></script>
-<script async src="meal-images.js?v=124"></script>
+<script src="app.js?v=125"></script>
+<script async src="meal-images.js?v=125"></script>
 <script>
   if ("serviceWorker" in navigator) {
     // When a new service worker takes over, reload once so the new
