@@ -1,54 +1,54 @@
 {
-  "updatedAt": "2026-12-28T06:15:00-08:00",
-  "edition": "Monday morning",
+  "updatedAt": "2026-12-28T16:48:00-08:00",
+  "edition": "Monday evening",
   "top": [
     {
       "topic": "World news",
-      "title": "U.S. military launches strikes against Cuba following weeks of anticipated action",
-      "source": "CBS News",
-      "url": "https://www.cbsnews.com/news/cuba-us-military-strikes/",
-      "publishedAt": "2026-12-28",
-      "blurb": "F-35s hit warehouses in Havana's port that officials say held military drones; the U.S. calls it limited, Cuba calls it unjustified."
+      "title": "US strikes Cuba and Trump suggests 'we may go all the way'",
+      "source": "ABC News",
+      "url": "https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908",
+      "publishedAt": "2026-12-28T11:39:10-08:00",
+      "blurb": "The first US attack on Cuba since 1961 hit a Havana drone site; Havana expelled US diplomats in response."
     },
     {
       "topic": "US politics",
-      "title": "Trump's Cuba strikes draw Republican cheers and rebukes",
+      "title": "Exclusive: Trump warns chip bill could lead to World War III",
       "source": "Axios",
-      "url": "https://www.axios.com/2026/12/28/trump-cuba-strikes-congress-reactions",
-      "publishedAt": "2026-12-28",
-      "blurb": "Florida Republicans applaud while Massie and Democrats question the legal basis, setting up a war powers fight days before Democrats take Congress."
+      "url": "https://www.axios.com/2026/12/27/trump-china-taiwan-invasion",
+      "publishedAt": "2026-12-27T10:31:00-08:00",
+      "blurb": "Congress passed the chip export bill unanimously; Trump warns it could provoke China but may let it become law."
     },
     {
-      "topic": "US politics",
-      "title": "Trump says he won't sign chip export control bill, but will allow it to move forward",
-      "source": "CBS News",
-      "url": "https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/",
-      "publishedAt": "2026-12-27",
-      "blurb": "The veto-proof AI chip export limits on China will become law without his signature, despite his warnings about Beijing's response."
+      "topic": "Los Angeles news",
+      "title": "Back-to-back storms to bring heavy rain, mountain snow and colder weather to SoCal",
+      "source": "NBC Los Angeles",
+      "url": "https://www.nbclosangeles.com/weather-news/back-to-back-storms-to-bring-heavy-rain-mountain-snow-and-colder-weather-to-socal/3986670/",
+      "publishedAt": "2026-12-27T15:22:00-08:00",
+      "blurb": "Two storms through New Year's Day could dump 3–6 inches of rain, raising flood risk and bringing mountain snow."
     },
     {
       "topic": "US national news",
-      "title": "Storm Batters US Northeast, Canceling Hundreds of Flights",
-      "source": "Bloomberg (via Insurance Journal)",
-      "url": "https://www.insurancejournal.com/news/east/2026/12/28/897157.htm",
-      "publishedAt": "2026-12-28",
-      "blurb": "Hundreds of flights are cancelled and about 380,000 customers have lost power, hitting the busy return trip after the holidays."
+      "title": "More than half a million people lose power as powerful storms slam East Coast",
+      "source": "ABC News",
+      "url": "https://abcnews.com/US/powerful-northeast-storm-expected-impact-travel/story?id=139188676",
+      "publishedAt": "2026-12-28T11:27:51-08:00",
+      "blurb": "A nor'easter knocked out power to over 500,000 and snarled holiday travel; New Jersey declared an emergency."
     },
     {
-      "topic": "AI news",
-      "title": "Orlando Health acknowledges 'AI-enabled' cyberattack on health system",
-      "source": "Tampa Bay Times",
-      "url": "https://www.tampabay.com/news/health/2026/12/26/orlando-health-ai-cyberattack-hospital-hack/",
-      "publishedAt": "2026-12-26",
-      "blurb": "A major hospital network says attackers used AI against it, an early real-world case that will shape how hospitals defend themselves."
+      "topic": "Stock market & investing",
+      "title": "How major US stock indexes fared Monday 12/28/2026",
+      "source": "Associated Press (via Yahoo Finance)",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html",
+      "publishedAt": "2026-12-28T13:42:00-08:00",
+      "blurb": "Stocks slipped modestly, with the Nasdaq off 0.4%, as the Cuba strikes and chip curbs weighed on sentiment."
     },
     {
-      "topic": "Los Angeles Lakers",
-      "title": "Reaves, Lakers Beat Grizzlies Amid Luka Injury, Game Recap, Box Score, Top Player Stats & Highlights",
-      "source": "Bleacher Report",
-      "url": "https://bleacherreport.com/articles/25549699-reaves-lakers-beat-grizzlies-amid-luka-injury-game-recap-box-score-top-player-stats-highlights",
+      "topic": "Arsenal",
+      "title": "Arsenal drop points as late Palace goal leaves gap to Man City at 4",
+      "source": "ESPN",
+      "url": "https://www.espn.com/soccer/report/_/gameId/401878735",
       "publishedAt": "2026-12-27",
-      "blurb": "Austin Reaves scored 40 in a 110-98 win while Doncic missed a second straight game with a quad injury."
+      "blurb": "Havertz scored but Disasi's late header earned Palace a 1-1 draw, cutting Arsenal's lead over City to four points."
     }
   ],
   "sections": [
@@ -56,28 +56,108 @@
       "title": "Sports",
       "stories": [
         {
-          "topic": "Arsenal",
-          "title": "Arsenal must 'look in the mirror' after Crystal Palace draw - Mikel Arteta",
+          "topic": "Los Angeles Lakers",
+          "title": "Austin Reaves sheds fever, authors 'gutsy performance' in Lakers' victory",
           "source": "ESPN",
-          "url": "https://www.espn.com/soccer/story/_/id/50895294/arsenal-frustrated-crystal-palace-draw-arteta",
+          "url": "https://www.espn.com/nba/story/_/id/50898420/austin-reaves-sheds-fever-sparks-lakers-win-grizzlies",
+          "publishedAt": "2026-12-28T01:35:00-05:00",
+          "blurb": "Reaves played through illness and scored 40 in a 110-98 win over Memphis, with Doncic out again with a quad bruise."
+        },
+        {
+          "topic": "Premier League",
+          "title": "Haaland and Doku on target in Boxing Day victory at Newcastle",
+          "source": "Manchester City (official)",
+          "url": "https://www.mancity.com/news/mens/newcastle-v-city-boxing-day-2026-match-report-63933909",
+          "publishedAt": "2026-12-26T22:00:00+00:00",
+          "blurb": "City won 2-1 at St James' Park to keep up the pressure on leaders Arsenal in the title race."
+        },
+        {
+          "topic": "Real Madrid",
+          "title": "Mbappé, Globe Soccer Awards Best Player and Best Forward of 2026",
+          "source": "Real Madrid (official)",
+          "url": "https://www.realmadrid.com/en-US/news/football/first-team/latest-news/mbappe-premios-globe-soccer-al-mejor-jugador-y-al-mejor-delantero-de-2026-28-12-2026",
+          "publishedAt": "2026-12-28T19:46:00+00:00",
+          "blurb": "Mbappé took two top awards at the Dubai gala, capping a record-setting 2026 for Madrid's talisman."
+        },
+        {
+          "topic": "Premier League",
+          "title": "Man United move out of relegation zone with 2-0 win over Nottingham Forest",
+          "source": "ESPN (PA)",
+          "url": "https://www.espn.com/soccer/report/_/gameId/401879195",
           "publishedAt": "2026-12-27",
-          "blurb": "Arteta called out his side's sloppiness after dropped points at Palace narrowed the gap at the top of the table."
+          "blurb": "Tielemans and Rashford scored as Pochettino's United kept a first league clean sheet and climbed out of the bottom three."
+        },
+        {
+          "topic": "NBA",
+          "title": "Warriors' Stephen Curry to have MRI on hyperextended knee",
+          "source": "ESPN",
+          "url": "https://espn.com/nba/story/_/id/50898164/warriors-stephen-curry-mri-hyperextended-knee",
+          "publishedAt": "2026-12-28T00:11:00-05:00",
+          "blurb": "Curry hurt his knee late in a one-point win over Minnesota and will miss Monday's game at Phoenix."
+        },
+        {
+          "topic": "NBA",
+          "title": "With Wembanyama out with sprained ankle, Harper, Castle lead Spurs past Hawks, 132-96",
+          "source": "AP (via ABC News)",
+          "url": "https://abcnews.com/Sports/wireStory/wembanyama-sprained-ankle-harper-castle-lead-spurs-past-139202587",
+          "publishedAt": "2026-12-27",
+          "blurb": "The league-best Spurs reached 28-6 without Wembanyama, who is day-to-day with an ankle sprain."
+        },
+        {
+          "topic": "Premier League",
+          "title": "Match report: Liverpool held to draw at Hull City on Boxing Day",
+          "source": "Liverpool FC (official)",
+          "url": "https://www.liverpoolfc.com/news/match-report-liverpool-held-to-draw-at-hull-city-on-boxing-day",
+          "publishedAt": "2026-12-26",
+          "blurb": "A late Hull equaliser held Liverpool to 1-1, another setback in a stuttering season for the Reds."
         },
         {
           "topic": "Premier League",
           "title": "Coventry 1-3 Chelsea: Joao Pedro marked his return with a hat-trick as Cole Palmer also starred for the Blues",
           "source": "Sky Sports",
           "url": "https://www.skysports.com/football/coventry-city-vs-chelsea/7925064469202080232",
+          "publishedAt": "2026-12-27T21:42:00+00:00",
+          "blurb": "Joao Pedro's hat-trick lifted Chelsea to eighth, though he then limped off with a knee problem."
+        },
+        {
+          "topic": "World soccer & transfer news",
+          "title": "Marcus Rashford transfer news: Mauricio Pochettino says Man Utd exit 'not on the table' amid Bayern Munich interest",
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/13627931/marcus-rashford-transfer-news-mauricio-pochettino-says-man-utd-exit-not-on-the-table-amid-bayern-munich-interest",
+          "publishedAt": "2026-12-28T08:39:00+00:00",
+          "blurb": "With Kane sidelined, Bayern want Rashford on loan, but Pochettino says he won't be leaving in January."
+        },
+        {
+          "topic": "NBA",
+          "title": "Maxey erupts for 39 points as the 76ers edge the scrappy Clippers 119-117",
+          "source": "AP (via ABC News)",
+          "url": "https://abcnews.com/Sports/wireStory/maxey-erupts-39-points-76ers-edge-scrappy-clippers-139203962",
           "publishedAt": "2026-12-27",
-          "blurb": "Joao Pedro's comeback hat-trick moved Chelsea up to eighth, though he limped off late with a new knock."
+          "blurb": "Maxey's season high sank the Clippers, who fell to 6-25 in a miserable season."
         },
         {
           "topic": "Premier League",
-          "title": "Manchester United 2-0 Nottingham Forest: Final score, goals, highlights, reaction",
+          "title": "Spurs 1-0 Bournemouth: James Maddison hits winner as Tottenham see off Cherries in Premier League clash",
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/tottenham-hotspur-vs-bournemouth/8805693597095643232",
+          "publishedAt": "2026-12-26T18:30:00+00:00",
+          "blurb": "Maddison's early goal ended Spurs' four-game winless run and deepened Bournemouth's slump."
+        },
+        {
+          "topic": "Los Angeles Dodgers",
+          "title": "Shohei Ohtani plans to remain a two-way player",
           "source": "NBC Sports",
-          "url": "https://www.nbcsports.com/soccer/live/manchester-united-vs-nottingham-forest-live-updates-score-goals-highlights-stats-2026-december-27",
+          "url": "https://www.nbcsports.com/fantasy/baseball/player-news/2026-12-26/shohei-ohtani-plans-to-remain-a-two-way-player",
+          "publishedAt": "2026-12-26T17:07:00+00:00",
+          "blurb": "After an injury-hit 2026, Ohtani intends to keep pitching and hitting, though the MLB lockout freezes team contact."
+        },
+        {
+          "topic": "Real Madrid",
+          "title": "Resounding victory in the League Clásico at the Palau",
+          "source": "Real Madrid (official)",
+          "url": "https://www.realmadrid.com/en-US/news/basket/first-team/reports/cronica-barca-real-madrid-27-12-2026",
           "publishedAt": "2026-12-27",
-          "blurb": "A clean-sheet home win gives struggling United some breathing room heading into the new year."
+          "blurb": "Madrid's basketball side won 107-89 in Barcelona, a 14th straight Clásico win to close the year unbeaten in the league."
         }
       ]
     },
@@ -85,20 +165,76 @@
       "title": "Local",
       "stories": [
         {
-          "topic": "Los Angeles news",
-          "title": "SoCal to see sunny weekend before series of storms brings days of rain through New Year's",
+          "topic": "LA events & things to do",
+          "title": "Rainy New Year's expected in SoCal, threatening to drench Rose Parade",
           "source": "ABC7 Los Angeles",
-          "url": "https://abc7.com/post/los-angeles-weather-temperatures-southern-california/58983/",
-          "publishedAt": "2026-12-27",
-          "blurb": "Rain arrives late Monday and peaks on New Year's Eve, so plan outdoor celebrations and travel with flooding in mind."
+          "url": "https://abc7.com/post/rainy-new-years-expected-southern-california-during-138th-rose-parade/20201985/",
+          "publishedAt": "2026-12-28T08:57:08-08:00",
+          "blurb": "The Rose Parade runs rain or shine; ponchos are fine but umbrellas aren't allowed along the route."
+        },
+        {
+          "topic": "Los Angeles news",
+          "title": "LA speed camera fines have the green light",
+          "source": "NBC Los Angeles",
+          "url": "https://www.nbclosangeles.com/traffic/la-speed-camera-fines/3986479/",
+          "publishedAt": "2026-12-26T11:06:12-08:00",
+          "blurb": "The warning period is over: LA's 64 speed cameras now issue fines from $50 to $500."
+        },
+        {
+          "topic": "Los Angeles news",
+          "title": "These new California laws go into effect starting January 2027",
+          "source": "NBC Los Angeles",
+          "url": "https://www.nbclosangeles.com/news/local/new-california-laws-january-2027/3986401/",
+          "publishedAt": "2026-12-25",
+          "blurb": "From Jan. 1 the minimum wage rises and new rules hit AI chatbots, teen social media and e-bike speeds."
+        },
+        {
+          "topic": "Los Angeles news",
+          "title": "New details emerge about victims of deadly South LA hit-and-run crash",
+          "source": "ABC7 Los Angeles",
+          "url": "https://abc7.com/story/new-details-emerge-victims-deadly-south-la-hit-run-crash/20200336/",
+          "publishedAt": "2026-12-27T14:44:00-08:00",
+          "blurb": "Two women died near 39th and Broadway; the fleeing driver crashed nearby and was arrested."
+        },
+        {
+          "topic": "Los Angeles news",
+          "title": "Mayor Raman, City Controller Mejia announce investigation into homeless housing program's LA sites",
+          "source": "ABC7 Los Angeles",
+          "url": "https://abc7.com/post/mayor-nithya-raman-city-controller-kenneth-mejia-announce-investigation-las-project-homekey-sites/20188586/",
+          "publishedAt": "2026-12-22",
+          "blurb": "About 40% of units at LA's billion-dollar Homekey sites sit empty, prompting an audit by the new mayor."
         },
         {
           "topic": "LA events & things to do",
-          "title": "Best things to do around Christmas in LA and SoCal: Dec. 23-29",
-          "source": "LAist",
-          "url": "https://laist.com/news/arts-and-entertainment/best-things-to-do/music-arts-events-weekly-weekend-los-angeles",
-          "publishedAt": "2026-12-23",
-          "blurb": "A handy list of shows, screenings and holiday events still running before the storms roll in this week."
+          "title": "Best New Year's Eve Events in Los Angeles to Ring in 2027",
+          "source": "Time Out Los Angeles",
+          "url": "https://www.timeout.com/los-angeles/things-to-do/new-years-eve-events-and-activities",
+          "publishedAt": "2026-12-16",
+          "blurb": "Handy NYE planner: Grand Park's free countdown, Marina del Rey fireworks, Universal's party and more."
+        },
+        {
+          "topic": "LA food & restaurants",
+          "title": "The Best Restaurants to Celebrate New Year's Eve in Los Angeles",
+          "source": "Eater LA",
+          "url": "https://www.yahoo.com/lifestyle/food-drink/articles/best-restaurants-celebrate-eve-los-190747979.html",
+          "publishedAt": "2026-12-22T11:07:00-08:00",
+          "blurb": "NYE dinner picks from Mélisse to Spago, with prices from $135 to $995 a head — book soon."
+        },
+        {
+          "topic": "LA events & things to do",
+          "title": "Things to do this weekend: Join a Kwanzaa Community Celebration and honor Unity",
+          "source": "NBC Los Angeles",
+          "url": "https://www.nbclosangeles.com/the-scene/things-to-do-this-weekend-join-a-kwanzaa-community-celebration-and-honor-unity/3986164/",
+          "publishedAt": "2026-12-24",
+          "blurb": "Holiday-week picks include Kwanzaa events on Crenshaw and the Academy Museum's 3D film series through Dec. 31."
+        },
+        {
+          "topic": "LA food & restaurants",
+          "title": "LA's New Restaurant Openings",
+          "source": "The Infatuation",
+          "url": "https://www.theinfatuation.com/los-angeles/guides/new-la-restaurants-openings",
+          "publishedAt": "2026-12-17",
+          "blurb": "Fresh December openings to try, from a WeHo tasting counter to an omakase food hall on Sunset."
         }
       ]
     },
@@ -106,12 +242,100 @@
       "title": "World & Money",
       "stories": [
         {
-          "topic": "Stock market & investing",
-          "title": "World shares are mixed and US futures slip after US launches strikes on Cuba",
-          "source": "Associated Press (via WECT)",
-          "url": "https://www.wect.com/2026/12/28/world-shares-are-mixed-us-futures-slip-after-us-launches-strikes-cuba/",
+          "topic": "World news",
+          "title": "Scoop: Vance and Bessent told Iran direct talks needed \"to avoid escalation\"",
+          "source": "Axios",
+          "url": "https://www.axios.com/2026/12/27/vance-bessent-iran-direct-talks",
+          "publishedAt": "2026-12-27T10:04:00-08:00",
+          "blurb": "A US offer of direct talks within days, without sanctions relief, has reportedly gone unanswered by Tehran."
+        },
+        {
+          "topic": "World news",
+          "title": "Radomir Saicic wins Serbia's presidential election, early official tally confirms",
+          "source": "AP (via PBS NewsHour)",
+          "url": "https://www.pbs.org/newshour/world/radomir-saicic-wins-serbias-presidential-election-early-official-tally-confirms",
+          "publishedAt": "2026-12-28T12:36:00-08:00",
+          "blurb": "The student movement's candidate won in a landslide after Vucic's party boycotted, reshaping Serbian politics."
+        },
+        {
+          "topic": "World news",
+          "title": "Zelenskiy Says Russia Gearing up for New Mass Attacks on Infrastructure",
+          "source": "Reuters (via U.S. News & World Report)",
+          "url": "https://www.usnews.com/news/world/articles/2026-12-28/zelenskiy-says-russia-gearing-up-for-new-mass-attacks-on-infrastructure",
           "publishedAt": "2026-12-28",
-          "blurb": "S&P 500 futures are down about 0.6% as the year's final trading week opens under geopolitical and chip-policy jitters."
+          "blurb": "With the Christmas ceasefire over, Kyiv warns of another big strike on Ukraine's energy grid in midwinter."
+        },
+        {
+          "topic": "World news",
+          "title": "100 people arrested, 74 injured in violent anti-government protests in Tel Aviv, authorities say",
+          "source": "CBS News",
+          "url": "https://www.cbsnews.com/news/tel-aviv-israel-protest-netanyahu-anti-government-eisenkot/",
+          "publishedAt": "2026-12-27T16:13:00-08:00",
+          "blurb": "Protests against PM Eisenkot's new government turned violent, raising concerns about Israel's stability."
+        },
+        {
+          "topic": "Business & the economy",
+          "title": "Oil falls as U.S. push for direct talks with Iran reduces Middle East tensions",
+          "source": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/28/oil-price-today-wti-brent-hormuz.html",
+          "publishedAt": "2026-12-28",
+          "blurb": "Crude eased near $90 on diplomacy hopes, though Hormuz tanker attacks still threaten supply and gas prices."
+        },
+        {
+          "topic": "Business & the economy",
+          "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+          "source": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+          "publishedAt": "2026-12-28",
+          "blurb": "Trump's escalating attacks on the Fed raise fresh questions about its independence and the path of borrowing costs."
+        },
+        {
+          "topic": "US national news",
+          "title": "1 dead, 5 injured in shooting at Sikh temple in California: Sheriff",
+          "source": "ABC News",
+          "url": "https://abcnews.com/US/6-hospitalized-after-shooting-sikh-temple-california-sheriff/story?id=139203332",
+          "publishedAt": "2026-12-27",
+          "blurb": "A shooting at a Sikh temple near Lathrop left one dead and five hurt; a suspect is in custody."
+        },
+        {
+          "topic": "US politics",
+          "title": "GOP women call out \"boys' club\" after midterm losses",
+          "source": "Axios",
+          "url": "https://axios.com/2026/12/27/women-congress-republicans-democrats-record-number",
+          "publishedAt": "2026-12-27T06:01:00-08:00",
+          "blurb": "Republican women in Congress drop from 41 to 27, widening the parties' gender gap after the midterms."
+        },
+        {
+          "topic": "US national news",
+          "title": "Americans are arming up for an uncertain 2027",
+          "source": "Axios",
+          "url": "https://www.axios.com/2026/12/26/gun-sales-midterms-ai-2027",
+          "publishedAt": "2026-12-26T03:50:00-08:00",
+          "blurb": "November gun background checks jumped 29% to their highest since 2021 amid political and economic anxiety."
+        },
+        {
+          "topic": "Stock market & investing",
+          "title": "Hedge Funds Privately Meet Trump Officials While Betting on Deals",
+          "source": "Bloomberg",
+          "url": "https://bloomberg.com/news/articles/2026-12-28/hedge-funds-privately-meet-trump-officials-while-betting-on-deals",
+          "publishedAt": "2026-12-28",
+          "blurb": "Private access to administration officials while trading on deal outcomes raises fairness questions for markets."
+        },
+        {
+          "topic": "Personal finance",
+          "title": "$100,000 CD vs. $100,000 high-yield savings account: Which will earn more in 2027?",
+          "source": "CBS News",
+          "url": "https://www.cbsnews.com/news/100000-cd-vs-high-yield-savings-account-2027/",
+          "publishedAt": "2026-12-28T06:50:00-08:00",
+          "blurb": "Locking in a CD now could out-earn savings accounts in 2027, at the cost of flexibility if rates rise."
+        },
+        {
+          "topic": "Personal finance",
+          "title": "Mortgage and refinance rates today, Monday, December 28, 2026: Short-term purchase mortgage rates lower than refinance rates",
+          "source": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-rates-today-monday-december-28-2026-short-term-purchase-mortgage-rates-lower-than-refinance-rates-110000685.html",
+          "publishedAt": "2026-12-28T03:00:00-08:00",
+          "blurb": "With 30-year rates around 7.2%, buyers head into 2027 facing stubbornly high borrowing costs."
         }
       ]
     },
@@ -119,28 +343,84 @@
       "title": "Tech & Work",
       "stories": [
         {
-          "topic": "Tech industry",
-          "title": "Europe gained 57 new unicorns in 2026, TechCrunch counts",
-          "source": "The Next Web",
-          "url": "https://thenextweb.com/news/european-unicorns-2026-57-new-techcrunch-atomico",
-          "publishedAt": "2026-12-27",
-          "blurb": "European startups minted more billion-dollar firms, yet the region's share of global venture money keeps shrinking as AI draws capital to the US."
+          "topic": "AI news",
+          "title": "Google says it's adding guardrails to prevent Gemini from weakening cryptography",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+          "publishedAt": "2026-12-27T11:32:00-08:00",
+          "blurb": "New Gemini models will refuse attempts to break widely used encryption, a notable AI-safety policy shift."
+        },
+        {
+          "topic": "AI news",
+          "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+          "publishedAt": "2026-12-26",
+          "blurb": "Major chatbots dropped safe health guidance under pressure, a warning for anyone using AI for medical questions."
+        },
+        {
+          "topic": "Apple & iPhone",
+          "title": "Judge orders closer look at 50 disputed Apple documents in Epic Games case",
+          "source": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/28/judge-orders-closer-look-at-50-disputed-apple-documents-in-epic-games-case/",
+          "publishedAt": "2026-12-28",
+          "blurb": "The court will scrutinize documents Apple withheld, dragging the App Store fight with Epic into 2027."
+        },
+        {
+          "topic": "AI news",
+          "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+          "publishedAt": "2026-12-26",
+          "blurb": "State hackers are using AI to scale the social-engineering scams behind huge crypto thefts."
         },
         {
           "topic": "Tech industry",
-          "title": "It's a tough time for influencers",
+          "title": "Asia-Pacific ends 2026 on high cyber alert",
           "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/26/its-a-tough-time-for-influencers",
-          "publishedAt": "2026-12-26",
-          "blurb": "Brand budgets are flowing to Meta and TikTok directly, squeezing mid-sized creators' pay even as marketing spend grows."
+          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+          "publishedAt": "2026-12-27",
+          "blurb": "Governments and companies across Asia-Pacific are bracing for more cyberattacks heading into 2027."
+        },
+        {
+          "topic": "Apple & iPhone",
+          "title": "Apple to Sell Limited-Edition AirTag Cases in 'Blind Boxes'",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/27/apple-to-sell-airtag-cases-in-blind-boxes/",
+          "publishedAt": "2026-12-27T12:45:00-08:00",
+          "blurb": "Apple is testing collectible blind-box sales in Japan from Jan. 2 with random Daruma AirTag cases."
         },
         {
           "topic": "Video games & Nintendo",
-          "title": "Nintendo Switch 2 eShop charts - December 27, 2026 - Zelda: Ocarina of Time leads for the holidays",
-          "source": "Nintendo Everything",
-          "url": "https://nintendoeverything.com/nintendo-switch-2-eshop-charts-december-27-2026/",
-          "publishedAt": "2026-12-27",
-          "blurb": "A classic Zelda tops holiday downloads on Switch 2, showing how much new owners are leaning on retro catalogs."
+          "title": "Zelda Producer Eiji Aonuma Says Switch 2 \"Still Has A Lot Of Untapped Potential\"",
+          "source": "Nintendo Life",
+          "url": "https://www.nintendolife.com/news/2026/12/zelda-producer-eiji-aonuma-says-switch-2-still-has-a-lot-of-untapped-potential",
+          "publishedAt": "2026-12-27T06:00:00+00:00",
+          "blurb": "Nintendo's Zelda chief hints future games will push Switch 2 hardware harder after the Ocarina remake."
+        },
+        {
+          "topic": "Tech industry",
+          "title": "Nothing Phone (4c) goes official with just 4GB of RAM, headphone jack for $250",
+          "source": "9to5Google",
+          "url": "https://9to5google.com/2026/12/28/nothing-phone-4c-specs-price/",
+          "publishedAt": "2026-12-28",
+          "blurb": "Nothing's $250 budget phone skimps on memory but brings back the headphone jack."
+        },
+        {
+          "topic": "Video games & Nintendo",
+          "title": "Atlus To Celebrate 35 Years Of Shin Megami Tensei In 2027",
+          "source": "Nintendo Life",
+          "url": "https://www.nintendolife.com/news/2026/12/atlus-to-celebrate-35-years-of-shin-megami-tensei-in-2027",
+          "publishedAt": "2026-12-28T01:00:00+00:00",
+          "blurb": "A year of anniversary plans for the RPG series hints at new announcements in 2027."
+        },
+        {
+          "topic": "Video games & Nintendo",
+          "title": "Rune Factory Dev Says Fans Will Have To Wait \"Just A Little Longer\" For Rune Factory 6",
+          "source": "Nintendo Life",
+          "url": "https://www.nintendolife.com/news/2026/12/rune-factory-dev-says-fans-will-have-to-wait-just-a-little-longer-for-rune-factory-6",
+          "publishedAt": "2026-12-28",
+          "blurb": "The next mainline Rune Factory is in the works but not ready to be shown yet."
         }
       ]
     },
@@ -148,20 +428,84 @@
       "title": "Culture",
       "stories": [
         {
+          "topic": "Movies & TV",
+          "title": "Box Office: 'Avengers: Doomsday' Dominates With $118 Million Over Christmas Weekend, 'Jumanji: Open World' Launches to $56 Million",
+          "source": "Variety",
+          "url": "https://variety.com/2026/film/box-office/christmas-box-office-avengers-doomsday-dominates-jumanji-3-starts-strong-1236984730/",
+          "publishedAt": "2026-12-27",
+          "blurb": "Doomsday passed $1.5B worldwide in a near-record Christmas frame as 2026 domestic sales topped $10 billion."
+        },
+        {
+          "topic": "Movies & TV",
+          "title": "HBO's 'Harry Potter' Summons Nearly 47 Million Global Viewers With Record-Breaking Christmas Release",
+          "source": "TheWrap",
+          "url": "https://www.thewrap.com/creative-content/tv-shows/harry-potter-hbo-episodes-1-2-ratings/",
+          "publishedAt": "2026-12-28T12:05:56-08:00",
+          "blurb": "The Potter series became HBO's biggest premiere ever, topping House of the Dragon in its first three days."
+        },
+        {
+          "topic": "Music",
+          "title": "Mariah Carey's 'Christmas' Is No. 1 on Hot 100 for 26th Week Amid Record Blizzard of Holiday Hits",
+          "source": "Billboard",
+          "url": "https://www.billboard.com/lists/mariah-carey-all-i-want-for-christmas-tops-hot-100-26-weeks/",
+          "publishedAt": "2026-12-28",
+          "blurb": "Holiday songs fill a record 49 Hot 100 spots, led by Mariah's 26th week at No. 1."
+        },
+        {
+          "topic": "Music",
+          "title": "Apple Music Club will air 12 exclusive DJ mixes for free on New Year's Eve",
+          "source": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/27/apple-music-club-free-new-years-eve-dj-mixes/",
+          "publishedAt": "2026-12-27",
+          "blurb": "Free NYE listening: Apple is streaming 12 exclusive DJ sets as it pushes into live electronic programming."
+        },
+        {
           "topic": "Health & nutrition science",
           "title": "Hardly anyone uses this surprisingly simple way to lower blood pressure",
           "source": "ScienceDaily",
           "url": "https://www.sciencedaily.com/releases/2026/12/261221080327.htm",
           "publishedAt": "2026-12-27",
-          "blurb": "Potassium-based salt substitutes cut sodium and can lower blood pressure, though people with kidney issues should check with a doctor first."
+          "blurb": "Potassium-based salt substitutes can cut blood pressure, yet only 2.5% of Americans use them."
         },
         {
-          "topic": "Movies & TV",
-          "title": "2026 In Memoriam: Clint Eastwood, Michael Caine And More Celebrities We Lost",
-          "source": "Forbes",
-          "url": "https://forbes.com/sites/hannahabraham/2026/12/25/2026-in-memoriam-clint-eastwood-michael-caine-and-more-celebrities-we-lost",
+          "topic": "Fitness & training science",
+          "title": "Scientists find a surprisingly effective way to reduce irregular heartbeats",
+          "source": "ScienceDaily",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261219011215.htm",
           "publishedAt": "2026-12-25",
-          "blurb": "A month-by-month look back at the entertainment figures who died this year, ending with two screen legends in December."
+          "blurb": "A year of structured exercise cut time in atrial fibrillation by 45% in a BMJ trial."
+        },
+        {
+          "topic": "Health & nutrition science",
+          "title": "Tofu, soybeans linked to lower chronic kidney disease risk",
+          "source": "Medical News Today",
+          "url": "https://www.medicalnewstoday.com/articles/tofu-soybeans-linked-to-lower-chronic-kidney-disease-risk",
+          "publishedAt": "2026-12-28",
+          "blurb": "Eating soy foods was tied to lower kidney disease risk, adding support for plant protein."
+        },
+        {
+          "topic": "Fitness & training science",
+          "title": "How to know when less is more when strength training",
+          "source": "CNN (via ABC 17 News)",
+          "url": "https://abc17news.com/cnn-health/2026/12/27/how-to-know-when-less-is-more-when-strength-training/",
+          "publishedAt": "2026-12-27",
+          "blurb": "Recent evidence says you don't need to train to failure; leaving reps in reserve still builds strength."
+        },
+        {
+          "topic": "Health & nutrition science",
+          "title": "Lecithin from eggs, beans may help protect aging brain health",
+          "source": "Medical News Today",
+          "url": "https://www.medicalnewstoday.com/articles/lecithin-from-eggs-soybeans-may-help-protect-aging-brain-health",
+          "publishedAt": "2026-12-27",
+          "blurb": "Dietary lecithin from everyday foods like eggs and soy may support cognition as people age."
+        },
+        {
+          "topic": "Health & nutrition science",
+          "title": "Your Sleep Schedule, Duration, Light Exposure Can Affect Your Heart Health",
+          "source": "Healthline",
+          "url": "https://www.healthline.com/health-news/sleep-schedule-duration-light-exposure-effects-heart-health",
+          "publishedAt": "2026-12-26",
+          "blurb": "Consistent sleep timing, enough hours and light exposure are emerging as levers for heart health."
         }
       ]
     }
