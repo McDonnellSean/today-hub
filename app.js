@@ -3298,83 +3298,88 @@ function renderHealth() {
   state.sleepLog.slice().reverse().forEach((s) => sleeps.appendChild(el("li", "sleep-log-row", s.text)));
 }
 
-/* ---------- MONEY ---------- */
-function moneyNum(v) { const n = parseFloat(v); return isFinite(n) ? n : 0; }
-function fmtMoney(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
-function allocCalc() {
-  // v113: investments are editable amounts living under the leftover.
-  // VOO/HYSA default to the 80/20 split until Sean types his own
-  // (null = default); Roth is a plain amount. "Left from this pay" is
-  // what's unallocated after EVERYTHING — funds, spending money and
-  // investments — and it is allowed to go negative so an
-  // over-committed period shows red instead of silently clamping.
-  const income = moneyNum(state.money.income);
-  const a = state.money.alloc;
-  const ai = state.money.allocInvest || (state.money.allocInvest = { voo: null, hysa: null, roth: 0 });
-  const fixed = a.hayley + a.italy + a.chase + a.lafcu;
-  const leftoverRaw = income - fixed;
-  const leftover = Math.max(0, leftoverRaw);
-  const voo = ai.voo != null ? ai.voo : leftover * 0.8;
-  const hysa = ai.hysa != null ? ai.hysa : leftover * 0.2;
-  const roth = ai.roth || 0;
-  const invested = voo + hysa + roth;
-  const left = leftoverRaw - invested;
-  const pctOf = (n) => (leftover > 0 ? Math.round(n / leftover * 100) : 0);
-  return { income, fixed, leftover, leftoverRaw, voo, hysa, roth, invested, left,
-    vooPct: pctOf(voo), hysaPct: pctOf(hysa), rothPct: pctOf(roth),
-    custom: ai.voo != null || ai.hysa != null };
+/* ---------- MONEY (v124: pay-period final mix) ----------
+   Sean is paid every 2 weeks; the amount varies. He logs each
+   paycheck (date + amount) and the split fills in from his rules:
+   Spending (Chase + LAFCU) and Goals (Hayley + Italy) are fixed
+   amounts, Invest is what's left — 80% VOO / 20% HYSA (+ Roth if he
+   sets one). "Done · all moved" tucks the paycheck away; it lands in
+   Paycheck history. Safe to spend and the charges follow the pay
+   period (paid date → day before the next payday). The monthly
+   report is spending only — no budget verdicts. */
+function moneyNum(v) { const n = parseFloat(String(v).replace(/[$,\s]/g, "")); return isFinite(n) ? n : 0; }
+function fmtMoney(n) { return (n < 0 ? "−$" : "$") + Math.round(Math.abs(n)).toLocaleString("en-US"); }
+function fmtMoney2(n) { // $1,412.50 / $810
+  const v = Math.round((Number(n) || 0) * 100) / 100;
+  return "$" + v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 }
-/* Updates only computed displays — never input values — so it is
-   safe to call while Sean is typing in an allocation field. */
-function updateAllocUI() {
-  const c = allocCalc();
-  const bar = document.getElementById("allocBar");
-  if (bar) {
-    const segs = bar.children;
-    const parts = [state.money.alloc.hayley, state.money.alloc.italy, state.money.alloc.chase, state.money.alloc.lafcu, c.voo, c.hysa, c.roth, Math.max(0, c.left)];
-    for (let i = 0; i < segs.length; i++) {
-      segs[i].style.width = c.income > 0 ? (parts[i] / c.income * 100) + "%" : "0%";
-    }
-    bar.style.opacity = c.income > 0 ? "1" : ".25";
+const M2_COL = { spend: "#3346c8", goals: "#7a4fd0", invest: "#1d7a45" };
+const M2_CHEV = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+const M2_DOWN = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const PAY_DAYS = 14;
+function keyToDate(k) { const [y, m, d] = String(k).split("-").map(Number); return new Date(y, m - 1, d); }
+function addDaysKey(k, n) { const d = keyToDate(k); d.setDate(d.getDate() + n); return dateKey(d); }
+function daysBetween(a, b) { return Math.round((keyToDate(b) - keyToDate(a)) / 86400000); }
+function shortDate(k, opts) { return keyToDate(k).toLocaleDateString("en-US", opts || { month: "short", day: "numeric" }); }
+function moneyPaychecks() {
+  state.money.paychecks = state.money.paychecks || [];
+  return state.money.paychecks.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
+function latestPaycheck() { return moneyPaychecks()[0] || null; }
+/* the split for an amount, from the standing rules */
+function splitFor(amount) {
+  const a = state.money.alloc || { hayley: 50, italy: 50, chase: 150, lafcu: 150 };
+  const pct = state.money.investPct || { voo: 80, hysa: 20 };
+  const roth = moneyNum((state.money.allocInvest || {}).roth || 0);
+  const fixed = moneyNum(a.chase) + moneyNum(a.lafcu) + moneyNum(a.hayley) + moneyNum(a.italy);
+  const left = Math.max(0, amount - fixed - roth);
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const voo = r2(left * (pct.voo / 100));
+  return { chase: moneyNum(a.chase), lafcu: moneyNum(a.lafcu), hayley: moneyNum(a.hayley), italy: moneyNum(a.italy),
+    voo, hysa: r2(left - voo), roth };
+}
+function splitGroups(sp) {
+  return {
+    spend: (sp.chase || 0) + (sp.lafcu || 0),
+    goals: (sp.hayley || 0) + (sp.italy || 0),
+    invest: (sp.voo || 0) + (sp.hysa || 0) + (sp.roth || 0),
+  };
+}
+/* the current pay period: from the latest paycheck to the day before
+   the next payday. Before any paycheck is logged, a rolling 14 days. */
+function payPeriod() {
+  const pc = latestPaycheck();
+  const today = todayKey();
+  if (pc) {
+    let start = pc.date;
+    // if a payday passed with no paycheck logged, roll the period on
+    while (addDaysKey(start, PAY_DAYS) <= today) start = addDaysKey(start, PAY_DAYS);
+    return { start, end: addDaysKey(start, PAY_DAYS - 1), next: addDaysKey(start, PAY_DAYS), pc, rolled: start !== pc.date };
   }
-  document.getElementById("allocLeftover").textContent = c.income > 0 ? fmtMoney(c.leftover) : "—";
-  // v114: every row names its share so the bar can be read by number,
-  // not just by color. Fixed rows are % of pay; investments stay
-  // % of leftover (set below), per Sean's original ask.
-  const pctPay = (n) => (c.income > 0 ? "· " + Math.round(n / c.income * 100) + "% of pay" : "");
-  document.getElementById("allocHayleyPct").textContent = pctPay(state.money.alloc.hayley);
-  document.getElementById("allocItalyPct").textContent = pctPay(state.money.alloc.italy);
-  document.getElementById("allocChasePct").textContent = pctPay(state.money.alloc.chase);
-  document.getElementById("allocLafcuPct").textContent = pctPay(state.money.alloc.lafcu);
-  document.getElementById("allocLeftPct").textContent = c.income > 0 && c.left > 0 ? pctPay(c.left) : "";
-  document.getElementById("allocVooPct").textContent = c.income > 0 ? "· " + c.vooPct + "% of leftover" : "";
-  document.getElementById("allocHysaPct").textContent = c.income > 0 ? "· " + c.hysaPct + "% of leftover" : "";
-  document.getElementById("allocRothPct").textContent = c.income > 0 && c.roth > 0 ? "· " + c.rothPct + "% of leftover" : "";
-  const leftEl = document.getElementById("allocLeft");
-  leftEl.textContent = c.income > 0 ? fmtMoney(c.left) : "—";
-  leftEl.classList.toggle("is-over", c.left < 0);
-  document.getElementById("allocResetInvest").hidden = !c.custom;
+  return { start: addDaysKey(today, -(PAY_DAYS - 1)), end: today, next: null, pc: null, rolled: false };
 }
-/* v103: automatic spending. Milo reads Sean's LAFCU + Chase alert
-   emails (they land in his second Gmail), tallies the outflows, and
-   publishes them as spend.json; the app just sums the feed. The
-   budget is his combined Chase + LAFCU allocation — the money he
-   puts into his two spending accounts each period. */
+function allSpendTxns() {
+  const seen = new Set(), out = [];
+  const add = (t) => {
+    const k = [t.date, t.merchant, t.amount, t.source].join("|");
+    if (seen.has(k)) return; seen.add(k); out.push(t);
+  };
+  if (SPEND_DATA) {
+    (SPEND_DATA.transactions || []).forEach(add);
+    (SPEND_DATA.months || []).forEach((m) => (m.transactions || []).forEach(add));
+  }
+  return out;
+}
 let SPEND_DATA = null;
 function spendSummary() {
-  const alloc = (state.money && state.money.alloc) || { chase: 150, lafcu: 150 };
-  const budget = (Number(alloc.chase) || 0) + (Number(alloc.lafcu) || 0);
-  const txns = (SPEND_DATA && Array.isArray(SPEND_DATA.transactions)) ? SPEND_DATA.transactions : [];
+  const per = payPeriod();
+  const sp = per.pc && !per.rolled ? per.pc.split : splitFor(0);
+  const budget = (sp.chase || 0) + (sp.lafcu || 0);
+  const txns = allSpendTxns().filter((t) => String(t.date) >= per.start && String(t.date) <= per.end);
   const spent = txns.reduce((a, t) => a + (Number(t.amount) || 0), 0);
-  return { budget, spent, remaining: budget - spent, txns };
+  return { budget, spent, remaining: budget - spent, txns, per };
 }
-/* v116: the Day Score's Money view (Sean's rule): judged against the
-   MONTH's spending, and it's a perfect 100 for as long as he's at or
-   under the monthly amount — spending some of the budget is not a
-   partial score. Over the amount, it falls in proportion to the
-   overage (10% over → ~91). Uses the feed's monthly aggregates (the
-   same numbers as the Monthly report); before the first aggregate
-   lands it applies the same rule to the current period. */
+/* v116: Day Score money view — unchanged rule (month, full marks at or under). */
 function moneyScoreSummary() {
   const now = new Date();
   const key = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
@@ -3398,64 +3403,489 @@ async function loadSpendFeed() {
   } catch (e) { /* no feed yet — the card shows its empty state */ }
 }
 
+function m2Svg(html) { const s = el("span", "m2-ico"); s.innerHTML = html; return s; }
+function renderSafeCard(sp) {
+  const host = document.getElementById("mSafe");
+  host.innerHTML = "";
+  const per = sp.per;
+  const today = todayKey();
+  const elapsed = Math.min(PAY_DAYS, Math.max(1, daysBetween(per.start, today) + 1));
+  const daysLeft = Math.max(1, daysBetween(today, per.end) + 1);
+  const pace = sp.budget * elapsed / PAY_DAYS;
+  const top = el("div", "m2-safe-top");
+  const left = el("div");
+  left.appendChild(el("div", "m2-eyebrow", "SAFE TO SPEND"));
+  left.appendChild(el("div", "m2-big" + (sp.remaining < 0 ? " is-over" : ""), fmtMoney(sp.remaining)));
+  left.appendChild(el("div", "m2-sub", (sp.remaining < 0 ? "over " : "left of ") + fmtMoney(sp.budget) + " · " + fmtMoney(sp.spent) + " spent"));
+  top.appendChild(left);
+  const right = el("div", "m2-safe-right");
+  const perDay = Math.max(0, sp.remaining) / daysLeft;
+  if (per.pc) {
+    right.appendChild(el("div", "m2-perday" + (sp.remaining < 0 ? " is-over" : ""), fmtMoney(perDay)));
+    right.appendChild(el("div", "m2-sub", "a day to stay on track"));
+    top.appendChild(right);
+  }
+  host.appendChild(top);
+  // cumulative spend line vs an even pace (dashed)
+  const W = 318, H = 70, budget = Math.max(sp.budget, sp.spent, 1);
+  const X = (d) => (d / PAY_DAYS * W).toFixed(1), Y = (v) => (H - 6 - (v / budget) * (H - 14)).toFixed(1);
+  const byDay = new Array(PAY_DAYS).fill(0);
+  sp.txns.forEach((t) => { const i = daysBetween(per.start, String(t.date)); if (i >= 0 && i < PAY_DAYS) byDay[i] += Number(t.amount) || 0; });
+  let cum = 0; const pts = [X(0) + "," + Y(0)];
+  for (let i = 0; i < elapsed; i++) { cum += byDay[i]; pts.push(X(i + 1) + "," + Y(cum)); }
+  const last = pts[pts.length - 1].split(",");
+  const chart = el("div", "m2-chart");
+  chart.innerHTML = '<svg aria-hidden="true" width="100%" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none"><polyline points="' + X(0) + "," + Y(0) + " " + X(PAY_DAYS) + "," + Y(sp.budget) + '" fill="none" stroke="#c9cde0" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="' + pts.join(" ") + '" fill="none" stroke="' + (sp.remaining < 0 ? "#b3261e" : "#3346c8") + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="m2-dot" style="left:' + (last[0] / W * 100) + "%;top:" + last[1] + 'px"></span>';
+  host.appendChild(chart);
+  const foot = el("div", "m2-safe-foot");
+  foot.appendChild(el("span", "", shortDate(per.start)));
+  let verdict, cls;
+  if (!per.pc) { verdict = "Add a paycheck to start"; cls = ""; }
+  else if (sp.spent > sp.budget) { verdict = "Over by " + fmtMoney(sp.spent - sp.budget); cls = "is-over"; }
+  else if (sp.spent <= pace) { verdict = "On track · " + fmtMoney(pace - sp.spent) + " under pace"; cls = "is-good"; }
+  else { verdict = fmtMoney(sp.spent - pace) + " ahead of pace"; cls = "is-warn"; }
+  foot.appendChild(el("span", "m2-verdict " + cls, verdict));
+  foot.appendChild(el("span", "", shortDate(per.end)));
+  host.appendChild(foot);
+}
+let mChargesAll = false;
+function renderCharges(sp) {
+  const host = document.getElementById("mCharges");
+  host.innerHTML = "";
+  const tx = sp.txns.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  if (!tx.length) { host.appendChild(el("div", "c2-empty", SPEND_DATA ? "No charges yet this pay period." : "Charges show up here from your Chase and LAFCU alert emails.")); return; }
+  const ICON = {
+    cart: '<path d="M3 4h2l2 11h11l2-8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+    fuel: '<path d="M5 20V5a1 1 0 011-1h7a1 1 0 011 1v15M4 20h11M14 9h2l2 2v6a1.5 1.5 0 003 0V9l-3-3"/>',
+    food: '<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-1.5 1-2.5 3-2.5 6s1 4 2.5 4v8"/>',
+    bag: '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/>',
+    card: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+  };
+  const kindOf = (c) => { c = String(c || "").toLowerCase();
+    if (/grocer/.test(c)) return ["cart", "#fdeee3", "#a3470f"];
+    if (/gas|fuel|auto|transport/.test(c)) return ["fuel", "#e7e9f7", "#2a3aa8"];
+    if (/eat|food|dining|restaurant|coffee/.test(c)) return ["food", "#e3f3ea", "#1d6b43"];
+    if (/shop/.test(c)) return ["bag", "#f0eafb", "#6d3fc0"];
+    return ["card", "#eef0f4", "#3a4152"]; };
+  const today = todayKey();
+  tx.slice(0, mChargesAll ? tx.length : 3).forEach((t) => {
+    const row = el("div", "m2-charge");
+    const [ic, bg, fg] = kindOf(t.category);
+    const i = m2Svg('<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[ic] + "</svg>");
+    i.style.background = bg; i.style.color = fg;
+    row.appendChild(i);
+    const tx2 = el("span", "c2-main");
+    tx2.appendChild(el("span", "c2-name", t.merchant || t.category || "Charge"));
+    const k = String(t.date), diff = daysBetween(k, today);
+    const when = diff === 0 ? "Today" : diff === 1 ? "Yesterday" : diff < 7 ? keyToDate(k).toLocaleDateString("en-US", { weekday: "short" }) : shortDate(k);
+    tx2.appendChild(el("span", "c2-detail", [when, t.source].filter(Boolean).join(" · ")));
+    row.appendChild(tx2);
+    row.appendChild(el("span", "m2-amt", "−" + fmtMoneyCents(t.amount)));
+    host.appendChild(row);
+  });
+  if (tx.length > 3) {
+    const more = el("button", "c2-more", mChargesAll ? "Show fewer" : "See all " + tx.length);
+    more.type = "button";
+    more.addEventListener("click", () => { mChargesAll = !mChargesAll; renderMoney(); });
+    host.appendChild(more);
+  }
+}
+let mOpenGroup = null;
+function renderPaycheck(per) {
+  const host = document.getElementById("mPaycheck");
+  const where = document.getElementById("mWhere");
+  host.innerHTML = ""; where.innerHTML = ""; where.hidden = true;
+  const pc = per.pc;
+  const today = todayKey();
+  const head = el("div", "c2-sec-head c2-sec-head-center");
+  head.appendChild(el("h3", "", pc && !pc.done && !per.rolled ? "This paycheck" : "Paycheck"));
+  host.appendChild(head);
+  const card = el("div", "c2-card");
+  host.appendChild(card);
+  const addBtn = (label, primary) => {
+    const b = el("button", primary ? "m2-add-primary" : "c2-more m2-add-row");
+    b.type = "button";
+    b.innerHTML = primary ? "" : '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+    b.appendChild(document.createTextNode(label));
+    b.addEventListener("click", () => openPaySheet(null));
+    return b;
+  };
+  // A) no paycheck yet, or a new payday has arrived → ask for it
+  if (!pc || per.rolled || (pc.done && today >= addDaysKey(pc.date, PAY_DAYS))) {
+    const row = el("div", "m2-pc-row");
+    const cal = el("span", "m2-cal is-green");
+    const dk = per.rolled ? per.start : (pc ? addDaysKey(pc.date, PAY_DAYS) : today);
+    cal.appendChild(el("b", "", shortDate(dk, { month: "short" }).toUpperCase()));
+    cal.appendChild(el("span", "", String(keyToDate(dk).getDate())));
+    row.appendChild(cal);
+    const t = el("span", "c2-main");
+    t.appendChild(el("span", "c2-name", pc ? (dk === today ? "Payday today" : "Payday · " + shortDate(dk, { weekday: "short", month: "short", day: "numeric" })) : "Log a paycheck"));
+    t.appendChild(el("span", "c2-detail", "Pay date + amount"));
+    row.appendChild(t);
+    row.appendChild(addBtn("Add paycheck", true));
+    card.appendChild(row);
+    return;
+  }
+  // B) handled → small row + Add paycheck
+  if (pc.done) {
+    const row = el("div", "m2-pc-row");
+    const ok = el("span", "m2-ok");
+    ok.innerHTML = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>';
+    row.appendChild(ok);
+    const t = el("span", "c2-main");
+    t.appendChild(el("span", "c2-name", shortDate(pc.date) + " paycheck · handled"));
+    t.appendChild(el("span", "c2-detail", fmtMoney2(pc.amount) + " · next payday " + shortDate(per.next, { weekday: "short", month: "short", day: "numeric" })));
+    row.appendChild(t);
+    card.appendChild(row);
+    card.appendChild(addBtn("Add paycheck", false));
+    return;
+  }
+  // C) entered, not done → paycheck card + Where it goes + Done
+  const row = el("button", "m2-pc-row m2-pc-btn");
+  row.type = "button";
+  row.setAttribute("aria-label", "Edit paycheck");
+  const cal = el("span", "m2-cal is-green");
+  cal.appendChild(el("b", "", shortDate(pc.date, { month: "short" }).toUpperCase()));
+  cal.appendChild(el("span", "", String(keyToDate(pc.date).getDate())));
+  row.appendChild(cal);
+  const t = el("span", "c2-main");
+  t.appendChild(el("span", "c2-name", fmtMoney2(pc.amount) + " · Satwic"));
+  t.appendChild(el("span", "c2-detail", "Paid " + shortDate(pc.date, { weekday: "short", month: "short", day: "numeric" })));
+  row.appendChild(t);
+  row.appendChild(el("span", "m2-edit", "Edit"));
+  row.addEventListener("click", () => openPaySheet(pc));
+  card.appendChild(row);
+  const nx = el("div", "m2-next");
+  const dl = daysBetween(today, per.next);
+  nx.appendChild(el("span", "", "Next payday " + shortDate(per.next, { weekday: "short", month: "short", day: "numeric" }) + (dl > 0 ? " · in " + dl + (dl === 1 ? " day" : " days") : "")));
+  card.appendChild(nx);
+
+  where.hidden = false;
+  const wh = el("div", "c2-sec-head c2-sec-head-center");
+  wh.appendChild(el("h3", "", "Where it goes"));
+  wh.appendChild(el("span", "c2-count", "Tap to adjust"));
+  where.appendChild(wh);
+  const wc = el("div", "c2-card");
+  where.appendChild(wc);
+  const g = splitGroups(pc.split);
+  const top = el("div", "m2-where-top");
+  top.appendChild(el("div", "m2-where-label", "From this " + fmtMoney2(pc.amount) + " paycheck"));
+  const bar = el("div", "m2-bar");
+  ["spend", "goals", "invest"].forEach((k) => { const s = el("span"); s.style.flex = String(Math.max(0.0001, g[k])); s.style.background = M2_COL[k]; bar.appendChild(s); });
+  top.appendChild(bar);
+  wc.appendChild(top);
+  const GROUPS = [
+    ["spend", "Spending", "Chase + LAFCU", [["chase", "Chase checking"], ["lafcu", "LAFCU checking"]]],
+    ["goals", "Goals", "Hayley + Italy", [["hayley", "Hayley fund"], ["italy", "Italy fund"]]],
+    ["invest", "Invest", "VOO · HYSA · Roth IRA", [["voo", "VOO"], ["hysa", "HYSA"], ["roth", "Roth IRA"]]],
+  ];
+  GROUPS.forEach(([k, name, sub, parts]) => {
+    const open = mOpenGroup === k;
+    const b = el("button", "m2-group" + (open ? " is-open" : ""));
+    b.type = "button";
+    b.setAttribute("aria-expanded", String(open));
+    const dot = el("i"); dot.style.background = M2_COL[k]; b.appendChild(dot);
+    const tx = el("span", "c2-main");
+    tx.appendChild(el("span", "c2-name", name));
+    tx.appendChild(el("span", "c2-detail", sub));
+    b.appendChild(tx);
+    b.appendChild(el("span", "m2-group-amt", fmtMoney2(g[k])));
+    const ch = el("span", "h2-chev"); ch.innerHTML = M2_DOWN; b.appendChild(ch);
+    b.addEventListener("click", () => { mOpenGroup = open ? null : k; renderMoney(); });
+    wc.appendChild(b);
+    if (open) {
+      const box = el("div", "m2-parts");
+      parts.forEach(([pk, label]) => {
+        const r = el("label", "m2-part");
+        const nm = el("span", "m2-part-name", label);
+        if (k === "invest" && pk !== "roth") {
+          const pct = (state.money.investPct || { voo: 80, hysa: 20 })[pk];
+          nm.appendChild(el("small", "", " · " + pct + "% of leftover"));
+        }
+        r.appendChild(nm);
+        const wrap = el("span", "m2-part-input");
+        wrap.appendChild(el("i", "", "$"));
+        const inp = document.createElement("input");
+        inp.type = "text"; inp.inputMode = "decimal";
+        const pv = Math.round((pc.split[pk] || 0) * 100) / 100;
+        inp.value = pv % 1 ? pv.toFixed(2) : String(pv);
+        inp.setAttribute("aria-label", label + " amount");
+        inp.addEventListener("change", () => {
+          const v = moneyNum(inp.value);
+          pc.split[pk] = v;
+          // spending and goals are standing rules → carry to future paychecks
+          if (["chase", "lafcu", "hayley", "italy"].includes(pk)) state.money.alloc[pk] = v;
+          if (pk === "roth") { state.money.allocInvest = state.money.allocInvest || {}; state.money.allocInvest.roth = v; }
+          save(); renderMoney();
+        });
+        wrap.appendChild(inp);
+        r.appendChild(wrap);
+        box.appendChild(r);
+      });
+      if (k === "invest") box.appendChild(el("div", "m2-note", "Investments split what's left after spending and goals"));
+      wc.appendChild(box);
+    }
+  });
+  const foot = el("div", "m2-done-wrap");
+  const done = el("button", "m2-done");
+  done.type = "button";
+  done.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>';
+  done.appendChild(document.createTextNode("Done · all moved"));
+  done.addEventListener("click", () => { pc.done = true; pc.doneAt = todayKey(); mOpenGroup = null; save(); renderMoney(); });
+  foot.appendChild(done);
+  foot.appendChild(el("div", "m2-note", "Tap once you've moved the money. This paycheck tucks away into Paycheck history."));
+  wc.appendChild(foot);
+}
+
+/* add / edit paycheck sheet */
+let payEditTarget = null;
+function syncPaySheet() {
+  const amt = moneyNum(document.getElementById("payAmount").value);
+  const dv = document.getElementById("payDate").value;
+  document.getElementById("payDateText").textContent = dv ? shortDate(dv, { weekday: "short", month: "short", day: "numeric" }) : "";
+  const host = document.getElementById("paySplit");
+  host.innerHTML = "";
+  const g = splitGroups(splitFor(amt));
+  const bar = el("div", "m2-bar");
+  ["spend", "goals", "invest"].forEach((k) => { const s = el("span"); s.style.flex = String(Math.max(0.0001, amt ? g[k] : 1)); s.style.background = M2_COL[k]; if (!amt) s.style.opacity = ".25"; bar.appendChild(s); });
+  host.appendChild(bar);
+  [["spend", "Spending"], ["goals", "Goals"], ["invest", "Invest"]].forEach(([k, n]) => {
+    const r = el("div", "m2-legend-row");
+    const i = el("i"); i.style.background = M2_COL[k]; r.appendChild(i);
+    r.appendChild(el("span", "", n));
+    r.appendChild(el("b", "", amt ? fmtMoney2(g[k]) : "—"));
+    host.appendChild(r);
+  });
+  document.getElementById("paySave").disabled = !(amt > 0 && dv);
+}
+function openPaySheet(pc) {
+  payEditTarget = pc;
+  document.getElementById("payAddTitle").textContent = pc ? "Edit paycheck" : "Add paycheck";
+  document.getElementById("payAmount").value = pc ? String(pc.amount) : "";
+  document.getElementById("payDate").value = pc ? pc.date : todayKey();
+  syncPaySheet();
+  calOpenSheet("payAddSheet");
+  setTimeout(() => { try { document.getElementById("payAmount").focus({ preventScroll: true }); } catch (e) {} }, 220);
+}
+(function wirePaySheet() {
+  if (!document.getElementById("payForm")) return;
+  ["payAmount", "payDate"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", syncPaySheet);
+    document.getElementById(id).addEventListener("change", syncPaySheet);
+  });
+  document.getElementById("payCancel").addEventListener("click", () => calCloseSheet("payAddSheet"));
+  document.getElementById("payAddSheet").addEventListener("click", (e) => { if (e.target.id === "payAddSheet") calCloseSheet("payAddSheet"); });
+  document.getElementById("payForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const amount = moneyNum(document.getElementById("payAmount").value);
+    const date = document.getElementById("payDate").value;
+    if (!(amount > 0) || !date) return;
+    state.money.paychecks = state.money.paychecks || [];
+    if (payEditTarget) {
+      payEditTarget.amount = amount; payEditTarget.date = date; payEditTarget.split = splitFor(amount);
+    } else {
+      state.money.paychecks.push({ id: uid(), date, amount, split: splitFor(amount), done: false });
+    }
+    state.money.income = amount; // legacy field other code may read
+    save(); calCloseSheet("payAddSheet"); renderMoney();
+  });
+  document.getElementById("mReportOpen").addEventListener("click", () => openMoneyPage("report"));
+  document.getElementById("mHistoryOpen").addEventListener("click", () => openMoneyPage("history"));
+  document.getElementById("mPageBack").addEventListener("click", closeMoneyPage);
+})();
+
 function renderMoney() {
-  document.getElementById("moneyPeriod").value = state.money.period || "";
-  document.getElementById("moneyIncome").value = state.money.income || "";
-  // v57: allocation inputs (renderMoney is never called mid-typing)
-  document.getElementById("allocHayley").value = state.money.alloc.hayley;
-  document.getElementById("allocItaly").value = state.money.alloc.italy;
-  document.getElementById("allocChase").value = state.money.alloc.chase;
-  document.getElementById("allocLafcu").value = state.money.alloc.lafcu;
-  // v113: investment inputs show the effective amounts (typed value,
-  // or the 80/20 default when unset). renderMoney never runs mid-typing.
-  const cc = allocCalc();
-  document.getElementById("allocVooIn").value = Math.round(cc.voo) || "";
-  document.getElementById("allocHysaIn").value = Math.round(cc.hysa) || "";
-  document.getElementById("allocRothIn").value = cc.roth || "";
-  updateAllocUI();
-  // v103: spending money is automatic. The budget is what he puts
-  // toward his two checking accounts (Chase + LAFCU allocations);
-  // spent is summed from the bank-alert feed Milo publishes.
+  if (!document.getElementById("mSafe")) return;
+  state.money.alloc = state.money.alloc || { hayley: 50, italy: 50, chase: 150, lafcu: 150 };
   const sp = spendSummary();
-  const remaining = sp.remaining;
-  document.getElementById("spendRemaining").textContent = fmtMoney(remaining);
-  document.getElementById("spendRemaining").classList.toggle("is-over", remaining < 0);
-  document.getElementById("spendBudgetBtn").textContent = "of " + fmtMoney(sp.budget) + " · Chase + LAFCU";
-  const pct = sp.budget > 0 ? Math.min(100, sp.spent / sp.budget * 100) : 0;
-  const fill = document.getElementById("spendBarFill");
-  fill.style.width = pct + "%";
-  fill.className = remaining < 0 ? "is-over" : (pct >= 85 ? "is-warn" : "");
-  const meta = document.getElementById("spendMeta");
-  if (sp.txns.length) {
-    let updTxt = "";
-    if (SPEND_DATA && SPEND_DATA.updatedAt) {
-      const ud = new Date(SPEND_DATA.updatedAt);
-      if (!isNaN(ud)) updTxt = " · updated " + ud.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    }
-    meta.textContent = "Spent " + fmtMoney(sp.spent) + " this period · " + sp.txns.length + (sp.txns.length === 1 ? " transaction" : " transactions") + updTxt;
-  } else {
-    meta.textContent = "No transactions yet — they'll appear here automatically from your LAFCU and Chase alert emails.";
-  }
-  const tList = document.getElementById("spendTxns");
-  if (tList) {
-    tList.innerHTML = "";
-    sp.txns.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8).forEach((t) => {
-      const li = el("li", "spend-txn");
-      const left = el("span", "spend-txn-main");
-      left.appendChild(el("span", "spend-txn-merchant", t.merchant || "Transaction"));
-      const d = new Date(String(t.date) + "T12:00:00");
-      const when = isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-      left.appendChild(el("span", "spend-txn-sub", (t.source || "") + (when ? " · " + when : "") + (t.category ? " · " + t.category : "")));
-      li.appendChild(left);
-      li.appendChild(el("span", "spend-txn-amt", "−" + fmtMoney(Number(t.amount) || 0)));
-      tList.appendChild(li);
+  const per = sp.per;
+  const sub = document.getElementById("moneySub");
+  if (per.next) {
+    const dl = daysBetween(todayKey(), per.next);
+    sub.textContent = dl <= 0 ? "Payday today" : "Payday in " + dl + (dl === 1 ? " day" : " days");
+  } else sub.textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+  renderSafeCard(sp);
+  renderCharges(sp);
+  renderPaycheck(per);
+  // report rows
+  const months = (SPEND_DATA && SPEND_DATA.months) || [];
+  const nowKey = todayKey().slice(0, 7);
+  const cur = months.find((m) => m.month === nowKey);
+  document.getElementById("mReportTitle").textContent = keyToDate(nowKey + "-01").toLocaleDateString("en-US", { month: "long" });
+  const ntx = cur && Array.isArray(cur.transactions) ? cur.transactions.length : 0;
+  document.getElementById("mReportSub").textContent = cur ? "Spent this month" + (ntx ? " · " + ntx + " charges" : "") : "Monthly report";
+  document.getElementById("mReportVal").textContent = cur ? fmtMoney(Number(cur.spent) || 0) : "";
+  const n = (state.money.paychecks || []).length;
+  document.getElementById("mHistorySub").textContent = "Where each paycheck went" + (n ? " · " + n + (n === 1 ? " paycheck" : " paychecks") : "");
+  const pg = document.getElementById("mPage");
+  if (pg && !pg.hidden) renderMoneyPage();
+}
+
+/* report pages (full screen) */
+let mPageKind = null, mReportMonth = null, mReportCat = null, mHistOpen = null;
+function openMoneyPage(kind) {
+  mPageKind = kind; mReportMonth = null; mReportCat = null; mHistOpen = null;
+  const pg = document.getElementById("mPage");
+  pg.hidden = false; pg.scrollTop = 0;
+  document.body.classList.add("m2-page-open");
+  renderMoneyPage();
+  requestAnimationFrame(() => pg.classList.add("is-open"));
+}
+function closeMoneyPage() {
+  const pg = document.getElementById("mPage");
+  pg.classList.remove("is-open");
+  document.body.classList.remove("m2-page-open");
+  setTimeout(() => { pg.hidden = true; }, 180);
+}
+const CAT_COLS = ["#a3470f", "#2a3aa8", "#1d6b43", "#7a4fd0", "#b4610c", "#0e7490", "#9d174d", "#4b5563"];
+function renderMoneyPage() {
+  const body = document.getElementById("mPageBody");
+  body.innerHTML = "";
+  const sub = document.getElementById("mPageSub"), title = document.getElementById("mPageTitle");
+  if (mPageKind === "history") {
+    sub.textContent = "Where each paycheck went";
+    title.textContent = "Paycheck history";
+    const list = moneyPaychecks();
+    if (!list.length) { body.appendChild(el("div", "c2-card c2-empty", "Your paychecks show up here once you add them.")); return; }
+    const recent = list.slice(0, 4);
+    const tot = recent.reduce((a, p) => { const g = splitGroups(p.split); a.paid += p.amount; a.inv += g.invest; a.goals += g.goals; return a; }, { paid: 0, inv: 0, goals: 0 });
+    const s1 = el("div", "c2-section");
+    const h1 = el("div", "c2-sec-head c2-sec-head-center"); h1.appendChild(el("h3", "", "Last " + recent.length + (recent.length === 1 ? " paycheck" : " paychecks"))); s1.appendChild(h1);
+    const totals = el("div", "c2-card m2-totals");
+    [["Paid", tot.paid], ["Invested", tot.inv], ["To goals", tot.goals]].forEach(([n, v]) => { const d = el("div"); d.appendChild(el("span", "", n)); d.appendChild(el("b", "", fmtMoney2(v))); totals.appendChild(d); });
+    s1.appendChild(totals); body.appendChild(s1);
+    const s2 = el("div", "c2-section");
+    const h2 = el("div", "c2-sec-head c2-sec-head-center"); h2.appendChild(el("h3", "", "Each paycheck"));
+    const leg = el("span", "m2-legend");
+    [["spend", "Spending"], ["goals", "Goals"], ["invest", "Invest"]].forEach(([k, n]) => { const s = el("span"); const i = el("i"); i.style.background = M2_COL[k]; s.appendChild(i); s.appendChild(document.createTextNode(n)); leg.appendChild(s); });
+    h2.appendChild(leg); s2.appendChild(h2);
+    const card = el("div", "c2-card"); s2.appendChild(card);
+    list.forEach((p) => {
+      const open = mHistOpen === p.id;
+      const g = splitGroups(p.split);
+      const b = el("button", "m2-hist" + (open ? " is-open" : ""));
+      b.type = "button"; b.setAttribute("aria-expanded", String(open));
+      const line = el("span", "m2-hist-line");
+      const tx = el("span", "c2-main");
+      tx.appendChild(el("span", "c2-name", shortDate(p.date) + " paycheck"));
+      tx.appendChild(el("span", "c2-detail", p.done ? "Invested " + fmtMoney2(g.invest) : "Not marked done yet"));
+      line.appendChild(tx);
+      line.appendChild(el("span", "m2-group-amt", fmtMoney2(p.amount)));
+      const ch = el("span", "c2-past-chev"); ch.innerHTML = M2_CHEV; line.appendChild(ch);
+      b.appendChild(line);
+      const bar = el("span", "m2-bar m2-bar-sm");
+      ["spend", "goals", "invest"].forEach((k) => { const s = el("span"); s.style.flex = String(Math.max(0.0001, g[k])); s.style.background = M2_COL[k]; bar.appendChild(s); });
+      b.appendChild(bar);
+      b.addEventListener("click", () => { mHistOpen = open ? null : p.id; renderMoneyPage(); });
+      card.appendChild(b);
+      if (open) {
+        const box = el("div", "m2-hist-detail");
+        [["chase", "Chase checking", "spend"], ["lafcu", "LAFCU checking", "spend"], ["hayley", "Hayley fund", "goals"], ["italy", "Italy fund", "goals"], ["voo", "VOO", "invest"], ["hysa", "HYSA", "invest"], ["roth", "Roth IRA", "invest"]].forEach(([k, n, grp]) => {
+          const r = el("div", "m2-legend-row");
+          const i = el("i"); i.style.background = M2_COL[grp]; i.style.borderRadius = "50%"; r.appendChild(i);
+          r.appendChild(el("span", "", n));
+          r.appendChild(el("b", "", fmtMoney2(p.split[k] || 0)));
+          box.appendChild(r);
+        });
+        if (p.doneAt) box.appendChild(el("div", "m2-note", "Marked done " + shortDate(p.doneAt)));
+        const del = el("button", "m2-del-pc", "Delete this paycheck");
+        del.type = "button";
+        del.addEventListener("click", () => {
+          if (!confirm("Delete the " + shortDate(p.date) + " paycheck?")) return;
+          state.money.paychecks = state.money.paychecks.filter((x) => x.id !== p.id);
+          save(); renderMoney(); renderMoneyPage();
+        });
+        box.appendChild(del);
+        card.appendChild(box);
+      }
     });
-    if (sp.txns.length > 8) {
-      const more = el("li", "spend-txn-more", "+ " + (sp.txns.length - 8) + " more this period");
-      tList.appendChild(more);
-    }
+    body.appendChild(s2);
+    return;
   }
-  renderSpendReport();
+  // monthly report — spending only
+  const months = ((SPEND_DATA && SPEND_DATA.months) || []).slice().sort((a, b) => String(b.month).localeCompare(String(a.month)));
+  const nowKey = todayKey().slice(0, 7);
+  const m = months.find((x) => x.month === (mReportMonth || nowKey)) || months[0];
+  sub.textContent = "Monthly report";
+  if (!m) { title.textContent = keyToDate(nowKey + "-01").toLocaleDateString("en-US", { month: "long", year: "numeric" }); body.appendChild(el("div", "c2-card c2-empty", "Your first report builds itself as charges come in.")); return; }
+  title.textContent = keyToDate(m.month + "-01").toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const spent = Number(m.spent) || 0;
+  let cats = Object.entries(m.byCategory || {}).map(([k, v]) => [k, Number(v) || 0]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  const txns = Array.isArray(m.transactions) ? m.transactions : [];
+  if (!cats.length && txns.length) {
+    const agg = {}; txns.forEach((t) => { const c = t.category || "Other"; agg[c] = (agg[c] || 0) + (Number(t.amount) || 0); });
+    cats = Object.entries(agg).sort((a, b) => b[1] - a[1]);
+  }
+  const top = el("div", "c2-card m2-report-top");
+  const R = 46, C = 2 * Math.PI * R; let off = 0, segs = "";
+  const total = cats.reduce((a, [, v]) => a + v, 0) || 1;
+  cats.forEach(([, v], i) => { const L = C * v / total; segs += '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="' + CAT_COLS[i % CAT_COLS.length] + '" stroke-width="16" stroke-dasharray="' + Math.max(0, L - 2).toFixed(1) + " " + C.toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '" transform="rotate(-90 60 60)"/>'; off += L; });
+  if (!cats.length) segs = '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="#eceef3" stroke-width="16"/>';
+  const donut = el("span", "m2-donut");
+  donut.innerHTML = '<svg aria-hidden="true" width="120" height="120" viewBox="0 0 120 120">' + segs + "</svg>";
+  const mid = el("span", "m2-donut-mid"); mid.appendChild(el("b", "", fmtMoney(spent))); mid.appendChild(el("span", "", "spent")); donut.appendChild(mid);
+  top.appendChild(donut);
+  const tt = el("div", "m2-report-txt");
+  tt.appendChild(el("span", "m2-sub", "Spent in " + keyToDate(m.month + "-01").toLocaleDateString("en-US", { month: "long" })));
+  tt.appendChild(el("b", "", fmtMoneyCents(spent)));
+  if (txns.length) tt.appendChild(el("span", "m2-sub", txns.length + " charges"));
+  top.appendChild(tt);
+  body.appendChild(top);
+  if (cats.length) {
+    const s = el("div", "c2-section");
+    const h = el("div", "c2-sec-head c2-sec-head-center"); h.appendChild(el("h3", "", "Where it went"));
+    if (txns.length) h.appendChild(el("span", "c2-count", "Tap a category"));
+    s.appendChild(h);
+    const card = el("div", "c2-card");
+    const maxV = cats[0][1];
+    cats.forEach(([name, v], i) => {
+      const col = CAT_COLS[i % CAT_COLS.length];
+      const open = mReportCat === name;
+      const b = el(txns.length ? "button" : "div", "m2-cat" + (open ? " is-open" : ""));
+      if (txns.length) { b.type = "button"; b.setAttribute("aria-expanded", String(open)); b.addEventListener("click", () => { mReportCat = open ? null : name; renderMoneyPage(); }); }
+      const line = el("span", "m2-cat-line");
+      const dot = el("i"); dot.style.background = col; line.appendChild(dot);
+      line.appendChild(el("span", "m2-cat-name", name));
+      line.appendChild(el("b", "", fmtMoneyCents(v)));
+      line.appendChild(el("span", "m2-cat-pct", Math.round(v / total * 100) + "%"));
+      if (txns.length) { const ch = el("span", "c2-past-chev"); ch.innerHTML = M2_CHEV; line.appendChild(ch); }
+      b.appendChild(line);
+      const bar = el("span", "m2-cat-bar"); const f = el("span"); f.style.width = (v / maxV * 100) + "%"; f.style.background = col; bar.appendChild(f); b.appendChild(bar);
+      card.appendChild(b);
+      if (open) {
+        const box = el("div", "m2-cat-txns");
+        txns.filter((t) => (t.category || "Other") === name).sort((a, b2) => String(b2.date).localeCompare(String(a.date))).forEach((t) => {
+          const r = el("div", "m2-cat-txn");
+          const tx = el("span", "c2-main");
+          tx.appendChild(el("span", "c2-name", t.merchant || "Charge"));
+          tx.appendChild(el("span", "c2-detail", [t.source, t.date ? shortDate(String(t.date)) : ""].filter(Boolean).join(" · ")));
+          r.appendChild(tx);
+          r.appendChild(el("span", "m2-amt", "−" + fmtMoneyCents(t.amount)));
+          box.appendChild(r);
+        });
+        card.appendChild(box);
+      }
+    });
+    s.appendChild(card);
+    body.appendChild(s);
+  }
+  const others = months.filter((x) => x.month !== m.month).slice(0, 6);
+  if (others.length) {
+    const s = el("div", "c2-section");
+    const h = el("div", "c2-sec-head c2-sec-head-center"); h.appendChild(el("h3", "", "Other months")); s.appendChild(h);
+    const card = el("div", "c2-card");
+    others.forEach((x) => {
+      const b = el("button", "m2-link-row");
+      b.type = "button";
+      const tx = el("span", "m2-lr-txt"); tx.appendChild(el("b", "", keyToDate(x.month + "-01").toLocaleDateString("en-US", { month: "long", year: "numeric" }))); b.appendChild(tx);
+      b.appendChild(el("span", "m2-lr-val", fmtMoney(Number(x.spent) || 0)));
+      const ch = el("span", "c2-past-chev"); ch.innerHTML = M2_CHEV; b.appendChild(ch);
+      b.addEventListener("click", () => { mReportMonth = x.month; mReportCat = null; document.getElementById("mPage").scrollTop = 0; renderMoneyPage(); });
+      card.appendChild(b);
+    });
+    s.appendChild(card);
+    body.appendChild(s);
+  }
 }
 
 /* v113: monthly spending report — the feed publishes per-month
@@ -4191,36 +4621,7 @@ document.getElementById("newsFilterBtn").addEventListener("click", () => {
    row opens this editor, and the command-center Connection system
    still reads it. */
 
-[["moneyPeriod", "period"], ["moneyIncome", "income"]]
-  .forEach(([id, key]) => {
-    document.getElementById(id).addEventListener("input", (e) => { state.money[key] = e.target.value; save(); });
-  });
-/* v57: allocation + investments + spending listeners */
-[["moneyIncome"]].forEach(([id]) => {
-  document.getElementById(id).addEventListener("input", () => updateAllocUI());
-});
-[["allocHayley", "hayley"], ["allocItaly", "italy"], ["allocChase", "chase"], ["allocLafcu", "lafcu"]]
-  .forEach(([id, key]) => {
-    document.getElementById(id).addEventListener("input", (e) => {
-      state.money.alloc[key] = moneyNum(e.target.value);
-      save(); updateAllocUI();
-    });
-  });
-/* v113: investment amounts are typed directly in the allocation
-   card. Clearing VOO/HYSA returns that row to the 80/20 default. */
-[["allocVooIn", "voo"], ["allocHysaIn", "hysa"], ["allocRothIn", "roth"]]
-  .forEach(([id, key]) => {
-    document.getElementById(id).addEventListener("input", (e) => {
-      const ai = state.money.allocInvest || (state.money.allocInvest = { voo: null, hysa: null, roth: 0 });
-      const raw = e.target.value.trim();
-      ai[key] = raw === "" ? (key === "roth" ? 0 : null) : moneyNum(raw);
-      save(); updateAllocUI();
-    });
-  });
-document.getElementById("allocResetInvest").addEventListener("click", () => {
-  state.money.allocInvest = { voo: null, hysa: null, roth: state.money.allocInvest ? (state.money.allocInvest.roth || 0) : 0 };
-  save(); renderMoney();
-});
+/* v124: the old payday / allocation inputs are gone — paychecks are logged in the Add paycheck sheet. */
 /* v103: the manual spending controls (chips, custom form, undo,
    reset, budget editor) are gone — the card is feed-driven now. */
 document.getElementById("gamesRefresh").addEventListener("click", () => refreshLiveGames(true));
