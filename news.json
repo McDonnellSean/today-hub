@@ -1,54 +1,54 @@
 {
-  "updatedAt": "2026-12-29T05:52:00-08:00",
-  "edition": "Tuesday morning",
+  "updatedAt": "2026-12-29T16:51:00-08:00",
+  "edition": "Tuesday evening",
   "top": [
     {
+      "topic": "AI news",
+      "title": "Hacker stole code from two of Google's Gemini AI models",
+      "source": "CBS News",
+      "url": "https://www.cbsnews.com/news/alphabet-gemini-code-stolen-cloud-breach/",
+      "publishedAt": "2026-12-29T08:15:00-08:00",
+      "blurb": "Alphabet disclosed a Christmas breach of Gemini 4 model code via a stolen employee credential, a rare security hit at a top AI lab."
+    },
+    {
+      "topic": "NBA",
+      "title": "Warriors reportedly trade for Anthony Davis, send Draymond Green, Kristaps Porziņģis to Wizards in blockbuster swap",
+      "source": "Yahoo Sports",
+      "url": "https://sports.yahoo.com/nba/breaking-news/article/warriors-reportedly-trade-for-anthony-davis-send-draymond-green-kristaps-porzingis-to-wizards-in-blockbuster-swap-182956161.html",
+      "publishedAt": "2026-12-29T10:39:00-08:00",
+      "blurb": "Golden State ends the Draymond era to pair Anthony Davis with Stephen Curry, reshaping the Western Conference race the Lakers are in."
+    },
+    {
       "topic": "US politics",
-      "title": "Trump, lawmakers clash over Cuba strike notifications",
-      "source": "Axios",
-      "url": "https://www.axios.com/2026/12/28/trump-cuba-congress-war-powers",
-      "publishedAt": "2026-12-28",
-      "blurb": "Lawmakers dispute whether Congress was properly told before the Cuba strikes, setting up a war-powers fight in the new Congress."
+      "title": "Congress Plans To Vote Against Trump's Cuba Strike Next Week",
+      "source": "Forbes",
+      "url": "https://www.forbes.com/sites/alisondurkee/2026/12/29/congress-plans-to-vote-against-trumps-cuba-strike-next-week/",
+      "publishedAt": "2026-12-29T13:28:00-08:00",
+      "blurb": "House Democrats aim for a war powers vote around Jan. 5, an early test of the new Congress against the White House."
     },
     {
       "topic": "World news",
-      "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
-      "source": "NPR",
-      "url": "https://npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
+      "title": "Zelenskyy warns Russia planning significant New Year's Eve missile attack",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike",
       "publishedAt": "2026-12-29",
-      "blurb": "A Russian missile entering NATO member Finland's territory raises fresh concern about spillover from the Ukraine war."
-    },
-    {
-      "topic": "World news",
-      "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
-      "source": "NPR",
-      "url": "https://www.npr.org/2026/12/29/nx-s1-6095016/palestinian-death-toll-gaza",
-      "publishedAt": "2026-12-29",
-      "blurb": "A grim milestone in Gaza as the war's human cost keeps climbing."
-    },
-    {
-      "topic": "US national news",
-      "title": "Several dead as powerful storm hits East Coast with rain and snow",
-      "source": "AP (via ABC News)",
-      "url": "https://abcnews.com/US/wireStory/dead-powerful-storm-hits-east-coast-rain-snow-139211008",
-      "publishedAt": "2026-12-28",
-      "blurb": "The nor'easter turned deadly while knocking out power and snarling holiday travel up the coast."
+      "blurb": "Kyiv fears a large strike before a US-brokered holiday truce, even as a big prisoner exchange is set to begin."
     },
     {
       "topic": "Los Angeles news",
-      "title": "Live storm updates: Atmospheric river to bring days of rain to Southern California for New Year's week",
-      "source": "ABC7 Los Angeles",
-      "url": "https://abc7.com/live-updates/atmospheric-river-bring-days-rain-southern-california-new-years-week/20202083/",
-      "publishedAt": "2026-12-28T11:29:00-08:00",
-      "blurb": "Heaviest rain lands Thursday, with 2–5 inches expected and flash-flood and mudslide risks in burn areas."
+      "title": "Evacuation warnings issued for several LA wildfire burn areas ahead of storm",
+      "source": "NBC Los Angeles",
+      "url": "https://www.nbclosangeles.com/weather-news/evacuation-warnings-palisades-hurst-sunset-fire-burn-scars-storm/3987157/",
+      "publishedAt": "2026-12-29T12:33:00-08:00",
+      "blurb": "Palisades, Eaton, Hurst and Sunset burn scars face debris-flow risk starting Wednesday evening; check whether your area is covered."
     },
     {
-      "topic": "AI news",
-      "title": "Claude users erupt over secret Anthropic tracking tool",
-      "source": "Axios",
-      "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
-      "publishedAt": "2026-12-29T02:10:00-08:00",
-      "blurb": "Anthropic disabled a test tool that monitored some Claude desktop users' activity to catch account resellers."
+      "topic": "World news",
+      "title": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
+      "publishedAt": "2026-12-29",
+      "blurb": "Washington faced broad international criticism at the UN over the Havana strike, deepening the diplomatic fallout."
     }
   ],
   "sections": [
@@ -57,59 +57,83 @@
       "stories": [
         {
           "topic": "Los Angeles Lakers",
-          "title": "Los Angeles Lakers Announce Injury Report vs. Houston Rockets (Dec. 29)",
-          "source": "Heavy (via Yahoo Sports)",
-          "url": "https://sports.yahoo.com/nba/articles/los-angeles-lakers-announce-injury-065104257.html",
-          "publishedAt": "2026-12-28T22:51:00-08:00",
-          "blurb": "Luka Dončić is upgraded to questionable with a quad contusion and could return against Houston tonight."
+          "title": "Lakers vs. Rockets Preview: Battle for the second seed",
+          "source": "SB Nation (via Yahoo Sports)",
+          "url": "https://sports.yahoo.com/general/articles/lakers-vs-rockets-preview-battle-064637226.html",
+          "publishedAt": "2026-12-28T22:46:00-08:00",
+          "blurb": "Tonight's home game against Houston has West seeding stakes, with Luka Dončić questionable with a quad bruise."
+        },
+        {
+          "topic": "Los Angeles Lakers",
+          "title": "Austin Reaves rises from his sickbed and scores 40 points in a skid-snapping win for his Lakers",
+          "source": "NBA.com (AP)",
+          "url": "https://www.nba.com/news/austin-reaves-rises-from-his-sickbed-and-scores-40-points-in-a-skid-snapping-win-for-his-lakers",
+          "publishedAt": "2026-12-28",
+          "blurb": "Reaves played through illness to drop 40 and end a losing streak with a 110-98 win over Memphis."
         },
         {
           "topic": "NBA",
-          "title": "Warriors' Stephen Curry day-to-day with right knee bone bruise",
+          "title": "Celtics 134-120 Cavaliers (Dec 28, 2026) Game Recap",
           "source": "ESPN",
-          "url": "https://www.espn.com/nba/story/_/id/50905088/warriors-stephen-curry-day-day-right-knee-bone-bruise",
-          "publishedAt": "2026-12-28T16:47:00-08:00",
-          "blurb": "An MRI showed no structural damage, so Golden State avoids a long absence for its star."
+          "url": "https://www.espn.com/nba/recap/_/gameId/401910208",
+          "publishedAt": "2026-12-28",
+          "blurb": "Boston outscored Cleveland in a high-scoring Monday meeting between two Eastern Conference contenders."
         },
         {
           "topic": "NBA",
-          "title": "Booker scores 32, Suns hold off Curry-less Warriors 110-107",
-          "source": "AP (via ABC News)",
-          "url": "https://abcnews.com/Sports/wireStory/booker-scores-32-suns-hold-off-curry-warriors-139228136",
+          "title": "Raptors 108-95 Pelicans (Dec 28, 2026) Game Recap",
+          "source": "ESPN",
+          "url": "https://www.espn.com/nba/recap?gameId=401910207",
+          "publishedAt": "2026-12-28",
+          "blurb": "Toronto handled New Orleans comfortably at home to pick up another win on Monday's slate."
+        },
+        {
+          "topic": "Premier League",
+          "title": "Everton 0-0 Man City: Geronimo Rulli justifies replacing Gianluigi Donnarumma as saves earn a point",
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/13626741/everton-0-0-man-city-geronimo-rulli-justifies-replacing-gianluigi-donnarumma-as-saves-earn-a-point",
+          "publishedAt": "2026-12-29T14:32:00-08:00",
+          "blurb": "City's stalemate at Everton leaves them three points behind Arsenal with a game more played, a boost for the Gunners."
+        },
+        {
+          "topic": "Premier League",
+          "title": "Spurs 1-1 Brighton (Dec 29, 2026) Game Analysis",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/report/_/gameId/401879186",
           "publishedAt": "2026-12-29",
-          "blurb": "Phoenix nearly blew a big lead but held on against a Warriors team missing Curry."
-        },
-        {
-          "topic": "NBA",
-          "title": "Jaden McDaniels scores 25, Rudy Gobert grabs 20 rebounds as Timberwolves beat Nuggets 113-101",
-          "source": "AP (via ESPN)",
-          "url": "https://www.espn.com/nba/recap/_/gameId/401910210",
-          "publishedAt": "2026-12-28T22:23:00-08:00",
-          "blurb": "Shorthanded Minnesota built a 25-point lead and held off Denver despite 32 from Jokic."
-        },
-        {
-          "topic": "NBA",
-          "title": "Knicks' Josh Hart reflects on his own contract hopes after KAT extension",
-          "source": "ESPN",
-          "url": "https://www.espn.com/nba/story/_/id/50895707/knicks-josh-hart-reflects-own-contract-hopes-karl-anthony-towns-extension",
-          "publishedAt": "2026-12-27T15:34:00-08:00",
-          "blurb": "Hart says he could be extended or traded any time after New York locked up Towns."
+          "blurb": "Omar Marmoush finally scored for Spurs, but Charalampos Kostoulas earned Brighton a point as Tottenham wasted chances."
         },
         {
           "topic": "Premier League",
-          "title": "Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out",
-          "source": "Sky Sports",
-          "url": "https://www.skysports.com/football/news/13628032/premier-league-talking-points-as-spurs-face-brighton-test-man-utd-chase-back-to-back-wins-aston-villa-and-liverpool-prepare-for-shoot-out",
-          "publishedAt": "2026-12-29T07:57:00+00:00",
-          "blurb": "Midweek round starts today; Arsenal visit Fulham Wednesday needing a response after the Palace draw."
+          "title": "Emery looks ahead to Liverpool",
+          "source": "Aston Villa FC",
+          "url": "https://www.avfc.co.uk/news/2026/december/29/prematch-emery-looks-ahead-to-liverpool/",
+          "publishedAt": "2026-12-29",
+          "blurb": "Villa host Liverpool Wednesday night in their final game of 2026, one of the week's biggest top-half clashes."
         },
         {
-          "topic": "Premier League",
-          "title": "Wesley Fofana: Chelsea defender apologises to fans and the club and admits his 'message was wrong' in YouTube interview",
-          "source": "Sky Sports",
-          "url": "https://skysports.com/football/news/13628325/wesley-fofana-chelsea-defender-apologises-to-fans-and-the-club-and-admits-his-message-was-wrong-in-youtube-interview",
-          "publishedAt": "2026-12-29T13:32:00+00:00",
-          "blurb": "Fofana backtracks after appearing to joke about his Carabao Cup shoot-out miss against Liverpool."
+          "topic": "Arsenal",
+          "title": "Every word Mikel Arteta said on Fulham, Arsenal midfield criticism, away record and Max Dowman",
+          "source": "Football London (via AOL)",
+          "url": "https://www.aol.co.uk/articles/every-word-mikel-arteta-said-223000000.html",
+          "publishedAt": "2026-12-29T14:37:00-08:00",
+          "blurb": "Ahead of Wednesday's trip to Fulham, Arteta addressed Arsenal's winless away run since early November and praised Odegaard."
+        },
+        {
+          "topic": "Real Madrid",
+          "title": "Real Madrid returns to training tomorrow",
+          "source": "Real Madrid CF",
+          "url": "https://www.realmadrid.com/en-US/news/football/first-team/latest-news/el-real-madrid-regresa-este-miercoles-a-los-entrenamientos-29-12-2026",
+          "publishedAt": "2026-12-29T06:00:00-08:00",
+          "blurb": "Mourinho's squad ends its holiday break Wednesday to prepare for Getafe at the Bernabéu on Jan. 3."
+        },
+        {
+          "topic": "Los Angeles Dodgers",
+          "title": "Andrew Friedman Isn't Concerned About Dodgers' Outfield Prospect Logjam",
+          "source": "Dodger Blue",
+          "url": "https://dodgerblue.com/andrew-friedman-isnt-concerned-about-dodgers-outfield-prospect-logjam/2026/12/29",
+          "publishedAt": "2026-12-29T06:00:00-08:00",
+          "blurb": "Friedman expects the crowded outfield pipeline to sort itself out, keeping a possible Teoscar Hernández trade in view."
         }
       ]
     },
@@ -118,27 +142,51 @@
       "stories": [
         {
           "topic": "Los Angeles news",
-          "title": "LA needs more shade for the Olympics and Paralympics. Red tape is in the way",
+          "title": "\"Significant storm\" heads to Southern California and is expected to soak New Year's holiday",
+          "source": "CBS Los Angeles",
+          "url": "https://www.cbsnews.com/losangeles/news/significant-storm-southern-california-flood-watch-new-years-holiday/",
+          "publishedAt": "2026-12-29T10:15:00-08:00",
+          "blurb": "Rain arrives as soon as tonight and lingers through Friday, with a Flood Watch from Wednesday; plan holiday travel accordingly."
+        },
+        {
+          "topic": "LA events & things to do",
+          "title": "Gloria Molina Grand Park in Los Angeles cancels New Year's Eve event ahead of forecasted storm",
+          "source": "CBS Los Angeles",
+          "url": "https://www.cbsnews.com/losangeles/news/gloria-molina-grand-park-los-angeles-cancels-new-years-eve-event-storm/",
+          "publishedAt": "2026-12-29T11:40:00-08:00",
+          "blurb": "Downtown LA's big free NYE countdown is off this year because of flood and safety concerns."
+        },
+        {
+          "topic": "LA events & things to do",
+          "title": "These major L.A. New Year's Eve celebrations are still scheduled to happen despite the incoming storm",
+          "source": "Secret Los Angeles",
+          "url": "https://secretlosangeles.com/new-years-eve-celebrations-still-scheduled-to-happen-despite-storm/",
+          "publishedAt": "2026-12-29T11:17:00-08:00",
+          "blurb": "A handy list of LA countdown events that are still on, if you want to ring in 2027 out of the house."
+        },
+        {
+          "topic": "LA events & things to do",
+          "title": "Rose Parade 2027: Heavy rain, lightning threatens New Year's Day festivities",
+          "source": "KTLA (via Yahoo News)",
+          "url": "https://www.yahoo.com/news/weather-news/articles/rose-parade-2027-heavy-rain-133252139.html",
+          "publishedAt": "2026-12-28T05:32:00-08:00",
+          "blurb": "Forecasters warn the Rose Parade could see downpours and lightning, so spectators should prepare for a wet morning."
+        },
+        {
+          "topic": "LA events & things to do",
+          "title": "The late, great Dolly Parton will serve as Pasadena's Rose Parade Grand Marshal this week",
+          "source": "Time Out Los Angeles",
+          "url": "https://www.timeout.com/los-angeles/news/the-late-great-dolly-parton-will-serve-as-pasadenas-rose-parade-grand-marshal-this-week-122926",
+          "publishedAt": "2026-12-29",
+          "blurb": "The parade will celebrate Parton's life along its route, honoring her canceled 2021 turn as grand marshal."
+        },
+        {
+          "topic": "LA events & things to do",
+          "title": "Filmmaker Kevin Smith brings 'Hollywood Babble-On' podcast to Burbank for two New Year's Eve shows",
           "source": "LAist",
-          "url": "https://laist.com/news/climate-environment/la-needs-more-shade-for-the-olympics-and-paralympics-red-tape-is-in-the-way",
-          "publishedAt": "2026-12-28T05:00:00-08:00",
-          "blurb": "LA has no dedicated shade program or funding, and advocates want the 2028 Games to force a fix."
-        },
-        {
-          "topic": "Los Angeles news",
-          "title": "PCH remains closed by landslide near Ventura County line",
-          "source": "NBC Los Angeles",
-          "url": "https://www.nbclosangeles.com/news/local/pch-remains-closed-by-landslide-near-ventura-county-line/3986802/",
-          "publishedAt": "2026-12-28T07:16:00-08:00",
-          "blurb": "The slope is still moving, so there is no reopening date for this Malibu-area stretch of PCH."
-        },
-        {
-          "topic": "Los Angeles news",
-          "title": "Newsom wanted to be a healthcare governor. Now Becerra has to pay for it",
-          "source": "LAist (CalMatters)",
-          "url": "https://laist.com/news/health/newsom-wanted-to-be-a-healthcare-governor-now-becerra-has-to-pay-for-it",
-          "publishedAt": "2026-12-28T08:00:00-08:00",
-          "blurb": "Rising Medi-Cal costs and deficits leave incoming Gov. Becerra with hard budget choices."
+          "url": "https://laist.com/news/arts-and-entertainment/filmmaker-kevin-smith-brings-hollywood-babble-on-podcast-to-burbank-for-two-new-years-eve-shows",
+          "publishedAt": "2026-12-29T12:20:00-08:00",
+          "blurb": "An indoor NYE option in Burbank, which looks more appealing with heavy rain in the forecast."
         },
         {
           "topic": "LA food & restaurants",
@@ -146,7 +194,7 @@
           "source": "LAist",
           "url": "https://laist.com/news/food/whats-bubbling-up-in-las-food-scene-this-year",
           "publishedAt": "2026-12-28T12:57:00-08:00",
-          "blurb": "Khinkali, abalone, Oaxacan rum and phone-free dining rooms are tipped as LA's 2027 food trends."
+          "blurb": "A look at the dining trends shaping where Angelenos will be eating in the year ahead."
         }
       ]
     },
@@ -155,75 +203,59 @@
       "stories": [
         {
           "topic": "World news",
-          "title": "Iran live updates: Hezbollah confirms death of its chief of staff in Israeli strike",
-          "source": "ABC News",
-          "url": "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063",
-          "publishedAt": "2026-12-28T15:49:00-08:00",
-          "blurb": "US forces hit an Iranian sea drone in Hormuz as Trump says he's open to more strikes on Iran."
+          "title": "Iran war live: Araghchi calls US a threat to global peace; Hormuz ships hit",
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/29/iran-war-live-araghchi-calls-us-a-threat-to-peace-ships-hit-in-hormuz",
+          "publishedAt": "2026-12-29",
+          "blurb": "New attacks on shipping near Hormuz and sharper Iranian rhetoric after the Cuba strikes keep the Gulf conflict volatile."
         },
         {
           "topic": "World news",
-          "title": "Family of exiles detained in Cuba worried they have been \"disappeared\" after U.S. strikes",
-          "source": "CBS News",
-          "url": "https://www.cbsnews.com/news/cuban-exiles-detained-disappeared-us-military-strikes-trump/",
-          "publishedAt": "2026-12-28T13:17:00-08:00",
-          "blurb": "Six detained exiles, including an American, face an uncertain fate after the US attack."
-        },
-        {
-          "topic": "US politics",
-          "title": "Trump invokes the Monroe Doctrine to justify attacking Cuba. Here's its history",
-          "source": "NPR",
-          "url": "https://www.npr.org/2026/12/28/nx-s1-6094127/trump-cuba-monroe-doctrine",
-          "publishedAt": "2026-12-28",
-          "blurb": "Context on the 200-year-old policy the White House is citing to defend the Cuba strikes."
-        },
-        {
-          "topic": "Business & the economy",
-          "title": "American Airlines, Delta cancel Cuba flights after FAA airspace ban amid U.S. strikes",
-          "source": "CBS News",
-          "url": "https://cbsnews.com/news/american-airlines-cuba-flights-canceled-faa-airspace-ban",
-          "publishedAt": "2026-12-28T18:50:00-08:00",
-          "blurb": "US carriers are barred from Cuban airspace, scrambling travel plans for Cuban American families."
-        },
-        {
-          "topic": "Business & the economy",
-          "title": "Dollar stands strong as strikes on Cuba lift safe-haven demand, yen lingers",
-          "source": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/29/dollar-price-today-euro-federal-reserve.html",
+          "title": "Taiwan Rattled as Trump Echoes Xi's Talking Points, Strikes Cuba",
+          "source": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-29/taiwan-rattled-as-trump-echoes-xi-s-talking-points-strikes-cuba",
           "publishedAt": "2026-12-29",
-          "blurb": "Investors are piling into the dollar as geopolitical risk rises heading into year-end."
+          "blurb": "Taipei is uneasy about Washington's commitment after Trump's comments on Taiwan, a key risk for Asia and chip supply."
+        },
+        {
+          "topic": "US national news",
+          "title": "Map shows where bomb cyclone left 4 dead",
+          "source": "Newsweek (via Yahoo News)",
+          "url": "https://www.yahoo.com/news/weather-news/articles/map-shows-where-bomb-cyclone-162810677.html",
+          "publishedAt": "2026-12-29T08:28:00-08:00",
+          "blurb": "The nor'easter killed at least four and cut power to over 600,000 customers, snarling post-holiday travel in the East."
+        },
+        {
+          "topic": "US national news",
+          "title": "Trump asks Supreme Court to allow $4B homelessness program overhaul",
+          "source": "UPI",
+          "url": "https://www.upi.com/Top_News/US/2026/12/29/trump-homelessness-supreme-court/8101798573220",
+          "publishedAt": "2026-12-29",
+          "blurb": "The administration wants justices to let it reshape federal homelessness grants, which could affect funding in cities like LA."
         },
         {
           "topic": "Business & the economy",
-          "title": "Crude Falls as Stronger Dollar Limits Gains",
-          "source": "Rigzone",
-          "url": "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/",
-          "publishedAt": "2026-12-28",
-          "blurb": "A firmer dollar outweighed Middle East risk, nudging oil prices lower."
+          "title": "Oil prices steady, though Hormuz tanker attacks revive supply concerns",
+          "source": "Reuters (via Kitco)",
+          "url": "https://www.kitco.com/news/off-the-wire/2026-12-29/oil-prices-steady-though-hormuz-tanker-attacks-revive-supply-concerns",
+          "publishedAt": "2026-12-29T07:04:00-08:00",
+          "blurb": "Brent sits near $90 after a year up nearly 50%, keeping pressure on gas prices and inflation."
         },
         {
           "topic": "Stock market & investing",
-          "title": "Stocks making the biggest moves Monday: Moderna, Dollar Tree, Coinbase, Norwegian Cruise Line & more",
-          "source": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
-          "publishedAt": "2026-12-28",
-          "blurb": "A quick scan of the individual names that swung most in Monday's session."
+          "title": "How major US stock indexes fared Tuesday 12/29/2026",
+          "source": "AP (via Yahoo Finance)",
+          "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html",
+          "publishedAt": "2026-12-29T13:33:00-08:00",
+          "blurb": "Stocks slipped, led by a 0.6% Nasdaq drop as chipmakers fell, with two trading days left in 2026."
         },
         {
-          "topic": "Stock market & investing",
-          "title": "Tuesday's big stock stories: What's likely to move the market in the next trading session",
+          "topic": "Personal finance",
+          "title": "The Saver's Match starts in 2027. Here's who can get up to $1,000 for retirement",
           "source": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/28/tuesdays-big-stock-stories-whats-likely-to-move-the-market.html",
-          "publishedAt": "2026-12-28",
-          "blurb": "What to watch today as markets enter the thin final days of 2026."
-        },
-        {
-          "topic": "Stock market & investing",
-          "title": "Treasury yields rise as investors await Fed Minutes",
-          "source": "CNBC",
-          "url": "https://cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+          "url": "https://www.cnbc.com/2026/12/29/savers-match-2027-eligibility.html",
           "publishedAt": "2026-12-29",
-          "blurb": "Climbing yields keep pressure on stocks and borrowing costs ahead of the Fed's meeting minutes."
+          "blurb": "A new federal match for lower- and middle-income savers starts next year; worth checking if you or family qualify."
         }
       ]
     },
@@ -231,108 +263,44 @@
       "title": "Tech & Work",
       "stories": [
         {
-          "topic": "Tech industry",
-          "title": "Megaspeed now faces criminal charges in Singapore",
+          "topic": "AI news",
+          "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
           "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
-          "publishedAt": "2026-12-28T13:24:00-08:00",
-          "blurb": "Singapore alleges an illegal transfer of $162M in Nvidia-powered servers, separate from the US export probe."
+          "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+          "publishedAt": "2026-12-29T16:02:00-08:00",
+          "blurb": "Alexandr Wang's private warnings about AI replacing businesses clash with Zuckerberg's worker-empowerment pitch."
         },
         {
           "topic": "AI news",
-          "title": "AI is done waiting for your prompts, heralding a new era",
-          "source": "Axios",
-          "url": "https://www.axios.com/2026/12/27/proactive-ai-agents-prompts",
-          "publishedAt": "2026-12-27",
-          "blurb": "AI assistants are shifting from answering prompts to acting on their own, changing how people work."
-        },
-        {
-          "topic": "AI news",
-          "title": "AI's gift to workers in 2027 could be more security holes to patch",
-          "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+          "title": "Removing a fraud prevention test from Claude",
+          "source": "Anthropic (Claude Help Center)",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
           "publishedAt": "2026-12-28",
-          "blurb": "AI-generated code and agents are expected to create a wave of new vulnerabilities for IT teams."
+          "blurb": "Anthropic says it pulled the Claude Desktop device-profiling test that sparked user backlash earlier this week."
         },
         {
           "topic": "Tech industry",
-          "title": "How Hinge is courting an AI-wary Gen Z",
+          "title": "SpaceX made Future Ventures' investors a lot of money. Now they want more.",
           "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/",
+          "url": "https://techcrunch.com/2026/12/29/spacex-made-future-ventures-investors-a-lot-of-money-now-they-want-more",
+          "publishedAt": "2026-12-29T11:44:00-08:00",
+          "blurb": "Jurvetson's firm closed a $275M fund on SpaceX-driven returns, showing how hot space and AI-adjacent bets remain."
+        },
+        {
+          "topic": "Video games & Nintendo",
+          "title": "Metroid Ravenous Switch 2 eShop Download Card Includes Lenticular Art",
+          "source": "Nintendo Life",
+          "url": "https://www.nintendolife.com/news/2026/12/metroid-ravenous-switch-2-eshop-download-card-includes-lenticular-art",
+          "publishedAt": "2026-12-29",
+          "blurb": "A collector-friendly detail for Switch 2 owners picking up the new Metroid as a physical download card."
+        },
+        {
+          "topic": "Video games & Nintendo",
+          "title": "Atlus To Celebrate 35 Years Of Shin Megami Tensei In 2027",
+          "source": "Nintendo Life",
+          "url": "https://www.nintendolife.com/news/2026/12/atlus-to-celebrate-35-years-of-shin-megami-tensei-in-2027",
           "publishedAt": "2026-12-28",
-          "blurb": "The dating app is pitching human connection to young users skeptical of AI features."
-        },
-        {
-          "topic": "Tech industry",
-          "title": "Energy storage had a big 2026. Its future looks even brighter.",
-          "source": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/28/energy-storage-had-a-big-2026-its-future-looks-even-brighter/",
-          "publishedAt": "2026-12-28",
-          "blurb": "Battery storage boomed this year, helped by AI data centers' hunger for power."
-        },
-        {
-          "topic": "Tech industry",
-          "title": "Gmail to Lose Two Features in January",
-          "source": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/27/gmail-to-lose-two-features/",
-          "publishedAt": "2026-12-27T14:00:00-08:00",
-          "blurb": "Worth checking before January if you rely on Gmail features Google is retiring."
-        },
-        {
-          "topic": "Apple & iPhone",
-          "title": "Your AirPods Pro 3 Might Be Eating Your iPhone's Storage",
-          "source": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/",
-          "publishedAt": "2026-12-28T13:43:00-08:00",
-          "blurb": "A bug tied to AirPods Pro 3 may be quietly filling iPhone storage; worth checking your settings."
-        },
-        {
-          "topic": "Apple & iPhone",
-          "title": "Why Your iPhone's Calendar May Already Show Week 1 of 2027",
-          "source": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/28/why-calendar-may-already-show-week-1-2027/",
-          "publishedAt": "2026-12-28T01:00:00-08:00",
-          "blurb": "Explains the ISO week-numbering quirk that makes this week look like 2027 already."
-        },
-        {
-          "topic": "Video games & Nintendo",
-          "title": "Nintendo Reveals Japan's Most-Downloaded Switch 2 Games In 2026",
-          "source": "Nintendo Life",
-          "url": "https://www.nintendolife.com/news/2026/12/nintendo-reveals-japans-most-downloaded-switch-2-games-in-2026",
-          "publishedAt": "2026-12-29",
-          "blurb": "Nintendo's year-end list shows which Switch 2 titles dominated the eShop in Japan."
-        },
-        {
-          "topic": "Video games & Nintendo",
-          "title": "Slime Rancher 2 Launches For Switch 2 Early Next Month, Includes Nintendo-Exclusive In-Game Toy",
-          "source": "Nintendo Life",
-          "url": "https://www.nintendolife.com/news/2026/12/slime-rancher-2-launches-for-switch-2-early-next-month-includes-nintendo-exclusive-in-game-toy",
-          "publishedAt": "2026-12-29",
-          "blurb": "A popular cozy game arrives on Switch 2 in January with a platform-exclusive bonus."
-        },
-        {
-          "topic": "Video games & Nintendo",
-          "title": "Switch 2 Game Publisher PM Studios Says It's Convinced \"A Lot\" Of Its Partners To Avoid Game-Key Cards",
-          "source": "Nintendo Life",
-          "url": "https://www.nintendolife.com/news/2026/12/switch-2-game-publisher-pm-studios-says-its-convinced-a-lot-of-its-partners-to-avoid-game-key-cards",
-          "publishedAt": "2026-12-28T06:00:00+00:00",
-          "blurb": "More full games on physical Switch 2 carts would please collectors frustrated by download-only key cards."
-        },
-        {
-          "topic": "Video games & Nintendo",
-          "title": "Dragon Ball FighterZ Continues The Fight In 2027 With A New Balance Patch",
-          "source": "Nintendo Life",
-          "url": "https://www.nintendolife.com/news/2026/12/dragon-ball-fighterz-continues-the-fight-in-2027-with-a-new-balance-patch",
-          "publishedAt": "2026-12-29",
-          "blurb": "The long-running fighter keeps getting support, with balance changes coming in 2027."
-        },
-        {
-          "topic": "Video games & Nintendo",
-          "title": "Star Wars: Knights Of The Old Republic Remake Dev Says It Would Be Interested In Reviving Mass Effect",
-          "source": "Nintendo Life",
-          "url": "https://www.nintendolife.com/news/2026/12/star-wars-knights-of-the-old-republic-remake-dev-says-it-would-be-interested-in-reviving-mass-effect",
-          "publishedAt": "2026-12-28T03:00:00+00:00",
-          "blurb": "The KOTOR remake studio signals appetite for more classic BioWare revivals."
+          "blurb": "Atlus is planning an anniversary year for the RPG series, hinting at announcements for fans in 2027."
         }
       ]
     },
@@ -341,59 +309,59 @@
       "stories": [
         {
           "topic": "Movies & TV",
-          "title": "Amy Poehler's 'Dig' Renewed for Season 2 at Peacock",
-          "source": "TheWrap",
-          "url": "https://www.thewrap.com/creative-content/tv-shows/dig-season-2-renewed-amy-poehler-peacock/",
-          "publishedAt": "2026-12-28",
-          "blurb": "Peacock is bringing back the Poehler and Mike Schur comedy for another season."
-        },
-        {
-          "topic": "Movies & TV",
-          "title": "'Artificial' Scores $91,000 Per Theater Average After Moving From Amazon to Neon",
-          "source": "TheWrap",
-          "url": "https://www.thewrap.com/creative-content/movies/artificial-scores-91000-per-theater-average-after-moving-from-amazon-to-neon/",
-          "publishedAt": "2026-12-27",
-          "blurb": "Luca Guadagnino's film posted a huge limited-release opening after changing distributors."
+          "title": "Avengers: Doomsday Fell 68% in Its Second Weekend. That's a Warning for Disney's Studio Profits",
+          "source": "TIKR (via Yahoo Finance)",
+          "url": "https://finance.yahoo.com/media-advertising/articles/avengers-doomsday-fell-68-second-124600040.html",
+          "publishedAt": "2026-12-29T04:46:00-08:00",
+          "blurb": "Doomsday still made $118M over Christmas weekend, but its steep drop matters because Disney is leaning on it for 2027 profit growth."
         },
         {
           "topic": "Music",
-          "title": "Bing Crosby Breaks Billboard Record With 69-Year Gap Between #1 Albums",
-          "source": "Stereogum",
-          "url": "https://stereogum.com/2655312/bing-crosby-breaks-billboard-record-with-69-year-gap-between-1-albums/news",
-          "publishedAt": "2026-12-28T10:02:00-05:00",
-          "blurb": "Holiday streaming pushed Crosby's 'Ultimate Christmas' to No. 1, his first chart-topper since 1958."
+          "title": "Suki Ewers, Mazzy Star Co-Founder, Dies at 66",
+          "source": "The Hollywood Reporter (via Yahoo)",
+          "url": "https://www.yahoo.com/entertainment/celebrity/deaths-obituaries/articles/suki-ewers-mazzy-star-co-230437555.html",
+          "publishedAt": "2026-12-29T15:04:00-08:00",
+          "blurb": "The multi-instrumentalist helped shape Mazzy Star's dreamy sound; Hope Sandoval is now the band's last surviving member."
         },
         {
           "topic": "Music",
-          "title": "Mitch Murray, “The Night Chicago Died” & “Billy, Don’t Be A Hero” Songwriter, Dead At 86",
-          "source": "Stereogum",
-          "url": "https://stereogum.com/2655696/mitch-murray-the-night-chicago-died-billy-dont-be-a-hero-songwriter-dead-at-86/news",
-          "publishedAt": "2026-12-28T10:45:00-05:00",
-          "blurb": "The British hitmaker behind several 1960s–70s pop classics has died."
-        },
-        {
-          "topic": "Music",
-          "title": "Ethel Cain Responds To Lana Del Rey’s Alleged Full Diss Track",
-          "source": "Stereogum",
-          "url": "https://stereogum.com/2655744/ethel-cain-responds-to-lana-del-reys-alleged-full-diss-track/news",
-          "publishedAt": "2026-12-28T11:26:00-05:00",
-          "blurb": "The feud escalates after a full version of the alleged Lana Del Rey diss leaked online."
+          "title": "Olivia Rodrigo Makes Billboard Chart History With 'Take Me Home (4 Christmas)'",
+          "source": "Rolling Stone (via Yahoo)",
+          "url": "https://www.yahoo.com/entertainment/music/new-albums/articles/olivia-rodrigo-makes-billboard-chart-081417992.html",
+          "publishedAt": "2026-12-29T00:14:00-08:00",
+          "blurb": "Her first original holiday single became the first Christmas song to top Billboard's main rock and alternative charts."
         },
         {
           "topic": "Health & nutrition science",
-          "title": "Vitamin D Could Cut Cancer Deaths by 13%, but Only for Certain People",
+          "title": "A Common Mineral May Hold the Key to Shutting Down Gut Inflammation",
           "source": "ScienceDaily",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261220235612.htm",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261222065119.htm",
           "publishedAt": "2026-12-28",
-          "blurb": "Supplements may lower cancer mortality, but the benefit appears limited to specific groups."
+          "blurb": "Early research suggests selenium helps the immune system switch off gut inflammation, relevant to conditions like IBD."
         },
         {
           "topic": "Health & nutrition science",
-          "title": "Common Eye Health Supplement Could Supercharge Cancer Treatments",
-          "source": "ScienceDaily",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261221080453.htm",
-          "publishedAt": "2026-12-28",
-          "blurb": "Early research suggests a widely used eye-health nutrient might boost cancer therapy."
+          "title": "What were the big medical/health stories of 2026?",
+          "source": "Deseret News",
+          "url": "https://www.deseret.com/lifestyle/2026/12/29/big-medical-news-2026-pancreatic-cancer-pig-kidney-glp-1-pills-oral-cholesterol-medicine/",
+          "publishedAt": "2026-12-29",
+          "blurb": "A roundup of the year's major advances, from GLP-1 pills and oral cholesterol drugs to pig kidney transplants."
+        },
+        {
+          "topic": "Fitness & training science",
+          "title": "A little exercise goes a long way. Here's what the science showed in 2026.",
+          "source": "The Washington Post",
+          "url": "https://www.washingtonpost.com/wellness/2026/12/29/what-2026-revealed-about-big-benefits-just-little-bit-exercise/",
+          "publishedAt": "2026-12-29",
+          "blurb": "This year's research kept showing small doses of movement deliver real health gains, useful for setting 2027 training goals."
+        },
+        {
+          "topic": "Fitness & training science",
+          "title": "Heavy Exercise Isn't Linked To Dangerous Heart Rhythm Disorder, Study Says",
+          "source": "HealthDay (via U.S. News)",
+          "url": "https://www.usnews.com/news/health-news/articles/2026-12-29/heavy-exercise-isnt-linked-to-dangerous-heart-rhythm-disorder-study-says",
+          "publishedAt": "2026-12-29",
+          "blurb": "New findings ease worries that high training volumes raise atrial fibrillation risk in men."
         }
       ]
     }
