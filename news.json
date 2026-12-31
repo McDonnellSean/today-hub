@@ -1,54 +1,54 @@
 {
-  "updatedAt": "2026-12-30T16:48:00-08:00",
-  "edition": "Wednesday evening",
+  "updatedAt": "2026-12-31T05:59:00-08:00",
+  "edition": "Thursday morning",
   "top": [
     {
-      "topic": "World news",
-      "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
-      "source": "AFP via Yahoo News",
-      "url": "https://www.yahoo.com/news/world/articles/ceasefire-between-russia-ukraine-begins-215115055.html",
-      "publishedAt": "2026-12-30T21:51:00+00:00",
-      "blurb": "A US-brokered two-day truce took effect after strikes killed over 20, though there's still no path to a lasting deal."
-    },
-    {
-      "topic": "LA events & things to do",
-      "title": "Rose Parade postponed by weather for first time in 138-year history, Wake Forest-Texas CFP game still on track for Friday",
-      "source": "Yahoo Sports",
-      "url": "https://sports.yahoo.com/college-football/breaking-news/article/rose-parade-postponed-by-weather-for-first-time-in-138-year-history-wake-forest-texas-cfp-game-still-on-track-for-friday-001049374.html",
-      "publishedAt": "2026-12-31T00:10:00+00:00",
-      "blurb": "No parade on New Year's Day; organizers hope for Saturday, while the Rose Bowl quarterfinal still kicks off Friday at 5 p.m."
+      "topic": "US politics",
+      "title": "Trump convenes Iran meeting as he considers fresh strikes",
+      "source": "Axios",
+      "url": "https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team",
+      "publishedAt": "2026-12-30T13:13:00-08:00",
+      "blurb": "Vance, Rubio, Hegseth and top military and CIA officials met Trump at Mar-a-Lago to weigh restarting major combat against Iran within days."
     },
     {
       "topic": "Los Angeles news",
-      "title": "Rare 'high risk' of excessive rainfall warning issued for Los Angeles on New Year's Day",
-      "source": "NBC Los Angeles",
-      "url": "https://www.nbclosangeles.com/weather-news/high-risk-excessive-rainfall-la-storm-rain/3987459/",
-      "publishedAt": "2026-12-30",
-      "blurb": "Forecasters expect life-threatening flash flooding in the LA basin Friday, with debris-flow danger near the Palisades and Eaton burn scars."
-    },
-    {
-      "topic": "US politics",
-      "title": "Democrats take control of Congress next week, with a Cuba war powers vote planned",
-      "source": "Spectrum News",
-      "url": "https://spectrumlocalnews.com/us/snplus/politics/2026/12/30/cuba-war-powers-vote-democrats-congress",
-      "publishedAt": "2026-12-30T16:20:00-05:00",
-      "blurb": "House Democrats plan a day-one vote to limit Trump's military action against Cuba as their new majority takes over."
+      "title": "Southern California braces for New Year's storm and potentially life-threatening flooding",
+      "source": "ABC News",
+      "url": "https://abcnews.com/US/southern-california-braces-new-years-storm-potentially-life/story?id=139278282",
+      "publishedAt": "2026-12-31",
+      "blurb": "Latest outlook: up to 6+ inches in LA, 45 mph gusts and debris-flow risk as Newsom stages over 12,000 state personnel."
     },
     {
       "topic": "World news",
-      "title": "Israel on alert as Trump weighs fresh strikes on Iran",
-      "source": "Israel Hayom",
-      "url": "https://www.israelhayom.com/2026/12/30/israel-on-alert-as-trump-weighs-fresh-strikes-on-iran",
-      "publishedAt": "2026-12-30T23:28:00+02:00",
-      "blurb": "A decision on a limited new US strike could come by Jan. 3, before Congress can move to curb war powers."
+      "title": "New Ukraine peace talks possible in January, Kremlin says",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says",
+      "publishedAt": "2026-12-30",
+      "blurb": "After a Putin–Trump call, Moscow says US envoys are working on Abu Dhabi talks, but Putin wants a full settlement, not a short ceasefire."
     },
     {
       "topic": "Business & the economy",
-      "title": "Fed minutes show nearly all officials see more rate hikes ahead",
+      "title": "Trump hits refined copper imports with 15% tariff",
+      "source": "Reuters (via Yahoo Finance)",
+      "url": "https://finance.yahoo.com/economy/policy/articles/trump-signs-proclamation-imposing-15-025544416.html",
+      "publishedAt": "2026-12-31T02:53:00-08:00",
+      "blurb": "The new copper duty starts Jan. 1 and doubles to 30% later, sending copper prices up and threatening higher manufacturing costs."
+    },
+    {
+      "topic": "Stock market & investing",
+      "title": "The 10-year Treasury yield is set to end the year above 5% for the first time since 2001",
       "source": "Quartz",
-      "url": "https://qz.com/fed-minutes-december-quarter-point-hike-half-point-123026",
-      "publishedAt": "2026-12-30T19:11:00+00:00",
-      "blurb": "Almost every Fed policymaker expects further increases in 2027, signaling borrowing costs will keep climbing."
+      "url": "https://qz.com/treasury-10-year-yield-end-2026-above-5-123126",
+      "publishedAt": "2026-12-31T04:52:00-08:00",
+      "blurb": "A year-end close above 5% would be the highest in 25 years, keeping borrowing costs high and pressuring stock valuations."
+    },
+    {
+      "topic": "LA events & things to do",
+      "title": "Officials hope to move Rose Parade to Saturday, but date still unconfirmed as powerful storm looms",
+      "source": "ABC7 Los Angeles",
+      "url": "https://abc7.com/post/138th-rose-parade-will-not-take-place-new-years-day-planned-due-storm-bowl-going-forward-scheduled/20208780",
+      "publishedAt": "2026-12-30T15:58:00-08:00",
+      "blurb": "Tournament of Roses is targeting Saturday, Jan. 2, with a decision expected at a noon Thursday update."
     }
   ],
   "sections": [
@@ -56,92 +56,108 @@
       "title": "Sports",
       "stories": [
         {
-          "topic": "Arsenal",
-          "title": "Fulham 1-2 Arsenal: Gunners go six points clear at top of Premier League as pressure mounts on Alvaro Arbeloa",
-          "source": "Sky Sports",
-          "url": "https://www.skysports.com/football/fulham-vs-arsenal/report/559618",
-          "publishedAt": "2026-12-30T22:21:00+00:00",
-          "blurb": "Hincapie and Tzolis turned it around at Craven Cottage, ending a run of away draws and stretching the lead."
+          "topic": "NBA",
+          "title": "Warriors edge Rockets 106-105 as Jabari Smith Jr. misses at buzzer",
+          "source": "CBS Sports (AP)",
+          "url": "https://www.cbssports.com/nba/news/warriors-edge-rockets-106-105-as-jabari-smith-jr-misses-at-buzzer/",
+          "publishedAt": "2026-12-31T00:52:00-05:00",
+          "blurb": "Golden State won without Curry (knee bone bruise) as Anthony Davis watched. Podziemski scored 26 but will get an MRI on his hip."
         },
         {
-          "topic": "Premier League",
-          "title": "Liverpool score 5 in historic comeback win at 10-man Aston Villa",
+          "topic": "NBA",
+          "title": "Celtics wrap up a perfect December by beating the Bulls for 13th straight win",
+          "source": "The Boston Globe",
+          "url": "https://www.bostonglobe.com/2026/12/30/sports/celtics-bulls-payton-pritchard/",
+          "publishedAt": "2026-12-30T23:00:00-05:00",
+          "blurb": "Boston went unbeaten in December and has now won 13 straight. The franchise record of 19 is a realistic target."
+        },
+        {
+          "topic": "NBA",
+          "title": "76ers rule out LeBron, Embiid vs. Suns; Brown no longer on injury report",
           "source": "ESPN",
-          "url": "https://www.espn.com/soccer/report/_/gameId/401879194",
-          "publishedAt": "2026-12-30",
-          "blurb": "Down 2-0, Liverpool scored five after Tyrone Mings' red card, ending Villa's long unbeaten league run."
+          "url": "https://www.espn.com/nba/story/_/id/50922635/76ers-rule-lebron-embiid-wednesday-night-vs-suns",
+          "publishedAt": "2026-12-30T16:03:00-05:00",
+          "blurb": "Philadelphia is still resting its two former MVPs on back-to-backs. They sat out a 123-117 loss at Phoenix."
         },
         {
-          "topic": "Premier League",
-          "title": "Match report: Ipswich Town 0-4 Chelsea",
-          "source": "Chelsea FC",
-          "url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
-          "publishedAt": "2026-12-30",
-          "blurb": "A Moises Caicedo brace led a rout that lifts Chelsea to seventh, one point off fifth."
-        },
-        {
-          "topic": "Premier League",
-          "title": "Manchester United 2-0 Sunderland - Premier League result and reaction as Marcus Rashford and Bruno Fenandes secure second straight win for Red Devils",
-          "source": "TNT Sports",
-          "url": "https://www.tntsports.co.uk/football/premier-league/2026-2027/manchester-united-sunderland_mtc21883185/live-commentary.shtml",
-          "publishedAt": "2026-12-30",
-          "blurb": "Back-to-back wins give Pochettino's United more breathing room after their climb out of the relegation zone."
-        },
-        {
-          "topic": "Premier League",
-          "title": "Newcastle 2-2 Nottingham Forest: Morgan Gibbs-White makes club history as Magpies blow two-goal half-time lead",
-          "source": "Sky Sports",
-          "url": "https://www.skysports.com/football/news/13626753/newcastle-2-2-nottingham-forest-magpies-booed-off-after-blowing-two-goal-half-time-lead-through-harvey-barnes-double",
-          "publishedAt": "2026-12-30",
-          "blurb": "Newcastle were booed off after Forest erased a Harvey Barnes double in the second half."
+          "topic": "NBA",
+          "title": "Gilgeous-Alexander scores 40 in return as Thunder defeat Bucks 116-104",
+          "source": "News On 6 (AP)",
+          "url": "https://www.newson6.com/oklahoma-city-thunder/gilgeous-alexander-scores-40-in-return-as-thunder-defeat-bucks-116-104",
+          "publishedAt": "2026-12-29T21:25:00-06:00",
+          "blurb": "SGA returned from an ankle sprain with 40 points; OKC has won four straight while Milwaukee has lost 11 in a row."
         },
         {
           "topic": "Los Angeles Lakers",
-          "title": "Luka Doncic returns to lineup in style, scores 40 as Lakers knock off Rockets",
-          "source": "ESPN",
-          "url": "https://www.espn.com/nba/story/_/id/50918357/luka-doncic-returns-style-drops-40-lakers-top-rockets",
-          "publishedAt": "2026-12-30T03:09:00-05:00",
-          "blurb": "Doncic's 40-point return and Grimes' perfect 7-for-7 from three powered a statement 131-113 win."
+          "title": "Lakers release injury report for Thursday's game versus Pelicans",
+          "source": "Lakers Wire (USA Today) via Yahoo Sports",
+          "url": "https://sports.yahoo.com/nba/articles/lakers-release-injury-report-thursdays-045834613.html",
+          "publishedAt": "2026-12-31T04:58:00+00:00",
+          "blurb": "Doncic is off the injury report for the New Year's Eve game in New Orleans. The 25-8 Lakers then start a road trip."
         },
         {
-          "topic": "NBA",
-          "title": "Warriors, Wizards waiting to finalize the blockbuster Anthony Davis-Draymond Green trade",
-          "source": "Associated Press via Yahoo Sports",
-          "url": "https://sports.yahoo.com/nba/articles/warriors-wizards-waiting-finalize-blockbuster-233504126.html",
-          "publishedAt": "2026-12-30T23:35:00+00:00",
-          "blurb": "Golden State would land Davis for Green, Porzingis, Moody and a first, though the deal could still expand."
+          "topic": "Premier League",
+          "title": "Everton 0-0 Manchester City: Citizens End the Year With a Draw That Benefits Arsenal",
+          "source": "beIN SPORTS",
+          "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/manchester-city-held-to-a-goalless-draw-by-everton-dropping-two-points-in-the-premier-league-title-race-2026-12-29",
+          "publishedAt": "2026-12-29",
+          "blurb": "City dropped points at Everton with Donnarumma benched, which helped Arsenal pull further clear at the top."
         },
         {
-          "topic": "NBA",
-          "title": "Cooper Flagg exits Mavericks' win over Heat in final minutes with right arm injury",
-          "source": "Dallas Morning News via Yahoo Sports",
-          "url": "https://sports.yahoo.com/nba/articles/cooper-flagg-exits-mavericks-win-035751990.html",
-          "publishedAt": "2026-12-30T03:57:00+00:00",
-          "blurb": "Flagg posted a 39-point triple-double but hurt his bicep late; X-rays were negative."
+          "topic": "Premier League",
+          "title": "Coventry 1-3 Brentford: Igor Thiago scores one and sets up two as Keith Andrews' Bees end 2026 with important win",
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/coventry-city-vs-brentford/8944323174295239232",
+          "publishedAt": "2026-12-30T22:56:00+00:00",
+          "blurb": "Brentford beat a 10-man Coventry to keep their push for Europe going. Frank Lampard disputed the VAR penalty."
+        },
+        {
+          "topic": "Premier League",
+          "title": "Bournemouth end winless run with victory at Crystal Palace",
+          "source": "The Irish News (PA)",
+          "url": "https://www.irishnews.com/sport/soccer/bournemouth-end-winless-run-with-victory-at-crystal-palace-BA6ULCPIHZPB5NCM4AUCGSDMF4/",
+          "publishedAt": "2026-12-30T21:45:00+00:00",
+          "blurb": "Late goals from Brooks and Kluivert ended Bournemouth's seven-game winless run. Palace stay in relegation danger."
+        },
+        {
+          "topic": "Arsenal",
+          "title": "Arsenal's Dowman signs first professional contract",
+          "source": "BBC Sport via Yahoo Sports",
+          "url": "https://sports.yahoo.com/soccer/articles/arsenals-dowman-signs-first-professional-120126396.html",
+          "publishedAt": "2026-12-31T12:01:00+00:00",
+          "blurb": "Arsenal tied 17-year-old record-breaker Max Dowman to a deal through 2029, and Arteta promises him more first-team chances."
         },
         {
           "topic": "Real Madrid",
-          "title": "Real Madrid returned to training",
-          "source": "Real Madrid",
-          "url": "https://www.realmadrid.com/en-US/news/football/first-team/trainings/el-equipo-se-esta-entrenando-30-12-2026",
-          "publishedAt": "2026-12-30T13:12:00+00:00",
-          "blurb": "Mourinho's squad is back from the Christmas break preparing for Getafe at the Bernabeu, with Huijsen and Asencio still recovering."
+          "title": "Real Madrid duo miss festive training session through injury",
+          "source": "Goal",
+          "url": "https://www.goal.com/en-in/news/real-madrid-duo-miss-festive-training-session-through-injury/blt1c03336bc57614d1",
+          "publishedAt": "2026-12-31",
+          "blurb": "Trent and Endrick missed training and Courtois hurt his ankle in warm-ups. That leaves Mourinho with fitness doubts before Getafe."
+        },
+        {
+          "topic": "UEFA Champions League",
+          "title": "UEFA rankings 2026: Bayern München lead men's club table as Barcelona extend women's reign",
+          "source": "UEFA.com",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02ac-226dcf801935-a427dcdf1060-1000--uefa-rankings-2026-bayern-munchen-lead-men-s-club-table-as-/",
+          "publishedAt": "2026-12-30",
+          "blurb": "In UEFA's year-end rankings Arsenal jumped from tenth to second in the club coefficient, just behind Bayern and ahead of Real Madrid."
         },
         {
           "topic": "World soccer & transfer news",
-          "title": "Seattle signs USWNT's Michelle Cooper in record transfer between NWSL clubs",
-          "source": "ESPN",
-          "url": "https://www.espn.com/soccer/story/_/id/50911258/seattle-reign-michelle-cooper-transfer-record-usa-kansas-city",
-          "publishedAt": "2026-12-29T13:16:00-05:00",
-          "blurb": "The Reign's move for the US international sets a new fee record for a deal between NWSL teams."
+          "title": "LA Galaxy dismiss Cup-winning GM, technical director after third-party review of club structure",
+          "source": "The Sporting News via Yahoo Sports",
+          "url": "https://sports.yahoo.com/soccer/articles/la-galaxy-dismiss-cup-winning-214443143.html",
+          "publishedAt": "2026-12-30T21:44:00+00:00",
+          "blurb": "LA Galaxy let go of GM Will Kuntz and technical director Mikkel Dencher about six weeks before the 2027 MLS season starts."
         },
         {
           "topic": "Los Angeles Dodgers",
-          "title": "Shohei Ohtani not open to abandoning two-way role despite injuries",
-          "source": "Dodger Blue",
-          "url": "https://dodgerblue.com/shohei-ohtani-continuing-two-way-role-is-most-beneficial-to-the-dodgers/2026/12/29",
-          "publishedAt": "2026-12-29T20:05:00+00:00",
-          "blurb": "After an injury-hit 2026, Ohtani insists on pitching and hitting, though the lockout blocks talks with the club."
+          "title": "MLB Lockout: A Legal Deadline and $300M in Potential Bonuses Loom",
+          "source": "Front Office Sports",
+          "url": "https://frontofficesports.com/article/mlb-lockout-a-legal-deadline-and-300m-in-potential-bonuses-loom/",
+          "publishedAt": "2026-12-30T10:55:00-05:00",
+          "blurb": "Talks are paused over MLB's salary-cap demand, and a February deadline is coming. That keeps the Dodgers' offseason and the 2027 opener in limbo."
         }
       ]
     },
@@ -150,43 +166,67 @@
       "stories": [
         {
           "topic": "Los Angeles news",
-          "title": "Evacuation warning issued for Palisades Fire burn scar",
-          "source": "ABC7",
-          "url": "https://abc7.com/live-updates/atmospheric-river-bring-days-rain-southern-california-new-years-week/20202083/entry/20205232/",
-          "publishedAt": "2026-12-29T18:30:00-08:00",
-          "blurb": "Residents near the Palisades, Sunset and Hurst burn scars face evacuation warnings through Saturday because of debris-flow risk."
+          "title": "Dangerous Storm to Intensify Across Southland Through New Year's Day",
+          "source": "MyNewsLA (City News Service)",
+          "url": "https://mynewsla.com/orange-county/2026/12/30/dangerous-storm-to-intensify-across-southland-through-new-years-day-5/",
+          "publishedAt": "2026-12-30T18:42:00-08:00",
+          "blurb": "Heaviest rain and tornado risk peak late Thursday into Friday; about 500 county properties flagged at risk, warnings extended into Malibu."
         },
         {
           "topic": "Los Angeles news",
-          "title": "Ahead of major storm, LA increases its emergency shelter beds. More open by Wednesday",
-          "source": "LAist",
-          "url": "https://laist.com/news/housing-homelessness/ahead-of-major-storm-la-increases-its-emergency-shelter-beds-more-open-by-wednesday",
-          "publishedAt": "2026-12-29T17:01:00-08:00",
-          "blurb": "The city is adding shelter beds so unhoused residents have somewhere to go before the heaviest rain arrives."
+          "title": "Here are the highest rain totals in Southern California so far",
+          "source": "KTLA",
+          "url": "https://ktla.com/news/local-news/southern-california-rainfall-totals-wednesday/",
+          "publishedAt": "2026-12-30T14:49:00-08:00",
+          "blurb": "Early NWS totals show Stunt Ranch leading LA County at 2.43 inches before the storm's main punch arrives."
         },
         {
           "topic": "Los Angeles news",
-          "title": "These are Time Out Los Angeles's top 12 news stories of 2026",
-          "source": "Time Out Los Angeles",
-          "url": "https://www.timeout.com/los-angeles/news/these-are-time-out-los-angeless-top-12-news-stories-of-2026-123026",
+          "title": "K-rail, tarps and sandbags go up in Pacific Palisades ahead of powerful storm",
+          "source": "ABC7 Los Angeles",
+          "url": "https://abc7.com/live-updates/atmospheric-river-bring-days-rain-southern-california-new-years-week/20202083/entry/20210311/",
           "publishedAt": "2026-12-30",
-          "blurb": "A look back at LA's year, from LA28 Olympic ticket sales to new license plates and bullet-train renderings."
+          "blurb": "Crews line Sunset Boulevard with barriers to steer debris flows as rebuilding Palisades homeowners brace for the downpour."
         },
         {
           "topic": "LA events & things to do",
-          "title": "Best things to do in LA and SoCal: Dec. 30 - Jan. 5",
-          "source": "LAist",
-          "url": "https://laist.com/news/arts-and-entertainment/best-things-to-do/music-arts-events-weekly-weekend-los-angeles-dec-30-jan-5",
-          "publishedAt": "2026-12-30T05:00:00-08:00",
-          "blurb": "Mulaney at the Wiltern, First Day Hikes and indoor picks for a stormy holiday week; check before you go."
+          "title": "Rose Bowl Game won't be postponed after parade moving due to powerful storm",
+          "source": "USA TODAY Sports (via Yahoo Sports)",
+          "url": "https://sports.yahoo.com/college-football/articles/rose-bowl-game-wont-postponed-002258504.html",
+          "publishedAt": "2026-12-30T16:22:00-08:00",
+          "blurb": "Texas vs. Wake Forest still kicks off 5 p.m. Friday; fans face limited parking and Dodger Stadium shuttles."
         },
         {
           "topic": "LA events & things to do",
-          "title": "New Year's Eve event cancelled at LA's Grand Park due to storm threat",
+          "title": "New Year's Eve storm: These SoCal celebrations have been canceled",
           "source": "NBC Los Angeles",
-          "url": "https://www.nbclosangeles.com/weather-news/new-years-eve-event-cancelled-grand-park-storm-threat/3987131/",
-          "publishedAt": "2026-12-29T11:25:04-08:00",
-          "blurb": "Downtown's big free countdown is off, so NYE plans will need an indoor backup."
+          "url": "https://www.nbclosangeles.com/news/local/new-years-eve-storm-these-socal-celebrations-have-been-cancelled/3987339/",
+          "publishedAt": "2026-12-29T12:52:00-08:00",
+          "blurb": "Running list of storm cancellations, now including Marina del Rey fireworks, Catalina's gala and LA Zoo Lights closures."
+        },
+        {
+          "topic": "LA events & things to do",
+          "title": "LA Metro, Metrolink Offer Special New Years' Holiday Services",
+          "source": "MyNewsLA (City News Service)",
+          "url": "https://mynewsla.com/traffic/2026/12/29/la-metro-metrolink-offer-special-services-to-ring-in-the-new-year-3/",
+          "publishedAt": "2026-12-29T06:26:00-08:00",
+          "blurb": "Metro rail is free on New Year's Eve with four lines running all night, a safer option for heading out in the rain."
+        },
+        {
+          "topic": "LA events & things to do",
+          "title": "The late, great Dolly Parton will serve as Pasadena's Rose Parade Grand Marshal this week",
+          "source": "Time Out Los Angeles",
+          "url": "https://www.timeout.com/los-angeles/news/the-late-great-dolly-parton-will-serve-as-pasadenas-rose-parade-grand-marshal-this-week-122926",
+          "publishedAt": "2026-12-29",
+          "blurb": "The parade will pay tribute to Parton, who agreed to the honor before COVID canceled the 2021 parade."
+        },
+        {
+          "topic": "LA food & restaurants",
+          "title": "The Westside Lost Decades of Dining History in 2026",
+          "source": "Westside Current",
+          "url": "https://www.westsidecurrent.com/eat/the-westside-lost-decades-of-dining-history-in-2026/article_1d9c4a13-a0a6-4984-b784-530e18e614cc.html",
+          "publishedAt": "2026-12-29T02:30:00-08:00",
+          "blurb": "Year-end tally of Westside closures, from Tar & Roses to Cantalini's Salerno Beach, shows how rent and disasters hit local dining."
         }
       ]
     },
@@ -194,108 +234,100 @@
       "title": "World & Money",
       "stories": [
         {
-          "topic": "World news",
-          "title": "US strikes Cuba live: Trump says Rubio holding talks with Cuban leaders",
-          "source": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders",
-          "publishedAt": "2026-12-30",
-          "blurb": "Trump says Rubio delivered US terms, but Cuba's UN envoy denies any talks since the strikes."
+          "topic": "Business & the economy",
+          "title": "Oil and copper jump as Trump imposes new tariffs and speculation grows over Iran",
+          "source": "Reuters (via Yahoo Finance)",
+          "url": "https://finance.yahoo.com/markets/articles/stocks-dip-dollar-stands-tall-031513327.html",
+          "publishedAt": "2026-12-31T04:15:00-08:00",
+          "blurb": "Brent jumped about 5% toward $90 on Iran strike talk, finishing 2026 up 45%, while the dollar posts its best year in a decade."
         },
         {
-          "topic": "World news",
-          "title": "China making strides in options for invading Taiwan, Pentagon report says",
-          "source": "The Japan Times",
-          "url": "https://www.japantimes.co.jp/news/2026/12/30/asia-pacific/pentagon-china-military-power-2026-taiwan/",
-          "publishedAt": "2026-12-30",
-          "blurb": "The Pentagon's annual report says Beijing keeps building and rehearsing military options to take Taiwan."
-        },
-        {
-          "topic": "World news",
-          "title": "North Korea stole record €6.5bn in cryptocurrency - Seoul",
-          "source": "RTÉ",
-          "url": "https://www.rte.ie/news/world/2026/1230/1604300-north-korea-cryptocurrency/",
-          "publishedAt": "2026-12-30",
-          "blurb": "Seoul's spy agency says Pyongyang's crypto thefts hit a record this year, funding its weapons programs."
-        },
-        {
-          "topic": "US national news",
-          "title": "'It's been a whirlwind': Thousands of Americans feared stranded in Cuba after US strikes",
-          "source": "CNN via Yahoo News",
-          "url": "https://www.yahoo.com/news/us/articles/whirlwind-thousands-americans-feared-stranded-150436267.html",
-          "publishedAt": "2026-12-30T15:04:00+00:00",
-          "blurb": "With flights grounded and diplomatic ties cut, thousands of US travelers may be stuck on the island."
-        },
-        {
-          "topic": "US national news",
-          "title": "New York increases Times Square New Year's Eve security amid overseas conflicts",
-          "source": "Reuters via Yahoo News",
-          "url": "https://www.yahoo.com/news/us/articles/york-increases-times-square-years-212626619.html",
-          "publishedAt": "2026-12-30T23:19:00+00:00",
-          "blurb": "NYPD is expanding counterterrorism measures for the ball drop, though officials report no credible threat."
+          "topic": "Stock market & investing",
+          "title": "Stock market today: Dow, S&P 500, Nasdaq futures fall ahead of final trading day of the year, oil jumps",
+          "source": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html",
+          "publishedAt": "2026-12-31T04:36:00-08:00",
+          "blurb": "Futures slid about 0.5% after three losing sessions, making a Santa rally unlikely as indexes head for single-digit 2026 gains."
         },
         {
           "topic": "US politics",
-          "title": "White House sends war powers notification on Cuba to Congress",
-          "source": "ABC News",
-          "url": "https://abcnews.com/Politics/white-house-sends-war-powers-notification-cuba-congress/story?id=139264663",
+          "title": "Trump vetoes three bills including Colorado water project, BAAJA tweaks",
+          "source": "The Hill",
+          "url": "https://thehill.com/policy/energy-environment/6308733-trump-vetoes-boebert-colorado-water-bill-permitting-reform/",
           "publishedAt": "2026-12-30",
-          "blurb": "Trump's letter calls the Havana shipyard strikes limited, but offers no evidence of an imminent threat."
+          "blurb": "Trump rejected bipartisan permitting-law fixes, a Colorado pipeline bill and a Pechanga land trust, angering lawmakers in both parties."
         },
         {
-          "topic": "Business & the economy",
-          "title": "Snap settles with states over child safety claims",
-          "source": "ABC News",
-          "url": "https://abcnews.com/US/snap-settles-states-child-safety-claims/story?id=139262200",
+          "topic": "US politics",
+          "title": "'A sad, sick joke': Schumer picks pro-Israel Fetterman for top Senate panel",
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/30/a-sad-sick-joke-schumer-picks-pro-israel-fetterman-for-top-senate-panel",
           "publishedAt": "2026-12-30",
-          "blurb": "Snapchat's parent will pay up to $500 million and overhaul teen protections to resolve state lawsuits."
+          "blurb": "Schumer's new majority named its committee lineup, and Fetterman's Foreign Relations seat angered progressives."
         },
         {
-          "topic": "Business & the economy",
-          "title": "Oracle secures $16bn Broadcom loan for OpenAI chips",
-          "source": "Verdict via Yahoo Finance",
-          "url": "https://finance.yahoo.com/news/oracle-secures-16bn-broadcom-loan-105844653.html",
-          "publishedAt": "2026-12-30T02:58:00-08:00",
-          "blurb": "Oracle is borrowing from Broadcom to buy OpenAI's custom chips, a new kind of debt-financed AI buildout."
+          "topic": "US politics",
+          "title": "Jeffries navigates Democratic divides as he prepares to make history",
+          "source": "Roll Call",
+          "url": "https://www.rollcall.com/2026/12/31/jeffries-navigates-democratic-divides-as-he-prepares-to-make-history",
+          "publishedAt": "2026-12-31",
+          "blurb": "Days before becoming the first Black House speaker, Jeffries must keep a divided Democratic caucus behind his agenda."
         },
         {
-          "topic": "Stock market & investing",
-          "title": "Stock market today: Dow, S&P 500, Nasdaq fall with Fed minutes, Santa Claus rally in focus",
+          "topic": "World news",
+          "title": "Bangladesh launches security crackdown after Sheikh Hasina's failed return",
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/30/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return",
+          "publishedAt": "2026-12-30",
+          "blurb": "Troops deployed nationwide after clashes over the ousted leader's attempted return killed at least 17, straining ties with India."
+        },
+        {
+          "topic": "World news",
+          "title": "Israeli strike in Tripoli marks first attack in northern Lebanon since June",
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june",
+          "publishedAt": "2026-12-30",
+          "blurb": "An Israeli drone hit a bus Israel says carried Hezbollah weapons, another sign the Lebanon ceasefire is eroding."
+        },
+        {
+          "topic": "World news",
+          "title": "UN calls for 'urgent action' over Cuba opposition leader's detention",
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/31/un-calls-for-urgent-action-over-cuba-opposition-leaders-detention",
+          "publishedAt": "2026-12-31",
+          "blurb": "Rights groups report arrests and internet cutoffs in Cuba after the US strikes, including dissident Manuel Cuesta Morua's disappearance."
+        },
+        {
+          "topic": "World news",
+          "title": "Al Jazeera journalist killed in Sudan: Remembering 25 fallen colleagues",
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-journalist-killed-in-sudan-remembering-25-fallen-colleagues",
+          "publishedAt": "2026-12-31",
+          "blurb": "A drone strike blamed on the RSF killed cameraman Eltayib Hassan, showing how dangerous reporting on Sudan's war remains."
+        },
+        {
+          "topic": "US national news",
+          "title": "New report sheds light on Epstein abuses at Zorro Ranch in New Mexico",
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/31/new-report-sheds-new-light-on-epstein-abuses-at-zorro-ranch-in-new-mexico",
+          "publishedAt": "2026-12-31",
+          "blurb": "A state truth commission says New Mexico never investigated decades of abuse at Epstein's ranch and urges registry law changes."
+        },
+        {
+          "topic": "US national news",
+          "title": "New laws in 2027: Minimum wage hikes, child safety online",
+          "source": "UPI (via Yahoo News)",
+          "url": "https://www.yahoo.com/news/politics/articles/laws-2027-minimum-wage-hikes-110210394.html",
+          "publishedAt": "2026-12-31T03:02:00-08:00",
+          "blurb": "Sixteen states raise minimum wages on Jan. 1, and about two dozen laws on kids' online safety, guns and data centers kick in."
+        },
+        {
+          "topic": "Personal finance",
+          "title": "What's changing for retirement savers in 2027",
           "source": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html",
-          "publishedAt": "2026-12-30",
-          "blurb": "The S&P 500 fell 0.84% for a third straight loss as hawkish Fed minutes weighed on the year-end rally."
-        },
-        {
-          "topic": "Stock market & investing",
-          "title": "SK Hynix to buy $7 billion of ASML lithography machines to boost AI chip output",
-          "source": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/markets/stocks/article/sk-hynix-to-buy-7-billion-of-asml-lithography-machines-to-boost-ai-chip-output-152120310.html",
-          "publishedAt": "2026-12-30T07:21:00-08:00",
-          "blurb": "A big multiyear order that cushions ASML from China curbs and shows AI memory demand still running hot."
-        },
-        {
-          "topic": "Personal finance",
-          "title": "Education Department Is Reinstating Forgiven Student Loans, Senators Warn",
-          "source": "Forbes",
-          "url": "https://www.forbes.com/sites/adamminsky/2026/12/30/education-department-is-reinstating-forgiven-student-loans-senators-warn/",
-          "publishedAt": "2026-12-30T05:15:00-05:00",
-          "blurb": "33 senators say some public-service borrowers had forgiven loans reinstated; worth checking your PSLF count."
-        },
-        {
-          "topic": "Personal finance",
-          "title": "Are Banks Open on New Year's Eve?",
-          "source": "Kiplinger",
-          "url": "https://www.kiplinger.com/personal-finance/banking/are-banks-open-on-new-years-eve",
-          "publishedAt": "2026-12-30T17:32:00+00:00",
-          "blurb": "Banks and stock markets are open Thursday but closed Friday, so plan transfers and deposits accordingly."
-        },
-        {
-          "topic": "Personal finance",
-          "title": "Big Federal Tax Changes to Know for 2027",
-          "source": "Kiplinger",
-          "url": "https://www.kiplinger.com/taxes/big-federal-tax-changes-to-know-for-2027",
-          "publishedAt": "2026-12-29T14:27:00+00:00",
-          "blurb": "New brackets, deductions and limits kick in Jan. 1 and shape both paychecks and next year's filing."
+          "url": "https://finance.yahoo.com/economy/article/whats-changing-for-retirement-savers-in-2027-110000337.html",
+          "publishedAt": "2026-12-30T03:00:00-08:00",
+          "blurb": "401(k) and HSA limits rise, some high earners must make Roth catch-ups, and a new Saver's Match adds up to $1,000."
         }
       ]
     },
@@ -304,99 +336,83 @@
       "stories": [
         {
           "topic": "AI news",
-          "title": "SpaceX Stock Sinks After Musk's Engineers Get Caught Secretly Using Claude to Train Grok",
-          "source": "Decrypt",
-          "url": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
-          "publishedAt": "2026-12-30T17:46:32+00:00",
-          "blurb": "A reported distillation effort cost SpaceX engineers Claude access and highlights rising fights over model copying."
+          "title": "Anthropic limits zero data retention on Opus 5.6, angering some customers",
+          "source": "The Next Web",
+          "url": "https://thenextweb.com/news/anthropic-opus-5-6-data-retention-business-customers",
+          "publishedAt": "2026-12-30T17:31:19+00:00",
+          "blurb": "Opus 5.6 now keeps prompts 30 days even for zero-retention clients, and OpenAI is using the backlash to court enterprise buyers."
         },
         {
           "topic": "AI news",
-          "title": "AI industry leaders to testify before US Congress amid mounting security concerns",
-          "source": "Euronews",
-          "url": "https://euronews.com/2026/12/30/ai-industry-leaders-to-testify-before-us-congress-amid-mounting-security-concerns",
-          "publishedAt": "2026-12-30T10:23:00+01:00",
-          "blurb": "Amodei, Altman, Pichai, Zuckerberg and Musk face the House on Feb. 9 as Democrats push AI rules."
+          "title": "'In 2027, everyone working in AI will have to do things that will feel very unnatural': Microsoft AI CEO Mustafa Suleyman says it's highly likely a major rogue AI event could happen in 2027",
+          "source": "TechRadar",
+          "url": "https://www.techradar.com/pro/in-2027-everyone-working-in-ai-will-have-to-do-things-that-will-feel-very-unnatural-microsoft-ai-ceo-mustafa-suleyman-says-its-highly-likely-a-major-rogue-ai-event-could-happen-in-2027",
+          "publishedAt": "2026-12-31T11:25:00+00:00",
+          "blurb": "Microsoft's AI chief predicts a serious loss-of-control incident next year and urges putting safety first."
         },
         {
           "topic": "AI news",
-          "title": "Meta AI chief says 'humans are so stupid' in leaked comments",
-          "source": "Engadget",
-          "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments/",
-          "publishedAt": "2026-12-29T17:49:00-05:00",
-          "blurb": "Alexandr Wang apologized after leaked audio showed slurs and blunt remarks about Meta's own AI efforts."
-        },
-        {
-          "topic": "AI news",
-          "title": "Anthropic removes device fingerprinting code from Claude apps following public backlash",
-          "source": "Engadget",
-          "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/",
-          "publishedAt": "2026-12-29T08:40:41-08:00",
-          "blurb": "Anthropic pulled a fraud-prevention device check from its desktop apps after privacy complaints."
+          "title": "Anonymous Langlands Proof Clears Five of Eight MIT Checks on Math Terms Author Wrote",
+          "source": "Tech Times",
+          "url": "https://www.techtimes.com/articles/333168/20261230/anonymous-langlands-proof-clears-five-eight-mit-checks-math-terms-author-wrote.htm",
+          "publishedAt": "2026-12-30T07:41:00-05:00",
+          "blurb": "An apparently AI-assisted Lean proof of part of the Langlands program is passing formal checks, but its full validity is unconfirmed."
         },
         {
           "topic": "Tech industry",
-          "title": "Google says attacker stole code of Gemini AI models in cyber breach",
-          "source": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
-          "publishedAt": "2026-12-29",
-          "blurb": "A breach of a testing environment exposed code for two Gemini models, a first for a frontier lab."
+          "title": "Moore Threads unveils MTT S180 gaming GPU with 96GB of VRAM, triple that of NVIDIA's RTX 5090",
+          "source": "TweakTown",
+          "url": "https://www.tweaktown.com/news/115491/moore-threads-unveils-mtt-s180-gaming-gpu-with-96gb-of-vram-triple-that-of-nvidias-rtx-5090/index.html",
+          "publishedAt": "2026-12-29T23:22:11-06:00",
+          "blurb": "China's top GPU maker targets gaming and local AI with a huge-memory card; price and release date are still unknown."
         },
         {
           "topic": "Tech industry",
-          "title": "NHTSA expands Tesla door handle probe to 3.7M cars, nearly every Tesla",
-          "source": "Electrek",
-          "url": "https://electrek.co/2026/12/29/nhtsa-tesla-door-handle-probe-3-7-million-cars/",
-          "publishedAt": "2026-12-29T14:14:00+00:00",
-          "blurb": "Safety regulators now cover almost every Tesla after reports of people trapped when doors lost power."
-        },
-        {
-          "topic": "Tech industry",
-          "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
-          "source": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
-          "publishedAt": "2026-12-30",
-          "blurb": "AI-assisted hacks on Asian banks may bring slower transfers as lenders add friction to stop fraud."
+          "title": "The FCC just closed another door for DJI-linked drones in the US",
+          "source": "DroneDJ",
+          "url": "https://dronedj.com/2026/12/30/dji-drone-us-fcc-ban-2/",
+          "publishedAt": "2026-12-30T11:42:09+00:00",
+          "blurb": "New FCC limits on nine firms said to sell rebranded DJI gear, plus XAG, can reach products already approved."
         },
         {
           "topic": "Apple & iPhone",
-          "title": "Apple HomeView's Ethernet Wall Mount Set to Launch on January 15",
+          "title": "Apple Blocked an App as Malware Without Proof, Dutch Court Finds",
           "source": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/29/homeview-ethernet-wall-mount-to-launch-january-15/",
-          "publishedAt": "2026-12-29T04:05:29-08:00",
-          "blurb": "A wired mounting option for Apple's smart-home display arrives mid-January."
+          "url": "https://www.macrumors.com/2026/12/31/apple-blocked-app-malware-without-proof/",
+          "publishedAt": "2026-12-31T05:24:00-08:00",
+          "blurb": "An Amsterdam court ordered Apple to drop unproven malware warnings about the Rave app and email a correction to Dutch Mac users."
         },
         {
           "topic": "Apple & iPhone",
-          "title": "Apple and Epic Have Until Tomorrow to Submit 50 Documents to Judge",
-          "source": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/29/apple-and-epic-have-until-tomorrow-for-documents/",
-          "publishedAt": "2026-12-29T03:47:00-08:00",
-          "blurb": "Disputed documents go to the judge in the long-running App Store fight that shapes iPhone payment rules."
+          "title": "Apple rolls out age confirmation for new Apple Accounts in California",
+          "source": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/29/apple-account-age-requirement-california/",
+          "publishedAt": "2026-12-29T16:14:00-08:00",
+          "blurb": "Ahead of California's Jan. 1 age-assurance law, new adult accounts must confirm they're 18+ to get adult-rated apps."
+        },
+        {
+          "topic": "Apple & iPhone",
+          "title": "Apple Wallet's Digital ID feature now more useful in these US states",
+          "source": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/30/apple-wallets-digital-id-feature-now-more-useful-in-these-us-states/",
+          "publishedAt": "2026-12-30T10:26:00-08:00",
+          "blurb": "Californians and Texans can use Wallet's Digital ID to pass new state age checks without uploading documents."
         },
         {
           "topic": "Video games & Nintendo",
-          "title": "Anticipated Warhammer PS5 RPG Delayed Shortly Before Launch",
-          "source": "PlayStation LifeStyle",
-          "url": "https://playstationlifestyle.net/2026/12/30/ps5-rpg-warhammer-40k-dark-heresy-delayed",
-          "publishedAt": "2026-12-30T14:30:00+00:00",
-          "blurb": "Owlcat pushed Warhammer 40,000: Dark Heresy from Jan. 28 to Feb. 27 for extra polish."
-        },
-        {
-          "topic": "Video games & Nintendo",
-          "title": "Sony updates PlayStation privacy policy allowing it to 'develop and train AI' on users' data with no way to opt out",
-          "source": "PC Gamer",
-          "url": "https://www.pcgamer.com/software/ai/sony-updates-playstation-privacy-policy-allowing-it-to-develop-and-train-ai-on-users-data-with-no-way-to-opt-out/",
-          "publishedAt": "2026-12-29T18:56:30+00:00",
-          "blurb": "PlayStation players can't opt out of having their data used for Sony's AI training under the new terms."
-        },
-        {
-          "topic": "Video games & Nintendo",
-          "title": "Professor Layton and the New World of Steam update announced for Switch 1 & 2",
+          "title": "Here Are Japan's Best-Selling Physical Games Of 2026",
           "source": "Nintendo Life",
-          "url": "https://www.nintendolife.com/news/2026/12/professor-layton-and-the-new-world-of-steam-update-announced-for-switch-1-and-2-here-are-the-patch-notes",
-          "publishedAt": "2026-12-30",
-          "blurb": "Level-5 is patching its new Layton adventure on both Switch consoles."
+          "url": "https://www.nintendolife.com/news/2026/12/here-are-japans-best-selling-physical-games-of-2026",
+          "publishedAt": "2026-12-31T00:00:00+00:00",
+          "blurb": "Tomodachi Life tops Famitsu's 2026 chart ahead of Rhythm Heaven Groove and Pokémon Pokopia, underlining Nintendo's dominance in Japan."
+        },
+        {
+          "topic": "Video games & Nintendo",
+          "title": "PlayStation Plus Free Games for January 2027 Revealed, And It's Much Better Than Normal",
+          "source": "ComicBook.com",
+          "url": "https://comicbook.com/gaming/news/playstation-ps-plus-games-free-january-2027/",
+          "publishedAt": "2026-12-30T11:45:00-05:00",
+          "blurb": "January's PS Plus lineup includes Ghost of Yōtei Legends and Kena: Bridge of Spirits, available Jan. 5 to Feb. 1."
         }
       ]
     },
@@ -405,75 +421,83 @@
       "stories": [
         {
           "topic": "Movies & TV",
-          "title": "Avengers: Doomsday falls 54.7% on second Monday, earning $21.38 million after record debut",
-          "source": "Bounding Into Comics via Yahoo Entertainment",
-          "url": "https://www.yahoo.com/entertainment/movies/box-office-results/articles/avengers-doomsday-falls-54-7-215601177.html",
-          "publishedAt": "2026-12-29T21:56:00+00:00",
-          "blurb": "Doomsday tops $1.5 billion worldwide but steep drops raise questions about how far it can run."
+          "title": "Box Office: 'Doomsday' Crossing $1.6B+ WW U.S.; 'Dune 3' Hits $400M+",
+          "source": "Deadline",
+          "url": "https://deadline.com/2026/12/box-office-doomsday-dune-3-global-milestone-1237260145/",
+          "publishedAt": "2026-12-30",
+          "blurb": "Avengers: Doomsday passes $1.6 billion worldwide after its second Tuesday, and Dune: Part Three tops $400M globally."
         },
         {
           "topic": "Movies & TV",
-          "title": "'Harry Potter' Viewers Behind Only 'Squid Game,' 'Stranger Things' And 'Wednesday'",
-          "source": "Forbes via Yahoo Entertainment",
-          "url": "https://www.yahoo.com/entertainment/tv/articles/harry-potter-viewers-behind-only-134232860.html",
-          "publishedAt": "2026-12-29T13:42:00+00:00",
-          "blurb": "HBO's 46.8 million-viewer debut ranks among streaming's biggest ever, and season two is already filming."
+          "title": "Netflix's Bills-Broncos Christmas Day Game Scores Record 36 Million U.S. Viewers",
+          "source": "Variety",
+          "url": "https://variety.com/2026/tv/news/bills-broncos-christmas-game-netflix-viewership-record-1236986544/",
+          "publishedAt": "2026-12-30",
+          "blurb": "Netflix's Christmas game became the most-streamed NFL game ever, a big step for streamers in live TV."
         },
         {
           "topic": "Music",
-          "title": "Mazzy Star's Suki Ewers Dead at 66",
-          "source": "Rolling Stone Australia",
-          "url": "https://au.rollingstone.com/music/music-news/mazzy-star-suki-ewers-dead-obituary",
-          "publishedAt": "2026-12-29T13:44:00-08:00",
-          "blurb": "The dream-pop band loses a longtime member, a loss for fans of its hazy, influential sound."
+          "title": "BTS Sells Out All 77 'Arirang' World Tour Shows in 2026",
+          "source": "Variety",
+          "url": "https://variety.com/2026/music/news/bts-sells-out-77-arirang-world-tour-shows-2026-1236986841",
+          "publishedAt": "2026-12-31",
+          "blurb": "BTS drew 4.83 million fans across 77 sold-out shows and topped Pollstar's year-end touring chart just ahead of Bruno Mars."
         },
         {
           "topic": "Music",
-          "title": "In Memoriam 2026: The Musicians We Lost",
-          "source": "NPR",
-          "url": "https://www.npr.org/2026/12/29/g-s1-158938/in-memoriam-2026-the-musicians-we-lost",
-          "publishedAt": "2026-12-29",
-          "blurb": "NPR remembers the artists who died this year across genres."
-        },
-        {
-          "topic": "Health & nutrition science",
-          "title": "Do new year's resolutions really work? Scientists have a surprising answer",
-          "source": "ScienceDaily",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261230080910.htm",
+          "title": "Ex-girlfriend of rapper Future files lawsuit accusing him of rape and assault",
+          "source": "AP (via ABC News)",
+          "url": "https://abcnews.com/US/wireStory/girlfriend-rapper-future-files-lawsuit-accusing-rape-assault-139276079",
           "publishedAt": "2026-12-30",
-          "blurb": "Research suggests resolutions work better than their reputation, which is timely before Jan. 1."
+          "blurb": "A Los Angeles civil suit from the mother of Future's son alleges years of abuse; he hadn't responded when AP reported it."
         },
         {
           "topic": "Health & nutrition science",
-          "title": "A simple blood test catches 3 out of 4 Alzheimer's diagnostic errors",
+          "title": "How low should your blood pressure go? Researchers make the case for going lower",
           "source": "ScienceDaily",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261229020635.htm",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261222034139.htm",
           "publishedAt": "2026-12-30",
-          "blurb": "Blood biomarkers could fix many misdiagnoses and get patients to the right care sooner."
+          "blurb": "A Mass General Brigham model finds a systolic target under 120 prevents more heart events and stays cost-effective."
         },
         {
           "topic": "Health & nutrition science",
-          "title": "Popular sugar substitute linked to brain cell damage and increased stroke risk",
+          "title": "GLP-1s Linked to Rare Muscle Disease, Study Finds",
+          "source": "Gizmodo",
+          "url": "https://gizmodo.com/scientists-found-a-rare-muscle-disease-in-some-glp-1-users-zoloft-may-be-part-of-the-reason-2000858863",
+          "publishedAt": "2026-12-30T16:15:00-05:00",
+          "blurb": "A Mayo Clinic study finds rare muscle disorders in some GLP-1 users, often alongside sertraline, though absolute risk is tiny."
+        },
+        {
+          "topic": "Health & nutrition science",
+          "title": "With 61 novel drug approvals, 2026 was a record year for the FDA",
+          "source": "NPR (via Connecticut Public)",
+          "url": "https://www.ctpublic.org/2026-12-30/with-61-novel-drug-approvals-2026-was-a-record-year-for-the-fda",
+          "publishedAt": "2026-12-30T17:23:31-05:00",
+          "blurb": "The FDA approved a record 61 new drugs in 2026, including treatments for hypertension, Parkinson's and cancer."
+        },
+        {
+          "topic": "Health & nutrition science",
+          "title": "Scientists discover how discarded strawberry leaves could help fight Parkinson's",
           "source": "ScienceDaily",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261220230338.htm",
-          "publishedAt": "2026-12-29",
-          "blurb": "A common sweetener damaged brain blood-vessel cells in lab tests, adding to questions about sugar swaps."
+          "url": "https://www.sciencedaily.com/releases/2026/12/261230080901.htm",
+          "publishedAt": "2026-12-30",
+          "blurb": "Strawberry leaf extract protected dopamine neurons in mice with Parkinson's-like symptoms; human benefit is unproven."
         },
         {
           "topic": "Fitness & training science",
-          "title": "The secret to exercise's brain-protecting power may be hiding in your blood",
-          "source": "ScienceDaily",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261219225148.htm",
+          "title": "Heart health: How exercise type, intensity, and duration may matter",
+          "source": "Medical News Today",
+          "url": "https://www.medicalnewstoday.com/articles/how-can-exercise-benefit-heart-health-latest-research",
           "publishedAt": "2026-12-30",
-          "blurb": "Scientists traced some of exercise's brain benefits to factors in the blood, explaining why workouts aid cognition."
+          "blurb": "Combining aerobic and resistance training lowers blood pressure most, and going well past 150 weekly minutes cuts risk further."
         },
         {
           "topic": "Fitness & training science",
-          "title": "A little exercise goes a long way. Here's what the science showed in 2026.",
-          "source": "The Washington Post",
-          "url": "https://www.washingtonpost.com/wellness/2026/12/29/what-2026-revealed-about-big-benefits-just-little-bit-exercise/",
+          "title": "Heavy Exercise Isn't Linked To Dangerous Heart Rhythm Disorder, Study Says",
+          "source": "HealthDay",
+          "url": "https://www.healthday.com/health-news/cardiovascular-diseases/heavy-exercise-isnt-linked-to-dangerous-heart-rhythm-disorder-study-says",
           "publishedAt": "2026-12-29",
-          "blurb": "This year's research showed even small doses of movement bring meaningful health gains."
+          "blurb": "Intense training didn't raise atrial fibrillation risk in men, reassuring endurance athletes worried about their hearts."
         }
       ]
     }
